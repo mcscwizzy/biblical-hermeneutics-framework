@@ -198,6 +198,24 @@
     };
   }
 
+  function sparseSelectionScopeNote(projection, trail) {
+    const selection = trail?.originSelection || null;
+    const verses = Array.isArray(selection?.selectedVerses)
+      ? [...new Set(selection.selectedVerses.map(positiveInteger).filter(Boolean))].sort((a, b) => a - b)
+      : [];
+    if (verses.length < 2) return "";
+    const contiguous = verses.every((verse, index) => index === 0 || verse === verses[index - 1] + 1);
+    if (contiguous) return "";
+    const reference = readerText(projection?.passage?.reference);
+    return `This view covers ${reference || "a continuous verse range"}. Your selected verses are ${verses.join(", ")}; research records are shown for the continuous range.`;
+  }
+
+  function coverageDomainLabels(entries) {
+    return [...new Set((Array.isArray(entries) ? entries : [])
+      .map((entry) => SOURCE_LABELS[entry?.source_domain] || readerText(entry?.source_domain))
+      .filter(Boolean))];
+  }
+
   function formatSelectionReference(book, chapter, verses, startVerse, endVerse) {
     if (verses.length) {
       const ranges = [];
@@ -455,6 +473,8 @@
         source_id: readerText(source?.source_id),
         title: readerText(source?.title),
         author: readerText(source?.author),
+        publisher: readerText(source?.publisher),
+        locator: readerText(source?.locator),
         year: metadataText(source?.year),
       })).filter((source) => source.object_id && source.source_id),
       uncertainty: readerText(value.uncertainty),
@@ -502,8 +522,8 @@
     if (curation.supporting_ckl_sources.length) {
       const labels = curation.supporting_ckl_sources.filter((source) => source.title).map((source) => {
         const title = source.title;
-        const author = [source.author, source.year].filter(Boolean).join(", ");
-        return `${title}${author ? ` (${author})` : ""}`;
+        const details = [source.author, source.year, source.locator].filter(Boolean).join(", ");
+        return `${title}${details ? ` (${details})` : ""}`;
       });
       if (labels.length) appendTextElement(document, parent, "p", `Cited sources: ${labels.join("; ")}.`, "narrative-explorer-curation-sources");
       else appendTextElement(document, parent, "p", "Some source references lack reader-ready bibliographic details.", "narrative-explorer-missing-provenance");
@@ -908,6 +928,8 @@
     heading.setAttribute("tabindex", "-1");
     if (passage) heading.setAttribute("aria-label", `${definition?.title || "Explore this passage"}, ${passage}`);
     heading.dataset.narrativePrimary = "true";
+    const scopeNote = sparseSelectionScopeNote(projection, options.trail);
+    if (scopeNote) appendTextElement(document, header, "p", scopeNote, "narrative-explorer-coverage-note");
     rootElement.append(header);
 
     if (trailNodes(options.trail).length > 1) rootElement.append(renderTrailHeader(options.trail, options));
@@ -937,9 +959,16 @@
       rootElement.append(pathways);
 
       const incompleteCoverage = (Array.isArray(projection?.coverage) ? projection.coverage : [])
-        .some((entry) => ["partial", "unknown"].includes(entry?.state));
-      if (incompleteCoverage) {
-        const coverageNote = appendTextElement(document, rootElement, "p", "Some source coverage may be incomplete.", "narrative-explorer-coverage-note");
+        .filter((entry) => ["partial", "unknown"].includes(entry?.state));
+      if (incompleteCoverage.length) {
+        const affected = coverageDomainLabels(incompleteCoverage);
+        const coverageNote = appendTextElement(
+          document,
+          rootElement,
+          "p",
+          `Some source coverage may be incomplete.${affected.length ? ` Affected sources: ${affected.join(", ")}.` : ""}`,
+          "narrative-explorer-coverage-note",
+        );
         coverageNote.setAttribute("role", "status");
       }
 
@@ -1014,6 +1043,7 @@
       rootElement.append(renderSection(document, definition, sectionForRendering, items, coverageBySource, connectionsByItem, options, {
         focused: true,
         hidePreviews: definition.id === "themes_biblical_connections" && hasConnectionPreview,
+        relatedCoverageState: relatedCoverage,
       }));
     }
     return rootElement;
@@ -1473,8 +1503,19 @@
     if (!items.length) {
       const empty = element(document, "p", "narrative-explorer-empty-topic");
       empty.dataset.sectionId = definition.id;
+      const relevantCoverage = (Array.isArray(section.source_domains) ? section.source_domains : [])
+        .map((domain) => coverageBySource.get(domain))
+        .filter(Boolean);
+      const relatedIncomplete = definition.id === "themes_biblical_connections"
+        && ["partial", "unknown"].includes(normalizeState(renderOptions.relatedCoverageState));
+      const coverageIncomplete = relatedIncomplete || relevantCoverage.some((entry) => (
+        ["partial", "unknown"].includes(normalizeState(entry?.state))
+        || ["partial", "failed", "not_run"].includes(readerText(entry?.query_status))
+      ));
       empty.textContent = state === "unknown"
-        ? "Source availability could not be checked just now."
+        ? (coverageIncomplete
+          ? "Source availability could not be checked just now."
+          : "No findings are assigned to this topic in the completed source lookup; some linked records may not be classified for it.")
         : state === "partial"
           ? "No eligible findings are ready to show; results may be incomplete."
           : state === "not_represented"
@@ -1501,7 +1542,16 @@
     }
 
     if (items.length && state === "partial") {
-      appendTextElement(document, card, "p", "Some source records may be missing from this topic.", "narrative-explorer-availability is-partial");
+      const affected = coverageDomainLabels((Array.isArray(section.source_domains) ? section.source_domains : [])
+        .map((domain) => coverageBySource.get(domain))
+        .filter((entry) => entry && ["partial", "unknown"].includes(entry.state)));
+      appendTextElement(
+        document,
+        card,
+        "p",
+        `Some source records may be missing from this topic.${affected.length ? ` Affected sources: ${affected.join(", ")}.` : ""}`,
+        "narrative-explorer-availability is-partial",
+      );
     }
 
     const previewList = element(document, "div", "narrative-explorer-previews");
@@ -1645,6 +1695,14 @@
       button.addEventListener("click", () => options.onNavigate(item, action, button));
       card.append(button);
     }
+    if (typeof options.onInspect === "function" && readerText(item?.id)) {
+      const inspect = element(document, "button", "secondary narrative-explorer-item-action narrative-explorer-item-inspect");
+      inspect.type = "button";
+      inspect.textContent = "Open record";
+      inspect.dataset.narrativeFocusId = `item:${readerText(item.id)}`;
+      inspect.addEventListener("click", () => options.onInspect(item, inspect));
+      card.append(inspect);
+    }
     return card;
   }
 
@@ -1683,6 +1741,12 @@
     if (recorded) return {label: "Connection context", text: conciseSourceText(recorded)};
     const relevance = readerText(item?.rationale?.passage_relevance);
     if (relevance) return {label: "Why this evidence appears", text: conciseSourceText(relevance)};
+    if (Array.isArray(item?.applicable_passage_anchors) && item.applicable_passage_anchors.length) {
+      return {
+        label: "Why this evidence appears",
+        text: "BHF links this record to this passage, but no short explanation is recorded.",
+      };
+    }
     return {label: "", text: ""};
   }
 
@@ -1981,6 +2045,14 @@
       appendTextElement(document, entry, "span", role, "narrative-explorer-trail-step-kind");
       const label = appendTextElement(document, entry, "span", readerText(node.label || node.reference) || "Research item", "narrative-explorer-trail-step-label");
       if (index === currentIndex) label.setAttribute("aria-current", "page");
+      if (index < currentIndex && typeof options.onSelectTrailStep === "function") {
+        const jump = element(document, "button", "secondary narrative-explorer-trail-jump");
+        jump.type = "button";
+        jump.textContent = "Open this step";
+        jump.dataset.narrativeFocusId = `trail:${index}`;
+        jump.addEventListener("click", () => options.onSelectTrailStep(index, jump));
+        entry.append(jump);
+      }
       list.append(entry);
     });
     navigation.append(list);
@@ -2000,6 +2072,13 @@
       returnButton.textContent = `Return to ${readerText(trail?.originSelection?.reference) || "original passage"}`;
       returnButton.addEventListener("click", options.onReturnToOrigin);
       controls.append(returnButton);
+    }
+    if (Array.isArray(trail?.nodes) && trail.nodes.length > Number(trail.activeIndex || 0) + 1 && typeof options.onForward === "function") {
+      const forward = element(document, "button", "secondary narrative-explorer-trail-forward");
+      forward.type = "button";
+      forward.textContent = "Forward to next trail step";
+      forward.addEventListener("click", options.onForward);
+      controls.append(forward);
     }
     if (controls.children.length) header.append(controls);
     const activeRelationship = activeTrailStep(trail)?.relationship;
@@ -2185,11 +2264,16 @@
     if (category === "ancient-text" || category === "ancient-literature" || claimType === "historical-cultural") {
       return comparative ? "Ancient writing compared with this passage" : "Historical or cultural background";
     }
-    if (category.includes("artifact") || category.includes("historical") || category.includes("cultural") || category.includes("inscription") || category.includes("material-culture") || category.includes("archaeological")) return "Historical or cultural background";
-    if (category.includes("literary") || category.includes("thematic") || ["literary", "composition", "rhetorical"].includes(claimType)) {
+    if (category.includes("artifact") || category.includes("archaeological-site") || category.includes("inscription") || category.includes("material-culture") || category.includes("archaeolog")) return "Archaeological or material evidence";
+    if (category.includes("historical") || category.includes("cultural")) return "Historical or cultural background";
+    if (category.includes("literary") || ["literary", "composition", "rhetorical"].includes(claimType)) {
       if (item?.assertion_type === "secondary-evidence" || isDisputed(item)) return "Scholarly interpretation";
       if (item?.assertion_type === "primary-evidence" && anchors.some((anchor) => readerText(anchor?.relationship).toLowerCase() === "direct")) return "Textual observation";
-      return "Literary or thematic connection";
+      return "Literary observation or parallel";
+    }
+    if (category.includes("thematic") || category.includes("biblical-theology") || ["biblical-theology", "systematic-theology"].some((value) => claimType.includes(value))) {
+      if (item?.assertion_type === "secondary-evidence" || isDisputed(item)) return "Scholarly interpretation";
+      return "Thematic or theological connection";
     }
     if (category.includes("scholarly") || category.includes("interpretive") || category.includes("theological") || claimType.includes("theolog") || item?.record_kind === "interpretive_note") return "Scholarly interpretation";
     return "";
@@ -2303,8 +2387,9 @@
       ].filter(Boolean);
       if (fields.length) appendTextElement(document, entry, "p", fields.join(" · "));
       else hasIncompleteBibliography = true;
-      const missing = ["title", "author", "publisher", "year", "locator"].filter((key) => data[key] === null || data[key] === undefined || data[key] === "");
-      if (missing.length || source?.details_available === false) hasIncompleteBibliography = true;
+      const hasWorkIdentity = Boolean(title) && Boolean(readerText(data.author) || readerText(data.publisher));
+      const hasLocator = Boolean(metadataText(data.year) || readerText(data.locator) || safeHttpUrl(data.url));
+      if (!hasWorkIdentity || !hasLocator || source?.details_available === false) hasIncompleteBibliography = true;
       const url = safeHttpUrl(data.url);
       if (url) {
         const link = element(document, "a");

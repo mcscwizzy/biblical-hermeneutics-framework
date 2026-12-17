@@ -55,6 +55,12 @@
       return true;
     }
 
+    function forward() {
+      if (typeof window.history.forward !== "function") return false;
+      window.history.forward();
+      return true;
+    }
+
     function handlePopState(event) {
       const snapshot = normalize(event.state?.[STATE_KEY]);
       if (!snapshot) return;
@@ -72,7 +78,7 @@
       window.removeEventListener("popstate", handlePopState);
     }
 
-    return Object.freeze({initialize, push, replace, current, isCurrentResource, backFromResource, destroy});
+    return Object.freeze({initialize, push, replace, current, isCurrentResource, backFromResource, forward, destroy});
   }
 
   function normalize(value) {
@@ -82,6 +88,7 @@
       state: ["closed", "peek", "study", "full"].includes(value.state) ? value.state : "study",
       mode: value.mode === "explore" ? "explore" : "passage",
       resource,
+      selection: normalizeSelection(value.selection),
       trail: normalizeTrail(value.trail),
       narrativeView: normalizeNarrativeView(value.narrativeView),
     };

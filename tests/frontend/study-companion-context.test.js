@@ -43,6 +43,7 @@ function loadCompanion(options = {}) {
   let contextOptions = null;
   let resourceRouterOptions = null;
   let narrativeView = {kind: "overview"};
+  let historyApply = null;
   const window = {
     BHFRuntimeConfig: {narrativeExplorerEnabled: options.narrativeExplorerEnabled !== false},
     matchMedia: () => ({matches: false}),
@@ -52,6 +53,7 @@ function loadCompanion(options = {}) {
       subscribe(callback) { selectionListener = callback; },
       getState() { return options.selection || null; },
     },
+    BHFReader: options.reader,
     BHFMaps: options.openMapPanel
       ? {openMapPanel: options.openMapPanel}
       : undefined,
@@ -112,13 +114,15 @@ function loadCompanion(options = {}) {
       },
     },
     BHFCompanionHistory: {
-      create() {
+      create(historyOptions) {
+        historyApply = historyOptions?.apply || null;
         return {
           initialize() {},
           current() { return {resource: null}; },
           push(snapshot) { historyCalls.push({kind: "push", snapshot}); },
           replace(snapshot) { historyCalls.push({kind: "replace", snapshot}); },
           backFromResource() { return true; },
+          forward() { return true; },
         };
       },
     },
@@ -136,6 +140,7 @@ function loadCompanion(options = {}) {
     discoveryRenders,
     projectionCalls,
     resourceRouterOptions,
+    applyHistory: (snapshot) => historyApply?.(snapshot),
     setNarrativeView(value) { narrativeView = value; },
     clickPanel(target) { panelListeners.get("click")?.({target}); },
     async flush() {
@@ -157,6 +162,45 @@ test("reader selection changes leave Narrative Explorer passage navigation to it
   fixture.contextOptions.onReady({});
   fixture.contextOptions.onError("unavailable");
   assert.equal(fixture.routerCalls.length, 1);
+});
+
+test("Companion history snapshots include the reader passage and restore it on back navigation", async () => {
+  const navigations = [];
+  const readerSelection = {
+    book: "Genesis", chapter: 1, startVerse: 1, endVerse: 1, selectedVerses: [1],
+    selectedText: "In the beginning", translation: "asv", reference: "Genesis 1:1",
+  };
+  const fixture = loadCompanion({
+    selection: readerSelection,
+    reader: {
+      async navigateToPassage(...args) { navigations.push(args); },
+    },
+  });
+  fixture.select(readerSelection);
+  fixture.historyCalls.length = 0;
+  await fixture.companion.openResource("archaeology");
+
+  const snapshot = fixture.historyCalls[0].snapshot;
+  assert.equal(snapshot.selection.book, "Genesis");
+  assert.equal(snapshot.selection.chapter, 1);
+  assert.equal(snapshot.selection.reference, "Genesis 1:1");
+
+  await fixture.applyHistory({
+    state: "study",
+    mode: "passage",
+    resource: "archaeology",
+    selection: {
+      book: "Exodus", chapter: 3, startVerse: 1, endVerse: 6, selectedVerses: [1, 2, 3, 4, 5, 6],
+      selectedText: "Moses at the bush", translation: "asv", reference: "Exodus 3:1-6",
+    },
+  });
+
+  assert.equal(navigations.length, 1);
+  assert.equal(navigations[0][0], "Exodus");
+  assert.equal(navigations[0][1], 3);
+  assert.equal(navigations[0][2], 1);
+  assert.equal(navigations[0][3], 6);
+  assert.deepEqual(navigations[0][4].selectedVerses, [1, 2, 3, 4, 5, 6]);
 });
 
 test("Narrative Explorer focused view changes are included in Companion history snapshots", async () => {
