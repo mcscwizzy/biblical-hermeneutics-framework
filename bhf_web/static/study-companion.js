@@ -672,7 +672,7 @@
       historyController?.push(historySnapshot());
     }
 
-    if (await resourceRouter?.open?.(resourceId, {
+    const opened = await resourceRouter?.open?.(resourceId, {
       mode: currentMode,
       trail: options.trail,
       ...(options.narrativeView || options.view
@@ -680,7 +680,13 @@
         : {}),
       ...(options.contextTopicId ? {contextTopicId: options.contextTopicId} : {}),
       trigger: options.trigger,
-    })) return true;
+    });
+    if (opened) {
+      if ((options.narrativeView || options.view) && historyController) {
+        historyController.replace(historySnapshot());
+      }
+      return true;
+    }
     openLegacyResource(resourceId, options);
     return false;
   }
@@ -797,9 +803,11 @@
     }
     const resource = event.target.closest("[data-companion-resource]");
     if (resource && resource !== shell) {
+      const categoryId = resource.dataset.companionCategory || "";
       openResource(resource.dataset.companionResource, {
         trigger: resource,
         label: resource.dataset.companionResourceLabel,
+        ...(categoryId ? {narrativeView: {kind: "category", categoryId}} : {}),
       });
       return;
     }

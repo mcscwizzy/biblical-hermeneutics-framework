@@ -1820,14 +1820,13 @@ body.companion-sheet-full {
 
 .companion-tyndale-card {
   display: grid;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
-  padding: 16px clamp(15px, 2vw, 20px);
+  padding: 14px clamp(14px, 2vw, 18px);
   color: var(--page-text);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--accent-soft) 34%, var(--surface));
-  box-shadow: 0 7px 20px rgb(24 53 74 / 5%);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent-soft) 20%, var(--surface));
   overflow-wrap: anywhere;
 }
 
@@ -1836,17 +1835,17 @@ body.companion-sheet-full {
 }
 
 .tyndale-card-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 10px;
   margin: 0;
 }
 
 .tyndale-card-heading h3 {
+  grid-column: 1;
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   letter-spacing: -0.02em;
 }
 
@@ -1854,14 +1853,36 @@ body.companion-sheet-full {
 .tyndale-note-reference {
   margin: 0;
   color: var(--accent-strong);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 680;
   overflow-wrap: anywhere;
 }
 
+.tyndale-card-heading .tyndale-card-reference {
+  grid-column: 1;
+}
+
+.tyndale-note-count {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 3px 8px;
+  color: var(--page-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tyndale-note-count[hidden] {
+  display: none;
+}
+
 .tyndale-card-content {
   display: grid;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -1872,10 +1893,9 @@ body.companion-sheet-full {
   min-width: 0;
 }
 
-.tyndale-introduction h4,
-.tyndale-note h4 {
+.tyndale-introduction h4 {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -1884,9 +1904,17 @@ body.companion-sheet-full {
 .tyndale-note-body {
   margin: 0;
   color: var(--page-text);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   line-height: 1.58;
   overflow-wrap: anywhere;
+}
+
+.tyndale-note {
+  border-top: 1px solid var(--border);
+}
+
+.tyndale-note:first-child {
+  border-top: 0;
 }
 
 .tyndale-note-details {
@@ -1897,25 +1925,80 @@ body.companion-sheet-full {
   display: flex;
   min-height: 44px;
   align-items: center;
+  gap: 8px;
+  padding: 7px 2px;
   color: var(--accent-strong);
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
+  list-style: none;
   overflow-wrap: anywhere;
+}
+
+.tyndale-note-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tyndale-note-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.tyndale-note-details summary .tyndale-note-reference {
+  flex: 0 1 auto;
+  color: var(--page-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.tyndale-note-toggle {
+  flex: 0 0 auto;
+  color: var(--accent-strong);
+  font-weight: 850;
+}
+
+.tyndale-note-toggle::before {
+  content: "+";
+}
+
+.tyndale-note-details[open] .tyndale-note-toggle::before {
+  content: "−";
+}
+
+.tyndale-note-details[open] > summary {
+  color: var(--page-text);
 }
 
 .tyndale-note-details summary:focus-visible,
 .tyndale-workspace-action:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.tyndale-note-content {
+  padding: 0 2px 10px;
 }
 
 .tyndale-note-details p {
-  margin: 8px 0 0;
+  margin: 0 0 4px;
   color: var(--page-text);
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   line-height: 1.58;
   overflow-wrap: anywhere;
+}
+
+.tyndale-introduction {
+  padding-bottom: 4px;
+}
+
+.tyndale-introduction + .tyndale-introduction,
+.tyndale-introduction + .tyndale-note {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
 }
 
 .tyndale-source {
@@ -1984,6 +2067,109 @@ body.companion-sheet-full {
 .companion-primary-research .companion-narrative-card:hover {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.companion-primary-research .companion-narrative-card.is-primary {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.companion-primary-research .companion-narrative-card.is-primary:hover,
+.companion-primary-research .companion-narrative-card.is-primary:focus-visible {
+  border-color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.companion-narrative-card-kicker {
+  width: fit-content;
+  padding: 2px 7px;
+  color: var(--accent-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.companion-category-section {
+  margin-top: 18px;
+}
+
+.companion-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.companion-category-card {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 9px;
+  min-width: 0;
+  min-height: 62px;
+  padding: 10px 11px;
+  color: var(--page-text);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.companion-category-card:hover,
+.companion-category-card:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.companion-category-card:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.companion-category-icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--accent-strong);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.companion-category-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.companion-category-copy strong {
+  color: var(--page-text);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.companion-category-copy small {
+  color: var(--page-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.companion-category-arrow {
+  color: var(--accent-strong);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .companion-primary-research .companion-narrative-card:focus-visible,
@@ -2625,6 +2811,16 @@ body.companion-sheet-full {
     height: 36px;
   }
 
+  .companion-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .companion-category-card {
+    min-height: 56px;
+    padding: 9px 10px;
+  }
+
   .companion-advanced-links-list {
     display: grid;
     grid-template-columns: 1fr;
@@ -2799,18 +2995,25 @@ body.companion-sheet-full {
   }
 
   .companion-tyndale-card {
-    gap: 12px;
-    padding: 14px;
+    gap: 10px;
+    padding: 12px;
   }
 
   .tyndale-card-heading {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
   }
 
   .tyndale-workspace-action {
     width: 100%;
     justify-self: stretch;
+  }
+
+  .tyndale-note-details summary {
+    flex-wrap: wrap;
+  }
+
+  .tyndale-note-details summary .tyndale-note-reference {
+    text-align: left;
   }
 }
 

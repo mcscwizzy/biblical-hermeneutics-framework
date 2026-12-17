@@ -256,7 +256,11 @@
     const location = document.createElement("p");
     location.className = "tyndale-card-reference";
     location.textContent = selection.reference || formatReference(selection);
-    header.append(title, location);
+    const count = document.createElement("span");
+    count.className = "tyndale-note-count";
+    count.dataset.tyndaleNoteCount = "true";
+    count.hidden = true;
+    header.append(title, location, count);
     card.appendChild(header);
 
     const content = document.createElement("div");
@@ -265,7 +269,16 @@
     card.appendChild(content);
     sourceFooter(card, source);
     appendWorkspaceButton(card);
-    return {card, content, status};
+    return {card, content, status, count};
+  }
+
+  function setNoteCount(frame, count) {
+    if (!frame?.count) return;
+    const safeCount = Math.max(0, Number(count) || 0);
+    frame.count.textContent = safeCount === 0
+      ? "No notes"
+      : `${safeCount} ${safeCount === 1 ? "note" : "notes"}`;
+    frame.count.hidden = false;
   }
 
   function unavailableMessage(payload) {
@@ -343,21 +356,34 @@
     const article = document.createElement("article");
     article.className = "tyndale-note";
     article.dataset.tyndaleEntryId = String(entry.id ?? "");
-    const heading = document.createElement("h4");
-    heading.textContent = noteHeading(entry);
-    article.appendChild(heading);
-    const location = document.createElement("p");
-    location.className = "tyndale-note-reference";
-    location.textContent = reference(entry.anchor);
-    article.appendChild(location);
-    if (String(entry.body || "").length > 700) {
-      renderLongBody(article, noteHeading(entry), entry.body, "Read this note");
-    } else {
-      const text = document.createElement("p");
-      text.className = "tyndale-note-body";
-      text.textContent = entry.body || "";
-      article.appendChild(text);
+    const details = document.createElement("details");
+    details.className = "tyndale-note-details";
+    const summary = document.createElement("summary");
+    const titleText = noteHeading(entry);
+    const title = document.createElement("span");
+    title.className = "tyndale-note-title";
+    title.textContent = titleText;
+    summary.appendChild(title);
+    const locationText = reference(entry.anchor);
+    if (entry.title && locationText && locationText !== titleText) {
+      const location = document.createElement("span");
+      location.className = "tyndale-note-reference";
+      location.textContent = locationText;
+      summary.appendChild(location);
     }
+    const toggle = document.createElement("span");
+    toggle.className = "tyndale-note-toggle";
+    toggle.setAttribute("aria-hidden", "true");
+    summary.appendChild(toggle);
+    details.appendChild(summary);
+    const noteContent = document.createElement("div");
+    noteContent.className = "tyndale-note-content";
+    const text = document.createElement("p");
+    text.className = "tyndale-note-body";
+    text.textContent = entry.body || "";
+    noteContent.appendChild(text);
+    details.appendChild(noteContent);
+    article.appendChild(details);
     content.appendChild(article);
   }
 
@@ -375,11 +401,13 @@
       message.textContent = unavailableMessage(payload);
       frame.content.appendChild(message);
       frame.status.textContent = unavailableMessage(payload);
+      frame.count.hidden = true;
       return;
     }
 
     if (verses.length) {
       const matches = orderedEntries(entriesForVerses(payload.entries, selection, verses), selection, verses);
+      setNoteCount(frame, matches.length);
       if (!matches.length) {
         const message = document.createElement("p");
         message.className = "empty tyndale-card-empty";
@@ -399,6 +427,7 @@
       const full = introductions.find((entry) => entry.kind === "book_introduction") || null;
       const summary = introductions.find((entry) => entry.kind === "book_introduction_summary") || null;
       if (full || summary) {
+        setNoteCount(frame, 1);
         renderIntroduction(frame.content, full, summary);
         frame.status.textContent = `Tyndale book introduction loaded for ${selection.reference || formatReference(selection)}.`;
         return;
@@ -409,12 +438,14 @@
         .sort((left, right) => (Number(left.anchor.start_verse) || 0) - (Number(right.anchor.start_verse) || 0)
           || (Number(left.sort_order) || 0) - (Number(right.sort_order) || 0));
       if (matches.length) {
+        setNoteCount(frame, matches.length);
         matches.forEach((entry) => renderNote(frame.content, entry));
         frame.status.textContent = `${matches.length} Tyndale ${matches.length === 1 ? "chapter note" : "chapter notes"} loaded for ${selection.reference || formatReference(selection)}.`;
         return;
       }
     }
 
+    setNoteCount(frame, 0);
     const message = document.createElement("p");
     message.className = "empty tyndale-card-empty";
     message.textContent = emptyMessage(selection, verses);
@@ -430,6 +461,7 @@
       busy: true,
     });
     if (!frame) return;
+    frame.count.hidden = true;
     const message = document.createElement("p");
     message.className = "empty tyndale-card-loading";
     message.textContent = `Loading Tyndale Study Notes for ${selection.reference || formatReference(selection)}…`;
@@ -441,6 +473,7 @@
       statusText: `Tyndale Study Notes are unavailable for ${selection.reference || formatReference(selection)}.`,
     });
     if (!frame) return;
+    frame.count.hidden = true;
     const message = document.createElement("p");
     message.className = "empty tyndale-card-empty";
     message.textContent = unavailableMessage(null);

@@ -248,9 +248,9 @@
 
               <div class="companion-primary-research" data-companion-primary-research>
               {% if runtime_config.narrativeExplorerEnabled %}
-                <button type="button" class="companion-narrative-card narrative-explorer-entry" data-testid="companion-narrative-explorer" data-companion-resource="narrative_explorer" data-companion-resource-label="Explore the Narrative" aria-label="Explore the narrative for the selected passage">
+                <button type="button" class="companion-narrative-card narrative-explorer-entry is-primary" data-testid="companion-narrative-explorer" data-companion-resource="narrative_explorer" data-companion-resource-label="Explore the Narrative" aria-label="Explore the narrative for the selected passage">
                   <span class="companion-narrative-card-icon" aria-hidden="true">✦</span>
-                  <span class="companion-narrative-card-copy"><strong>Explore the Narrative</strong><small>Follow connections across Scripture and reviewed research.</small></span>
+                  <span class="companion-narrative-card-copy"><span class="companion-narrative-card-kicker">Start here</span><strong>Explore the Narrative</strong><small>Follow connections across Scripture and reviewed research.</small></span>
                   <span class="companion-narrative-card-arrow" aria-hidden="true">→</span>
                 </button>
               {% else %}
@@ -269,6 +269,47 @@
                 <span class="companion-narrative-card-arrow" aria-hidden="true">→</span>
               </button>
               </div>
+
+              {% if runtime_config.narrativeExplorerEnabled %}
+              <section class="companion-section companion-category-section" aria-labelledby="companion-category-title">
+                <div class="companion-section-heading">
+                  <div><span aria-hidden="true">⌁</span><h4 id="companion-category-title">Explore by category</h4></div>
+                  <p>Open a category to review linked records and their source coverage. Some topics may have no linked records for this passage.</p>
+                </div>
+                <div class="companion-category-grid">
+                  <button type="button" class="companion-category-card" data-companion-resource="narrative_explorer" data-companion-category="biblical_narrative" data-companion-resource-label="Biblical Narrative">
+                    <svg class="companion-category-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h8"/></svg>
+                    <span class="companion-category-copy"><strong>Biblical Narrative</strong><small>Story, structure, and literary observations.</small></span>
+                    <span class="companion-category-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="companion-category-card" data-companion-resource="narrative_explorer" data-companion-category="archaeology_ancient_history" data-companion-resource-label="Archaeology &amp; Ancient History">
+                    <svg class="companion-category-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 19h16M6 16l2-7 4 2 3-7 3 12"/></svg>
+                    <span class="companion-category-copy"><strong>Archaeology &amp; Ancient History</strong><small>Material finds and ancient historical sources.</small></span>
+                    <span class="companion-category-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="companion-category-card" data-companion-resource="narrative_explorer" data-companion-category="biblical_geography" data-companion-resource-label="Biblical Geography">
+                    <svg class="companion-category-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6l5-2 6 3 5-2v13l-5 2-6-3-5 2zM9 4v13m6-10v13"/></svg>
+                    <span class="companion-category-copy"><strong>Biblical Geography</strong><small>Physical places, regions, and routes.</small></span>
+                    <span class="companion-category-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="companion-category-card" data-companion-resource="narrative_explorer" data-companion-category="divine_council_cosmic_geography" data-companion-resource-label="Divine Council &amp; Cosmic Geography">
+                    <svg class="companion-category-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7zM19 16v5m-2.5-2.5h5"/></svg>
+                    <span class="companion-category-copy"><strong>Divine Council &amp; Cosmic Geography</strong><small>Source-based readings of sacred and cosmic space.</small></span>
+                    <span class="companion-category-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="companion-category-card" data-companion-resource="narrative_explorer" data-companion-category="themes_biblical_connections" data-companion-resource-label="Themes &amp; Biblical Connections">
+                    <svg class="companion-category-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 12a4 4 0 0 1 0-5.7l2-2a4 4 0 0 1 5.7 5.7l-1.2 1.2M15 12a4 4 0 0 1 0 5.7l-2 2a4 4 0 0 1-5.7-5.7l1.2-1.2M8 16l8-8"/></svg>
+                    <span class="companion-category-copy"><strong>Themes &amp; Biblical Connections</strong><small>Themes and documented passage relationships.</small></span>
+                    <span class="companion-category-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="companion-category-card" data-companion-resource="narrative_explorer" data-companion-category="people_events_relationships" data-companion-resource-label="People, Events &amp; Relationships">
+                    <svg class="companion-category-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-3A4.5 4.5 0 0 0 4 18.5V20m6-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m7-6a3 3 0 0 1 0 6m2 2a4 4 0 0 1 3 4v1"/></svg>
+                    <span class="companion-category-copy"><strong>People, Events &amp; Relationships</strong><small>People and events linked in the sources.</small></span>
+                    <span class="companion-category-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </section>
+              {% endif %}
 
               <section class="companion-explore-catalogue" data-companion-explore-catalogue aria-label="Explore BHF research collections" hidden>
               <section class="companion-section companion-research-tools" aria-labelledby="companion-research-tools-title">
