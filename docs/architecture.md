@@ -17,8 +17,6 @@ Browser passage reader
             ├── FastAPI routes and deterministic local services
             ├── CKL objects, sources, schema, and reviewed curation data
             └── NE-9C relationship curation + NE-10 passage bridge records
-                    │
-                    └── Ask BHF handoff → external conversational assistant
 ```
 
 The read-only Narrative Explorer API is
@@ -51,8 +49,6 @@ runtime; the application does not edit them.
 - **Private study and offline:** notes, highlights, saved studies, PWA assets,
   service-worker caching, and IndexedDB data remain separate from canonical
   research data.
-- **Ask BHF:** prepares a passage-aware prompt and opens the configured external
-  assistant. The reader does not embed or automate that assistant.
 
 Generated BHF Commentary was retired in NE7R3. Stable `/api/bhf-commentary`
 compatibility routes return HTTP 410. No generated Commentary release or
@@ -67,6 +63,5 @@ the CKL build hook and bundles CKL resources plus the Tyndale database when the
 build hook creates it. `.bhf-data` is local writable state and is excluded from
 deployment bundles and Docker contexts.
 
-See [local development](local-development.md), [Docker](docker.md),
-[Narrative Explorer](narrative-explorer/README.md), and
-[Ask BHF handoff](assistant-handoff.md) for operational details.
+See [local development](local-development.md), [Docker](docker.md), and
+[Narrative Explorer](narrative-explorer/README.md) for operational details.

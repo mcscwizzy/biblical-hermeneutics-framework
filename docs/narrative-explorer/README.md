@@ -29,8 +29,7 @@ CKL objects or add evidence during display.
 Narrative Explorer shares the Bible reader with translations, Maps and
 Archaeology, Greek/Hebrew word study, Tyndale Open Study Notes, personal notes
 and highlights, saved studies, and offline packs. Tyndale is a separate
-attributed notes service. Ask BHF hands the passage and user-authored question
-to an external assistant.
+attributed notes service.
 
 Generated BHF Commentary was retired in NE7R3. `/api/bhf-commentary` URLs keep
 HTTP 410 compatibility responses. Current runtime and package inputs do not

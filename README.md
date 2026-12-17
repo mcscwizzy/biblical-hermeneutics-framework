@@ -12,8 +12,7 @@ CKL is the authoritative research source. NE-9C relationship curations and
 NE-10 passage bridge records are read-only, provenance-bearing inputs to the
 explorer. BHF also provides Bible translations, maps, archaeology, original
 language tools, Tyndale Open Study Notes, offline study, and private notes and
-highlights. Ask BHF prepares a conversational handoff to the external BHF
-assistant; the local reader does not require an AI provider.
+highlights. The local reader does not require an AI provider.
 
 Generated BHF Commentary was retired in NE7R3. Its old generated reader URLs
 remain stable HTTP 410 responses. Tyndale Open Study Notes is a separate active
@@ -66,8 +65,6 @@ for database preparation, tests, packaging, and maintainer tools.
 - Read attributed Tyndale Open Study Notes in its separate companion pane.
 - Keep notes, highlights, saved studies, and map studies locally; install the
   PWA for supported offline reading and study.
-- Use **Ask BHF** to copy passage context and a question into the configured
-  external assistant.
 
 BHF teaches users to observe the text, interpret it in literary and historical
 context, distinguish evidence from inference, qualify uncertainty, and apply

@@ -52,10 +52,6 @@ Open <http://127.0.0.1:8000>. Useful local endpoints include:
 - <http://127.0.0.1:8000/openapi.json>
 - <http://127.0.0.1:8000/api/narrative-explorer/v1/passages/Genesis/1>
 
-Ask BHF uses `BHF_ASSISTANT_URL` to set the external assistant destination.
-It hands off selected passage context and a question; the reader itself does
-not need model credentials. See [assistant handoff](assistant-handoff.md).
-
 ## Development and tests
 
 Validate the framework modules:

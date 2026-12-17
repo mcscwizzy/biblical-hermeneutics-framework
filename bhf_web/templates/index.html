@@ -43,7 +43,6 @@
   <script src="{{ static_asset('/htmx-search.js') }}?v=20260906a" defer></script>
   <script src="{{ static_asset('/reader-selection.js') }}?v=20260811a" defer></script>
   <script src="{{ static_asset('/htmx-lite.js') }}?v=20261030a" defer></script>
-  <script src="{{ static_asset('/assistant-handoff.js') }}?v=20261101a" defer></script>
   <script src="{{ static_asset('/study-recommendations.js') }}?v=20261007a" defer></script>
   <script src="{{ static_asset('/companion-context.js') }}?v=20260901c" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20260901b" defer></script>
@@ -238,14 +237,6 @@
               <button type="button" class="secondary" data-companion-resource="translation_comparison" data-companion-resource-label="Compare Translations">Compare Translations</button>
             </div>
             <p class="visually-hidden" data-companion-action-status role="status" aria-live="polite"></p>
-
-            <section class="companion-section companion-ask-card" aria-labelledby="companion-ask-title">
-              <div class="companion-section-heading">
-                <div><span aria-hidden="true">◇</span><h3 id="companion-ask-title">Ask BHF</h3></div>
-                <p>Bring a question from this Scripture and research context to the BHF assistant.</p>
-              </div>
-              <button type="button" data-ask-bhf aria-haspopup="dialog">Ask BHF</button>
-            </section>
 
             <section class="companion-tyndale-card-slot" data-companion-tyndale-card-slot aria-label="Tyndale passage notes" hidden></section>
 
@@ -682,35 +673,6 @@
     </dialog>
 
   </main>
-  <dialog class="ask-bhf-dialog" data-ask-bhf-dialog aria-labelledby="ask-bhf-dialog-title" aria-describedby="ask-bhf-dialog-description">
-    <form class="ask-bhf-dialog-shell" method="dialog">
-      <header class="ask-bhf-dialog-header">
-        <div>
-          <p class="eyebrow">External BHF assistant</p>
-          <h2 id="ask-bhf-dialog-title">Ask BHF</h2>
-          <p id="ask-bhf-dialog-description">Continue this question with the BHF assistant. Your current reference stays visible here.</p>
-        </div>
-        <button type="button" class="secondary" data-ask-bhf-close aria-label="Close Ask BHF">Close</button>
-      </header>
-      <div class="ask-bhf-dialog-body">
-        <p class="ask-bhf-reference" data-ask-bhf-reference aria-live="polite"></p>
-        <label class="ask-bhf-field" for="ask-bhf-question">
-          <span>Question</span>
-          <textarea id="ask-bhf-question" data-ask-bhf-question rows="5" placeholder="What would you like to explore?"></textarea>
-        </label>
-        <label class="ask-bhf-field" for="ask-bhf-prepared">
-          <span>Prepared question</span>
-          <textarea id="ask-bhf-prepared" data-ask-bhf-prepared rows="6" readonly aria-describedby="ask-bhf-status"></textarea>
-        </label>
-        <p class="ask-bhf-status" data-ask-bhf-status role="status" aria-live="polite"></p>
-      </div>
-      <footer class="ask-bhf-dialog-actions">
-        <button type="button" data-ask-bhf-primary>Copy Question &amp; Open BHF</button>
-        <button type="button" class="secondary" data-ask-bhf-manual-copy hidden>Copy prepared question</button>
-        <a class="secondary ask-bhf-open-link" data-ask-bhf-open href="" target="_blank" rel="noopener noreferrer" hidden>Open BHF</a>
-      </footer>
-    </form>
-  </dialog>
   <nav class="app-dock" aria-label="Application navigation" data-app-dock>
     <section class="app-dock-group" aria-label="Read">
       <span class="app-dock-group-label">Read</span>

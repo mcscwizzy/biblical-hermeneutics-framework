@@ -3,8 +3,7 @@
 BHF is a Bible study workspace whose research experience is Narrative Explorer.
 The Canonical Knowledge Library (CKL) is the authoritative, reviewed research
 source. Application routes expose deterministic Scripture, passage evidence,
-maps, archaeology, language tools, and private study features. Ask BHF hands the
-selected passage and question to the configured external assistant.
+maps, archaeology, language tools, and private study features.
 
 ## Safe repository work
 

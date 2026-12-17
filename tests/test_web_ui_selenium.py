@@ -614,7 +614,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
     def tearDown(self):
         self.driver.quit()
 
-    def test_ne8a_ask_bhf_and_compare_translations_remain_reachable(self):
+    def test_ne8a_compare_translations_remain_reachable(self):
         from selenium.webdriver.common.by import By
         from selenium.webdriver.support import expected_conditions as EC
         from selenium.webdriver.support.ui import WebDriverWait
@@ -635,13 +635,6 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "return window.BHFStudySelection?.getState?.().reference === 'John 1:1';"
         ))
-
-        ask = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-ask-bhf]")))
-        ask.click()
-        dialog = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-ask-bhf-dialog]")))
-        self.assertIn("John 1:1", dialog.find_element(By.CSS_SELECTOR, "[data-ask-bhf-reference]").text)
-        dialog.find_element(By.CSS_SELECTOR, "[data-ask-bhf-close]").click()
-        wait.until(lambda _driver: not dialog.get_attribute("open"))
 
         self.driver.find_element(By.CSS_SELECTOR, '[data-passage-action="explore"]').click()
         wait.until(lambda driver: driver.find_element(By.ID, "study-panel").get_attribute("data-companion-state") == "study")

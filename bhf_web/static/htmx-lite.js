@@ -1030,10 +1030,6 @@ function initializeAppNavigation() {
   for (const button of buttons) {
     button.addEventListener("click", () => {
       const section = button.dataset.appSection || "bible";
-      if (section === "ask") {
-        document.querySelector("[data-ask-bhf]")?.click();
-        return;
-      }
       activateAppSection(section);
     });
   }
@@ -2446,10 +2442,6 @@ function activateWorkspaceTab(tabId) {
       detail: {tabId},
     }),
   );
-}
-
-function focusAskPanel(options = {}) {
-  document.querySelector("[data-ask-bhf]")?.click();
 }
 
 function setWorkspaceDrawerOpen(open) {
@@ -4199,10 +4191,7 @@ function createStudyAction(type, context) {
 async function dispatchStudyAction(studyAction) {
   studyAction.type =
     BHF_STUDY_ACTION_ALIASES[studyAction.type] || studyAction.type;
-  if (studyAction.type === "ask_bhf") {
-    applyStudyActionContext(studyAction);
-    document.querySelector("[data-ask-bhf]")?.click();
-  } else if (BHF_DETERMINISTIC_STUDY_ACTIONS.has(studyAction.type)) {
+  if (BHF_DETERMINISTIC_STUDY_ACTIONS.has(studyAction.type)) {
     applyStudyActionContext(studyAction);
     await requestDeterministicStudyAction(studyAction);
   } else if (studyAction.type === "note") {
@@ -4538,7 +4527,6 @@ function renderDeterministicStudyResult(result, options = {}) {
         </div>
         <div class="answer-actions">
           <button type="button" class="secondary answer-save" data-deterministic-save>Save Study</button>
-          <button type="button" class="secondary" data-deterministic-ask>Ask a Question</button>
         </div>
       </header>
       ${sectionHtml}
@@ -4623,7 +4611,6 @@ function renderArchaeologyResult(result) {
         </div>
         <div class="answer-actions">
           <button type="button" class="secondary answer-save" data-deterministic-save>Save Study</button>
-          <button type="button" class="secondary" data-deterministic-ask>Ask a Question</button>
         </div>
       </header>
       <p class="archaeology-result-note">Evidence and interpretation are kept distinct. Archaeological records provide historical context and do not by themselves establish theological conclusions.</p>
@@ -4699,7 +4686,6 @@ function renderContextPresentation(result) {
         </div>
         <div class="answer-actions">
           <button type="button" class="secondary answer-save" data-deterministic-save>Save Study</button>
-          <button type="button" class="secondary" data-deterministic-ask>Ask a Question</button>
         </div>
       </header>
       <section class="context-overview" aria-labelledby="context-overview-heading">
@@ -5004,11 +4990,6 @@ function wireDeterministicStudyControls(answerPanel, result, studyAction) {
       });
     });
   });
-  answerPanel
-    .querySelector("[data-deterministic-ask]")
-    ?.addEventListener("click", () => {
-      document.querySelector("[data-ask-bhf]")?.click();
-    });
   answerPanel
     .querySelector("[data-deterministic-save]")
     ?.addEventListener("click", async () => {

@@ -16,10 +16,7 @@ class DockerComposeTests(unittest.TestCase):
 
         web = data["services"]["bhf-web"]
 
-        self.assertEqual(
-            web["environment"]["BHF_ASSISTANT_URL"],
-            "${BHF_ASSISTANT_URL:-https://chatgpt.com/g/g-6a36d3641a1c8191afa101ed50a927e9-biblical-hermeneutics-framework-bhf}",
-        )
+        self.assertNotIn("BHF_ASSISTANT_URL", web["environment"])
         for key in ("LLM_PROVIDER", "BHF_BASE_URL", "BHF_MODEL", "BHF_API_KEY", "OLLAMA_BASE_URL", "OLLAMA_MODEL"):
             self.assertNotIn(key, web["environment"])
         self.assertNotIn("depends_on", web)

@@ -6,7 +6,7 @@ the authoritative reviewed research source.
 
 ## Use BHF
 
-- [Website and PWA](web-pwa.md) — reader workflow, Ask BHF, installation, and
+- [Website and PWA](web-pwa.md) — reader workflow, installation, and
   offline behavior.
 - [Study Companion UI modernization roadmap](study-companion-ui-modernization-roadmap.md) —
   follow-on Tyndale integration, Narrative Explorer redesign, and verification.
@@ -22,8 +22,6 @@ the authoritative reviewed research source.
   optional encrypted sync.
 - [Tyndale Open Study Notes](tyndale-study-notes.md) — active, separately
   attributed notes service and reader.
-- [Ask BHF assistant handoff](assistant-handoff.md) — scope and privacy
-  boundary for external conversation.
 
 ## Understand BHF
 

@@ -155,16 +155,16 @@ function setRunning(form, submitButton, running) {
   form.setAttribute("aria-busy", running ? "true" : "false");
   if (submitButton) {
     submitButton.disabled = running;
-    const idleLabel = submitButton.dataset.idleLabel || "Ask BHF";
+    const idleLabel = submitButton.dataset.idleLabel || "Submit";
     submitButton.textContent = running
-      ? idleLabel === "Search BHF" ? "Searching BHF..." : "Asking BHF..."
+      ? idleLabel === "Search BHF" ? "Searching BHF..." : "Submitting..."
       : idleLabel;
   }
 }
 
 function errorHtml(message) {
   const escaped = escapeHtml(message);
-  return `<div class="error" role="alert"><h2>Could not ask BHF</h2><p>${escaped}</p></div>`;
+  return `<div class="error" role="alert"><h2>Could not complete the request</h2><p>${escaped}</p></div>`;
 }
 
 function escapeHtml(value) {

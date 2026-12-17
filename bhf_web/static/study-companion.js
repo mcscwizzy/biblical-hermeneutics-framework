@@ -31,9 +31,7 @@
   let saveStateController = null;
   let historyController = null;
   let viewportController = null;
-  let handoffController = null;
   let lastTrigger = null;
-  let lastAskTrigger = null;
   let lastResourceTrigger = null;
   let lastCompact = null;
   let resizeFrame = null;
@@ -71,8 +69,6 @@
       button.addEventListener("click", () => performPersonalAction(button.dataset.companionAction));
     });
     panel.addEventListener("click", handleCompanionClick);
-    const askButton = panel.querySelector("[data-ask-bhf]");
-    askButton?.addEventListener("click", () => openAsk("", askButton));
     actionStrip?.addEventListener("click", handlePassageAction);
     document.querySelector("[data-app-dock]")?.addEventListener("click", handlePrimaryNavigation);
     document.addEventListener("bhf:workspace-tab-changed", handleWorkspaceTabChanged);
@@ -191,21 +187,6 @@
     if (window.BHFStudySelection?.subscribe) {
       window.BHFStudySelection.subscribe(handleSelectionChange);
     }
-    handoffController = window.BHFAssistantHandoff?.create?.({
-      dialog: document.querySelector("[data-ask-bhf-dialog]"),
-      reference: document.querySelector("[data-ask-bhf-reference]"),
-      question: document.querySelector("[data-ask-bhf-question]"),
-      prepared: document.querySelector("[data-ask-bhf-prepared]"),
-      status: document.querySelector("[data-ask-bhf-status]"),
-      primary: document.querySelector("[data-ask-bhf-primary]"),
-      manualCopy: document.querySelector("[data-ask-bhf-manual-copy]"),
-      openFallback: document.querySelector("[data-ask-bhf-open]"),
-      getSelection: () => window.BHFStudySelection?.getState?.() || {},
-    });
-    const handoffDialog = document.querySelector("[data-ask-bhf-dialog]");
-    document.querySelector("[data-ask-bhf-close]")?.addEventListener("click", () => handoffController?.close?.());
-    handoffDialog?.addEventListener("close", restoreAskFocus);
-
     window.BHFStudyCompanion = Object.freeze({
       setState,
       showOverview,
@@ -402,7 +383,6 @@
     setText("[data-companion-recommendation-reason]", "Browse BHF’s local research collections independently of a selected passage.");
     setText("[data-companion-resource-count]", `${resources.length} research collections`);
     panel.querySelector("[data-companion-entities-section]")?.setAttribute("hidden", "");
-    renderExploreAskCard();
   }
 
   function renderPlacesLocationsDiscoveries(context = {}, target, requestedSelection = selection) {
@@ -540,20 +520,6 @@
     return [...new Set(identities)].sort().join("|");
   }
 
-  function renderExploreAskCard() {
-    setText("#companion-ask-title", "Explore BHF");
-    const card = panel.querySelector(".companion-ask-card");
-    const description = card?.querySelector(".companion-section-heading p");
-    if (description) {
-      description.textContent = "Search across Scripture and BHF’s research collections. Explore questions are not limited to the selected passage.";
-    }
-    renderSuggestions([
-      "Who was Paul?",
-      "Where was Nineveh?",
-      "What does covenant mean in the Bible?",
-    ]);
-  }
-
   function renderEntities(entities) {
     const section = panel.querySelector("[data-companion-entities-section]");
     const list = panel.querySelector("[data-companion-entities]");
@@ -647,7 +613,6 @@
       renderExploreOverview();
     } else {
       renderSelectionContext();
-      renderPassageAskCard();
       if (options.reload !== false || !contextController?.matchesSelection?.()) contextController?.schedule?.();
     }
     setState(options.state || "study", {
@@ -671,15 +636,6 @@
         }
         target.focus({preventScroll: true});
       });
-    }
-  }
-
-  function renderPassageAskCard() {
-    setText("#companion-ask-title", "Ask BHF");
-    const card = panel.querySelector(".companion-ask-card");
-    const description = card?.querySelector(".companion-section-heading p");
-    if (description) {
-      description.textContent = "Bring a question from this Scripture and research context to the BHF assistant.";
     }
   }
 
@@ -791,8 +747,6 @@
       return requestsAcknowledgment
         ? mapFocusAcknowledgment(mapFocus, "unavailable", "map_panel_not_ready")
         : undefined;
-    } else if (resourceId === "ask") {
-      document.querySelector("[data-ask-bhf]")?.click();
     } else if (RESOURCE_ACTIONS.has(resourceId)) {
       await actions?.perform?.(resourceId);
     }
@@ -854,11 +808,6 @@
       openResource(route.dataset.companionRoute, {trigger: route});
       return;
     }
-    const question = event.target.closest("[data-companion-question]");
-    if (question) {
-      openAsk(question.dataset.companionQuestion, question);
-      return;
-    }
     const entity = event.target.closest("[data-companion-entity]");
     if (entity) {
       openResource("canonical", {trigger: entity})
@@ -879,18 +828,6 @@
   function currentMapPlaceIds() {
     const context = contextController?.getRecord?.().context;
     return new Set(context?.evidence_bundle?.geography?.map_location_refs || []);
-  }
-
-  function openAsk(question, trigger = null) {
-    lastAskTrigger = trigger || document.activeElement;
-    handoffController?.open?.();
-    const field = document.querySelector("[data-ask-bhf-question]");
-    if (field && question) field.value = question;
-    field?.focus?.({preventScroll: true});
-  }
-
-  function restoreAskFocus() {
-    if (lastAskTrigger?.isConnected) lastAskTrigger.focus({preventScroll: true});
   }
 
   async function performPersonalAction(action) {
@@ -969,12 +906,6 @@
 
   function handleEscape(event) {
     if (event.key !== "Escape") return;
-    const handoffDialog = document.querySelector("[data-ask-bhf-dialog]");
-    if (handoffDialog?.open) {
-      event.preventDefault();
-      handoffController?.close?.();
-      return;
-    }
     if (currentResource) navigateBackFromResource();
     else if (!compactViewport()) return;
     else if (currentState === "full") setState("study");

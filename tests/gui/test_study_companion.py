@@ -177,7 +177,6 @@ def test_explore_opens_general_research_overview(driver, wait, base_url):
         "return window.BHFStudyCompanion.getState().mode === 'explore';"
     ))
 
-    assert driver.find_element(By.CSS_SELECTOR, "#companion-ask-title").text == "Explore BHF"
     assert "independently of a selected passage" in driver.find_element(
         By.CSS_SELECTOR, "[data-companion-recommendation-reason]"
     ).text
@@ -891,44 +890,6 @@ def test_companion_context_cache_refreshes_after_explicit_invalidation(driver, w
     assert result == {"calls": 2, "first": 1, "cached": 1, "refreshed": 2}
 
 
-def test_mobile_ask_handoff_focus_stays_within_viewport(driver, wait, base_url):
-    set_viewport(driver, 390, 844, True)
-    page = HomePage(driver, wait, base_url).open()
-    wait.until(lambda _driver: _driver.execute_script(
-        "return typeof window.BHFStudyCompanion?.getState === 'function';"
-    ))
-    page.click('[data-testid="app-dock-explore"]')
-    wait.until(lambda _driver: driver.find_element(By.CSS_SELECTOR, "#companion-ask-title").text == "Explore BHF")
-    companion = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
-    companion_state = companion.get_attribute("data-companion-state")
-    trigger = driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf]")
-    page.click("[data-ask-bhf]")
-    question = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-ask-bhf-question]")))
-    wait.until(lambda _driver: _driver.execute_script(
-        "return document.activeElement === arguments[0];", question
-    ))
-    metrics = driver.execute_script(
-        """
-        const field = arguments[0].getBoundingClientRect();
-        const dialog = document.querySelector('[data-ask-bhf-dialog]').getBoundingClientRect();
-        return {
-          fieldTop: field.top, fieldBottom: field.bottom, dialogTop: dialog.top, dialogBottom: dialog.bottom,
-          scrollWidth: document.documentElement.scrollWidth,
-          clientWidth: document.documentElement.clientWidth,
-        };
-        """,
-        question,
-    )
-    assert metrics["fieldTop"] >= metrics["dialogTop"]
-    assert metrics["fieldBottom"] <= metrics["dialogBottom"]
-    assert metrics["dialogTop"] >= 0
-    assert metrics["dialogBottom"] <= driver.execute_script("return window.innerHeight;")
-    assert metrics["scrollWidth"] <= metrics["clientWidth"]
-    assert companion.get_attribute("data-companion-state") == companion_state
-    driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-close]").click()
-    wait.until(lambda _driver: driver.execute_script("return document.activeElement === arguments[0];", trigger))
-
-
 def test_explore_canonical_entity_detail_stays_native(driver, wait, base_url):
     driver.set_window_size(390, 844)
     page = HomePage(driver, wait, base_url).open().wait_loaded()
@@ -991,50 +952,6 @@ def test_archaeology_record_opens_its_curated_evidence_detail(driver, wait, base
     assert "Pool of Siloam" in host.text
     assert "Related Scripture" in host.text
     assert host.find_element(By.CSS_SELECTOR, "[data-native-resource-back]").is_displayed()
-
-
-def test_ask_handoff_tracks_exact_shared_selection_and_clears_stale_word(driver, wait, base_url):
-    driver.set_window_size(1440, 1000)
-    HomePage(driver, wait, base_url).open()
-    wait.until(lambda _driver: _driver.execute_script(
-        "return typeof window.BHFStudySelection?.getState === 'function' && typeof window.BHFStudyCompanion?.getState === 'function';"
-    ))
-
-    selected = driver.execute_script(
-        """
-        window.BHFStudySelection.setSelection({
-          book: 'John', chapter: 1,
-          startVerse: 1, endVerse: 2,
-          selectedVerses: [1, 2],
-          selectedText: 'Exact current selection',
-          translation: 'kjv',
-          selectedWord: {surfaceForm: 'Word', lemma: 'logos', strongsNumber: 'G3056', wordPosition: 4},
-        }, 'ask-sync-test');
-        return window.BHFStudySelection.getState();
-        """
-    )
-
-    assert selected["reference"] == "John 1:1-2"
-    assert selected["selectedVerses"] == [1, 2]
-    assert selected["selectedText"] == "Exact current selection"
-    assert selected["translation"].lower() == "kjv"
-    assert selected["selectedWord"]["lemma"] == "logos"
-    driver.execute_script(
-        "window.BHFStudyCompanion.showOverview({state: 'study', focus: false, reload: false, history: false});"
-    )
-    wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-ask-bhf]"))).click()
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-ask-bhf-dialog]")))
-    assert driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-reference]").text == "John 1:1-2"
-    driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-close]").click()
-
-    BibleReaderPage(driver, wait, base_url).next_chapter()
-    wait.until(lambda _driver: _driver.execute_script(
-        "const state=window.BHFStudySelection.getState(); "
-        "return state.reference === 'John 2' && !state.hasPassageSelection && state.selectedWord === null;"
-    ))
-    wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-ask-bhf]"))).click()
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-ask-bhf-dialog]")))
-    assert driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-reference]").text == "John 2"
 
 
 def test_word_study_choice_updates_and_restores_shared_selection(driver, wait, base_url):

@@ -8,11 +8,6 @@ from urllib.parse import urlsplit
 
 from .settings import _env_bool
 
-DEFAULT_ASSISTANT_URL = (
-    "https://chatgpt.com/g/g-6a36d3641a1c8191afa101ed50a927e9-"
-    "biblical-hermeneutics-framework-bhf"
-)
-
 DEFAULT_BREAKPOINTS: dict[str, int] = {
     "phone": 680,
     "tablet": 900,
@@ -42,8 +37,6 @@ def load_runtime_config() -> dict[str, Any]:
         "backendMode": backend_mode,
         "apiBaseUrl": api_base_url,
         "backendConfigError": backend_config_error,
-        "assistantUrl": os.environ.get("BHF_ASSISTANT_URL", "").strip()
-        or DEFAULT_ASSISTANT_URL,
         "breakpoints": dict(DEFAULT_BREAKPOINTS),
         "themeColor": "#245b82",
         "backgroundColor": "#f6f7f8",

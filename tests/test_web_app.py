@@ -482,7 +482,6 @@ class RuntimeConfigTests(unittest.TestCase):
         env = {
             "BHF_RUNTIME_MODE": "capacitor",
             "BHF_API_BASE_URL": "https://example.com/bhf",
-            "BHF_ASSISTANT_URL": "https://assistant.example/bhf",
         }
 
         with patch.dict(os.environ, env, clear=True):
@@ -491,7 +490,7 @@ class RuntimeConfigTests(unittest.TestCase):
         self.assertEqual(runtime["mode"], "capacitor")
         self.assertEqual(runtime["backendMode"], "same-origin")
         self.assertEqual(runtime["apiBaseUrl"], "https://example.com/bhf")
-        self.assertEqual(runtime["assistantUrl"], "https://assistant.example/bhf")
+        self.assertNotIn("assistantUrl", runtime)
         self.assertNotIn("ai", runtime)
         self.assertNotIn("providerLabels", runtime)
 
@@ -655,15 +654,6 @@ class WebAssetTests(unittest.TestCase):
         self.assertIn("const focusRequest = requestedMapFocus(context);", map_panel)
         self.assertIn("const focusAcknowledgment = acknowledgeMapFocus({", map_panel)
         self.assertIn("return mapController.focusSelection(result.kind, result.item) === true;", map_panel)
-
-    def test_companion_questions_use_the_external_handoff_controller(self):
-        companion_script = Path("bhf_web/static/study-companion.js").read_text(encoding="utf-8")
-
-        self.assertIn('window.BHFAssistantHandoff?.create?.({', companion_script)
-        self.assertIn('getSelection: () => window.BHFStudySelection?.getState?.() || {},', companion_script)
-        self.assertIn('handoffController?.open?.();', companion_script)
-        self.assertNotIn('questionScope: "general_question", appSection: "explore"', companion_script)
-        self.assertIn('Explore questions are not limited to the selected passage.', companion_script)
 
     def test_companion_archaeology_cards_open_curated_evidence_details(self):
         router_script = Path("bhf_web/static/resource-router.js").read_text(encoding="utf-8")
@@ -1298,12 +1288,11 @@ class WebAppTests(unittest.TestCase):
         self.assertNotIn("data-testid=\"canonical-browser-home\"", response["body"])
         self.assertIn("data-testid=\"note-canonical-object-ids\"", response["body"])
         self.assertIn("data-app-section=\"explore\"", response["body"])
-        self.assertIn("data-ask-bhf-dialog", response["body"])
-        self.assertIn("data-ask-bhf-question", response["body"])
-        self.assertIn("Copy Question &amp; Open BHF", response["body"])
+        self.assertNotIn("data-ask-bhf", response["body"])
+        self.assertNotIn("Ask BHF", response["body"])
+        self.assertNotIn("assistant-handoff.js", response["body"])
         self.assertNotIn("data-testid=\"chapter-prev\"", response["body"])
         self.assertNotIn("data-testid=\"chapter-next\"", response["body"])
-        self.assertIn("Ask BHF", response["body"])
         self.assertNotIn("progress-track", response["body"])
         self.assertNotIn("data-total-elapsed", response["body"])
         self.assertNotIn("status-percent", response["body"])
@@ -1398,7 +1387,7 @@ class WebAppTests(unittest.TestCase):
         offline_data = json.loads(offline_manifest["body"])
         self.assertEqual(offline_data["schema_version"], 1)
         self.assertEqual(offline_data["app"], "bhf-bible-reader")
-        self.assertIn("assistant_handoff", offline_data["offline_boundary"]["requires_online_or_local_runtime"])
+        self.assertNotIn("assistant_handoff", offline_data["offline_boundary"]["requires_online_or_local_runtime"])
         self.assertIn("installed_translations", offline_data["offline_boundary"]["available"])
         self.assertEqual(
             [pack["id"] for pack in offline_data["packs"]],
@@ -2970,18 +2959,14 @@ class WebAppTests(unittest.TestCase):
         self.assertTrue(payload["prompt"]["preview"])
         self.assertIn("shechem", payload["retrieval"]["selected_entry_ids"])
 
-    def test_reader_ask_handoff_uses_current_selection_without_provider_job(self):
+    def test_reader_shell_has_no_ask_bhf_handoff(self):
         response = asgi_request("GET", "/")
         companion_script = Path("bhf_web/static/study-companion.js").read_text(encoding="utf-8")
         app_routes = {getattr(route, "path", None) for route in app.routes}
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('data-ask-bhf-reference', response["body"])
-        self.assertIn('window.BHFAssistantHandoff?.create?.({', companion_script)
-        self.assertIn(
-            'getSelection: () => window.BHFStudySelection?.getState?.() || {},',
-            companion_script,
-        )
+        self.assertNotIn('data-ask-bhf', response["body"])
+        self.assertNotIn('BHFAssistantHandoff', companion_script)
         self.assertNotIn("/ask/jobs", app_routes)
 
     def test_ancient_context_reader_job_builds_phase_one_prompt(self):
@@ -3367,20 +3352,13 @@ class WebAppTests(unittest.TestCase):
         self.assertNotIn("data-testid=\"chapter-prev\"", response["body"])
         self.assertNotIn("data-testid=\"chapter-next\"", response["body"])
 
-    def test_reader_shell_exposes_only_the_external_ask_bhf_handoff(self):
+    def test_reader_shell_has_no_external_ask_bhf_handoff(self):
         response = asgi_request("GET", "/")
 
         self.assertEqual(response["status"], 200)
         body = response["body"]
-        self.assertEqual(len(re.findall(r"<button[^>]*\bdata-ask-bhf(?:\s|=|>)", body)), 1)
-        self.assertIn('data-ask-bhf-dialog', body)
-        self.assertIn('data-ask-bhf-reference', body)
-        self.assertIn('data-ask-bhf-question', body)
-        self.assertIn('data-ask-bhf-prepared', body)
-        self.assertIn('data-ask-bhf-status', body)
-        self.assertIn('data-ask-bhf-primary', body)
-        self.assertIn('data-ask-bhf-manual-copy', body)
-        self.assertIn('data-ask-bhf-open', body)
+        self.assertNotIn('data-ask-bhf', body)
+        self.assertNotIn('assistant-handoff.js', body)
         self.assertNotIn('data-ai-setup', body)
         self.assertNotIn('data-ai-settings', body)
         self.assertNotIn('name="adapter"', body)

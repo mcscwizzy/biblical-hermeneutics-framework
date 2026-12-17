@@ -34,19 +34,18 @@ function sectionWithAttribute(source, attribute) {
 }
 
 
-test("Study Companion puts personal actions and Ask BHF before its reserved Tyndale slot", () => {
+test("Study Companion puts personal actions before its reserved Tyndale slot", () => {
   const overview = sectionWithAttribute(template, "data-companion-overview");
   const actions = overview.indexOf("companion-overview-actions");
-  const ask = overview.indexOf("companion-ask-card");
   const tyndaleSlot = overview.indexOf("data-companion-tyndale-card-slot");
   const deeper = overview.indexOf("data-companion-dig-deeper");
 
-  assert.ok(actions >= 0 && actions < ask);
-  assert.ok(ask < tyndaleSlot && tyndaleSlot < deeper);
+  assert.ok(actions >= 0 && actions < tyndaleSlot);
+  assert.ok(tyndaleSlot < deeper);
   assert.match(overview, /data-companion-tyndale-card-slot[^>]*aria-label="Tyndale passage notes"/);
-  assert.match(overview, /data-ask-bhf/);
+  assert.doesNotMatch(overview, /data-ask-bhf|companion-ask-card/);
   assert.equal([...overview.matchAll(/data-testid="companion-narrative-explorer"/g)].length, 1);
-  assert.doesNotMatch(overview.slice(actions, ask), /data-testid="companion-narrative-explorer"/);
+  assert.doesNotMatch(overview.slice(actions, tyndaleSlot), /data-testid="companion-narrative-explorer"/);
 });
 
 

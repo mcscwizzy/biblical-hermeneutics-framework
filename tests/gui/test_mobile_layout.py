@@ -313,51 +313,6 @@ def test_app_dock_uses_labeled_groups(driver, wait, base_url, width, height):
         assert scroll_metrics["scrollLeft"] == 0
 
 
-def test_mobile_ask_submit_still_works(driver, wait, base_url):
-    _set_mobile_viewport(driver)
-    page = HomePage(driver, wait, base_url).open().wait_loaded()
-
-    driver.find_element(
-        By.CSS_SELECTOR,
-        '#chapter-reader .reader-pane.is-active [data-verse="1"] [data-verse-select]',
-    ).click()
-    wait.until(lambda _driver: _driver.execute_script(
-        "return window.BHFStudySelection.getState().reference === 'John 1:1';"
-    ))
-    companion = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
-    if companion.get_attribute("data-companion-state") == "peek":
-        page.click(".companion-peek")
-    wait.until(lambda _driver: companion.get_attribute("data-companion-state") in {"study", "full"})
-
-    page.click("[data-ask-bhf]")
-    dialog = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-ask-bhf-dialog][open]")))
-    assert "John 1:1" in dialog.find_element(By.CSS_SELECTOR, "[data-ask-bhf-reference]").text
-
-    question = dialog.find_element(By.CSS_SELECTOR, "[data-ask-bhf-question]")
-    question.send_keys("What does John 1 emphasize?")
-    prepared = dialog.find_element(By.CSS_SELECTOR, "[data-ask-bhf-prepared]")
-    driver.execute_script(
-        """
-        window.__ui05OriginalOpen = window.open;
-        window.open = (...args) => {
-          window.__ui05OpenedAssistant = args;
-          return {};
-        };
-        Object.defineProperty(navigator, 'clipboard', {
-          configurable: true,
-          value: {writeText: async (text) => { window.__ui05CopiedQuestion = text; }},
-        });
-        """
-    )
-    driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-primary]").click()
-    wait.until(lambda _driver: "What does John 1 emphasize?" in prepared.get_attribute("value"))
-    assert "John 1:1" in prepared.get_attribute("value")
-    assert driver.execute_script("return window.__ui05CopiedQuestion;") == prepared.get_attribute("value")
-    assert driver.execute_script("return window.__ui05OpenedAssistant?.[0];")
-    driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-close]").click()
-    wait.until(lambda _driver: not driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-dialog]").get_attribute("open"))
-
-
 def test_my_study_remembers_group_subtabs_on_mobile(driver, wait, base_url):
     _set_mobile_viewport(driver)
     HomePage(driver, wait, base_url).open().wait_loaded()

@@ -18,32 +18,17 @@ currently declare or deploy a canonical production domain.
 Do not treat hostnames found in tests, Git history, screenshots, or personal
 reverse-proxy examples as the official public URL.
 
-## Ask BHF
-
-BHF has no provider setup dialog. The reader owns Scripture and deterministic
-study evidence. Select **Ask BHF** to open a handoff composer, review the
-current chapter context, enter a question, copy the prepared text, and open the
-external BHF assistant. The current destination is hosted in ChatGPT and can
-be changed with `BHF_ASSISTANT_URL` without changing the reader.
-
-The handoff does not embed or automate the external assistant. If clipboard or
-popup access is blocked, the prepared text remains visible for manual copying
-and an explicit **Open BHF** fallback remains available.
-
 ## Read and study
 
 The main workspace contains the Bible reader and a study panel.
 
 1. Choose a translation, book, and chapter.
 2. Read the chapter or select a verse range.
-3. Open **Ask BHF** and enter a question. With no selection, the current chapter
-   supplies the reader context.
-4. Use deterministic study tools to inspect evidence, save work, or continue
+3. Use deterministic study tools to inspect evidence, save work, or continue
    exploring.
 
-The **Explore** section is for free research: ask about any person, place,
-theme, or passage, or browse the research collections. Explore questions are
-not constrained by the verse or chapter currently open in the reader.
+The **Explore** section is for free research: browse the research collections
+independently of the verse or chapter currently open in the reader.
 
 ASV and KJV are bundled. The translation manager can install approved sources
 or import a lawfully obtained XML translation into the current browser for
@@ -124,7 +109,6 @@ installable data packs.
 | Maps and journeys | Core data is available after the maps pack is installed; external tiles/links may not be. |
 | Notes, highlights, saved studies | Stored for the browser profile in IndexedDB and available offline. |
 | Imported translations | Device-only and available from that browser profile. |
-| Ask BHF conversation | Requires internet access to open the external assistant. |
 | Translation downloads and licensed-provider content | Require a network/provider. |
 
 The `study` and `maps` packs are installed by default after a successful online
@@ -195,9 +179,6 @@ installation.
 
 **The app opens offline but a study area is empty:** reconnect, open settings,
 install or refresh the relevant study, maps, sources, or translation data.
-
-**Ask BHF is unavailable offline:** reconnect to the internet. Reading and
-deterministic study features remain independent of the external assistant.
 
 **A PWA update looks stuck:** use **App update**. It clears rebuildable/API
 cache data, checks for a new shell, and reloads the app. Reload all BHF windows

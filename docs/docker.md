@@ -10,9 +10,7 @@ The Docker context excludes local `.bhf-data`, documentation, tests, and
 development tools. The image gets Tyndale notes from the pinned upstream
 archive; it does not use retired generated BHF Commentary artifacts.
 
-`docker-compose.yml` runs the deterministic BHF web application. Conversational
-follow-up is handed to the external assistant configured by
-`BHF_ASSISTANT_URL`.
+`docker-compose.yml` runs the deterministic BHF web application.
 
 ## Prerequisites
 
@@ -51,8 +49,7 @@ docker compose logs --tail=100 bhf-web
 curl http://localhost:8080/api/health
 ```
 
-Open <http://localhost:8080>. No provider or API key setup is required. Use
-**Ask BHF** in the reader when you want to continue with the external assistant.
+Open <http://localhost:8080>. No provider or API key setup is required.
 
 ## Configuration
 
@@ -61,7 +58,6 @@ The most useful `.env` settings are:
 | Variable | Default | Purpose |
 |---|---|---|
 | `BHF_HTTP_PORT` | `8080` | Host port for the BHF website/API. |
-| `BHF_ASSISTANT_URL` | current BHF assistant | External destination opened by Ask BHF. |
 | `BHF_DATA_DIR` | `.bhf-data` outside the image | Shared directory for writable runtime state. |
 | `BHF_JOB_DB_PATH` | `$BHF_DATA_DIR/jobs.sqlite` | Explicit override for durable background-job state. |
 | `BHF_STUDY_DB_PATH` | `$BHF_DATA_DIR/study.sqlite` | Explicit override for server study data. |
@@ -247,8 +243,7 @@ directory if you no longer want the source tree.
 ## LAN and public access
 
 Another trusted device on the LAN can open
-`http://YOUR_HOST_LAN_IP:8080`, subject to the host firewall. Ask BHF still
-requires internet access to open its external destination.
+`http://YOUR_HOST_LAN_IP:8080`, subject to the host firewall.
 
 The supplied stack has no accounts, authentication, rate limiting, or public
 internet hardening. Do not publish port 8080 directly. Put a public deployment

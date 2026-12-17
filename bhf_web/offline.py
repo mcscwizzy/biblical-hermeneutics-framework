@@ -61,7 +61,6 @@ def build_offline_manifest() -> dict[str, Any]:
                 "imported_translations",
             ],
             "requires_online_or_local_runtime": [
-                "assistant_handoff",
                 "translation_downloads",
                 "licensed_provider_content",
             ],

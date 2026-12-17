@@ -368,12 +368,6 @@ def driver(request: pytest.FixtureRequest, artifacts_dir: Path, browser_remote_u
         browser.set_page_load_timeout(DEFAULT_WAIT_SECONDS)
         browser.set_script_timeout(DEFAULT_WAIT_SECONDS)
         base_url = request.getfixturevalue("base_url")
-        if request.node.path.name == "test_ask.py":
-            browser.execute_cdp_cmd("Network.enable", {})
-            browser.execute_cdp_cmd(
-                "Network.setBlockedURLs",
-                {"urls": ["*/static/pwa.js*"]},
-            )
         _seed_browser_offline_fixture(browser, base_url)
     except BaseException:
         try:

@@ -1,6 +1,6 @@
 # BHF UI Modernization Roadmap
 
-UI-01 establishes the Study Companion hierarchy: passage actions, Ask BHF, a
+UI-01 establishes the Study Companion hierarchy: passage actions, a
 reserved contextual Tyndale card slot, and a Dig Deeper area for passage research.
 The follow-on transactions are:
 
@@ -32,13 +32,12 @@ offline, and feature-disabled states. Resolve release-blocking findings before
 any production release; production release is a separate approval.
 
 The intended sequence is UI-02, UI-03, then UI-04. Each implementation should
-preserve BHF source attribution, the Ask BHF handoff contract, existing
-Narrative Explorer routes and feature gates, and the retired commentary
-endpoints' HTTP 410 behavior.
+preserve BHF source attribution, existing Narrative Explorer routes and feature
+gates, and the retired commentary endpoints' HTTP 410 behavior.
 
 ## UI-07: Reader-First Research Consolidation
 
-Keep Scripture, personal study, Ask BHF, and contextual Tyndale notes ahead of
+Keep Scripture, personal study, and contextual Tyndale notes ahead of
 research discovery. Reduce the selected-passage overview to Explore the
 Narrative and Places & Locations. Add a focused Understand the Passage view
 inside Narrative Explorer for the five existing Companion context summaries,

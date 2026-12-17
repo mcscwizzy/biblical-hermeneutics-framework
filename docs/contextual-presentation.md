@@ -2,8 +2,8 @@
 
 > **Maintainer/release-engineering note:** This document describes the
 > provider-backed presentation-generation subsystem and its historical runtime
-> design. The current BHF web runtime uses deterministic presentation packets
-> and the generic Ask BHF handoff; it does not invoke a model provider or the
+> design. The current BHF web runtime uses deterministic presentation packets.
+> It does not invoke a model provider or the
 > `/api/study/presentation` transport. Keep the generation interfaces here only
 > for offline artifact production, validation, and historical reproducibility.
 
@@ -248,8 +248,7 @@ ignored. Unexpected local presentation errors still return a valid zero-card
 packet while the rest of the passage context remains available.
 
 Docker, NAS, and other persistent single-process deployments execute these
-jobs with the same immediate daemon-thread plus process-safe SQLite lifecycle
-used by Ask BHF. A Vercel frontend configured with a durable remote BHF backend
+jobs with an immediate daemon-thread plus process-safe SQLite lifecycle. A Vercel frontend configured with a durable remote BHF backend
 uses that backend in the same way. Same-origin Vercel functions cannot safely
 retain local SQLite job state or detached threads across invocations, so they
 use a bounded synchronous transport instead. The FastAPI request remains open

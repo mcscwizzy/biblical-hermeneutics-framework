@@ -2,8 +2,7 @@
 
 This guide covers the standalone prompt framework only. The BHF web
 application does not connect to Ollama, LM Studio, Open WebUI, or another model
-runtime. In the application, use **Ask BHF** to hand a study question to the
-configured external BHF assistant.
+runtime.
 
 If you are using BHF's generated profiles outside the application, compose a
 profile and load it as the local model's system prompt.

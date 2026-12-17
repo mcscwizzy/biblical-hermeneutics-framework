@@ -128,7 +128,6 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     assert not any(element.is_displayed() for element in driver.find_elements(By.CSS_SELECTOR, ".companion-research-tools, .companion-advanced-links"))
     assert driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="translation_comparison"]').is_displayed()
     assert driver.find_element(By.CSS_SELECTOR, '[data-companion-action="note"]').is_displayed()
-    assert driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf]").is_displayed()
     assert driver.find_element(By.CSS_SELECTOR, '[data-companion-tyndale-card-slot]')
     _save_screenshot(driver, "after-overview-desktop.png")
 

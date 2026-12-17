@@ -22,14 +22,6 @@ def test_workspace_tabs_switch(driver, wait, base_url):
     wait.until(lambda _driver: overview().is_displayed())
     assert not tab_bar().is_displayed()
 
-    driver.execute_script("window.BHFStudyCompanion.openResource('ask');")
-    ask_dialog = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-ask-bhf-dialog][open]")))
-    assert "John 1" in ask_dialog.find_element(By.CSS_SELECTOR, "[data-ask-bhf-reference]").text
-    assert not driver.find_elements(By.CSS_SELECTOR, "#workspace-pane-ask")
-    assert page.active_app_section() == "bible"
-    driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-close]").click()
-    wait.until(lambda _driver: not driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-dialog]").get_attribute("open"))
-
     page.open_app_section("notes")
     wait.until(lambda _driver: page.active_app_section() == "notes")
     wait.until(lambda _driver: tab_bar().is_displayed())
@@ -71,14 +63,6 @@ def test_desktop_primary_navigation_preserves_reader_split(driver, wait, base_ur
     page.open_app_section("bible")
     wait.until(lambda _driver: page.active_app_section() == "bible")
     assert_split()
-
-    driver.execute_script("window.BHFStudyCompanion.openResource('ask');")
-    ask_dialog = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-ask-bhf-dialog][open]")))
-    assert "John 1" in ask_dialog.find_element(By.CSS_SELECTOR, "[data-ask-bhf-reference]").text
-    assert not driver.find_elements(By.CSS_SELECTOR, "#workspace-pane-ask")
-    assert_split()
-    driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-close]").click()
-    wait.until(lambda _driver: not driver.find_element(By.CSS_SELECTOR, "[data-ask-bhf-dialog]").get_attribute("open"))
 
     page.open_app_section("notes")
     wait.until(lambda _driver: page.active_app_section() == "notes")

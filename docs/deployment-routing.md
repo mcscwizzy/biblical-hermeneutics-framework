@@ -9,7 +9,6 @@ configure or select a conversational model.
   `same-origin`.
 - `BHF_API_BASE_URL` identifies the deterministic backend only in `remote`
   mode.
-- `BHF_ASSISTANT_URL` identifies the external destination opened by Ask BHF.
 
 ## Configuration matrix
 
@@ -35,11 +34,6 @@ Frontend resources such as `/static/*`, `/manifest.webmanifest`, and `/sw.js`
 remain on the frontend origin. Absolute URLs are never rewritten. A missing or
 invalid remote backend URL fails closed with a configuration error.
 
-Ask BHF is intentionally outside this backend routing boundary. Its generic
-destination is injected as `assistantUrl` and defaults to the current BHF
-assistant hosted in ChatGPT. The browser opens that HTTPS URL directly from the
-user's handoff click; BHF does not proxy, embed, scrape, or submit to it.
-
 ## Vercel, NAS, and Docker
 
 No special model or provider variables are required. A split-host deployment
@@ -49,13 +43,11 @@ may use:
 BHF_RUNTIME_MODE=pwa
 BHF_BACKEND_MODE=remote
 BHF_API_BASE_URL=https://<deterministic-backend-domain>
-BHF_ASSISTANT_URL=https://<supported-bhf-assistant-destination>
 ```
 
 Set `BHF_CORS_ORIGINS` on the backend only when a trusted frontend on another
 origin must call deterministic `/api/*` routes. Same-origin deployments do not
-need CORS. The assistant URL is not a secret and is safe to expose in the
-rendered runtime configuration.
+need CORS.
 
 ## Production verification
 
@@ -65,11 +57,5 @@ After deployment:
    chosen deterministic topology.
 2. Browse Scripture and study evidence while watching Network; no provider,
    `/ask`, completion, or presentation-inference request should occur.
-3. Open **Ask BHF** and confirm that the modal opens without a network request.
-4. Click the handoff action and confirm the configured assistant destination
-   opens in a new tab. Clipboard failure must leave the prepared text visible.
-5. Disconnect the network and confirm reader, Commentary, CKL/evidence,
+3. Disconnect the network and confirm reader, Commentary, CKL/evidence,
    lexicon, notes, highlights, and installed offline packs continue to work.
-
-See [Ask BHF assistant handoff](assistant-handoff.md) for the user-facing
-clipboard and popup behavior.
