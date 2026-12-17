@@ -107,7 +107,7 @@ def test_overview_actions_and_narrative_entry_fit_at_supported_widths_with_explo
         assert narrative["horizontalOverflow"] is False, (width, narrative)
         assert narrative["verticalOverflow"] is False, (width, narrative)
         assert narrative["height"] >= (44 if width <= 680 else 38), (width, narrative)
-        assert narrative["accessibleName"] == "Explore the narrative for the selected passage"
+        assert narrative["accessibleName"] == "Start here: Explore the narrative for the selected passage"
 
         if width == 320:
             _exercise_note_and_save_actions(driver, wait)

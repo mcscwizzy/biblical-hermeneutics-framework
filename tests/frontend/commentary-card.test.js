@@ -11,26 +11,48 @@ class FakeElement {
     this.dataset = {};
     this.attributes = {};
     this.hidden = false;
-    this.className = "";
     this.listeners = new Map();
     this.text = "";
     const classes = new Set();
+    const syncClassName = () => {
+      this._className = [...classes].join(" ");
+    };
     this.classList = {
-      add: (...values) => values.forEach((value) => classes.add(value)),
-      remove: (...values) => values.forEach((value) => classes.delete(value)),
+      add: (...values) => {
+        values.forEach((value) => classes.add(value));
+        syncClassName();
+      },
+      remove: (...values) => {
+        values.forEach((value) => classes.delete(value));
+        syncClassName();
+      },
       toggle: (value, force) => {
         const enabled = force === undefined ? !classes.has(value) : Boolean(force);
         if (enabled) classes.add(value);
         else classes.delete(value);
+        syncClassName();
         return enabled;
       },
       contains: (value) => classes.has(value),
     };
+    Object.defineProperty(this, "className", {
+      enumerable: true,
+      get: () => this._className,
+      set: (value) => {
+        classes.clear();
+        String(value || "").split(/\s+/).filter(Boolean).forEach((name) => classes.add(name));
+        syncClassName();
+      },
+    });
+    this.className = "";
   }
 
   append(...children) {
     children.forEach((child) => {
-      if (child instanceof FakeElement) this.children.push(child);
+      if (child instanceof FakeElement) {
+        child.parentElement = this;
+        this.children.push(child);
+      }
     });
   }
 
@@ -84,6 +106,10 @@ class FakeElement {
         ? (element) => element.tagName === "BUTTON"
       : selector === "h3"
         ? (element) => element.tagName === "H3"
+        : selector === "h4"
+          ? (element) => element.tagName === "H4"
+          : selector === "summary"
+            ? (element) => element.tagName === "SUMMARY"
         : selector === "[data-verse]"
           ? (element) => Object.hasOwn(element.dataset, "verse")
       : selector === "[data-commentary-entry-id]"
@@ -92,6 +118,8 @@ class FakeElement {
           ? (element) => Object.hasOwn(element.dataset, "tyndaleLiveStatus")
           : selector === "[data-tyndale-card-content]"
             ? (element) => Object.hasOwn(element.dataset, "tyndaleCardContent")
+          : selector === "[data-tyndale-note-count]"
+            ? (element) => Object.hasOwn(element.dataset, "tyndaleNoteCount")
         : () => false;
     const visit = (element) => {
       element.children.forEach((child) => {
@@ -265,8 +293,8 @@ test("chapter 1 shows the matching book introduction with its published summary"
 test("a later chapter shows chapter notes without the book introduction", async () => {
   const fixture = createFixture(async () => payload("Genesis", 2, [
     entry(1, "book_introduction", "Published full Genesis introduction.", anchor("Genesis", null, null, null, null)),
-    entry(2, "chapter_note", "Published Genesis chapter two note.", anchor("Genesis", 2, null, 2, null)),
-    entry(3, "chapter_note", "Published Genesis chapter range note.", anchor("Genesis", 1, null, 2, null)),
+    entry(2, "chapter_note", "Published Genesis chapter two note.", anchor("Genesis", 2, null, 2, null), "Chapter two note"),
+    entry(3, "chapter_note", "Published Genesis chapter range note.", anchor("Genesis", 1, null, 2, null), "Chapter range note"),
   ]));
 
   fixture.publish({book: "Genesis", chapter: 2, selectedVerses: [], reference: "Genesis 2"});
@@ -275,6 +303,12 @@ test("a later chapter shows chapter notes without the book introduction", async 
   assert.match(fixture.slot.textContent, /Published Genesis chapter two note\./);
   assert.match(fixture.slot.textContent, /Published Genesis chapter range note\./);
   assert.doesNotMatch(fixture.slot.textContent, /Published full Genesis introduction\./);
+  const summaryHeadings = fixture.slot.querySelectorAll("h4");
+  assert.equal(summaryHeadings.length, 2);
+  assert.equal(summaryHeadings[0].textContent, "Chapter two note");
+  assert.equal(summaryHeadings[0].parentElement.tagName, "SUMMARY");
+  assert.equal(fixture.slot.querySelectorAll("[data-tyndale-note-count]").length, 1);
+  assert.equal(fixture.slot.querySelector("[data-tyndale-note-count]").textContent, "2 notes");
 });
 
 
@@ -354,6 +388,8 @@ test("missing selected notes use a fallback that does not dismiss broader book i
   assert.match(fixture.slot.textContent, /No Tyndale note is linked directly to this selection/i);
   assert.match(fixture.slot.textContent, /full Tyndale workspace/i);
   assert.doesNotMatch(fixture.slot.textContent, /No Tyndale information is available for Ruth/i);
+  assert.doesNotMatch(fixture.slot.textContent, /No notes/);
+  assert.equal(fixture.slot.querySelector("[data-tyndale-note-count]").hidden, true);
 });
 
 

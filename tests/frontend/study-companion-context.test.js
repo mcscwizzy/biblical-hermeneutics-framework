@@ -22,8 +22,10 @@ function node() {
 function loadCompanion(options = {}) {
   const listeners = new Map();
   const panel = node();
+  const panelListeners = new Map();
   const shell = node();
   const overview = node();
+  panel.addEventListener = (type, callback) => panelListeners.set(type, callback);
   panel.querySelector = (selector) => ({
     ".study-companion": shell,
     "[data-companion-overview]": overview,
@@ -84,6 +86,7 @@ function loadCompanion(options = {}) {
         return {
           open(...args) {
             routerCalls.push(args);
+            if (args[1]?.view) narrativeView = args[1].view;
             if (args[1]?.routeHandoff) {
               if (options.routeHandoffReady === false) return Promise.resolve(false);
               routerOptions.onVerifiedRouteHandoff?.();
@@ -134,6 +137,11 @@ function loadCompanion(options = {}) {
     projectionCalls,
     resourceRouterOptions,
     setNarrativeView(value) { narrativeView = value; },
+    clickPanel(target) { panelListeners.get("click")?.({target}); },
+    async flush() {
+      await new Promise((resolve) => setImmediate(resolve));
+      await Promise.resolve();
+    },
   };
 }
 
@@ -163,6 +171,32 @@ test("Narrative Explorer focused view changes are included in Companion history 
   assert.equal(historyChange.kind, "push");
   assert.equal(historyChange.snapshot.resource, "narrative_explorer");
   assert.deepEqual(historyChange.snapshot.narrativeView, view);
+});
+
+test("category-triggered Companion action opens the Narrative Explorer category and records it in history", async () => {
+  const fixture = loadCompanion();
+  const button = {
+    dataset: {
+      companionResource: "narrative_explorer",
+      companionResourceLabel: "Biblical Narrative",
+      companionCategory: "biblical_narrative",
+    },
+    closest(selector) {
+      if (selector === "[data-companion-resource]") return this;
+      return null;
+    },
+  };
+
+  fixture.clickPanel(button);
+  await fixture.flush();
+
+  assert.equal(fixture.routerCalls.length, 1);
+  assert.equal(fixture.routerCalls[0][0], "narrative_explorer");
+  assert.equal(fixture.routerCalls[0][1].view.kind, "category");
+  assert.equal(fixture.routerCalls[0][1].view.categoryId, "biblical_narrative");
+  assert.deepEqual(fixture.historyCalls.map((call) => call.kind), ["push", "replace"]);
+  assert.equal(fixture.historyCalls[1].snapshot.narrativeView.kind, "category");
+  assert.equal(fixture.historyCalls[1].snapshot.narrativeView.categoryId, "biblical_narrative");
 });
 
 

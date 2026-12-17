@@ -46,6 +46,7 @@ test("Study Companion puts personal actions before its reserved Tyndale slot", (
   assert.doesNotMatch(overview, /data-ask-bhf|companion-ask-card/);
   assert.equal([...overview.matchAll(/data-testid="companion-narrative-explorer"/g)].length, 1);
   assert.doesNotMatch(overview.slice(actions, tyndaleSlot), /data-testid="companion-narrative-explorer"/);
+  assert.match(overview, /data-testid="companion-narrative-explorer"[^>]*aria-label="Start here: Explore the narrative for the selected passage"/);
 });
 
 
@@ -87,6 +88,7 @@ test("passage overview keeps only the two primary research entries and hides the
   assert.doesNotMatch(deeper, /Did You Know\?|data-companion-locations-section|data-companion-discoveries-section|data-companion-land-section|data-companion-entities-section|People &amp; Places/);
   assert.match(deeper, /\{% if runtime_config\.narrativeExplorerEnabled %\}[\s\S]*?data-testid="companion-narrative-explorer"[\s\S]*?\{% endif %\}/);
   assert.doesNotMatch(primary, /data-companion-recommended|data-companion-deeper|Research tools|Advanced research workspaces/i);
+  assert.doesNotMatch(deeper, /data-companion-category|companion-category-grid|Explore by category|Biblical Geography/);
   assert.match(overview, /data-companion-explore-catalogue[^>]*hidden/);
   assert.match(overview, /data-companion-recommended/);
   assert.match(overview, /data-companion-deeper/);

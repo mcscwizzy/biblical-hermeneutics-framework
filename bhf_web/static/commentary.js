@@ -275,9 +275,12 @@
   function setNoteCount(frame, count) {
     if (!frame?.count) return;
     const safeCount = Math.max(0, Number(count) || 0);
-    frame.count.textContent = safeCount === 0
-      ? "No notes"
-      : `${safeCount} ${safeCount === 1 ? "note" : "notes"}`;
+    if (safeCount === 0) {
+      frame.count.textContent = "";
+      frame.count.hidden = true;
+      return;
+    }
+    frame.count.textContent = `${safeCount} ${safeCount === 1 ? "note" : "notes"}`;
     frame.count.hidden = false;
   }
 
@@ -360,7 +363,7 @@
     details.className = "tyndale-note-details";
     const summary = document.createElement("summary");
     const titleText = noteHeading(entry);
-    const title = document.createElement("span");
+    const title = document.createElement("h4");
     title.className = "tyndale-note-title";
     title.textContent = titleText;
     summary.appendChild(title);
