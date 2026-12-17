@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .bible import BibleError, normalize_book_name, resolve_passage
+from .bible import BibleError, normalize_book_name
 from .study_db import (
     DEFAULT_DB_PATH,
     list_archaeology_items,
@@ -36,11 +36,12 @@ def resolve_archaeology_evidence(
     path: str | Path = DEFAULT_DB_PATH,
     limit: int = DEFAULT_MAX_RESULTS,
 ) -> dict[str, Any]:
-    """Return a bounded evidence packet without generic keyword retrieval.
+    """Return a bounded evidence packet with recorded Scripture-link overlap.
 
-    Scripture links are the primary match.  Exact named-item/site mentions in
-    supplied passage text are a secondary contextual match.  Generic terms
-    such as ``king`` or ``city`` are never used as candidates.
+    Only records with a recorded Scripture link that overlaps the selected
+    book, chapter, and verse range are returned. Incidental item or site names
+    in passage text, and generic terms such as ``king`` or ``city``, are not
+    candidates.
     """
 
     canonical_book = normalize_book_name(book)
@@ -51,18 +52,6 @@ def resolve_archaeology_evidence(
     end = int(verse_end) if verse_end is not None and str(verse_end).strip() else (start if has_verse_start else 9999)
     if end < start:
         raise ValueError("verse_end must be greater than or equal to verse_start")
-
-    text = str(passage_text or "").strip()
-    if not text:
-        try:
-            text = str(
-                resolve_passage(canonical_book, chapter_number, verse_start, verse_end).get(
-                    "selected_text", ""
-                )
-            )
-        except BibleError:
-            text = ""
-    normalized_text = _normalize(text)
 
     # Passage resolution uses only site identity, location, and source fields.
     # Avoid loading every site's nested items and media before loading the
@@ -84,18 +73,6 @@ def resolve_archaeology_evidence(
                 )
         if relationship_rank:
             ranked[item["id"]] = (relationship_rank, "scripture")
-
-    # Text matching is deliberately limited to canonical item/site names.
-    # This supports a user-provided passage excerpt without reintroducing the
-    # map service's broad item-type/relationship keyword collisions.
-    if normalized_text:
-        for item in items:
-            site = sites_by_id.get(item.get("site_id"), {})
-            terms = [item.get("name", ""), site.get("name", "")]
-            if any(_term_in_text(term, normalized_text) for term in terms if term):
-                current = ranked.get(item["id"])
-                if current is None or current[0] < 150:
-                    ranked[item["id"]] = (150, "named_context")
 
     ordered_items = sorted(
         (item for item in items if item["id"] in ranked),
@@ -142,6 +119,7 @@ def _evidence_card(
     links: list[dict[str, Any]],
     matched_links: list[dict[str, Any]],
 ) -> dict[str, Any]:
+    passage_links = matched_links or links
     details = item.get("evidence_details") or {}
     if not isinstance(details, dict):
         details = {}
@@ -150,10 +128,10 @@ def _evidence_card(
     caution = str(details.get("interpretive_caution") or item.get("bhf_caution") or "")
     scripture_references = [
         _format_reference(link["book"], link["chapter"], link["verse_start"], link["verse_end"])
-        for link in links
+        for link in passage_links
     ]
     relationship = str(
-        (links[0].get("relationship_type") if links else None)
+        (passage_links[0].get("relationship_type") if passage_links else None)
         or item.get("relationship")
         or "historical_context"
     )
@@ -259,15 +237,6 @@ def _overlaps_reference(link: dict[str, Any], book: str, chapter: int, start: in
         )
     except (TypeError, ValueError, BibleError):
         return False
-
-
-def _term_in_text(term: str, normalized_text: str) -> bool:
-    normalized_term = _normalize(term)
-    return bool(normalized_term and f" {normalized_term} " in f" {normalized_text} ")
-
-
-def _normalize(value: str) -> str:
-    return " ".join("".join(char.lower() if char.isalnum() else " " for char in value).split())
 
 
 def _format_reference(book: str, chapter: int, verse_start: int | str | None, verse_end: int | str | None) -> str:

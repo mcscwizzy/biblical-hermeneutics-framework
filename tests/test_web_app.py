@@ -2195,8 +2195,8 @@ class WebAppTests(unittest.TestCase):
         )
         self.assertEqual(jeremiah["status"], 200)
         jeremiah_data = json.loads(jeremiah["body"])
-        self.assertTrue(jeremiah_data["archaeological_items"])
-        self.assertTrue(all(not item["matched_scripture_links"] for item in jeremiah_data["archaeological_items"]))
+        self.assertEqual(jeremiah_data["archaeological_items"], [])
+        self.assertTrue(jeremiah_data["empty_state"])
 
     def test_manuscripts_for_passage_route_filters_and_handles_empty_state(self):
         manuscript_response = asgi_request(
