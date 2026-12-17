@@ -59,14 +59,29 @@ def test_passage_cards_expose_only_the_recorded_links_that_match_the_selected_ra
     }
 
 
-def test_name_in_passage_without_recorded_link_has_no_matched_scripture_relationship(tmp_path) -> None:
+def test_chapter_without_recorded_links_returns_no_passage_evidence(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
     initialize_database(path)
 
     result = resolve_archaeology_evidence(book="Jeremiah", chapter=32, path=path)
 
-    assert result["archaeological_items"]
-    assert all(item["matched_scripture_links"] == [] for item in result["archaeological_items"])
+    assert result["archaeological_items"] == []
+    assert result["empty_state"] is True
+
+
+def test_name_in_passage_without_recorded_link_is_not_passage_evidence(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    result = resolve_archaeology_evidence(
+        book="John",
+        chapter=1,
+        passage_text="In Jerusalem near the pool of Siloam and the Temple Mount.",
+        path=path,
+    )
+
+    assert result["archaeological_items"] == []
+    assert result["empty_state"] is True
 
 
 def test_passage_resolution_does_not_expand_unused_site_details(tmp_path, monkeypatch) -> None:
