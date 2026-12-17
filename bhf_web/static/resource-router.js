@@ -223,7 +223,7 @@
       narrativeProjection = null;
       pendingNarrativeFocusId = "";
       selectedNarrativeRouteId = "";
-      options.onNarrativeTrailChange?.(narrativeTrail, {push: false});
+      options.onNarrativeTrailChange?.(narrativeTrail, {push: true});
       if (narrativeView.kind === "understand_passage") renderUnderstandPassageView({suppressFocus: true});
       else if (narrativeView.kind === "research_sources") renderResearchSourcesView({suppressFocus: true});
       else renderLoading(host, `Loading narrative evidence for ${selection.reference || "this passage"}…`);
@@ -411,7 +411,33 @@
         onReturnToOrigin: returnToNarrativeOrigin,
         onOpenCategory: openNarrativeCategory,
         onBackToOverview: backToNarrativeOverview,
+        onSelectTrailStep: selectNarrativeTrailStep,
+        onForward: () => options.forwardNarrativeTrail?.(),
       };
+    }
+
+    async function selectNarrativeTrailStep(index, trigger) {
+      if (!narrativeTrail || !explorer) return;
+      const nodes = Array.isArray(narrativeTrail.nodes) ? narrativeTrail.nodes : [];
+      const activeIndex = Number(narrativeTrail.activeIndex || 0);
+      if (!Number.isInteger(index) || index < 0 || index >= activeIndex || index >= nodes.length) return;
+      narrativeTrail = {...narrativeTrail, activeIndex: index};
+      notifyNarrativeTrailChanged();
+      const targetSelection = explorer.trailCurrentSelection(narrativeTrail);
+      pendingNarrativeFocusId = explorer.trailReturnFocusId(narrativeTrail) || trigger?.dataset?.narrativeFocusId || "";
+      try {
+        const targetKey = explorer.urlFor(targetSelection);
+        if (targetKey !== activePassageKey) {
+          cancelNarrativeDetailRequest();
+          activePassageKey = targetKey;
+          if (!(await navigateReaderToSelection(targetSelection)) || activeResourceId !== "narrative_explorer") return;
+          await narrativeSession.open(targetSelection);
+          return;
+        }
+        renderActiveNarrativeTrail();
+      } catch (error) {
+        showTrailNotice(error?.message || "That trail step could not be opened.");
+      }
     }
 
     function openNarrativeCategory(categoryId) {

@@ -130,6 +130,32 @@ test("Companion Back and Forward restore the exact bounded Narrative Explorer tr
 });
 
 
+test("Companion history preserves the reader passage selection and exposes forward navigation", async () => {
+  const {controller, browserHistory, restore} = loadHistoryController();
+  const applied = [];
+  const history = controller.create({apply: async (snapshot) => applied.push(snapshot)});
+  const selection = {
+    book: "Exodus", chapter: 3, startVerse: 1, endVerse: 6, selectedVerses: [1, 3, 6],
+    selectedText: "Selected reader text", translation: "asv", reference: "Exodus 3:1,3,6",
+  };
+  try {
+    history.initialize({state: "study", mode: "passage", resource: null, selection});
+    assert.deepEqual(history.current().selection, {...selection, selectedWord: null});
+    history.push({state: "study", mode: "passage", resource: "archaeology", selection});
+    assert.equal(history.current().resource, "archaeology");
+    history.backFromResource();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(history.current().resource, null);
+    assert.equal(history.forward(), true);
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(history.current().resource, "archaeology");
+    assert.deepEqual(applied.at(-1).selection, {...selection, selectedWord: null});
+  } finally {
+    history.destroy();
+    restore();
+  }
+});
+
 test("Narrative Explorer history allowlists contextual topics and the research sources view", () => {
   const {controller, restore} = loadHistoryController();
   const history = controller.create();

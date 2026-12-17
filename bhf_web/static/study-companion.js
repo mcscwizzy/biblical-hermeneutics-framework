@@ -42,6 +42,7 @@
   let discoveryProjectionPendingTarget = null;
   let discoveryProjectionCacheKey = "";
   let discoveryProjectionCache = null;
+  let restoringHistorySelection = false;
 
   function compactViewport() {
     return window.matchMedia(`(max-width: ${breakpoint}px)`).matches;
@@ -115,6 +116,7 @@
       onPlacesLocationsRendered: renderPlacesLocationsDiscoveries,
       backNarrativeTrail: () => historyController?.backFromResource(() => false),
       backNarrativeView: () => historyController?.backFromResource(() => false),
+      forwardNarrativeTrail: () => historyController?.forward?.(),
       getReadableTranslations: () => window.BHFStudyActions?.loadReadableTranslations?.(),
       loadChapterData: (book, chapter, translation, requestOptions) =>
         window.BHFReader?.loadChapterData?.(book, chapter, translation, requestOptions),
@@ -276,13 +278,14 @@
   function handleSelectionChange(nextSelection, change = {}) {
     cancelDiscoveryProjection();
     resourceRouter?.cancelPendingRouteHandoff?.();
+    const previousSelection = selection;
     const managedNarrativeSelection = resourceRouter?.isManagedReaderSelection?.(nextSelection, {
       source: change?.source || change?.detail?.source || "",
     }) === true;
     selection = nextSelection;
     saveStateController?.setSelection(selection);
     const contextChange = contextController?.setSelection?.(selection, {load: currentMode !== "explore"}) || {changed: false};
-    if (!managedNarrativeSelection) resourceRouter?.handleReaderSelectionChange?.(selection);
+    if (!managedNarrativeSelection && !restoringHistorySelection) resourceRouter?.handleReaderSelectionChange?.(selection);
     renderPassageActionContext();
     if (currentMode === "explore") return;
     currentMode = "passage";
@@ -300,6 +303,16 @@
     } else {
       renderRecommendations({resources: {}});
       renderEntities([]);
+    }
+    if (!restoringHistorySelection
+      && change?.source !== "subscribe"
+      && selection?.book && selection?.chapter
+      && selectionHistoryKey(previousSelection) !== selectionHistoryKey(selection)
+      && !(currentResource === "narrative_explorer" && !managedNarrativeSelection)) {
+      const snapshot = historySnapshot();
+      if (!sameHistorySelection(historyController?.current?.()?.selection, snapshot.selection)) {
+        historyController?.push(snapshot);
+      }
     }
   }
 
@@ -952,6 +965,9 @@
 
   async function applyHistoryState(snapshot) {
     currentMode = snapshot.mode;
+    if (snapshot.selection && !(snapshot.resource === "narrative_explorer" && snapshot.trail)) {
+      await restoreHistorySelection(snapshot.selection);
+    }
     if (snapshot.resource) {
       await openResource(snapshot.resource, {
         history: false,
@@ -976,6 +992,17 @@
       state: currentState,
       mode: currentMode,
       resource: currentResource,
+      selection: selection ? {
+        book: selection.book,
+        chapter: selection.chapter,
+        startVerse: selection.startVerse || null,
+        endVerse: selection.endVerse || null,
+        selectedVerses: Array.isArray(selection.selectedVerses) ? selection.selectedVerses : [],
+        selectedText: selection.selectedText || "",
+        translation: selection.translation || "",
+        selectedWord: selection.selectedWord || null,
+        reference: selection.reference || "",
+      } : null,
       trail: currentResource === "narrative_explorer" ? resourceRouter?.getNarrativeTrail?.() || null : null,
       ...(currentResource === "narrative_explorer"
         ? {narrativeView: resourceRouter?.getNarrativeView?.() || {kind: "overview"}}
@@ -984,6 +1011,48 @@
         ? {contextTopicId: resourceRouter?.getContextTopicId?.() || "historical_context"}
         : {}),
     };
+  }
+
+  function selectionHistoryKey(value) {
+    if (!value || !value.book || !value.chapter) return "";
+    const verses = Array.isArray(value.selectedVerses)
+      ? [...new Set(value.selectedVerses.map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))].sort((a, b) => a - b)
+      : [];
+    const start = Number(value.startVerse || value.verseStart || verses[0] || 0) || 0;
+    const end = Number(value.endVerse || value.verseEnd || verses[verses.length - 1] || start) || 0;
+    return JSON.stringify([String(value.book), Number(value.chapter), start, end, verses]);
+  }
+
+  function sameHistorySelection(left, right) {
+    return selectionHistoryKey(left) === selectionHistoryKey(right);
+  }
+
+  async function restoreHistorySelection(target) {
+    if (!target || !target.book || !target.chapter) return false;
+    if (selectionHistoryKey(selection) === selectionHistoryKey(target)) return true;
+    const navigate = window.BHFReader?.navigateToPassage;
+    if (typeof navigate !== "function") return false;
+    const verses = Array.isArray(target.selectedVerses) ? target.selectedVerses : [];
+    restoringHistorySelection = true;
+    try {
+      await navigate(
+        target.book,
+        Number(target.chapter),
+        target.startVerse || null,
+        target.endVerse || target.startVerse || null,
+        {
+          translation: target.translation || "",
+          selectedVerses: verses,
+          selectedText: target.selectedText || "",
+          selectedWord: target.selectedWord || null,
+        },
+      );
+      return true;
+    } catch (_error) {
+      return false;
+    } finally {
+      restoringHistorySelection = false;
+    }
   }
 
   function handleContextInvalidated(event) {

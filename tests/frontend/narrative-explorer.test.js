@@ -577,7 +577,7 @@ test("overview keeps category cards uncluttered and focused empty states honest"
   assert.doesNotMatch(geography.textContent, /Availability could not be checked|linked records/);
   assert.doesNotMatch(cosmic.textContent, /Some results may be missing|\d+ linked records/);
   const focusedUnknown = renderCategory(data, "biblical_geography", {document: fakeDocument()});
-  assert.match(focusedUnknown.textContent, /source availability could not be checked/i);
+  assert.match(focusedUnknown.textContent, /No findings are assigned to this topic in the completed source lookup/i);
   const focusedPartial = renderCategory(data, "divine_council_cosmic_geography", {document: fakeDocument()});
   assert.match(focusedPartial.textContent, /results may be incomplete/i);
 });
@@ -1399,6 +1399,48 @@ test("physical and conceptual geography details keep their evidence domains dist
   assert.doesNotMatch(lines, /Temple and mountain references.*(?:Sacred-space|Heavenly assembly)/);
 });
 
+test("sparse verse selections disclose the continuous range used for research", () => {
+  const trail = explorer.createTrail({
+    book: "Genesis", chapter: 1, startVerse: 1, endVerse: 3,
+    selectedVerses: [1, 3], reference: "Genesis 1:1,3",
+  });
+  const root = explorer.renderOverview(projection({
+    passage: {reference: "Genesis 1:1-3", book: "Genesis", chapter: 1, verse_start: 1, verse_end: 3, scope: "verse_range"},
+  }), {document: fakeDocument(), trail});
+
+  assert.match(root.textContent, /This view covers Genesis 1:1-3\. Your selected verses are 1, 3; research records are shown for the continuous range\./);
+});
+
+test("trail breadcrumbs can jump to earlier steps and offer forward navigation", () => {
+  const origin = {book: "Genesis", chapter: 1, reference: "Genesis 1"};
+  const trail = {
+    originSelection: origin,
+    nodes: [
+      {kind: "passage", id: "passage:Genesis 1", label: "Genesis 1", reference: "Genesis 1", selection: origin, relationshipHops: 0},
+      {kind: "subject", id: "ckl:theme", targetId: "theme", subjectId: "theme", label: "Theme", selection: origin, relationshipHops: 1, relationship: {provenance: "authored_ckl_relationship", source_passage: "Genesis 1", destination_passage: "John 1"}},
+      {kind: "passage", id: "passage:John 1", label: "John 1", reference: "John 1", selection: {book: "John", chapter: 1, reference: "John 1"}, relationshipHops: 2},
+    ],
+    activeIndex: 1,
+  };
+  const jumps = [];
+  let forward = 0;
+  const root = explorer.renderOverview(projection(), {
+    document: fakeDocument(),
+    trail,
+    onSelectTrailStep: (index) => jumps.push(index),
+    onForward: () => { forward += 1; },
+  });
+  const jump = descendants(root).find((element) => element.className.includes("narrative-explorer-trail-jump"));
+  const forwardButton = descendants(root).find((element) => element.className.includes("narrative-explorer-trail-forward"));
+
+  assert.ok(jump);
+  assert.ok(forwardButton);
+  jump.click();
+  forwardButton.click();
+  assert.deepEqual(jumps, [0]);
+  assert.equal(forward, 1);
+});
+
 test("unavailable states are announced without turning a network failure into an empty result", () => {
   const failure = explorer.renderFailure("offline", {reference: "Exodus 3"}, {document: fakeDocument()});
 
@@ -2186,7 +2228,7 @@ test("reader source disclosure replaces bibliographic diagnostics with a plain l
   const sourceDisclosure = descendants(card).find((element) => element.className === "narrative-explorer-provenance");
 
   assert.match(sourceDisclosure.textContent, /A Study · A\. Author/);
-  assert.match(sourceDisclosure.textContent, /Some citation details are unavailable/);
+  assert.doesNotMatch(sourceDisclosure.textContent, /Some citation details are unavailable/);
   assert.doesNotMatch(sourceDisclosure.textContent, /The citation is missing|sample-source|source_id/);
 });
 
@@ -2546,7 +2588,7 @@ test("overview guides readers and explains coverage without linked-record counts
   assert.equal(topicCards.length, 6);
   assert.equal(descendants(root).filter((element) => element.tagName === "ARTICLE").length, 0);
   assert.doesNotMatch([narrative, archaeology, geography, cosmic].map((view) => view.textContent).join(" "), /\d+ linked records|No records were found for this passage/);
-  assert.match(geography.textContent, /source availability could not be checked/i);
+  assert.match(geography.textContent, /No findings are assigned to this topic in the completed source lookup/i);
   assert.match(cosmic.textContent, /results may be incomplete/i);
   const coverageLines = [narrative, archaeology, geography, cosmic].flatMap((view) =>
     descendants(view).filter((element) => element.className === "narrative-explorer-coverage"));
@@ -2609,6 +2651,7 @@ test("passage research cards use plain evidence labels and withhold internal ide
       rawCategory: "geography-environment",
     },
   ];
+
   const fixturePath = (name) => path.join(__dirname, "../fixtures/narrative_explorer/ne5a_baseline", name);
 
   for (const testCase of cases) {
@@ -2695,10 +2738,12 @@ test("overview keeps passage evidence concise and separates anchors from recorde
       assert.doesNotMatch(provenance.textContent, /Original relationship types:|Passage relationship:|Source ID:|source_id|ckl:/);
       const sourceItem = data.items.find((item) => item.title === title);
       assert.doesNotMatch(provenance.textContent, /CKL parent object|Source ID:|Curation confidence/);
-      assert.equal(descendants(card).some((element) => element.className.includes("narrative-explorer-item-inspect")), false);
+      const inspect = descendants(card).find((element) => element.className.includes("narrative-explorer-item-inspect"));
+      assert.ok(inspect, `${title} should offer a visible Open record action`);
+      inspect.click();
     }
 
-    assert.equal(inspected.length, 0);
+    assert.equal(inspected.length, testCase.titles.length);
     if (testCase.file === "genesis_6_1_4.json") {
       const sons = cards.find((element) => element.textContent.includes("Sons of God: documented interpretive positions"));
       assert.match(sons.textContent, /Who the [“\"]?sons of God[”\"]? are and what the episode means remain disputed/i);
