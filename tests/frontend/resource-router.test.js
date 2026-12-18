@@ -1123,3 +1123,28 @@ test("full-library navigation asks for a passage before enabling passage-specifi
   assert.equal(passageButton.disabled, true);
   assert.match(renderedText(value.host.content), /Select a Bible passage/);
 });
+
+test("archaeology cards show source type, explicit unknown license, and reference scope", async () => {
+  const value = fixture({api: {async requestJson() {
+    return {reference: "2 Kings 20:20", archaeological_items: [{
+      id: "siloam-inscription",
+      title: "Siloam Inscription",
+      matched_scripture_links: [{id: "asl-siloam-1", book: "2 Kings", chapter: 20,
+        verse_start: 20, verse_end: 20, relationship_type: "direct_context", notes: "Tunnel context."}],
+      biblical_relevance: "Water-system context.",
+      source: {id: "louvre", label: "Louvre plaster cast", url: "https://collections.louvre.fr/en/ark:/53355/cl010137796",
+        source_type: "Museum catalog", license: "Not recorded"},
+      evidence_sources: [{label: "Israel Museum: The Siloam inscription (replica)",
+        url: "https://www.imj.org.il/en/collections/372810-0", source_type: "Museum catalog",
+        license: "Not recorded", scope: "Catalogue record for an Israel Museum replica."}],
+    }]};
+  }}});
+  value.setSelection({book: "2 Kings", chapter: 20, startVerse: 20, endVerse: 20,
+    hasPassageSelection: true, reference: "2 Kings 20:20"});
+
+  await value.router.open("archaeology");
+
+  const text = renderedText(value.host.content);
+  assert.match(text, /Louvre plaster cast · Museum catalog · License: Not recorded/);
+  assert.match(text, /Israel Museum: The Siloam inscription \(replica\) · Museum catalog · https:\/\/www\.imj\.org\.il\/en\/collections\/372810-0 · License: Not recorded · Catalogue record for an Israel Museum replica\./);
+});

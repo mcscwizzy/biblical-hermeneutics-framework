@@ -42,12 +42,21 @@
       const sourceContent = isSafeUrl(source.url)
         ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>`
         : sourceLabel;
-      const sourceMeta = [source.license, !isSafeUrl(source.url) ? "No external source URL is recorded for this record." : ""].filter(Boolean).join(" · ");
+      const sourceMeta = [
+        source.source_type,
+        source.license ? `License: ${source.license}` : "License: Not recorded",
+        !isSafeUrl(source.url) ? "No external source URL is recorded for this record." : "",
+      ].filter(Boolean).join(" · ");
       const external = (Array.isArray(details.external_references) ? details.external_references : [])
         .filter((entry) => entry && typeof entry === "object" && isSafeUrl(entry.url));
       const externalHtml = external.length
         ? external.map((entry) => {
-          const meta = [entry.license, entry.record_id].filter(Boolean).join(" · ");
+          const meta = [
+            entry.source_type,
+            entry.license ? `License: ${entry.license}` : "License: Not recorded",
+            entry.scope,
+            entry.record_id,
+          ].filter(Boolean).join(" · ");
           return `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.label || entry.url)}</a>${meta ? ` <small>${escapeHtml(meta)}</small>` : ""}`;
         }).join("<br>")
         : "No separate external evidence sources are recorded.";

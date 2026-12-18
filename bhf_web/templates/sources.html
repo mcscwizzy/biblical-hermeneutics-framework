@@ -28,7 +28,7 @@
       {% for source in sources %}
         <article class="source-card">
           <h2><a href="/sources/{{ source.id }}">{{ source.label }}</a></h2>
-          <p class="source-meta">{{ source.license or "No license recorded" }}</p>
+          <p class="source-meta">{{ source.source_type or "Source type not recorded" }} · {{ source.license or "License not recorded" }}</p>
           <p>{{ source.url or "No URL recorded" }}</p>
           <p class="source-notes">{{ source.notes or "No notes recorded." }}</p>
         </article>

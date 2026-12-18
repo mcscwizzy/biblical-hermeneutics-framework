@@ -13,6 +13,8 @@ def test_archaeology_service_browses_and_resolves_cross_domain_links(tmp_path) -
 
     records = service.search("Pilate", biblical_book="Matthew")
     assert [record["id"] for record in records] == ["pilate-stone"]
+    alias_records = service.search("Pilate", biblical_book="Matt")
+    assert [record["id"] for record in alias_records] == ["pilate-stone"]
     compact_records = service.search(
         "Pilate",
         biblical_book="Matthew",

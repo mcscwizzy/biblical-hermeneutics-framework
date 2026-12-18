@@ -2421,11 +2421,14 @@
     const nested = metadata.source && typeof metadata.source === "object" ? metadata.source : {};
     const sourceName = readerText(metadata.source_name || nested.source_name || nested.label || nested.title);
     const sourceUrl = safeHttpUrl(metadata.source_url || nested.source_url || nested.url);
+    const sourceType = readerText(metadata.source_type || nested.source_type);
     const license = readerText(metadata.license || nested.license);
-    if (sourceName || license) {
+    if (sourceName || sourceType || license) {
       const attribution = element(document, "div", "narrative-explorer-external-attribution");
       if (sourceName) appendTextElement(document, attribution, "p", `Source: ${sourceName}`);
+      if (sourceType) appendTextElement(document, attribution, "p", `Source type: ${sourceType}`);
       if (license) appendTextElement(document, attribution, "p", `License: ${license}`);
+      else if (domain === "archaeology") appendTextElement(document, attribution, "p", "License: Not recorded");
       if (sourceUrl) {
         const link = element(document, "a");
         link.setAttribute("href", sourceUrl);

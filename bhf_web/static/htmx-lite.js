@@ -4592,7 +4592,7 @@ function renderArchaeologyResult(result) {
               ${detailsHtml}
               ${references.length ? `<p class="archaeology-card-references"><strong>Related passages:</strong> ${escapeHtml(references.join(", "))}</p>` : ""}
               ${attribution ? `<p class="archaeology-card-attribution"><strong>Photo:</strong> ${escapeHtml(attribution)}</p>` : ""}
-              ${evidenceSources.length ? `<p class="archaeology-card-provenance"><strong>Data source:</strong> ${evidenceSources.map((source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label || "Evidence record")} ↗</a>${source.license ? ` <span>(${escapeHtml(source.license)})</span>` : ""}`).join("; ")}</p>` : ""}
+              ${evidenceSources.length ? `<p class="archaeology-card-provenance"><strong>Data source:</strong> ${evidenceSources.map((source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label || "Evidence record")} ↗</a>${source.source_type || source.license || source.scope ? ` <span>(${escapeHtml([source.source_type, source.license ? `License: ${source.license}` : "License: Not recorded", source.scope].filter(Boolean).join(" · "))})</span>` : ""}`).join("; ")}</p>` : ""}
               <div class="archaeology-card-actions">
                 ${source.url ? `<a class="secondary-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">View Source ↗</a>` : ""}
                 ${hasCoordinates ? `<button type="button" class="secondary" data-archaeology-map="${escapeHtml(item.id || "")}">View on Map</button>` : ""}

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sqlite3
 
 import pytest
@@ -57,6 +58,114 @@ def test_passage_cards_expose_only_the_recorded_links_that_match_the_selected_ra
         "hezekiahs-tunnel-item": [{"id": "asl-tunnel-1", "book": "2 Kings", "chapter": 20, "verse_start": 20, "verse_end": 20, "relationship_type": "direct_context", "notes": "The tunnel provides the archaeological setting for the verse."}],
         "siloam-inscription": [{"id": "asl-siloam-1", "book": "2 Kings", "chapter": 20, "verse_start": 20, "verse_end": 20, "relationship_type": "direct_context", "notes": "Pairs naturally with the tunnel and water-system setting."}],
     }
+
+
+def test_removed_broad_links_do_not_return_misleading_passage_evidence(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    samuel = resolve_archaeology_evidence(book="1 Samuel", chapter=27, path=path)
+    assert "ekron-dedicatory-inscription" not in {
+        item["id"] for item in samuel["archaeological_items"]
+    }
+    kings = resolve_archaeology_evidence(book="2 Kings", chapter=18, path=path)
+    assert "lachish-letters" not in {
+        item["id"] for item in kings["archaeological_items"]
+    }
+    lachish_link = resolve_archaeology_evidence(
+        book="Jeremiah", chapter=34, verse_start=7, verse_end=7, path=path
+    )
+    assert "lachish-letters" in {
+        item["id"] for item in lachish_link["archaeological_items"]
+    }
+
+
+def test_reviewed_weak_provenance_records_have_object_level_sources(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    items = {item["id"]: item for item in list_archaeology_items(path=path)}
+    for item_id in (
+        "cyrus-cylinder",
+        "dead-sea-scrolls",
+        "hezekiahs-tunnel-item",
+        "lachish-letters",
+        "mesha-stele",
+        "pilate-stone",
+        "pool-of-bethesda",
+        "pool-of-siloam",
+        "siloam-inscription",
+        "tel-dan-stele",
+    ):
+        assert items[item_id]["source_url"].startswith("https://")
+        assert items[item_id]["source_name"] != "BHF curated local seed"
+        assert items[item_id]["evidence_details"]["external_references"]
+
+
+def test_evidence_role_is_derived_without_changing_evidence_scope(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    direct = resolve_archaeology_evidence(
+        book="John", chapter=9, verse_start=7, verse_end=11, path=path
+    )["archaeological_items"][0]
+    comparative = resolve_archaeology_evidence(
+        book="Genesis", chapter=12, verse_start=1, verse_end=9, path=path
+    )["archaeological_items"]
+    comparative_card = next(item for item in comparative if item["id"] == "mari-tablets")
+
+    assert direct["evidence_scope"] == "passage_linked"
+    assert direct["evidence_role"] == "passage_evidence"
+    assert comparative_card["evidence_scope"] == "passage_linked"
+    assert comparative_card["evidence_role"] == "linked_context"
+    assert comparative_card["evidence_role_label"] == "Linked historical and cultural context"
+
+
+def test_sennacherib_relief_is_linked_comparative_context(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    result = resolve_archaeology_evidence(book="Isaiah", chapter=36, path=path)
+    card = next(
+        item for item in result["archaeological_items"]
+        if item["id"] == "sennacherib-battle-relief"
+    )
+    assert card["biblical_relationship"] == "comparative_context"
+    assert card["evidence_role"] == "linked_context"
+
+
+def test_broad_uncertain_period_alone_does_not_create_related_context(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    with sqlite3.connect(path) as connection:
+        connection.execute(
+            "UPDATE archaeology_items SET periods = ? WHERE id IN (?, ?)",
+            (json.dumps(["Broad / uncertain period"]), "pool-of-siloam", "ebla-archives"),
+        )
+    result = resolve_archaeology_evidence(
+        book="John", chapter=9, verse_start=7, verse_end=11, path=path
+    )
+    assert "ebla-archives" not in {
+        item["id"] for item in result["related_context_items"]
+    }
+
+
+def test_v38_upsert_synchronizes_reviewed_item_metadata(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    with sqlite3.connect(path) as connection:
+        connection.execute(
+            "UPDATE archaeology_items SET source_url = '', source_name = 'stale', notes = 'stale note' WHERE id = ?",
+            ("pilate-stone",),
+        )
+        connection.execute("DELETE FROM schema_migrations WHERE version = 38")
+    initialize_database(path)
+    item = next(item for item in list_archaeology_items(path=path) if item["id"] == "pilate-stone")
+    assert item["source_url"] == "https://www.imj.org.il/en/collections/395572"
+    assert item["source_name"] != "stale"
+    assert item["notes"] != "stale note"
 
 
 def test_chapter_without_recorded_links_returns_no_passage_evidence(tmp_path) -> None:
@@ -281,6 +390,7 @@ def test_open_context_provenance_is_exposed_as_reviewed_evidence_metadata(tmp_pa
         {
             "label": "Open Context: Iraq Heritage Program (Nimrud/Calah provenance)",
             "url": "https://opencontext.org/projects/b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
+            "source_type": "Research data repository",
             "license": "CC BY 4.0",
             "record_id": "b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
         }

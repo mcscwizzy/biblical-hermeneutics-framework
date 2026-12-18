@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from .archaeology import LICENSE_NOT_RECORDED
+
 
 def _details(
     description: str,
@@ -61,7 +63,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Israel Antiquities Authority",
         "source_url": "https://www.antiquities.org.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "Coordinates are a study-map center, not a claim about any single excavation boundary.",
     },
     {
@@ -78,7 +81,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "British Museum",
         "source_url": "https://www.britishmuseum.org/collection",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The marker represents the wider ancient city.",
     },
     {
@@ -95,7 +99,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Hebrew University of Jerusalem, Hazor Excavations",
         "source_url": "https://hazor.huji.ac.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The site has multiple destruction and rebuilding phases.",
     },
     {
@@ -112,7 +117,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Megiddo Expedition, Tel Aviv University",
         "source_url": "https://megiddo.tau.ac.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "Dates and attributions of some Iron Age phases are actively discussed.",
     },
     {
@@ -129,7 +135,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "UNESCO World Heritage Centre",
         "source_url": "https://whc.unesco.org/en/list/1687/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "Use the site record to frame evidence and debate, not to force a one-sentence conclusion.",
     },
     {
@@ -146,7 +153,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 4,
         "source_name": "Israel Antiquities Authority",
         "source_url": "https://www.antiquities.org.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "Excavated remains illuminate the village setting but do not identify every Gospel location with certainty.",
     },
     {
@@ -163,7 +171,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Institute for the Study of Ancient Cultures, University of Chicago",
         "source_url": "https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/oimp31.pdf",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The marker represents the wider Theban landscape rather than one temple precinct.",
     },
     {
@@ -180,7 +189,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Mohr Siebeck",
         "source_url": "https://www.mohrsiebeck.com/en/book/the-campaign-of-pharaoh-shoshenq-i-into-palestine-9783161578595/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The marker is for Karnak; it does not locate every place named in the campaign list.",
     },
     {
@@ -197,7 +207,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Israel Nature and Parks Authority",
         "source_url": "https://en.parks.org.il/reserve-park/tel-arad-national-park/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The site has distinct Early Bronze and Iron Age occupation histories.",
     },
     {
@@ -214,7 +225,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Persée / Revue des Études Grecques",
         "source_url": "https://www.persee.fr/doc/reg_0035-2039_1967_num_80_379_3963",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The marker identifies Delphi, not Corinth, where Acts places Paul's hearing before Gallio.",
     },
     {
@@ -231,7 +243,8 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "UNESCO World Heritage Centre",
         "source_url": "https://whc.unesco.org/en/list/278/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The marker represents the wider archaeological city, not a reconstructed gate or a single ancient building.",
     },
 ]
@@ -240,8 +253,12 @@ ARCHAEOLOGY_SITES: list[dict[str, Any]] = [
 ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
     {
         "id": "tel-dan-stele",
+        "source_name": "Israel Exploration Journal (Biran and Naveh, 1993)",
+        "source_url": "https://vilnay.kinneret.ac.il/wp-content/uploads/2024/07/stele-fragment-tel-dan.pdf",
+        "source_type": "Scholarly publication",
+        "license": LICENSE_NOT_RECORDED,
         "evidence_details": _details(
-            "A fragmentary Aramaic victory inscription erected by a king of Damascus after conflict with Israel and Judah.",
+            "A fragmentary Aramaic victory inscription associated with an Aramaean king of Damascus after conflict with Israel and Judah.",
             "Three basalt fragments were recovered in secondary use in the city gate area at Tel Dan during excavations in 1993–94.",
             "The surviving pieces preserve portions of an Aramaic royal text on basalt.",
             "The inscription names Israel and includes the much-discussed expression usually read as 'House of David.'",
@@ -253,10 +270,23 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             discovery_year="1993–94",
             current_location="Israel Museum, Jerusalem",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "Nelson Glueck School of Biblical Archaeology: Tel Dan excavations",
+                    "url": "https://ngsba.org/excavations/tel-dan",
+                    "source_type": "Excavation project page",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "tel-dan",
+                }
+            ],
         ),
     },
     {
         "id": "mesha-stele",
+        "source_name": "Musée du Louvre",
+        "source_url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "evidence_details": _details(
             "A Moabite royal victory inscription commissioned by King Mesha.",
             "It was found at Dhiban in 1868; after damage during its removal, a squeeze and fragments allowed reconstruction.",
@@ -264,16 +294,34 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             "It offers a Moabite royal perspective on Omri's dynasty, Israelite control, and the god Chemosh.",
             "In 2 Kings 3 it provides independent regional context and a contrasting royal account, not a verse-by-verse parallel.",
             "As royal victory rhetoric, the text is selective and self-promoting; damaged lines and some proposed readings remain uncertain.",
-            date_display="mid-9th century BCE",
+            date_display="9th century BCE, c. 830–805 BCE",
             dating_basis="Palaeography, language, and historical references",
             scholarly_context="The stele is a primary source for Moabite language and Iron Age political history; several restored readings are contested.",
             discovery_year="1868",
             current_location="Musée du Louvre, Paris (AO 5066)",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "BnF Essentiels: Stèle de Mesha",
+                    "url": "https://essentiels.bnf.fr/fr/image/bd475ff1-4af2-459a-9c1d-d3de473bd1a2-stele-mesha-roi-moab",
+                    "source_type": "Reference image record",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "AO 5066",
+                }
+            ],
         ),
     },
     {
         "id": "siloam-inscription",
+        "source_name": "Musée du Louvre: plaster cast of the Siloam inscription (AO 1310)",
+        "source_url": "https://collections.louvre.fr/en/ark:/53355/cl010137796",
+        "source_type": "Museum catalog",
+        "license": LICENSE_NOT_RECORDED,
+        "notes": (
+            "The source URL is the Louvre plaster cast (AO 1310), not the original "
+            "inscription. The original is held by the Istanbul Archaeological Museums; "
+            "a reliable object-level online catalogue record for the original was not verified."
+        ),
         "evidence_details": _details(
             "A short Paleo-Hebrew inscription describing two teams of tunnelers meeting during the cutting of a water tunnel.",
             "It was discovered on the wall of the Siloam tunnel in 1880 and later removed to Istanbul.",
@@ -287,10 +335,32 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             discovery_year="1880",
             current_location="Istanbul Archaeological Museums",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "Israel Museum: The Siloam inscription (replica)",
+                    "url": "https://www.imj.org.il/en/collections/372810-0",
+                    "source_type": "Museum catalog",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "IAA 1947-5433",
+                    "scope": "Catalogue record for an Israel Museum replica; it states that the original is in the Istanbul Archaeological Museum.",
+                },
+                {
+                    "label": "Frumkin, Shimron and Rosenbaum: Radiometric dating of the Siloam Tunnel (Nature 425, 2003)",
+                    "url": "https://www.nature.com/articles/nature01875",
+                    "source_type": "Peer-reviewed research",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "nature01875",
+                    "scope": "Radiometric dating study of the tunnel; it is not an object catalogue for the inscription.",
+                },
+            ],
         ),
     },
     {
         "id": "hezekiahs-tunnel-item",
+        "source_name": "Nature (Frumkin, Shimron and Rosenbaum, 2003)",
+        "source_url": "https://www.nature.com/articles/nature01875",
+        "source_type": "Peer-reviewed research",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
             "This item is useful for study context and for comparing the text with the site "
             "layout. A reviewed CC BY-SA 4.0 Commons photograph is available as a visual aid."
@@ -307,10 +377,23 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             scholarly_context="Scholars debate aspects of construction history and whether related channels represent one or several projects.",
             current_location="City of David, Jerusalem",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "Reich and Shukron: The Date of the Siloam Tunnel Reconsidered (Tel Aviv 38/2, 2011)",
+                    "url": "https://doi.org/10.1179/033443511x13099584885268",
+                    "source_type": "Peer-reviewed research",
+        "license": LICENSE_NOT_RECORDED,
+                    "record_id": "10.1179/033443511x13099584885268",
+                }
+            ],
         ),
     },
     {
         "id": "lachish-letters",
+        "source_name": "The Israel Museum, Jerusalem",
+        "source_url": "https://www.imj.org.il/en/collections/394413-0",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
             "Helpful for historically careful reading of the late monarchic context. "
             "A reviewed CC0 Commons photograph of a Lachish letter is available as a visual aid."
@@ -327,31 +410,86 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             scholarly_context="Their relationship to the final Babylonian campaigns is broadly accepted, while individual recipients and circumstances remain uncertain.",
             discovery_year="1935–38",
             current_location="Israel Museum, Jerusalem",
+            external_references=[
+                {
+                    "label": "Israel Antiquities Authority: Tel Lakhish excavation report (Hadashot Arkheologiyot 133)",
+                    "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26033&mag_id=133",
+                    "source_type": "Excavation report",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "26033",
+                }
+            ],
         ),
     },
     {
         "id": "dead-sea-scrolls",
+        "source_name": "The Israel Museum, Jerusalem: Shrine of the Book overview",
+        "source_url": "https://www.imj.org.il/en/wings/shrine-book/dead-sea-scrolls",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
-            "The corpus should be read as a diverse collection rather than a single viewpoint. "
-            "A reviewed public-domain Commons photograph is available as a visual aid."
+            "Source scope: the Israel Museum overview is general collection background only, "
+            "not an object-level catalogue or verification of every claim. Specific collection "
+            "claims are linked to Israel Antiquities Authority Digital Library pages and a "
+            "radiocarbon study. Radiocarbon results apply to selected manuscripts, not the "
+            "whole corpus. The corpus should be read as a diverse collection rather than a "
+            "single viewpoint. A reviewed public-domain Commons photograph is available as a visual aid."
         ),
         "evidence_details": _details(
             "A large and diverse collection of Jewish manuscripts, copied texts, and documentary material from the Second Temple period.",
-            "The first scrolls were found in caves near Qumran in 1947; subsequent expeditions identified manuscripts from eleven caves and other Judean Desert sites.",
+            "The first scrolls were found in caves near Qumran in 1947; subsequent expeditions identified manuscripts in eleven Qumran caves and other Judean Desert sites.",
             "Mostly parchment and papyrus scroll fragments in Hebrew, Aramaic, and Greek, including biblical manuscripts and sectarian compositions.",
             "They are major evidence for Jewish textual practice, languages, and religious diversity before and during the early Roman period.",
             "They provide Second Temple background and textual-witness context, rather than direct archaeological proof of a particular New Testament passage.",
             "The corpus should not be reduced to one community or one viewpoint, and the relation of the caves to the Qumran settlement remains debated.",
             date_display="c. 3rd century BCE–1st century CE",
-            dating_basis="Palaeography, radiocarbon testing, and archaeological context",
-            scholarly_context="The manuscripts are securely ancient; questions about authorship, ownership, and the Qumran community are more contested.",
+            dating_basis="Palaeography, radiocarbon testing of selected manuscripts, and archaeological context",
+            scholarly_context="The manuscripts are securely ancient; questions about authorship, ownership, and the Qumran community are more contested. Radiocarbon testing covers selected manuscripts rather than the full corpus.",
             discovery_year="1947 onward",
             current_location="Israel Museum and Israel Antiquities Authority collections",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "Israel Antiquities Authority: Leon Levy Dead Sea Scrolls Digital Library — Introduction",
+                    "url": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/introduction?locale=en_US",
+                    "source_type": "Institutional catalog",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "dead-sea-scrolls-introduction",
+                    "scope": "Collection-level introduction: eleven Qumran caves, date range, languages, and materials.",
+                },
+                {
+                    "label": "Israel Antiquities Authority: Leon Levy Dead Sea Scrolls Digital Library — Discovery Sites",
+                    "url": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/discovery-sites",
+                    "source_type": "Institutional catalog",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "dead-sea-scrolls-discovery-sites",
+                    "scope": "Institutional page on the eleven Qumran caves and the 1947–1956 discovery history.",
+                },
+                {
+                    "label": "Israel Antiquities Authority: Leon Levy Dead Sea Scrolls Digital Library — Languages and Scripts",
+                    "url": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/languages-and-scripts?locale=en_US",
+                    "source_type": "Institutional catalog",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "dead-sea-scrolls-languages",
+                    "scope": "Institutional page on Hebrew, Aramaic, Greek, and other languages; notes palaeographic and carbon-14 dating.",
+                },
+                {
+                    "label": "Radiocarbon: Radiocarbon Dating of Fourteen Dead Sea Scrolls (2016)",
+                    "url": "https://www.cambridge.org/core/journals/radiocarbon/article/radiocarbon-dating-of-fourteen-dead-sea-scrolls/3D21205A1B209878952A8EBB31771077",
+                    "source_type": "Peer-reviewed research",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "",
+                    "scope": "Peer-reviewed radiocarbon study of fourteen selected scrolls; it does not date every manuscript in the corpus.",
+                },
+            ],
         ),
     },
     {
         "id": "cyrus-cylinder",
+        "source_name": "The British Museum",
+        "source_url": "https://www.britishmuseum.org/collection/object/W_1880-0617-1941",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "evidence_details": _details(
             "A Neo-Babylonian clay foundation cylinder recording Cyrus II's conquest of Babylon and restoration policy.",
             "It was found in the Babylon temple area in 1879 during Hormuzd Rassam's excavations.",
@@ -359,12 +497,21 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             "The text presents Cyrus as chosen by Marduk and describes restoring sanctuaries and returning displaced cult images.",
             "It is valuable broad context for Persian imperial policy around Ezra 1 and 2 Chronicles 36, while remaining a Babylonian royal document.",
             "It does not mention Judah, Jerusalem, or the biblical decree; it should not be presented as a direct copy of Ezra 1.",
-            date_display="539–538 BCE",
+            date_display="539 BCE or after",
             dating_basis="Cuneiform text and Cyrus's conquest of Babylon",
             scholarly_context="Scholars widely use it to discuss imperial restoration rhetoric, but differ over how closely its policy language maps onto individual provincial returns.",
             discovery_year="1879",
             current_location="British Museum (BM 90920)",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "Cuneiform Digital Library Initiative: Cyrus Cylinder (P386349)",
+                    "url": "https://cdli.earth/artifacts/386349",
+                    "source_type": "Scholarly database",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "P386349",
+                }
+            ],
         ),
     },
     {
@@ -386,6 +533,7 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
                 {
                     "label": "Open Context: Iraq Heritage Program (Nimrud/Calah provenance)",
                     "url": "https://opencontext.org/projects/b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
+                    "source_type": "Research data repository",
                     "license": "CC BY 4.0",
                     "record_id": "b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
                 }
@@ -394,6 +542,10 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
     },
     {
         "id": "pilate-stone",
+        "source_name": "The Israel Museum, Jerusalem",
+        "source_url": "https://www.imj.org.il/en/collections/395572",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "A secure historical witness for the Roman setting of the New Testament. A reviewed CC0 Commons photograph is available as a visual aid.",
         "evidence_details": _details(
             "A fragmentary Latin building inscription naming Pontius Pilatus and referring to Tiberius.",
@@ -408,10 +560,23 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             discovery_year="1961",
             current_location="Israel Museum, Jerusalem",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "Judaism and Rome: Dedication by Pontius Pilate in Judea (CIIP II, 1277)",
+                    "url": "https://www.judaism-and-rome.org/dedication-pontius-pilate-judea-ciip-ii-1277",
+                    "source_type": "Peer-reviewed epigraphic database",
+                    "license": LICENSE_NOT_RECORDED,
+                    "record_id": "CIIP II 1277",
+                }
+            ],
         ),
     },
     {
         "id": "pool-of-bethesda",
+        "source_name": "Orient Méditerranée / Proche-Orient Chrétien",
+        "source_url": "https://www.orient-mediterranee.com/program/projet-bethesda-domaine-national-francais-de-sainte-anne",
+        "source_type": "Institutional project page",
+        "license": LICENSE_NOT_RECORDED,
         "evidence_details": _details(
             "A pair of large reservoirs north of the Temple Mount, later associated with healing cult activity and Byzantine memory.",
             "Excavations near the Church of St. Anne exposed the two pools and their surrounding structures.",
@@ -424,10 +589,23 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             scholarly_context="The discovery changed earlier skepticism about the description's topography, while the chronology and function of all phases remain discussed.",
             current_location="St. Anne / Bethesda archaeological area, Jerusalem",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "New Testament Studies: The Pre-70 CE Dating of the Gospel of John (citing Gibson's Bethesda reports)",
+                    "url": "https://www.cambridge.org/core/journals/new-testament-studies/article/pre70-ce-dating-of-the-gospel-of-john-there-is-%E1%BC%94%CF%83%CF%84%CE%B9%CE%BD-in-jerusalem-a-pool-which-has-five-porticoes-52/6EB521B72901E535E1BB31A1A1473C94",
+                    "source_type": "Peer-reviewed research",
+        "license": LICENSE_NOT_RECORDED,
+                    "record_id": "10.1017/S0028688524000362",
+                }
+            ],
         ),
     },
     {
         "id": "pool-of-siloam",
+        "source_name": "Israel Antiquities Authority / Ministry of Foreign Affairs",
+        "source_url": "https://www.gov.il/en/departments/news/pool-of-siloam-to-be-excavated-and-opened-to-the-public-27-dec-2022",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "evidence_details": _details(
             "A monumental stepped pool in the southern part of Jerusalem, supplied by the city's water system.",
             "A section of the Second Temple-period pool was exposed in 2004 during utility work near the traditional Siloam area.",
@@ -441,6 +619,15 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
             discovery_year="2004",
             current_location="City of David / Silwan area, Jerusalem",
             dispute_status="interpretation_disputed",
+            external_references=[
+                {
+                    "label": "Phillips: The Pools of Siloam (Tyndale Bulletin 70.1, 2019)",
+                    "url": "https://www.tyndalebulletin.org/article/27711-the-pools-of-siloam-biblical-and-post-biblical-traces.pdf",
+                    "source_type": "Peer-reviewed research",
+        "license": LICENSE_NOT_RECORDED,
+                    "record_id": "tyndale-bulletin-70-1",
+                }
+            ],
         ),
     },
     {
@@ -456,7 +643,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "British Museum",
         "source_url": "https://www.britishmuseum.org/collection/object/W_1855-1003-1",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "Use alongside biblical and Assyrian sources, not as an adjudication shortcut. A reviewed public-domain Commons photograph is available as a visual aid.",
         "evidence_details": _details(
             "A six-sided baked-clay prism containing Sennacherib's annals in Akkadian cuneiform.",
@@ -485,7 +673,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "British Museum",
         "source_url": "https://www.britishmuseum.org/collection",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The material is especially useful alongside 2 Kings 18:13–17 and Isaiah 36.",
         "evidence_details": _details(
             "A sequence of carved gypsum wall panels from Sennacherib's palace portraying the siege, capture, deportation, and royal review at Lachish.",
@@ -514,7 +703,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Israel Museum",
         "source_url": "https://www.imj.org.il/en/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
             "Use as a textual and religious-practice witness. A reviewed CC BY-SA 3.0 "
             "Commons photograph is available as a visual aid."
@@ -547,7 +737,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 4,
         "source_name": "Israel Antiquities Authority",
         "source_url": "https://www.antiquities.org.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
             "The exposed segment is only part of a changing city-defense system. A reviewed "
             "CC BY 4.0 Commons photograph is available as a visual aid."
@@ -580,7 +771,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Israel Antiquities Authority Dead Sea Scrolls",
         "source_url": "https://www.deadseascrolls.org.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The record distinguishes discovery context from theories of authorship.",
         "evidence_details": _details(
             "A group of caves in the cliffs and marl terrace near Qumran where manuscripts and jars were discovered.",
@@ -610,7 +802,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Israel Antiquities Authority",
         "source_url": "https://www.antiquities.org.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "Use alongside the Pilate Stone for a more focused epigraphic witness.",
         "evidence_details": _details(
             "A planned harbor city founded by Herod the Great, with a harbor, theatre, aqueducts, palace complex, and later Roman and Byzantine remains.",
@@ -638,7 +831,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Hebrew University of Jerusalem, Hazor Excavations",
         "source_url": "https://hazor.huji.ac.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
             "This is a debate-aware site record. A reviewed CC0 Commons photograph of a "
             "Tel Hazor excavation area is available as a visual aid."
@@ -669,7 +863,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Megiddo Expedition, Tel Aviv University",
         "source_url": "https://megiddo.tau.ac.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
             "The water system is a useful visual feature but not a direct date label. A "
             "reviewed CC BY 3.0 Commons excavation photograph is available as a visual aid."
@@ -700,7 +895,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "UNESCO World Heritage Centre",
         "source_url": "https://whc.unesco.org/en/list/1687/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "Present competing chronological correlations rather than a polemic.",
         "evidence_details": _details(
             "A deeply stratified oasis tell with major Neolithic, Bronze Age, and later occupation remains, including fortification and destruction evidence from several periods.",
@@ -728,7 +924,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 4,
         "source_name": "Israel Antiquities Authority",
         "source_url": "https://www.antiquities.org.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The synagogue and house tradition belong to different architectural phases.",
         "evidence_details": _details(
             "A lakeside village with basalt domestic structures, streets, a synagogue complex, and a house later marked by Christian veneration.",
@@ -756,7 +953,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 4,
         "source_name": "Israel Antiquities Authority",
         "source_url": "https://www.antiquities.org.il/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": (
             "Pairs naturally with water-system and Siloam records. A reviewed CC BY-SA 4.0 "
             "Commons excavation photograph is available as a visual aid."
@@ -787,7 +985,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Metropolitan Museum of Art",
         "source_url": "https://www.metmuseum.org/art/collection/search/324434",
-        "license": "Met Open Access / Public Domain",
+        "source_type": "Museum catalog",
+        "license": "Public Domain / Met Open Access",
         "notes": "Use as a carefully labeled visual context record alongside the Taylor Prism and Lachish Reliefs.",
         "evidence_details": _details(
             "A gypsum-alabaster Assyrian relief fragment showing Assyrian troops storming a citadel.",
@@ -815,7 +1014,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Metropolitan Museum of Art",
         "source_url": "https://www.metmuseum.org/art/collection/search/322613",
-        "license": "Met Open Access / Public Domain",
+        "source_type": "Museum catalog",
+        "license": "Public Domain / Met Open Access",
         "notes": "A museum-quality visual context record for the Nimrud site.",
         "evidence_details": _details(
             "A large gypsum-alabaster relief panel from the Northwest Palace of Ashurnasirpal II at Nimrud.",
@@ -832,6 +1032,7 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
                 {
                     "label": "Open Context: Iraq Heritage Program (Nimrud/Calah provenance)",
                     "url": "https://opencontext.org/projects/b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
+                    "source_type": "Research data repository",
                     "license": "CC BY 4.0",
                     "record_id": "b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
                 }
@@ -851,7 +1052,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Metropolitan Museum of Art",
         "source_url": "https://www.metmuseum.org/art/collection/search/324794",
-        "license": "Met Open Access / Public Domain",
+        "source_type": "Museum catalog",
+        "license": "Public Domain / Met Open Access",
         "notes": "Pairs with the Black Obelisk and Sennacherib material as an introduction to royal epigraphy.",
         "evidence_details": _details(
             "A gypsum-alabaster tablet bearing a cuneiform inscription of Ashurnasirpal II.",
@@ -868,6 +1070,7 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
                 {
                     "label": "Open Context: Iraq Heritage Program (Nimrud/Calah provenance)",
                     "url": "https://opencontext.org/projects/b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
+                    "source_type": "Research data repository",
                     "license": "CC BY 4.0",
                     "record_id": "b0a915f3-43cd-1d81-cc89-043d7e11e7c9",
                 }
@@ -887,7 +1090,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Institute for the Study of Ancient Cultures, University of Chicago",
         "source_url": "https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/oimp31.pdf",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "One exact reviewed Commons image depicts the artifact; its image source remains separate from the institutional evidence source.",
         "evidence_details": _details(
             "An Egyptian victory stele of Pharaoh Merneptah whose final stanza includes a reference to Israel.",
@@ -917,7 +1121,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Mohr Siebeck",
         "source_url": "https://www.mohrsiebeck.com/en/book/the-campaign-of-pharaoh-shoshenq-i-into-palestine-9783161578595/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "One exact reviewed Commons image depicts the artifact; its image source remains separate from the institutional evidence source.",
         "evidence_details": _details(
             "A monumental victory relief and topographical list commissioned by the Egyptian king Shoshenq I at Karnak.",
@@ -946,7 +1151,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Israel Nature and Parks Authority",
         "source_url": "https://en.parks.org.il/reserve-park/tel-arad-national-park/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "One exact reviewed Commons image depicts ostracon 18; its image source remains separate from the institutional evidence source.",
         "evidence_details": _details(
             "A group of Hebrew ostraca preserving letters, orders, names, and supply records from the Judean fortress at Arad.",
@@ -975,7 +1181,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "British Museum",
         "source_url": "https://www.britishmuseum.org/collection/object/W_C-328",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "The British Museum record describes a cast; the original is in the Istanbul Archaeology Museum and is shown in the reviewed Commons image.",
         "evidence_details": _details(
             "A Greek warning inscription from the balustrade around the Jerusalem temple's inner sanctuary area.",
@@ -1005,7 +1212,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Persée / Revue des Études Grecques",
         "source_url": "https://www.persee.fr/doc/reg_0035-2039_1967_num_80_379_3963",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "One exact reviewed Commons image depicts a Gallio inscription fragment; its image source remains separate from the academic evidence source.",
         "evidence_details": _details(
             "Fragments of a public copy of a letter from Emperor Claudius to Delphi that refers to Lucius Junius Gallio as proconsul of Achaia.",
@@ -1035,7 +1243,8 @@ ARCHAEOLOGY_ITEMS: list[dict[str, Any]] = [
         "confidence_rank": 5,
         "source_name": "Vorderasiatisches Museum, Staatliche Museen zu Berlin",
         "source_url": "https://www.smb.museum/en/museums-institutions/vorderasiatisches-museum/collection-research/collection/",
-        "license": "Institutional source",
+        "source_type": "Institutional source",
+        "license": LICENSE_NOT_RECORDED,
         "notes": "One exact reviewed public-domain Commons photograph depicts the Ishtar Gate at Babylon; it is a visual aid, not additional proof for the historical-setting link.",
         "evidence_details": _details(
             "The Neo-Babylonian capital's monumental urban complex, including the Ishtar Gate and Processional Way associated with Nebuchadnezzar II.",
@@ -1077,8 +1286,8 @@ ARCHAEOLOGY_SCRIPTURE_LINKS: list[dict[str, Any]] = [
     {"id": "asl-capernaum-1", "item_id": "capernaum-excavations", "book": "Mark", "chapter": 1, "verse_start": 21, "verse_end": 34, "relationship_type": "direct_context", "notes": "Capernaum is named in the narrative."},
     {"id": "asl-capernaum-2", "item_id": "capernaum-excavations", "book": "Matthew", "chapter": 8, "verse_start": 5, "verse_end": 17, "relationship_type": "direct_context", "notes": "Capernaum is named in the narrative."},
     {"id": "asl-city-david-1", "item_id": "city-of-david-excavations", "book": "2 Samuel", "chapter": 5, "verse_start": 6, "verse_end": 10, "relationship_type": "historical_setting", "notes": "Jerusalem topographical context."},
-    {"id": "asl-sennacherib-relief-1", "item_id": "sennacherib-battle-relief", "book": "2 Kings", "chapter": 18, "verse_start": 13, "verse_end": 37, "relationship_type": "historical_setting", "notes": "Comparative Assyrian campaign imagery, not an illustration of the passage."},
-    {"id": "asl-sennacherib-relief-2", "item_id": "sennacherib-battle-relief", "book": "Isaiah", "chapter": 36, "verse_start": 1, "verse_end": 22, "relationship_type": "historical_setting", "notes": "Comparative Assyrian campaign imagery, not an illustration of the passage."},
+    {"id": "asl-sennacherib-relief-1", "item_id": "sennacherib-battle-relief", "book": "2 Kings", "chapter": 18, "verse_start": 13, "verse_end": 37, "relationship_type": "comparative_context", "notes": "Comparative Assyrian campaign imagery, not an illustration of the passage."},
+    {"id": "asl-sennacherib-relief-2", "item_id": "sennacherib-battle-relief", "book": "Isaiah", "chapter": 36, "verse_start": 1, "verse_end": 22, "relationship_type": "comparative_context", "notes": "Comparative Assyrian campaign imagery, not an illustration of the passage."},
     {"id": "asl-nimrud-relief-1", "item_id": "nimrud-palace-relief", "book": "2 Kings", "chapter": 9, "verse_start": 14, "verse_end": 15, "relationship_type": "historical_setting", "notes": "Broad Neo-Assyrian court context; the relief predates this passage."},
     {"id": "asl-ashurnasirpal-tablet-1", "item_id": "ashurnasirpal-inscription-tablet", "book": "2 Kings", "chapter": 9, "verse_start": 14, "verse_end": 15, "relationship_type": "historical_setting", "notes": "Broad Assyrian royal-inscription context only."},
     {"id": "asl-merneptah-1", "item_id": "merneptah-stele", "book": "Exodus", "chapter": 1, "verse_start": 1, "verse_end": 7, "relationship_type": "historical_context", "notes": "Early external Israel reference; not evidence for the Exodus narrative or its date."},

@@ -28,6 +28,72 @@ conclusion unless a specific claim and evidence genuinely warrant that wording.
 
 ## Storage and retrieval
 
+### Database paths
+
+The study database path depends on the execution environment:
+
+- **Normal local execution:** the runtime data directory defaults to
+  `.bhf-data` (relative to the process working directory). The study database
+  is `.bhf-data/study.sqlite`.
+- **Docker Compose:** `docker-compose.yml` sets `BHF_DATA_DIR=/app/.bhf-data`
+  and `BHF_STUDY_DB_PATH=/app/.bhf-data/study.sqlite`, and mounts the host
+  directory `./.bhf` at `/app/.bhf-data`. The container path
+  `/app/.bhf-data/study.sqlite` is therefore the same database as the host
+  path `./.bhf/study.sqlite`. The container entrypoint runs
+  `initialize_database` on that container path before serving requests.
+- **Explicit override:** `BHF_STUDY_DB_PATH`, when set, always takes
+  precedence over the default path derived from `BHF_DATA_DIR`. The runtime
+  and `initialize_database()` use that explicit path.
+
+Use the database for the environment you are inspecting:
+
+```bash
+# Normal local execution
+python3 tools/report_archaeology_coverage.py --database .bhf-data/study.sqlite
+sqlite3 .bhf-data/study.sqlite
+
+# Docker Compose: inspect the same database from the host,
+# or run a command inside the container.
+sqlite3 .bhf/study.sqlite
+docker compose exec bhf-web python3 tools/report_archaeology_coverage.py \
+  --database /app/.bhf-data/study.sqlite
+
+# Explicit BHF_STUDY_DB_PATH override (use the overridden path everywhere)
+BHF_STUDY_DB_PATH=/custom/study.sqlite python3 tools/report_archaeology_coverage.py \
+  --database /custom/study.sqlite
+```
+
+Do not run a local check against `.bhf/study.sqlite` for normal local
+development: that file is the host side of the Docker Compose mount. Do not
+target `.bhf-data/study.sqlite` inside a Compose container: the container uses
+`/app/.bhf-data/study.sqlite`.
+
+### Seed ownership policy
+
+Reviewed seed content in `bhf_agent/archaeology_content.py` (including the
+expansion data merged into it) is the source of truth for seed-managed
+archaeology records. For those records, fields present in the content source
+are authoritative: migrations refresh them so stale local metadata is repaired.
+Make manual corrections to seed-managed records in the content source, not in a
+local SQLite database.
+
+A local database edit to a seed-managed record can be replaced by a later
+refresh. User-created records, custom Scripture links that are not in the
+content source, and unrelated media are never deleted or rewritten by seed
+upserts. A seed entry with missing source metadata does not erase existing
+valid source metadata. Seed refreshes are deterministic and idempotent.
+
+### Source type and license metadata
+
+`source_type` describes what kind of source a record is (for example,
+`Institutional source`, `Museum catalog`, `Scholarly publication`, or
+`Peer-reviewed research`). `license` describes actual reuse permissions.
+When reuse terms are unknown, the value is explicitly `Not recorded`; it does
+not imply permission to redistribute or cache the source. Public web
+accessibility is not redistribution permission. Media records keep their own
+separate rights fields and policy. External evidence references may also carry
+a `scope` note that states what a source actually verifies.
+
 Existing `archaeology_sites`, `archaeology_items`, and
 `archaeology_scripture_links` records remain the canonical deterministic
 index. `archaeology_media` stores zero or more media records for one existing
@@ -101,7 +167,7 @@ Lachish, Caesarea, Jericho, Capernaum, and Qumran.
 python tools/import_archaeology.py \
   --provider wikimedia \
   --manifest data_sources/archaeology/wikimedia-manifest.json \
-  --database .bhf/study.sqlite
+  --database .bhf-data/study.sqlite
 ```
 
 The importer fetches canonical source and image URLs, thumbnails when Commons
@@ -125,7 +191,7 @@ the explicit import command only to refresh provider metadata after a review:
 python tools/import_archaeology.py \
   --provider wikimedia \
   --manifest data_sources/archaeology/full-coverage-wikimedia-manifest.json \
-  --database .bhf/study.sqlite
+  --database .bhf-data/study.sqlite
 ```
 
 When adding an image: choose the exact file during review, record it in the
@@ -197,7 +263,7 @@ Run the developer report to see the current count, periods, OT/NT balance,
 media coverage, source domains, links, and known gaps:
 
 ```bash
-python3 tools/report_archaeology_coverage.py --database .bhf/study.sqlite
+python3 tools/report_archaeology_coverage.py --database .bhf-data/study.sqlite
 ```
 
 The report is a planning aid for the next review batch. New records need a

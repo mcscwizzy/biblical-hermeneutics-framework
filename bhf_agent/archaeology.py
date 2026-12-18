@@ -30,6 +30,42 @@ REDISTRIBUTABLE_RIGHTS = frozenset(
 
 ATTRIBUTION_REQUIRED_RIGHTS = frozenset({"cc_by", "cc_by_sa"})
 
+LICENSE_NOT_RECORDED = "Not recorded"
+
+# Older source records stored a source kind in the `license` column.  Keep the
+# values here so migrations and resolvers can separate the source kind from
+# actual reuse permissions without inventing a license.
+LEGACY_SOURCE_TYPE_LABELS = frozenset(
+    {
+        "Institutional source",
+        "Institutional project page",
+        "Scholarly publication",
+        "Peer-reviewed research",
+        "Museum catalog",
+        "Excavation project page",
+        "Reference image record",
+        "Excavation report",
+        "Institutional catalog",
+        "Scholarly database",
+        "Peer-reviewed epigraphic database",
+        "Local curated data",
+    }
+)
+
+
+def normalize_source_metadata(
+    source_type: str | None,
+    license_value: str | None,
+) -> tuple[str, str]:
+    """Return (source_type, rights) without confusing source kinds and licenses."""
+
+    source_type_text = str(source_type or "").strip()
+    license_text = str(license_value or "").strip()
+    if not source_type_text and license_text in LEGACY_SOURCE_TYPE_LABELS:
+        source_type_text = license_text
+        license_text = ""
+    return source_type_text, license_text or LICENSE_NOT_RECORDED
+
 
 class ArchaeologyValidationError(ValueError):
     """Raised when archaeology evidence/media violates a hard policy."""

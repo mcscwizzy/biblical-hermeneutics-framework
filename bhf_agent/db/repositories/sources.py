@@ -66,6 +66,7 @@ def source_from_row(row: Any) -> dict[str, Any]:
         "id": row["id"],
         "label": row["label"],
         "url": row["url"],
+        "source_type": row["source_type"] if "source_type" in row.keys() else "",
         "license": row["license"],
         "notes": row["notes"],
     }

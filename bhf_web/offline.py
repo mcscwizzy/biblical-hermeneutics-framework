@@ -350,7 +350,7 @@ def _build_archaeology_pack(pack_entry: dict[str, Any], *, study_db_path: str | 
             for key in (
                 "id", "name", "site_type", "period", "periods", "latitude", "longitude",
                 "modern_location", "ancient_region", "description", "confidence", "source_id",
-                "source", "source_name", "source_url", "license", "notes", "scripture_links",
+                "source", "source_name", "source_url", "source_type", "license", "notes", "scripture_links",
                 "media",
             )
         }
@@ -362,7 +362,7 @@ def _build_archaeology_pack(pack_entry: dict[str, Any], *, study_db_path: str | 
             for key in (
                 "id", "site_id", "name", "item_type", "period", "periods", "relationship",
                 "why_it_matters", "bhf_caution", "evidence_details", "confidence", "source_id", "source", "source_name",
-                "source_url", "license", "notes", "scripture_links", "media",
+                "source_url", "source_type", "license", "notes", "scripture_links", "media",
             )
         }
         for item in items

@@ -10,7 +10,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Iterable
 
+from .archaeology import LICENSE_NOT_RECORDED
 from .archaeology_resolver import resolve_archaeology_evidence
+from .bible import BibleError, normalize_book_name
 from .study_db import (
     DEFAULT_DB_PATH,
     StudyDataError,
@@ -22,6 +24,13 @@ from .study_db import (
     list_archaeology_scripture_links,
     list_archaeology_sites,
 )
+
+
+def _normalized_link_book(value: Any) -> str:
+    try:
+        return normalize_book_name(str(value or ""))
+    except BibleError:
+        return str(value or "").strip().casefold()
 
 
 class ArchaeologyService:
@@ -36,7 +45,8 @@ class ArchaeologyService:
             "id": item.get("source_id", ""),
             "label": item.get("source_name", ""),
             "url": item.get("source_url", ""),
-            "license": item.get("license", ""),
+            "source_type": item.get("source_type", ""),
+            "license": item.get("license") or LICENSE_NOT_RECORDED,
         }
         item["related_ckl"] = self.related_ckl_objects(item_id)
         item["related_passages"] = self.related_passages(item_id)
@@ -105,8 +115,15 @@ class ArchaeologyService:
                 continue
             if normalized_confidence and normalized_confidence != str(item.get("confidence") or "").casefold():
                 continue
-            if normalized_book and not any(normalized_book == str(link.get("book") or "").casefold() for link in links):
-                continue
+            if normalized_book:
+                try:
+                    requested_book = normalize_book_name(str(biblical_book or ""))
+                except BibleError:
+                    requested_book = ""
+                if not requested_book or not any(
+                    requested_book == _normalized_link_book(link.get("book")) for link in links
+                ):
+                    continue
             if normalized_relationship and not any(normalized_relationship == str(link.get("relationship_type") or "").casefold() for link in links):
                 continue
             results.append(self._card(item, site_record, include_media=include_media))

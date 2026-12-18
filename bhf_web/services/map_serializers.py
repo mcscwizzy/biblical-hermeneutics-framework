@@ -227,6 +227,7 @@ def archaeology_site_to_markers(
                 "source": item.get("source") or site.get("source"),
                 "source_name": item["source_name"] or site["source_name"],
                 "source_url": item["source_url"] or site["source_url"],
+                "source_type": item.get("source_type") or site.get("source_type") or "",
                 "license": item["license"] or site["license"],
                 "notes": item["notes"] or site["notes"],
                 "scripture_links": item.get("scripture_links", []),

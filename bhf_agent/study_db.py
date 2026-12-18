@@ -28,9 +28,14 @@ from .archaeology_content import (
     ARCHAEOLOGY_SCRIPTURE_LINKS as _ARCHAEOLOGY_CONTENT_SCRIPTURE_LINKS,
     ARCHAEOLOGY_SITES as _ARCHAEOLOGY_CONTENT_SITES,
 )
-from .archaeology import attribution_text, validate_media_record
+from .archaeology import (
+    LICENSE_NOT_RECORDED,
+    attribution_text,
+    normalize_source_metadata,
+    validate_media_record,
+)
 
-SCHEMA_VERSION = 37
+SCHEMA_VERSION = 39
 _FAST_READER_TABLES = frozenset(
     {
         "archaeology_items",
@@ -764,6 +769,14 @@ def _table_exists(connection: sqlite3.Connection, table: str) -> bool:
     return row is not None
 
 
+def _table_has_column(connection: sqlite3.Connection, table: str, column: str) -> bool:
+    if not _table_exists(connection, table):
+        return False
+    return column in {
+        row[1] for row in connection.execute(f"PRAGMA table_info({table})").fetchall()
+    }
+
+
 def _normalized_period_label(value: str) -> str:
     cleaned = str(value or "").strip()
     if not cleaned:
@@ -1086,6 +1099,18 @@ def _ensure_schema(connection: sqlite3.Connection) -> None:
         connection.execute(
             "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)",
             (37, _timestamp()),
+        )
+    if 38 not in applied:
+        _apply_v38_schema(connection)
+        connection.execute(
+            "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)",
+            (38, _timestamp()),
+        )
+    if 39 not in applied:
+        _apply_v39_schema(connection)
+        connection.execute(
+            "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)",
+            (39, _timestamp()),
         )
     # Older local databases may already record v15 from the period when the
     # map-study table was intentionally removed. Recreate the optional table
@@ -1961,6 +1986,38 @@ def _apply_v37_schema(connection: sqlite3.Connection) -> None:
     _upsert_archaeology_content(connection)
 
 
+def _apply_v38_schema(connection: sqlite3.Connection) -> None:
+    """Apply reviewed source and Scripture-relationship corrections."""
+
+    _upsert_archaeology_content(connection)
+    connection.executemany(
+        "DELETE FROM archaeology_scripture_links WHERE id = ?",
+        (("asl-ekron-inscription-samuel-1",), ("asl-lachish-1",)),
+    )
+    _backfill_source_registry(connection)
+
+
+def _apply_v39_schema(connection: sqlite3.Connection) -> None:
+    """Separate source kind from reuse rights and refresh reviewed provenance."""
+
+    for table in ("archaeology_sites", "archaeology_items", "sources"):
+        _add_column_if_missing(connection, table, "source_type TEXT NOT NULL DEFAULT ''")
+    for table in ("archaeology_sites", "archaeology_items", "sources"):
+        rows = connection.execute(
+            f"SELECT id, source_type, license FROM {table}"
+        ).fetchall()
+        for row in rows:
+            source_type, license_value = normalize_source_metadata(
+                row["source_type"], row["license"]
+            )
+            connection.execute(
+                f"UPDATE {table} SET source_type = ?, license = ? WHERE id = ?",
+                (source_type, license_value, row["id"]),
+            )
+    _upsert_archaeology_content(connection)
+    _backfill_source_registry(connection)
+
+
 def _backfill_source_registry(connection: sqlite3.Connection) -> None:
     source_columns = {
         "biblical_places": ("source_name", "source_url", "license"),
@@ -1972,12 +2029,27 @@ def _backfill_source_registry(connection: sqlite3.Connection) -> None:
         "manuscript_items": ("source_name", "source_url", "license"),
     }
     for table, fields in source_columns.items():
-        rows = connection.execute(f"SELECT id, source_id, {', '.join(column for column in fields if column)} FROM {table}").fetchall()
+        has_source_type = _table_has_column(connection, table, "source_type")
+        selected = ["id", "source_id", "source_name", "source_url"]
+        if "license" in fields:
+            selected.append("license")
+        if has_source_type:
+            selected.append("source_type")
+        rows = connection.execute(
+            f"SELECT {', '.join(selected)} FROM {table}"
+        ).fetchall()
         for row in rows:
             source_name = str(row["source_name"] or "").strip()
             source_url = str(row["source_url"] or "").strip()
             license = str(row["license"] or "").strip() if "license" in fields else ""
-            source_id = _register_source(connection, source_name, source_url, license)
+            source_type = str(row["source_type"] or "").strip() if has_source_type else ""
+            source_id = _register_source(
+                connection,
+                source_name,
+                source_url,
+                license,
+                source_type=source_type,
+            )
             if source_id:
                 connection.execute(
                     f"UPDATE {table} SET source_id = ? WHERE id = ?",
@@ -1987,20 +2059,34 @@ def _backfill_source_registry(connection: sqlite3.Connection) -> None:
 
 
 def _seed_sources_from_existing_records(connection: sqlite3.Connection) -> None:
-    rows = connection.execute(
-        """
-        SELECT DISTINCT source_name, source_url, license
-        FROM (
-            SELECT source_name, source_url, license FROM biblical_places
-            UNION ALL SELECT source_name, source_url, '' FROM map_routes
-            UNION ALL SELECT source_name, source_url, '' FROM historical_layers
-            UNION ALL SELECT source_name, source_url, '' FROM political_context_layers
-            UNION ALL SELECT source_name, source_url, license FROM archaeology_sites
-            UNION ALL SELECT source_name, source_url, license FROM archaeology_items
-            UNION ALL SELECT source_name, source_url, license FROM manuscript_items
+    parts: list[str] = []
+    for table, has_license in (
+        ("biblical_places", True),
+        ("map_routes", False),
+        ("historical_layers", False),
+        ("political_context_layers", False),
+        ("archaeology_sites", True),
+        ("archaeology_items", True),
+        ("manuscript_items", True),
+    ):
+        license_sql = "license" if has_license else "''"
+        source_type_sql = (
+            "source_type"
+            if _table_has_column(connection, table, "source_type")
+            else "''"
         )
-        WHERE trim(COALESCE(source_name, '')) != '' OR trim(COALESCE(source_url, '')) != '' OR trim(COALESCE(license, '')) != ''
-        ORDER BY source_name, source_url, license
+        parts.append(
+            f"SELECT source_name, source_url, {license_sql} AS license, {source_type_sql} AS source_type FROM {table}"
+        )
+    rows = connection.execute(
+        f"""
+        SELECT DISTINCT source_name, source_url, license, source_type
+        FROM ({' UNION ALL '.join(parts)})
+        WHERE trim(COALESCE(source_name, '')) != ''
+           OR trim(COALESCE(source_url, '')) != ''
+           OR trim(COALESCE(license, '')) != ''
+           OR trim(COALESCE(source_type, '')) != ''
+        ORDER BY source_name, source_url, license, source_type
         """
     ).fetchall()
     for row in rows:
@@ -2009,13 +2095,25 @@ def _seed_sources_from_existing_records(connection: sqlite3.Connection) -> None:
             str(row["source_name"] or "").strip(),
             str(row["source_url"] or "").strip(),
             str(row["license"] or "").strip(),
+            source_type=str(row["source_type"] or "").strip(),
         )
 
 
-def _source_identifier(source_name: str, source_url: str, license: str) -> str:
+def _source_identifier(
+    source_name: str,
+    source_url: str,
+    license: str,
+    source_type: str = "",
+) -> str:
+    normalized_license = str(license or "").strip()
+    if normalized_license == LICENSE_NOT_RECORDED:
+        normalized_license = ""
+    # Keep legacy IDs stable: before source_type existed, the source kind lived
+    # in the license column. Prefer actual rights when present.
+    identity_kind = normalized_license or str(source_type or "").strip()
     normalized = "|".join(
         part.strip().lower()
-        for part in (source_name, source_url, license)
+        for part in (source_name, source_url, identity_kind)
         if part and str(part).strip()
     )
     if not normalized:
@@ -2030,22 +2128,42 @@ def _register_source(
     source_url: str,
     license: str,
     notes: str = "",
+    source_type: str = "",
 ) -> str:
     source_name = source_name.strip()
     source_url = source_url.strip()
-    license = license.strip()
+    source_type, license = normalize_source_metadata(source_type, license)
     notes = notes.strip()
-    source_id = _source_identifier(source_name, source_url, license)
+    source_id = _source_identifier(source_name, source_url, license, source_type)
     if not source_id:
         return ""
-    label = source_name or source_url or license or source_id
-    connection.execute(
-        """
-        INSERT OR IGNORE INTO sources (id, label, url, license, notes)
-        VALUES (?, ?, ?, ?, ?)
-        """,
-        (source_id, label, source_url, license, notes),
-    )
+    label = source_name or source_url or source_type or license or source_id
+    has_source_type = _table_has_column(connection, "sources", "source_type")
+    if has_source_type:
+        connection.execute(
+            """
+            INSERT OR IGNORE INTO sources (id, label, url, license, notes, source_type)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (source_id, label, source_url, license, notes, source_type),
+        )
+        connection.execute(
+            """
+            UPDATE sources
+            SET source_type = CASE WHEN source_type = '' AND ? <> '' THEN ? ELSE source_type END,
+                license = CASE WHEN license = '' AND ? <> '' THEN ? ELSE license END
+            WHERE id = ?
+            """,
+            (source_type, source_type, license, license, source_id),
+        )
+    else:
+        connection.execute(
+            """
+            INSERT OR IGNORE INTO sources (id, label, url, license, notes)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (source_id, label, source_url, license, notes),
+        )
     if notes:
         connection.execute(
             "UPDATE sources SET notes = CASE WHEN notes = '' THEN ? ELSE notes END WHERE id = ?",
@@ -2199,6 +2317,7 @@ def _attach_source(record: dict[str, Any], path: str | Path = DEFAULT_DB_PATH) -
             str(record.get("source_name") or "").strip(),
             str(record.get("source_url") or "").strip(),
             str(record.get("license") or "").strip(),
+            str(record.get("source_type") or "").strip(),
         )
         if fallback_id and fallback_id != source_id:
             try:
@@ -2215,15 +2334,20 @@ def _attach_source(record: dict[str, Any], path: str | Path = DEFAULT_DB_PATH) -
 def _source_summary_text(record: dict[str, Any], source: dict[str, Any] | None) -> str:
     if source:
         parts = [str(source.get("label") or "").strip()]
+        if source.get("source_type"):
+            parts.append(f"Source type: {source['source_type']}")
         if source.get("license"):
             parts.append(f"License: {source['license']}")
         if source.get("url"):
             parts.append(str(source["url"]))
         return " · ".join(part for part in parts if part)
+    source_type = str(record.get("source_type") or "").strip()
+    license_value = str(record.get("license") or "").strip() or LICENSE_NOT_RECORDED
     parts = [
         str(record.get("source_name") or "").strip(),
+        f"Source type: {source_type}" if source_type else "",
+        f"License: {license_value}",
         str(record.get("source_url") or "").strip(),
-        str(record.get("license") or "").strip(),
     ]
     return " · ".join(part for part in parts if part) or "Missing source metadata"
 def _seed_biblical_places(connection: sqlite3.Connection) -> None:
@@ -2652,79 +2776,200 @@ def _seed_archaeology(connection: sqlite3.Connection) -> None:
 
 
 def _upsert_archaeology_content(connection: sqlite3.Connection) -> None:
-    """Apply reviewed detail records without changing the original seed IDs."""
+    """Apply reviewed detail records without changing the original seed IDs.
+
+    Ownership policy: for seed-managed IDs, fields present in the reviewed
+    content source are authoritative and refreshes replace stale local values.
+    Contributors must edit ``bhf_agent/archaeology_content.py`` (or expansion
+    modules), not a local database.  User-created records, custom Scripture
+    links, and unrelated media are never deleted or rewritten.  Missing source
+    metadata in a seed entry does not erase existing valid source metadata.
+    """
+
+    has_site_source_type = _table_has_column(connection, "archaeology_sites", "source_type")
+    has_item_source_type = _table_has_column(connection, "archaeology_items", "source_type")
+
+    def content_source_values(entry: dict[str, Any], has_source_type: bool) -> tuple[str, str]:
+        source_type = str(entry.get("source_type") or "").strip()
+        license_value = str(entry.get("license") or "").strip()
+        if license_value == LICENSE_NOT_RECORDED and not source_type:
+            license_value = ""
+        if not has_source_type and license_value == LICENSE_NOT_RECORDED:
+            license_value = source_type
+        return source_type, license_value
+
+    def refresh_source_id(table: str, row_id: str) -> None:
+        has_source_type = _table_has_column(connection, table, "source_type")
+        columns = "source_name, source_url, license" + (", source_type" if has_source_type else "")
+        row = connection.execute(
+            f"SELECT {columns} FROM {table} WHERE id = ?", (row_id,)
+        ).fetchone()
+        source_id = _register_source(
+            connection,
+            row["source_name"],
+            row["source_url"],
+            row["license"],
+            source_type=row["source_type"] if has_source_type else "",
+        )
+        if source_id:
+            connection.execute(
+                f"UPDATE {table} SET source_id = ? WHERE id = ?", (source_id, row_id)
+            )
 
     for site in _ARCHAEOLOGY_CONTENT_SITES:
+        source_type, license_value = content_source_values(site, has_site_source_type)
+        existing = connection.execute(
+            "SELECT 1 FROM archaeology_sites WHERE id = ?", (site["id"],)
+        ).fetchone()
+        if existing:
+            updates: list[str] = []
+            values: list[Any] = []
+            for field in (
+                "name", "site_type", "period", "latitude", "longitude",
+                "modern_location", "ancient_region", "description",
+                "confidence", "confidence_rank", "notes",
+            ):
+                if field in site and site[field] is not None:
+                    updates.append(f"{field} = ?")
+                    values.append(site[field])
+            if "periods" in site:
+                updates.append("periods = ?")
+                values.append(
+                    json.dumps(
+                        _periods_from_value(site.get("periods"), fallback=site.get("period", ""))
+                    )
+                )
+            for field in ("source_name", "source_url"):
+                if str(site.get(field) or "").strip():
+                    updates.append(f"{field} = ?")
+                    values.append(site[field])
+            if has_site_source_type and "source_type" in site and source_type:
+                updates.append("source_type = ?")
+                values.append(source_type)
+            if "license" in site and license_value:
+                updates.append("license = ?")
+                values.append(license_value)
+            if updates:
+                values.append(site["id"])
+                connection.execute(
+                    f"UPDATE archaeology_sites SET {', '.join(updates)} WHERE id = ?",
+                    values,
+                )
+            if any(field in site for field in ("source_name", "source_url", "license", "source_type")):
+                refresh_source_id("archaeology_sites", site["id"])
+            continue
+        columns = [
+            "id", "name", "site_type", "period", "periods", "latitude",
+            "longitude", "modern_location", "ancient_region", "description",
+            "confidence", "confidence_rank", "source_name", "source_url",
+            "license", "notes",
+        ]
+        if has_site_source_type:
+            columns.append("source_type")
+        placeholders = ", ".join("?" for _ in columns)
+        values = [
+            site["id"], site["name"], site["site_type"], site["period"],
+            json.dumps(_periods_from_value(site.get("periods"), fallback=site["period"])),
+            site["latitude"], site["longitude"], site["modern_location"],
+            site["ancient_region"], site["description"], site["confidence"],
+            site["confidence_rank"], site.get("source_name", ""),
+            site.get("source_url", ""), license_value, site.get("notes", ""),
+        ]
+        if has_site_source_type:
+            values.append(source_type)
         connection.execute(
-            """
-            INSERT INTO archaeology_sites (
-                id, name, site_type, period, periods, latitude, longitude,
-                modern_location, ancient_region, description, confidence,
-                confidence_rank, source_name, source_url, license, notes
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(id) DO UPDATE SET
-                name = excluded.name,
-                site_type = excluded.site_type,
-                period = excluded.period,
-                periods = excluded.periods,
-                latitude = excluded.latitude,
-                longitude = excluded.longitude,
-                modern_location = excluded.modern_location,
-                ancient_region = excluded.ancient_region,
-                description = excluded.description,
-                confidence = excluded.confidence,
-                confidence_rank = excluded.confidence_rank,
-                source_name = excluded.source_name,
-                source_url = excluded.source_url,
-                license = excluded.license,
-                notes = excluded.notes
-            """,
-            (
-                site["id"], site["name"], site["site_type"], site["period"],
-                json.dumps(_periods_from_value(site.get("periods"), fallback=site["period"])),
-                site["latitude"], site["longitude"], site["modern_location"],
-                site["ancient_region"], site["description"], site["confidence"],
-                site["confidence_rank"], site["source_name"], site["source_url"],
-                site["license"], site["notes"],
-            ),
+            f"INSERT INTO archaeology_sites ({', '.join(columns)}) VALUES ({placeholders})",
+            values,
         )
+        refresh_source_id("archaeology_sites", site["id"])
 
     for item in _ARCHAEOLOGY_CONTENT_ITEMS:
         details = json.dumps(item["evidence_details"], sort_keys=True)
+        source_type, license_value = content_source_values(item, has_item_source_type)
         existing = connection.execute(
             "SELECT 1 FROM archaeology_items WHERE id = ?", (item["id"],)
         ).fetchone()
         if existing:
+            updates: list[str] = []
+            values: list[Any] = []
+            for field in (
+                "site_id", "name", "item_type", "period", "relationship",
+                "why_it_matters", "bhf_caution", "confidence", "confidence_rank",
+                "notes",
+            ):
+                if field in item and item[field] is not None:
+                    updates.append(f"{field} = ?")
+                    values.append(item[field])
+            for field in ("source_name", "source_url"):
+                if str(item.get(field) or "").strip():
+                    updates.append(f"{field} = ?")
+                    values.append(item[field])
+            if has_item_source_type and "source_type" in item and source_type:
+                updates.append("source_type = ?")
+                values.append(source_type)
+            if "license" in item and license_value:
+                updates.append("license = ?")
+                values.append(license_value)
+            if "periods" in item:
+                updates.append("periods = ?")
+                values.append(
+                    json.dumps(
+                        _periods_from_value(
+                            item.get("periods"), fallback=item.get("period", "")
+                        )
+                    )
+                )
+            updates.append("evidence_details = ?")
+            values.append(details)
+            values.append(item["id"])
             connection.execute(
-                "UPDATE archaeology_items SET evidence_details = ? WHERE id = ?",
-                (details, item["id"]),
+                f"UPDATE archaeology_items SET {', '.join(updates)} WHERE id = ?",
+                values,
             )
+            if any(field in item for field in ("source_name", "source_url", "license", "source_type")):
+                refresh_source_id("archaeology_items", item["id"])
             continue
+        columns = [
+            "id", "site_id", "name", "item_type", "period", "periods",
+            "relationship", "why_it_matters", "bhf_caution", "confidence",
+            "confidence_rank", "source_name", "source_url", "license", "notes",
+            "evidence_details",
+        ]
+        if has_item_source_type:
+            columns.append("source_type")
+        placeholders = ", ".join("?" for _ in columns)
+        values = [
+            item["id"], item.get("site_id", ""), item["name"], item["item_type"],
+            item["period"],
+            json.dumps(_periods_from_value(item.get("periods"), fallback=item["period"])),
+            item.get("relationship", ""), item.get("why_it_matters", ""),
+            item.get("bhf_caution", ""), item.get("confidence", "unknown"),
+            item.get("confidence_rank", 0), item.get("source_name", ""),
+            item.get("source_url", ""), license_value, item.get("notes", ""), details,
+        ]
+        if has_item_source_type:
+            values.append(source_type)
         connection.execute(
-            """
-            INSERT INTO archaeology_items (
-                id, site_id, name, item_type, period, periods, relationship,
-                why_it_matters, bhf_caution, confidence, confidence_rank,
-                source_name, source_url, license, notes, evidence_details
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                item["id"], item["site_id"], item["name"], item["item_type"],
-                item["period"],
-                json.dumps(_periods_from_value(item.get("periods"), fallback=item["period"])),
-                item["relationship"], item["why_it_matters"], item["bhf_caution"],
-                item["confidence"], item["confidence_rank"], item["source_name"],
-                item["source_url"], item["license"], item["notes"], details,
-            ),
+            f"INSERT INTO archaeology_items ({', '.join(columns)}) VALUES ({placeholders})",
+            values,
         )
+        refresh_source_id("archaeology_items", item["id"])
 
     for link in _ARCHAEOLOGY_CONTENT_SCRIPTURE_LINKS:
         connection.execute(
             """
-            INSERT OR IGNORE INTO archaeology_scripture_links (
+            INSERT INTO archaeology_scripture_links (
                 id, item_id, book, chapter, verse_start, verse_end,
                 relationship_type, notes
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                item_id = excluded.item_id,
+                book = excluded.book,
+                chapter = excluded.chapter,
+                verse_start = excluded.verse_start,
+                verse_end = excluded.verse_end,
+                relationship_type = excluded.relationship_type,
+                notes = excluded.notes
             """,
             (
                 link["id"], link["item_id"], link["book"], link["chapter"],
@@ -3951,9 +4196,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The inscription is important historical evidence, but it does not settle every question about the biblical narratives it is often linked with.",
         "confidence": "likely",
         "confidence_rank": 4,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "Israel Exploration Journal (Biran and Naveh, 1993)",
+        "source_url": "https://vilnay.kinneret.ac.il/wp-content/uploads/2024/07/stele-fragment-tel-dan.pdf",
+        "license": "Scholarly publication",
         "notes": "Use as a cautious historical witness, not as a shortcut to a full reconstruction.",
     },
     {
@@ -3967,9 +4212,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The inscription is a royal victory text and should be read with the usual genre caution.",
         "confidence": "strong",
         "confidence_rank": 5,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "Musée du Louvre",
+        "source_url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+        "license": "Institutional source",
         "notes": "The inscription is often used for historical context, not for direct exegetical claims.",
     },
     {
@@ -3983,9 +4228,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The inscription supports the water-system context, but the Bible text remains the primary interpretive anchor.",
         "confidence": "strong",
         "confidence_rank": 5,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "Musée du Louvre",
+        "source_url": "https://collections.louvre.fr/en/ark:/53355/cl010137796",
+        "license": "Institutional source",
         "notes": "Often discussed alongside 2 Kings 20:20 and 2 Chronicles 32:30.",
     },
     {
@@ -3999,9 +4244,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The tunnel is a real ancient feature, but the map should not overstate what any one passage proves about its exact use.",
         "confidence": "strong",
         "confidence_rank": 5,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "Nature (Frumkin, Shimron and Rosenbaum, 2003)",
+        "source_url": "https://www.nature.com/articles/nature01875",
+        "license": "Peer-reviewed research",
         "notes": "This item is useful for study context and for comparing the text with the site layout.",
     },
     {
@@ -4015,9 +4260,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "These letters are valuable background, but they remain a small and fragmented witness to a broader event.",
         "confidence": "strong",
         "confidence_rank": 5,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "The Israel Museum, Jerusalem",
+        "source_url": "https://www.imj.org.il/en/collections/394413-0",
+        "license": "Institutional source",
         "notes": "Helpful for historically careful reading of the late monarchic context.",
     },
     {
@@ -4031,9 +4276,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The corpus is diverse and should not be collapsed into a single viewpoint or single date.",
         "confidence": "strong",
         "confidence_rank": 5,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "The Israel Museum, Jerusalem",
+        "source_url": "https://www.imj.org.il/en/wings/shrine-book/dead-sea-scrolls",
+        "license": "Institutional source",
         "notes": "The scrolls are a textual witness; not every scroll needs a passage link.",
     },
     {
@@ -4047,9 +4292,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "Use it as a broad historical comparison, not as a one-to-one commentary on a biblical decree text.",
         "confidence": "likely",
         "confidence_rank": 4,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "The British Museum",
+        "source_url": "https://www.britishmuseum.org/collection/object/W_1880-0617-1941",
+        "license": "Institutional source",
         "notes": "The cylinder is often discussed in relation to Persian policy and return narratives.",
     },
     {
@@ -4079,9 +4324,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The inscription confirms a person and office, not the full narrative details of the passion accounts.",
         "confidence": "strong",
         "confidence_rank": 5,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "The Israel Museum, Jerusalem",
+        "source_url": "https://www.imj.org.il/en/collections/395572",
+        "license": "Institutional source",
         "notes": "A secure historical witness for the Roman setting of the New Testament.",
     },
     {
@@ -4095,9 +4340,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The location tradition is useful but should not be treated as a simplistic confirmation of every reconstruction.",
         "confidence": "likely",
         "confidence_rank": 4,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "Orient Méditerranée / Proche-Orient Chrétien",
+        "source_url": "https://www.orient-mediterranee.com/program/projet-bethesda-domaine-national-francais-de-sainte-anne",
+        "license": "Institutional project page",
         "notes": "The site label should remain broad enough to reflect interpretive caution.",
     },
     {
@@ -4111,9 +4356,9 @@ _ARCHAEOLOGY_ITEMS_SEED: list[dict[str, Any]] = [
         "bhf_caution": "The pool is a helpful historical anchor, but the map should still distinguish evidence from interpretation.",
         "confidence": "likely",
         "confidence_rank": 4,
-        "source_name": "BHF curated local seed",
-        "source_url": "",
-        "license": "Local curated data",
+        "source_name": "Israel Antiquities Authority / Ministry of Foreign Affairs",
+        "source_url": "https://www.gov.il/en/departments/news/pool-of-siloam-to-be-excavated-and-opened-to-the-public-27-dec-2022",
+        "license": "Institutional source",
         "notes": "A conservative site marker is preferable to a precise claim about every sub-phase.",
     },
 ]
@@ -4189,16 +4434,6 @@ _ARCHAEOLOGY_SCRIPTURE_LINKS_SEED: list[dict[str, Any]] = [
         "verse_end": 11,
         "relationship_type": "historical_setting",
         "notes": "Background context for Jerusalem's water system.",
-    },
-    {
-        "id": "asl-lachish-1",
-        "item_id": "lachish-letters",
-        "book": "2 Kings",
-        "chapter": 18,
-        "verse_start": 13,
-        "verse_end": 37,
-        "relationship_type": "historical_context",
-        "notes": "Frames the Assyrian siege context for Judah.",
     },
     {
         "id": "asl-lachish-2",

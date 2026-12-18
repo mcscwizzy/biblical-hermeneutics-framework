@@ -1500,6 +1500,9 @@
           "Relationship meaning",
           archaeologyRelationshipDefinition(relationshipType, item.relationship_definition || ""),
         );
+        if (item.evidence_role_label) {
+          appendArchaeologyField(card, "Evidence role", item.evidence_role_label);
+        }
       }
       appendArchaeologyField(
         card,
@@ -1507,7 +1510,11 @@
         item.biblical_relevance || item.description || "Not recorded",
       );
       const source = item.source || {};
-      const sourceLabel = [source.label || source.id, source.license].filter(Boolean).join(" · ");
+      const sourceRights = [
+        source.source_type,
+        source.license ? `License: ${source.license}` : "License: Not recorded",
+      ].filter(Boolean).join(" · ");
+      const sourceLabel = [source.label || source.id, sourceRights].filter(Boolean).join(" · ");
       appendArchaeologyField(card, "Source record", sourceLabel || source.url || "Not recorded");
       if (source.url && /^https?:\/\//i.test(source.url)) {
         const link = document.createElement("a");
@@ -1518,7 +1525,14 @@
       }
       const evidenceSources = Array.isArray(item.evidence_sources) ? item.evidence_sources : [];
       appendArchaeologyField(card, "External evidence sources", evidenceSources.length
-        ? evidenceSources.map((entry) => [entry.label, entry.url, entry.license, entry.record_id].filter(Boolean).join(" · ")).join("; ")
+        ? evidenceSources.map((entry) => [
+          entry.label,
+          entry.source_type,
+          entry.url,
+          entry.license ? `License: ${entry.license}` : "License: Not recorded",
+          entry.scope,
+          entry.record_id,
+        ].filter(Boolean).join(" · ")).join("; ")
         : "No separate external evidence source is recorded.");
       const uncertainty = [item.dispute_status, item.interpretive_caution || item.scholarly_context]
         .filter(Boolean).join(" · ") || "No interpretive caution is recorded.";

@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from .archaeology import LICENSE_NOT_RECORDED, normalize_source_metadata
 from .bible import BibleError, normalize_book_name
 from .study_db import (
     DEFAULT_DB_PATH,
@@ -33,6 +34,27 @@ _RELATIONSHIP_RANKS = {
     "possible_association": 170,
     "disputed_association": 160,
     "related_context": 100,
+}
+
+_EVIDENCE_ROLE_BY_RELATIONSHIP = {
+    "direct": "passage_evidence",
+    "direct_context": "passage_evidence",
+    "textual_witness": "passage_evidence",
+    "historical_context": "linked_context",
+    "historical_setting": "linked_context",
+    "cultural_context": "linked_context",
+    "comparative_context": "linked_context",
+    "context": "linked_context",
+    "possible_association": "uncertain_association",
+    "disputed_association": "uncertain_association",
+    "related_context": "related_context",
+}
+
+_EVIDENCE_ROLE_LABELS = {
+    "passage_evidence": "Direct passage evidence",
+    "linked_context": "Linked historical and cultural context",
+    "uncertain_association": "Possible or disputed association — context only",
+    "related_context": "Related historical and cultural context",
 }
 
 _RELATIONSHIP_METADATA = {
@@ -221,7 +243,7 @@ def _related_context_cards(
         str(period)
         for item in passage_items
         for period in (item.get("periods") or [item.get("period")])
-        if period
+        if period and str(period) != "Broad / uncertain period"
     }
     candidates: list[tuple[int, dict[str, Any], list[str]]] = []
     for item in items:
@@ -237,7 +259,7 @@ def _related_context_cards(
         shared_periods = sorted({
             str(period)
             for period in (item.get("periods") or [item.get("period")])
-            if period
+            if period and str(period) != "Broad / uncertain period"
         } & linked_periods)
         if shared_periods:
             basis.append(
@@ -291,12 +313,21 @@ def _evidence_card(
     if evidence_scope == "related_context":
         relationship = "related_context"
     else:
+        primary_link = _select_primary_link(passage_links)
         relationship = str(
-            (passage_links[0].get("relationship_type") if passage_links else None)
+            (primary_link.get("relationship_type") if primary_link else None)
             or item.get("relationship")
             or "historical_context"
         )
     relationship_label, relationship_definition = _relationship_metadata(relationship)
+    evidence_role = _EVIDENCE_ROLE_BY_RELATIONSHIP.get(relationship, "linked_context")
+    if evidence_scope == "related_context":
+        evidence_role = "related_context"
+    evidence_role_label = _EVIDENCE_ROLE_LABELS.get(
+        evidence_role, "Linked historical and cultural context"
+    )
+    if relationship == "textual_witness":
+        evidence_role_label = "Direct textual witness"
     external_references = _external_references(details.get("external_references"))
     return {
         "id": item["id"],
@@ -323,6 +354,8 @@ def _evidence_card(
         "relationship_label": relationship_label,
         "relationship_definition": relationship_definition,
         "evidence_scope": evidence_scope,
+        "evidence_role": evidence_role,
+        "evidence_role_label": evidence_role_label,
         "context_basis": list(context_basis or []),
         "scripture_references": scripture_references,
         "matched_scripture_links": [
@@ -354,10 +387,29 @@ def _evidence_card(
             "id": item.get("source_id", ""),
             "label": item.get("source_name", ""),
             "url": item.get("source_url", ""),
-            "license": item.get("license", ""),
+            "source_type": item.get("source_type", ""),
+            "license": item.get("license") or LICENSE_NOT_RECORDED,
         },
         "media": item.get("media", []),
     }
+
+
+def _select_primary_link(links: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Choose the most specific overlapping link deterministically."""
+
+    if not links:
+        return None
+
+    def sort_key(entry: tuple[int, dict[str, Any]]) -> tuple[int, str, int]:
+        index, link = entry
+        relationship_type = str(link.get("relationship_type") or "")
+        return (
+            -_RELATIONSHIP_RANKS.get(relationship_type, 200),
+            str(link.get("id") or ""),
+            index,
+        )
+
+    return min(enumerate(links), key=sort_key)[1]
 
 
 def _relationship_metadata(value: str) -> tuple[str, str]:
@@ -380,14 +432,21 @@ def _external_references(value: Any) -> list[dict[str, str]]:
         url = str(entry.get("url") or "").strip()
         if not url.startswith(("https://", "http://")):
             continue
-        references.append(
-            {
-                "label": str(entry.get("label") or "External evidence record").strip(),
-                "url": url,
-                "license": str(entry.get("license") or "").strip(),
-                "record_id": str(entry.get("record_id") or "").strip(),
-            }
+        source_type, license_value = normalize_source_metadata(
+            entry.get("source_type"),
+            entry.get("license"),
         )
+        reference = {
+            "label": str(entry.get("label") or "External evidence record").strip(),
+            "url": url,
+            "source_type": source_type,
+            "license": license_value,
+            "record_id": str(entry.get("record_id") or "").strip(),
+        }
+        scope = str(entry.get("scope") or "").strip()
+        if scope:
+            reference["scope"] = scope
+        references.append(reference)
     return references
 
 

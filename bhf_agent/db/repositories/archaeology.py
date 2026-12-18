@@ -371,6 +371,7 @@ def archaeology_site_from_row(
         "source_id": row["source_id"] if "source_id" in row.keys() else "",
         "source_name": row["source_name"],
         "source_url": row["source_url"],
+        "source_type": row["source_type"] if "source_type" in row.keys() else "",
         "license": row["license"],
         "notes": row["notes"],
     }
@@ -405,6 +406,7 @@ def archaeology_item_from_row(
         "source_id": row["source_id"] if "source_id" in row.keys() else "",
         "source_name": row["source_name"],
         "source_url": row["source_url"],
+        "source_type": row["source_type"] if "source_type" in row.keys() else "",
         "license": row["license"],
         "notes": row["notes"],
     }

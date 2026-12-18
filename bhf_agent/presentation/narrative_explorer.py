@@ -1491,6 +1491,7 @@ def _external_source_metadata(record: Mapping[str, Any], domain: Domain) -> dict
         "relationship_notes",
         "source_name",
         "source_url",
+        "source_type",
         "license",
         "source",
         "source_id",
