@@ -95,3 +95,15 @@ test("passage overview keeps only the two primary research entries and hides the
   assert.match(overview, /data-companion-research-fallback/);
   assert.doesNotMatch(overview, /data-companion-resource="word_study"/);
 });
+
+
+test("research collection cards keep spacing and wrap long text", () => {
+  const gridRule = /\.companion-resource-grid\s*\{([^}]*)\}/.exec(companionStyles);
+  assert.ok(gridRule, "expected a research resource grid rule");
+  assert.match(gridRule[1], /gap:\s*12px/);
+  const cardRule = /\.companion-resource-card,\s*\.companion-resource-row\s*\{([^}]*)\}/.exec(companionStyles);
+  assert.ok(cardRule, "expected a shared research card rule");
+  assert.match(cardRule[1], /min-width:\s*0/);
+  assert.match(cardRule[1], /overflow-wrap:\s*anywhere/);
+  assert.match(companionStyles, /\.companion-resource-card:focus-visible[\s\S]*?outline:\s*3px solid/);
+});

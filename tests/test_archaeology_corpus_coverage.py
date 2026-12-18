@@ -60,7 +60,14 @@ def test_expansion_preserves_visible_uncertainty_and_reviewed_media_rights(tmp_p
 
     media = [record for item in items for record in item["media"]]
     assert len(media) >= 30
-    assert all(record["can_redistribute"] and record["can_cache"] for record in media)
+    assert all(record["attribution_text"] for record in media)
+    assert all(not record["can_cache"] or record["can_redistribute"] for record in media)
+    non_reusable = {
+        record["id"]
+        for record in media
+        if not (record["can_redistribute"] and record["can_cache"])
+    }
+    assert non_reusable == {"wm-ekron-excavations", "wm-jerusalem-mikveh"}
 
 
 def test_browse_exposes_full_corpus_and_existing_filters_at_75_records(tmp_path) -> None:

@@ -299,7 +299,13 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
             biblical_book=biblical_book, confidence=confidence,
             relationship=relationship, limit=limit, include_media=include_media,
         )
-        return JSONResponse({"domain": "archaeology", "query": q or "", "results": results, "count": len(results)})
+        return JSONResponse({
+            "domain": "archaeology",
+            "query": q or "",
+            "results": results,
+            "count": len(results),
+            "total_count": archaeology.catalog_count(),
+        })
 
     @app.get("/api/archaeology/search", response_class=JSONResponse)
     async def archaeology_search(

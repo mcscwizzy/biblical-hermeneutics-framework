@@ -67,6 +67,86 @@ def test_chapter_without_recorded_links_returns_no_passage_evidence(tmp_path) ->
 
     assert result["archaeological_items"] == []
     assert result["empty_state"] is True
+    assert result["empty_reason"] == "no_linked_records"
+    assert result["related_context_items"] == []
+    assert result["context_empty_state"] is True
+    assert result["context_empty_reason"] == "no_linked_record_anchor"
+
+
+def test_related_context_records_stay_separate_from_passage_evidence(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    john = resolve_archaeology_evidence(
+        book="John", chapter=9, verse_start=7, verse_end=11, path=path
+    )
+    linked_ids = {item["id"] for item in john["archaeological_items"]}
+    assert linked_ids == {"pool-of-siloam"}
+    assert john["related_context_items"]
+    assert john["context_match_count"] == len(john["related_context_items"])
+    for item in john["related_context_items"]:
+        assert item["evidence_scope"] == "related_context"
+        assert item["id"] not in linked_ids
+        assert item["matched_scripture_links"] == []
+        assert item["scripture_references"] == []
+        assert item["context_basis"]
+        assert item["relationship_label"] == "Related historical and cultural context"
+        assert "not linked to this passage" in item["relationship_definition"]
+
+    acts = resolve_archaeology_evidence(
+        book="Acts", chapter=18, verse_start=12, verse_end=17, path=path
+    )
+    assert acts["related_context_items"]
+    assert any(
+        any(basis.startswith("Shares the site Corinth ") for basis in item["context_basis"])
+        for item in acts["related_context_items"]
+    )
+    linked_acts_ids = {item["id"] for item in acts["archaeological_items"]}
+    assert all(item["id"] not in linked_acts_ids for item in acts["related_context_items"])
+
+
+def test_empty_catalog_reports_catalog_empty_reason(tmp_path) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+    with sqlite3.connect(path) as connection:
+        connection.execute("DELETE FROM archaeology_media")
+        connection.execute("DELETE FROM archaeology_scripture_links")
+        connection.execute("DELETE FROM archaeology_ckl_links")
+        connection.execute("DELETE FROM archaeology_items")
+        connection.execute("DELETE FROM archaeology_sites")
+
+    result = resolve_archaeology_evidence(book="John", chapter=9, path=path)
+
+    assert result["archaeological_items"] == []
+    assert result["related_context_items"] == []
+    assert result["empty_state"] is True
+    assert result["empty_reason"] == "catalog_empty"
+    assert result["context_empty_reason"] == "catalog_empty"
+
+
+@pytest.mark.parametrize(
+    ("book", "chapter", "start", "end", "item_id", "expected_label"),
+    [
+        ("Acts", 18, 12, 17, "gallio-inscription", "Historical context"),
+        ("Genesis", 12, 1, 9, "mari-tablets", "Comparative historical context"),
+        ("Judges", 14, 1, 5, "timnah-excavations", "Possible association"),
+        ("Isaiah", 22, 15, 16, "silwan-tombs", "Disputed association"),
+    ],
+)
+def test_recorded_relationships_expose_plain_meaning(
+    tmp_path, book, chapter, start, end, item_id, expected_label
+) -> None:
+    path = tmp_path / "study.sqlite"
+    initialize_database(path)
+
+    result = resolve_archaeology_evidence(
+        book=book, chapter=chapter, verse_start=start, verse_end=end, path=path
+    )
+    card = next(item for item in result["archaeological_items"] if item["id"] == item_id)
+
+    assert card["relationship_label"] == expected_label
+    assert card["relationship_definition"]
+    assert card["evidence_scope"] == "passage_linked"
 
 
 def test_name_in_passage_without_recorded_link_is_not_passage_evidence(tmp_path) -> None:

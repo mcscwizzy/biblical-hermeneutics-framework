@@ -961,7 +961,19 @@ test("passage archaeology uses recorded resolver relationships and explains each
         title: "Unrelated City Artifact",
         matched_scripture_links: [],
       },
-    ]};
+    ], related_context_items: [{
+      id: "corinth-excavations",
+      title: "Corinth Excavations",
+      item_type: "excavation",
+      period: "NT / Roman period",
+      confidence: "secure",
+      evidence_scope: "related_context",
+      matched_scripture_links: [],
+      context_basis: ["Shares the period NT / Roman period with a linked record"],
+      relationship_label: "Related historical and cultural context",
+      relationship_definition: "The record is not linked to this passage. It shares a site or period with a linked record.",
+      biblical_relevance: "Corinth is a city in the Roman province of Achaia.",
+    }]};
   }}});
   value.setSelection({book: "John", chapter: 9, startVerse: 7, endVerse: 11,
     hasPassageSelection: true, reference: "John 9:7-11"});
@@ -976,13 +988,19 @@ test("passage archaeology uses recorded resolver relationships and explains each
   assert.doesNotMatch(requests[0], /^\/api\/archaeology\?/);
   assert.match(renderedText(value.host.content), /Archaeology for this Passage/);
   assert.match(renderedText(value.host.content), /Recorded Scripture relationship/);
-  assert.match(renderedText(value.host.content), /John 9:7-11 · direct_context/);
+  assert.match(renderedText(value.host.content), /John 9:7-11 · Direct passage context/);
+  assert.match(renderedText(value.host.content), /The record identifies the place, object, or setting named in the passage\./);
   assert.match(renderedText(value.host.content), /The Gospel names the pool as the destination/);
   assert.match(renderedText(value.host.content), /Reviewed local archaeology record/);
   assert.match(renderedText(value.host.content), /CC BY 4\.0/);
   assert.match(renderedText(value.host.content), /Excavation report · https:\/\/example\.org\/report/);
   assert.match(renderedText(value.host.content), /does not establish the miracle account/);
   assert.doesNotMatch(renderedText(value.host.content), /Unrelated City Artifact/);
+  const cards = nodesWithin(value.host.content).filter((node) => node.dataset?.archaeologyScope);
+  assert.deepEqual(cards.map((node) => node.dataset.archaeologyScope), ["passage_linked", "related_context"]);
+  assert.match(renderedText(value.host.content), /Related historical and cultural context/);
+  assert.match(renderedText(value.host.content), /not linked to this passage/);
+  assert.match(renderedText(value.host.content), /Shares the period NT \/ Roman period with a linked record/);
 });
 
 test("passage archaeology reports an empty state when resolver results lack a matching Scripture link", async () => {
@@ -999,11 +1017,86 @@ test("passage archaeology reports an empty state when resolver results lack a ma
   assert.doesNotMatch(renderedText(value.host.content), /Name Only Result/);
 });
 
+test("passage archaeology distinguishes an empty catalog from a passage with no linked records", async () => {
+  const value = fixture({api: {async requestJson() {
+    return {reference: "John 9:7-11", archaeological_items: [], related_context_items: [],
+      empty_state: true, empty_reason: "catalog_empty",
+      context_empty_state: true, context_empty_reason: "catalog_empty"};
+  }}});
+  value.setSelection({book: "John", chapter: 9, startVerse: 7, endVerse: 11,
+    hasPassageSelection: true, reference: "John 9:7-11"});
+
+  await value.router.open("archaeology");
+
+  assert.match(renderedText(value.host.content), /No reviewed archaeology records are available in the local database\./);
+  assert.doesNotMatch(renderedText(value.host.content), /No archaeology is linked to John 9:7-11/);
+  assert.equal(nodesWithin(value.host.content)
+    .filter((node) => node.dataset?.archaeologyContextEmpty === "catalog_empty").length, 1);
+});
+
+test("passage archaeology shows a retrieval error instead of empty or stale results", async () => {
+  const value = fixture({api: {async requestJson() {
+    throw new Error("Network unavailable");
+  }}});
+  value.setSelection({book: "John", chapter: 9, startVerse: 7, endVerse: 11,
+    hasPassageSelection: true, reference: "John 9:7-11"});
+
+  await value.router.open("archaeology");
+
+  assert.match(renderedText(value.host.content), /Resource unavailable/);
+  assert.match(renderedText(value.host.content), /Network unavailable/);
+  assert.doesNotMatch(renderedText(value.host.content), /No archaeology is linked|Related historical and cultural context/);
+});
+
+test("archaeology detail shows recorded provenance and explicit missing-link notes", async () => {
+  const value = fixture({api: {async requestJson(url) {
+    assert.equal(url, "/api/archaeology/items/pool-of-siloam");
+    return {
+      id: "pool-of-siloam",
+      name: "Pool of Siloam",
+      item_type: "pool",
+      period: "Second Temple period",
+      confidence: "likely",
+      evidence_details: {
+        description: "A rock-cut pool outside the city wall.",
+        evidence_summary: "Steps and pools show a public water site.",
+        current_location: "City of David, Jerusalem",
+        dating_basis: "Coins and pottery under the steps.",
+        dispute_status: "not_disputed",
+        scholarly_context: "Excavators debate the pool phases.",
+        external_references: [{
+          label: "Excavation report", url: "https://example.org/report",
+          license: "CC BY 4.0", record_id: "report-1",
+        }],
+      },
+      scripture_links: [],
+      source: {id: "seed", label: "Reviewed local archaeology record", url: "", license: "CC BY 4.0"},
+    };
+  }}});
+
+  await value.router.openArchaeologyDetail("pool-of-siloam");
+
+  const text = renderedText(value.host.content);
+  assert.match(text, /Current location/);
+  assert.match(text, /City of David, Jerusalem/);
+  assert.match(text, /Dispute status/);
+  assert.match(text, /Not disputed/);
+  assert.match(text, /No Scripture relationship is recorded for this record\./);
+  assert.match(text, /No external source URL is recorded for this record\./);
+  assert.match(text, /External evidence sources/);
+  assert.match(text, /Excavation report/);
+  assert.doesNotMatch(text, /Why it matters for this passage/);
+  const sourceLink = nodesWithin(value.host.content).find((node) => node.textContent === "Excavation report");
+  assert.equal(sourceLink.href, "https://example.org/report");
+  assert.equal(sourceLink.target, "_blank");
+  assert.equal(sourceLink.rel, "noopener noreferrer");
+});
+
 test("full archaeology browsing stays on the general catalog and offers passage navigation", async () => {
   const requests = [];
   const value = fixture({api: {async requestJson(url) {
     requests.push(url);
-    return {results: [{id: "catalog-record", title: "Catalog Record", item_type: "inscription"}], count: 1};
+    return {results: [{id: "catalog-record", title: "Catalog Record", item_type: "inscription"}], count: 1, total_count: 75};
   }}});
   value.setSelection({book: "John", chapter: 9, startVerse: 7, endVerse: 11,
     hasPassageSelection: true, reference: "John 9:7-11"});
@@ -1012,6 +1105,7 @@ test("full archaeology browsing stays on the general catalog and offers passage 
 
   assert.match(requests[0], /^\/api\/archaeology\?limit=12&include_media=false$/);
   assert.match(renderedText(value.host.content), /Browse All Archaeology/);
+  assert.match(renderedText(value.host.content), /75 records available in the full catalog\./);
   assert.match(renderedText(value.host.content), /Catalog Record/);
   assert.doesNotMatch(renderedText(value.host.content), /No archaeology is linked/);
   const passageButton = nodesWithin(value.host.content).find((node) => node.textContent === "Archaeology for this Passage");
