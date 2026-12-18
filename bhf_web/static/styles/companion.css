@@ -1713,6 +1713,7 @@ body.companion-sheet-full {
 .companion-resource-row {
   display: grid;
   min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--page-text);
   border: 1px solid var(--border);
   border-radius: 12px;

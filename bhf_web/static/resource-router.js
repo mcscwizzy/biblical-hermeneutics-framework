@@ -1095,7 +1095,11 @@
       if (resourceId === "archaeology") {
         const data = await requestJson("/api/archaeology?limit=12&include_media=false", signal);
         if (requestSequence !== sequence) return;
-        renderArchaeologyCatalog(data.results || [], options.getSelection?.() || {});
+        renderArchaeologyCatalog(
+          data.results || [],
+          options.getSelection?.() || {},
+          data.total_count ?? data.count,
+        );
         return;
       }
       if (resourceId === "commentary") {
@@ -1319,9 +1323,19 @@
       renderArchaeologyPassage(data, selection);
     }
 
-    function renderArchaeologyCatalog(items, selection) {
-      const body = resourceBody("Browse All Archaeology", `${items.length} record${items.length === 1 ? "" : "s"} available in the full catalog.`);
+    function renderArchaeologyCatalog(items, selection, totalCount = items.length) {
+      const total = Math.max(Number(totalCount) || 0, items.length);
+      const body = resourceBody("Browse All Archaeology", `${total} record${total === 1 ? "" : "s"} available in the full catalog.`);
       body.append(archaeologyNavigation("catalog", selection));
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "companion-detail-status";
+        empty.setAttribute("role", "status");
+        empty.textContent = total === 0
+          ? "No reviewed archaeology records are available in the local database."
+          : "No reviewed archaeology records match this catalog request.";
+        body.append(empty);
+      }
       items.slice(0, 12).forEach((item) => {
         const subtitle = [item.item_type, item.period, item.confidence].filter(Boolean).join(" · ");
         body.append(archaeologySummaryCard(item, item.summary || item.why_it_matters || subtitle, subtitle));
@@ -1334,21 +1348,92 @@
       commit(body);
     }
 
+    const ARCHAEOLOGY_RELATIONSHIP_LABELS = {
+      direct: "Direct relationship",
+      direct_context: "Direct passage context",
+      textual_witness: "Textual witness",
+      historical_context: "Historical context",
+      historical_setting: "Historical setting",
+      cultural_context: "Cultural context",
+      comparative_context: "Comparative historical context",
+      possible_association: "Possible association",
+      disputed_association: "Disputed association",
+      context: "Context",
+      related_context: "Related historical and cultural context",
+    };
+
+    const ARCHAEOLOGY_RELATIONSHIP_DEFINITIONS = {
+      direct: "The record has a direct recorded relationship to the passage.",
+      direct_context: "The record identifies the place, object, or setting named in the passage.",
+      textual_witness: "The record preserves or relates to wording in the passage.",
+      historical_context: "The record supplies historical background for the passage.",
+      historical_setting: "The record supplies the historical setting around the passage.",
+      cultural_context: "The record supplies cultural background for the passage.",
+      comparative_context: "The record supplies comparative context. It is not evidence for the passage.",
+      possible_association: "The record may be associated with the passage, but the identification is uncertain.",
+      disputed_association: "The association between the record and the passage is disputed.",
+      context: "The record supplies background context for the passage.",
+      related_context: "The record is not linked to this passage. It shares a site or period with a linked record.",
+    };
+
+    function archaeologyRelationshipLabel(value) {
+      const key = String(value || "").trim();
+      if (ARCHAEOLOGY_RELATIONSHIP_LABELS[key]) return ARCHAEOLOGY_RELATIONSHIP_LABELS[key];
+      return key ? key.replaceAll("_", " ").replace(/^./, (letter) => letter.toUpperCase()) : "Relationship not recorded";
+    }
+
+    function archaeologyRelationshipDefinition(value, fallback = "") {
+      const key = String(value || "").trim();
+      return fallback || ARCHAEOLOGY_RELATIONSHIP_DEFINITIONS[key] || "The relationship type is recorded in the archaeology link.";
+    }
+
     function renderArchaeologyPassage(result, selection) {
       const reference = result?.reference || selection.reference || "this passage";
       const allItems = Array.isArray(result?.archaeological_items) ? result.archaeological_items : [];
       const items = allItems.filter((item) => Array.isArray(item?.matched_scripture_links)
-        && item.matched_scripture_links.length > 0);
+        && item.matched_scripture_links.length > 0
+        && item.evidence_scope !== "related_context");
+      const contextItems = (Array.isArray(result?.related_context_items) ? result.related_context_items : [])
+        .filter((item) => item?.evidence_scope === "related_context"
+          && (item.matched_scripture_links || []).length === 0);
       const body = resourceBody("Archaeology for this Passage", `Current passage: ${reference}`);
       body.append(archaeologyNavigation("passage", selection));
       if (!items.length) {
         const empty = document.createElement("p");
         empty.className = "companion-detail-status";
         empty.setAttribute("role", "status");
-        empty.textContent = `No archaeology is linked to ${reference} in the recorded Scripture relationships.`;
+        empty.dataset.archaeologyEmptyReason = result?.empty_reason || "no_linked_records";
+        empty.textContent = result?.empty_reason === "catalog_empty"
+          ? "No reviewed archaeology records are available in the local database."
+          : `No archaeology is linked to ${reference} in the recorded Scripture relationships.`;
         body.append(empty);
       }
       items.slice(0, 12).forEach((item) => body.append(archaeologyPassageCard(item)));
+
+      const contextSection = document.createElement("section");
+      contextSection.className = "companion-archaeology-context";
+      contextSection.dataset.archaeologyContext = "true";
+      const contextHeading = document.createElement("h4");
+      contextHeading.textContent = "Related historical and cultural context";
+      const contextNote = document.createElement("p");
+      contextNote.className = "companion-detail-status";
+      contextNote.textContent = "These reviewed records are not linked to this passage in the recorded Scripture relationships.";
+      contextSection.append(contextHeading, contextNote);
+      if (!contextItems.length) {
+        const contextEmpty = document.createElement("p");
+        contextEmpty.className = "companion-detail-status";
+        contextEmpty.setAttribute("role", "status");
+        const reason = result?.context_empty_reason || (items.length ? "no_related_context_records" : "no_linked_record_anchor");
+        contextEmpty.dataset.archaeologyContextEmpty = reason;
+        contextEmpty.textContent = reason === "catalog_empty"
+          ? "No reviewed archaeology records are available in the local database."
+          : reason === "no_linked_record_anchor"
+            ? "No related context record is selected because no archaeology record is linked to this passage."
+            : "No additional reviewed context records share a site or period with a linked record.";
+        contextSection.append(contextEmpty);
+      }
+      contextItems.slice(0, 12).forEach((item) => contextSection.append(archaeologyPassageCard(item, {context: true})));
+      body.append(contextSection);
       commit(body);
     }
 
@@ -1379,9 +1464,11 @@
       return nav;
     }
 
-    function archaeologyPassageCard(item) {
+    function archaeologyPassageCard(item, options = {}) {
+      const isContext = options.context === true || item.evidence_scope === "related_context";
       const card = document.createElement("article");
       card.className = "companion-summary-card companion-archaeology-passage-card";
+      card.dataset.archaeologyScope = isContext ? "related_context" : "passage_linked";
       const heading = document.createElement("h4");
       heading.textContent = String(item.title || item.id || "Archaeology record");
       card.append(heading);
@@ -1392,14 +1479,33 @@
         line.textContent = metadata;
         card.append(line);
       }
-      appendArchaeologyField(card, "Recorded Scripture relationship", item.matched_scripture_links.map((link) => {
-        const range = link.verse_start === link.verse_end
-          ? `${link.verse_start}`
-          : `${link.verse_start}-${link.verse_end}`;
-        const reference = `${link.book} ${link.chapter}:${range}`;
-        return `${reference} · ${link.relationship_type}${link.notes ? ` — ${link.notes}` : ""}`;
-      }).join("; "));
-      appendArchaeologyField(card, "Biblical relevance", item.biblical_relevance || item.description || "Not recorded");
+      if (isContext) {
+        appendArchaeologyField(card, "Scope", "Related historical and cultural context — not linked to this passage");
+        const basis = Array.isArray(item.context_basis) ? item.context_basis.filter(Boolean) : [];
+        appendArchaeologyField(card, "Context basis", basis.length
+          ? basis.join("; ")
+          : "Shares a site or period with a linked record");
+      } else {
+        appendArchaeologyField(card, "Recorded Scripture relationship", (item.matched_scripture_links || []).map((link) => {
+          const range = link.verse_start === link.verse_end
+            ? `${link.verse_start}`
+            : `${link.verse_start}-${link.verse_end}`;
+          const reference = `${link.book} ${link.chapter}:${range}`;
+          const label = archaeologyRelationshipLabel(link.relationship_type);
+          return `${reference} · ${label}${link.notes ? ` — ${link.notes}` : ""}`;
+        }).join("; "));
+        const relationshipType = item.biblical_relationship || (item.matched_scripture_links || [])[0]?.relationship_type;
+        appendArchaeologyField(
+          card,
+          "Relationship meaning",
+          archaeologyRelationshipDefinition(relationshipType, item.relationship_definition || ""),
+        );
+      }
+      appendArchaeologyField(
+        card,
+        isContext ? "Biblical relevance recorded for this record" : "Biblical relevance",
+        item.biblical_relevance || item.description || "Not recorded",
+      );
       const source = item.source || {};
       const sourceLabel = [source.label || source.id, source.license].filter(Boolean).join(" · ");
       appendArchaeologyField(card, "Source record", sourceLabel || source.url || "Not recorded");
@@ -2323,17 +2429,27 @@
       appendDetailSections(body, [
         ["What you’re looking at", evidence.description],
         ["Physical evidence", evidence.physical_description],
+        ["Evidence summary", evidence.evidence_summary],
         ["Discovery", evidence.discovery_context],
-        ["Dating", evidence.dating_basis],
-        ["Why it matters for this passage", evidence.biblical_relevance || detail.why_it_matters],
+        ["Dating basis", evidence.dating_basis],
+        ["Current location", evidence.current_location],
+        ["Recorded biblical relevance", evidence.biblical_relevance || detail.why_it_matters],
         ["Scholarly context", evidence.scholarly_context],
+        ["Dispute status", formatArchaeologyStatus(evidence.dispute_status)],
         ["Archaeological caution", evidence.interpretive_caution || detail.bhf_caution],
       ]);
       const passages = (detail.scripture_links || [])
         .map(formatArchaeologyPassage)
         .filter(Boolean);
       if (passages.length) appendGroup(body, "Related Scripture", passages.map((title) => ({title})));
+      else {
+        const none = document.createElement("p");
+        none.className = "companion-detail-status";
+        none.textContent = "No Scripture relationship is recorded for this record.";
+        body.append(none);
+      }
       appendArchaeologySource(body, detail.source);
+      appendArchaeologyExternalSources(body, evidence.external_references);
       const back = actionButton("← Back to evidence", "");
       delete back.dataset.openLegacyResource;
       back.dataset.nativeResourceBack = "";
@@ -2362,30 +2478,74 @@
       return `${link.book} ${link.chapter}${verses}`;
     }
 
+    function formatArchaeologyStatus(value) {
+      const text = String(value || "").trim();
+      if (!text) return "";
+      return text.replaceAll("_", " ").replace(/^./, (letter) => letter.toUpperCase());
+    }
+
     function appendArchaeologySource(body, source) {
-      if (!source || (!source.label && !source.url)) return;
       const section = document.createElement("section");
       const heading = document.createElement("h4");
       heading.textContent = "Evidence source";
       section.append(heading);
-      if (source.url && /^https?:\/\//i.test(source.url)) {
+      if (source?.url && /^https?:\/\//i.test(source.url)) {
         const link = document.createElement("a");
         link.href = source.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = source.label || "View source ↗";
         section.append(link);
+      } else if (source?.label || source?.id) {
+        const text = document.createElement("p");
+        text.textContent = source.label || source.id;
+        section.append(text);
       } else {
         const text = document.createElement("p");
-        text.textContent = source.label || "Source record available locally";
+        text.textContent = "No source record is recorded for this archaeology item.";
         section.append(text);
       }
-      if (source.license) {
+      if (!source?.url) {
+        const note = document.createElement("p");
+        note.className = "companion-summary-meta";
+        note.textContent = "No external source URL is recorded for this record.";
+        section.append(note);
+      }
+      if (source?.license) {
         const license = document.createElement("p");
         license.className = "companion-summary-meta";
         license.textContent = source.license;
         section.append(license);
       }
+      body.append(section);
+    }
+
+    function appendArchaeologyExternalSources(body, value) {
+      const references = Array.isArray(value)
+        ? value.filter((entry) => entry && typeof entry === "object" && /^https?:\/\//i.test(String(entry.url || "")))
+        : [];
+      if (!references.length) return;
+      const section = document.createElement("section");
+      const heading = document.createElement("h4");
+      heading.textContent = "External evidence sources";
+      section.append(heading);
+      references.forEach((entry) => {
+        const line = document.createElement("p");
+        const link = document.createElement("a");
+        link.href = entry.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = entry.label || entry.url;
+        line.append(link);
+        const details = [entry.license, entry.record_id].filter(Boolean).join(" · ");
+        if (details) {
+          const meta = document.createElement("span");
+          meta.className = "companion-summary-meta";
+          meta.textContent = ` · ${details}`;
+          line.append(meta);
+        }
+        section.append(line);
+      });
       body.append(section);
     }
 

@@ -32,6 +32,12 @@ class ArchaeologyService:
 
     def get_item(self, item_id: str) -> dict[str, Any]:
         item = get_archaeology_item(item_id, path=self.path)
+        item["source"] = {
+            "id": item.get("source_id", ""),
+            "label": item.get("source_name", ""),
+            "url": item.get("source_url", ""),
+            "license": item.get("license", ""),
+        }
         item["related_ckl"] = self.related_ckl_objects(item_id)
         item["related_passages"] = self.related_passages(item_id)
         return item
@@ -45,6 +51,11 @@ class ArchaeologyService:
 
     def for_passage(self, **kwargs: Any) -> dict[str, Any]:
         return resolve_archaeology_evidence(path=self.path, **kwargs)
+
+    def catalog_count(self) -> int:
+        """Return the number of reviewed archaeology records in the local catalog."""
+
+        return len(list_archaeology_items(path=self.path, include_media=False))
 
     def search(
         self,

@@ -2165,6 +2165,16 @@ class WebAppTests(unittest.TestCase):
             john_data["archaeological_items"][0]["matched_scripture_links"][0]["relationship_type"],
             "direct_context",
         )
+        self.assertEqual(john_data["archaeological_items"][0]["relationship_label"], "Direct passage context")
+        self.assertEqual(john_data["archaeological_items"][0]["evidence_scope"], "passage_linked")
+        self.assertTrue(john_data["related_context_items"])
+        linked_ids = {item["id"] for item in john_data["archaeological_items"]}
+        for item in john_data["related_context_items"]:
+            self.assertEqual(item["evidence_scope"], "related_context")
+            self.assertEqual(item["matched_scripture_links"], [])
+            self.assertNotIn(item["id"], linked_ids)
+            self.assertTrue(item["context_basis"])
+        self.assertEqual(john_data["context_match_count"], len(john_data["related_context_items"]))
 
         kings_response = asgi_request(
             "GET",
@@ -2197,6 +2207,20 @@ class WebAppTests(unittest.TestCase):
         jeremiah_data = json.loads(jeremiah["body"])
         self.assertEqual(jeremiah_data["archaeological_items"], [])
         self.assertTrue(jeremiah_data["empty_state"])
+        self.assertEqual(jeremiah_data["empty_reason"], "no_linked_records")
+        self.assertEqual(jeremiah_data["related_context_items"], [])
+        self.assertEqual(jeremiah_data["context_empty_reason"], "no_linked_record_anchor")
+
+        catalog = asgi_request("GET", "/api/archaeology?limit=1&include_media=false")
+        self.assertEqual(catalog["status"], 200)
+        catalog_data = json.loads(catalog["body"])
+        self.assertEqual(catalog_data["count"], 1)
+        self.assertGreaterEqual(catalog_data["total_count"], 75)
+
+        detail = asgi_request("GET", "/api/archaeology/items/pool-of-siloam")
+        detail_data = json.loads(detail["body"])
+        self.assertEqual(detail_data["source"]["label"], detail_data["source_name"])
+        self.assertEqual(detail_data["source"]["url"], detail_data["source_url"])
 
     def test_manuscripts_for_passage_route_filters_and_handles_empty_state(self):
         manuscript_response = asgi_request(
