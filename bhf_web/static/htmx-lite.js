@@ -1902,8 +1902,8 @@ function updateReaderMediaSession() {
       const verse = currentChapter.verses?.[readerSpeechVerseIndex];
       navigator.mediaSession.metadata = new window.MediaMetadata({
         title: `${currentChapter.book} ${currentChapter.chapter}${verse ? `:${verse.verse}` : ""}`,
-        artist: String(currentChapter.translation?.name || currentChapter.translation?.id || "BHF Bible Reader"),
-        album: "BHF Bible Reader",
+        artist: String(currentChapter.translation?.name || currentChapter.translation?.id || "PLAISIO"),
+        album: "PLAISIO",
       });
     }
   } catch (_error) {
@@ -2376,6 +2376,10 @@ function readThemePreference() {
 function applyTheme(theme, options = {}) {
   const nextTheme = theme === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = nextTheme;
+  const chromeColor = getComputedStyle(document.documentElement).getPropertyValue("--app-bg").trim();
+  if (chromeColor) {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", chromeColor);
+  }
   const toggles = document.querySelectorAll("[data-theme-toggle]");
   const isDark = nextTheme === "dark";
   for (const toggle of toggles) {
@@ -3985,9 +3989,9 @@ function parseDeviceTranslationXml(xmlText, translationId, translationName, sour
     name: translationName,
     language: root.getAttribute("language") || root.getAttribute("language_code") || "en",
     publication_year: null,
-    license: "User imported local XML; BHF does not provide or verify this file",
+    license: "User imported local XML; This file comes from the user",
     source: sourceFilename,
-    source_note: "Device-only XML import. This file is not uploaded to BHF.",
+    source_note: "Device-only XML import. This file stays on your device.",
   };
   return {
     translation_id: translationId,
@@ -4143,7 +4147,7 @@ function renderTranslationImportDialogDetails() {
   const notice = document.createElement("p");
   notice.className = "translation-license-explanation";
   notice.textContent =
-    "This import stays local to this BHF instance. BHF does not provide, distribute, upload, or verify the file.";
+    "The imported file stays on this device.";
   details.appendChild(notice);
 }
 
@@ -5940,7 +5944,7 @@ function syncAskFields() {
   const addNoteButton = document.querySelector("[data-add-note]");
   if (isGeneralQuestionScope()) {
     if (summary) {
-      summary.textContent = "Search across Scripture and BHF’s research collections. Your question is not limited to the selected passage.";
+      summary.textContent = "Search across Scripture and the research collections. Your question is not limited to the selected passage.";
     }
     if (addNoteButton) {
       addNoteButton.disabled = false;

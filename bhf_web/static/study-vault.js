@@ -141,7 +141,7 @@
 
   async function decryptVault(vault, passphrase) {
     if (!vault || vault.format !== VAULT_FORMAT || vault.version !== VAULT_VERSION || !vault.kdf?.salt || !vault.cipher?.iv || !vault.cipher?.ciphertext) {
-      throw new Error("This is not a supported encrypted BHF study vault.");
+      throw new Error("This is not a supported encrypted study vault.");
     }
     try {
       const iterations = Number(vault.kdf.iterations);
@@ -154,7 +154,7 @@
       );
       return JSON.parse(new TextDecoder().decode(decrypted));
     } catch (_error) {
-      throw new Error("BHF could not open that vault. Check the passphrase and file.");
+      throw new Error("PLAISIO could not open that vault. Check the passphrase and file.");
     }
   }
 
@@ -202,7 +202,7 @@
     const notes = Array.isArray(stores.notes) ? stores.notes : [];
     const studies = Array.isArray(stores.savedStudies) ? stores.savedStudies : [];
     const highlights = Array.isArray(stores.highlights) ? stores.highlights : [];
-    const heading = `# BHF Studies and Notes\n\nExported ${new Date().toLocaleString()}\n`;
+    const heading = `# PLAISIO Studies and Notes\n\nExported ${new Date().toLocaleString()}\n`;
     const noteText = notes.map((note) => `## Note: ${note.book || "General"}${note.chapter ? ` ${note.chapter}` : ""}\n\n${note.body || ""}\n\n${note.selected_text ? `> ${note.selected_text}\n` : ""}`).join("\n");
     const studyText = studies.map((study) => `## ${study.title || "Saved study"}\n\n${study.book || ""} ${study.chapter || ""}${study.start_verse ? `:${study.start_verse}${study.end_verse && study.end_verse !== study.start_verse ? `-${study.end_verse}` : ""}` : ""}\n\n${study.answer || ""}\n\n${study.personal_notes ? `### Personal notes\n\n${study.personal_notes}\n` : ""}`).join("\n");
     const highlightText = highlights.map((highlight) => `- ${highlight.book} ${highlight.chapter}:${highlight.start_verse}${highlight.end_verse !== highlight.start_verse ? `-${highlight.end_verse}` : ""} — ${highlight.selected_text || "highlight"}`).join("\n");
@@ -215,7 +215,7 @@
     try {
       const markdown = markdownForSnapshot(await offlineDb().exportSnapshot());
       if (navigator.share) {
-        await navigator.share({ title: "BHF Studies and Notes", text: markdown });
+        await navigator.share({ title: "PLAISIO Studies and Notes", text: markdown });
         setButtonState(button, "Shared a readable copy", "Share", false);
       } else {
         downloadText(markdown, `bhf-studies-notes-${safeFileDate()}.md`, "text/markdown");
@@ -280,7 +280,7 @@
   }
 
   async function connectOneDrive() {
-    if (!oneDriveConfigured()) throw new Error("OneDrive is not configured on this BHF server yet.");
+    if (!oneDriveConfigured()) throw new Error("OneDrive is not configured for PLAISIO.");
     const verifier = randomText();
     const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
     const challenge = bytesToBase64(new Uint8Array(digest)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
@@ -394,7 +394,7 @@
   }
 
   async function loadCloudKit() {
-    if (!iCloudConfigured()) throw new Error("iCloud is not configured on this BHF server yet.");
+    if (!iCloudConfigured()) throw new Error("iCloud is not configured for PLAISIO.");
     if (!window.CloudKit) {
       await new Promise((resolve, reject) => {
         const script = document.createElement("script");

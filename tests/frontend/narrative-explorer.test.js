@@ -649,7 +649,7 @@ test("Follow a Connection opens the focused view with recorded passage routes", 
     && element.textContent.includes("John 1:1"));
 
   assert.equal(routes.length, 2);
-  assert.match(focused.textContent, /Connections recorded in BHF/);
+  assert.match(focused.textContent, /Recorded connections/);
   assert.match(focused.textContent, /Connections supported by passage-specific research/);
   assert.match(focused.textContent, /Shared theme · Interpretive link/);
   assert.doesNotMatch(focused.textContent, /canonical-fulfillment|human scholarly approval|not_recorded|ckl:john/);
@@ -764,7 +764,7 @@ test("related passage routes show provenance and uncertainty, then use the exist
   assert.doesNotMatch(root.textContent, /Current passage: Genesis 1/);
   assert.ok(descendants(root).some((item) => item.tagName === "H3" && /Genesis 1/.test(item.attributes["aria-label"])));
   assert.match(root.textContent, /Connections to other passages/);
-  assert.match(root.textContent, /Connections recorded in BHF/);
+  assert.match(root.textContent, /Recorded connections/);
   assert.match(root.textContent, /Connections supported by passage-specific research/);
   assert.match(root.textContent, /Shared theme/);
   assert.match(root.textContent, /The conceptual genealogy is debated/);

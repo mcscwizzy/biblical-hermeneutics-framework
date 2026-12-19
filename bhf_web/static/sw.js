@@ -1,7 +1,8 @@
-const CACHE_VERSION = "v65";
+const CACHE_VERSION = "v66";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
-const API_CACHE = `bhf-api-${CACHE_VERSION}`;
+// Shell-only release. Keep the existing offline API and pack responses.
+const API_CACHE = "bhf-api-v65";
 const ALL_CACHES = [SHELL_CACHE, STATIC_CACHE, API_CACHE];
 const MAX_MAP_API_CACHE_BYTES = 512 * 1024;
 const MAX_MAP_API_CACHE_ENTRIES = 32;
@@ -15,9 +16,29 @@ const SHELL_ASSETS = [
 ];
 
 const STATIC_ASSETS = [
+  "/static/style.css?v=20261219brand1",
+  "/static/styles/theme.css?v=20261219brand1",
+  "/static/styles/layout.css?v=20261219brand1",
+  "/static/styles/workspace.css?v=20261219brand1",
+  "/static/styles/utilities.css?v=20261219brand1",
+  "/static/styles/companion.css?v=20261219brand1",
+  "/static/styles/discoveries.css?v=20261219brand1",
+  "/static/styles/reader.css?v=20261219brand1",
+  "/static/offline/db.js?v=20261219brand1",
+  "/static/study-vault.js?v=20261219brand1",
+  "/static/htmx-lite.js?v=20261219brand1",
+  "/static/narrative-explorer.js?v=20261219brand1",
+  "/static/study-companion.js?v=20261219brand1",
+  "/static/icons/icon.svg?v=20261219brand1",
+  "/static/icons/icon-192.png?v=20261219brand1",
+  "/static/icons/icon-512.png?v=20261219brand1",
+  "/static/icons/maskable.png?v=20261219brand1",
+  "/static/icons/apple-touch-icon.png?v=20261219brand1",
+
   "/static/style.css",
   "/static/style.css?v=20261219passagenav1",
   "/static/style.css?v=20261219personalstudy1",
+  "/static/styles/theme.css",
   "/static/styles/layout.css",
   "/static/styles/maps.css",
   "/static/styles/utilities.css",

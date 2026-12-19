@@ -1,0 +1,70 @@
+/* PLAISIO palette and shared semantic colors. Bronze is decorative. */
+:root {
+  color-scheme: light;
+  --parchment: #f5f1e7;
+  --ink: #28312b;
+  --olive: #626c4a;
+  --bronze: #9b8056;
+  --night: #19211d;
+  --antique-gold: #c1a679;
+  --app-bg: var(--parchment);
+  --page-text: var(--ink);
+  --page-muted: #555e50;
+  --surface: #fcfaf4;
+  --surface-alt: #f8f5ed;
+  --surface-muted: #ede9dd;
+  --border: #d8d2c3;
+  --border-strong: #8a8577;
+  --accent: var(--olive);
+  --accent-strong: #4b5537;
+  --accent-soft: #eceee2;
+  --accent-soft-2: #e0e4d2;
+  --accent-text: #404b30;
+  --action-text: var(--parchment);
+  --highlight-yellow-bg: #fff2a8;
+  --decorative-accent: var(--bronze);
+  --focus-ring: var(--accent-strong);
+  --reader-selection-bg: var(--accent-soft-2);
+  --reader-selection-edge: var(--accent);
+  --reader-verse-number: var(--page-muted);
+  --muted: var(--page-muted);
+  --muted-text: var(--page-muted);
+  --text-muted: var(--page-muted);
+  --font-reading: Georgia, "Times New Roman", serif;
+  --success-bg: #f2fbf4;
+  --success-text: #245b36;
+  --warning-bg: #fff8df;
+  --warning-text: #6b5c16;
+  --danger-bg: #fff1f1;
+  --danger-text: #9a2c2c;
+  --shadow-soft: 0 4px 14px rgb(0 0 0 / 12%);
+  --shadow-strong: 0 14px 36px rgb(0 0 0 / 24%);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --app-bg: var(--night);
+  --page-text: var(--parchment);
+  --page-muted: #c0c3b4;
+  --surface: #222c25;
+  --surface-alt: #1d2721;
+  --surface-muted: #303c32;
+  --border: #3b493d;
+  --border-strong: #7d8777;
+  --accent: var(--antique-gold);
+  --accent-strong: #dfc89e;
+  --accent-soft: #34372b;
+  --accent-soft-2: #454333;
+  --accent-text: #e5cfa5;
+  --action-text: var(--night);
+  --highlight-yellow-bg: #554722;
+  --decorative-accent: var(--antique-gold);
+  --success-bg: #10251a;
+  --success-text: #88d39c;
+  --warning-bg: #2a2412;
+  --warning-text: #f2d27a;
+  --danger-bg: #2b1718;
+  --danger-text: #f4a3a3;
+  --shadow-soft: 0 4px 14px rgb(0 0 0 / 12%);
+  --shadow-strong: 0 14px 36px rgb(0 0 0 / 24%);
+}

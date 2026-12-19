@@ -11,7 +11,7 @@ const workerSource = fs.readFileSync(
 const CURRENT_CACHE_VERSION = workerSource.match(/const CACHE_VERSION = "([^"]+)"/)?.[1];
 const PREVIOUS_CACHE_VERSION = `v${Math.max(0, Number(String(CURRENT_CACHE_VERSION).replace(/^v/, "")) - 1)}`;
 const CURRENT_STATIC_CACHE = `bhf-static-${CURRENT_CACHE_VERSION}`;
-const CURRENT_API_CACHE = `bhf-api-${CURRENT_CACHE_VERSION}`;
+const CURRENT_API_CACHE = "bhf-api-v65";
 
 function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries = []} = {}) {
   const listeners = new Map();
@@ -97,7 +97,7 @@ function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries
   return {listeners, cacheAssets, cacheResponses, deletedCaches, deletedRequests, networkRequests, cachePutCalls};
 }
 
-test("service worker precaches the explorer module and retires the previous cache version", async () => {
+test("service worker precaches the explorer module and updates the shell while retaining offline API responses", async () => {
   const worker = createWorker();
   let installPromise;
   worker.listeners.get("install")({
@@ -116,9 +116,9 @@ test("service worker precaches the explorer module and retires the previous cach
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/styles/reader.css"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js?v=20261219passagenav1"), true);
-  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219personalstudy1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219brand1"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-study-panels.js?v=20261219personalstudy1"), true);
-  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-lite.js?v=20261219personalstudy1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-lite.js?v=20261219brand1"), true);
 
   let activatePromise;
   worker.listeners.get("activate")({
@@ -126,7 +126,6 @@ test("service worker precaches the explorer module and retires the previous cach
   });
   await activatePromise;
   assert.deepEqual(worker.deletedCaches.sort(), [
-    `bhf-api-${PREVIOUS_CACHE_VERSION}`,
     `bhf-shell-${PREVIOUS_CACHE_VERSION}`,
     `bhf-static-${PREVIOUS_CACHE_VERSION}`,
   ]);
@@ -165,7 +164,7 @@ test("the versioned reader stylesheet stays available after an offline reload", 
   );
   const workspaceImport = styleSource.match(/@import url\("\.\/styles\/workspace\.css\?v=([^"']+)"\);/);
   assert.ok(workspaceImport, "style bundle must import the workspace stylesheet");
-  assert.equal(workspaceImport[1], "20261219personalstudy1");
+  assert.equal(workspaceImport[1], "20261219brand1");
 
   const worker = createWorker({fetchResponse: async () => { throw new Error("offline"); }});
   let installPromise;

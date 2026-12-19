@@ -1,16 +1,16 @@
 # Biblical Hermeneutics Framework (BHF)
 
-> Read Scripture. Explore context. Ask deeper questions.
+> Scripture in context. Read. Explore. Reflect.
 
-BHF is an open-source Bible study workspace grounded in a documented
-hermeneutical method. Narrative Explorer is its primary evidence-exploration
-experience. It connects a selected passage to reviewed Canonical Knowledge
-Library (CKL) evidence, including evidence relationships and passage bridges,
-while keeping source identity, uncertainty, and provenance visible.
+**PLAISIO** is the Scripture study app built on the open-source Biblical
+Hermeneutics Framework (BHF). Its name comes from πλαίσιο, Greek for framework
+or context.
 
-CKL is the authoritative research source. NE-9C relationship curations and
-NE-10 passage bridge records are read-only, provenance-bearing inputs to the
-explorer. BHF also provides Bible translations, maps, archaeology, original
+BHF provides the study methodology, research data, and application services
+behind PLAISIO. Narrative Explorer connects selected passages to the
+Canonical Knowledge Library (CKL), the authoritative research source. NE-9C
+curations and NE-10 passage bridges are read-only inputs that preserve the
+provenance of those connections. BHF also provides Bible translations, maps, archaeology, original
 language tools, Tyndale Open Study Notes, offline study, and private notes and
 highlights. The local reader does not require an AI provider.
 

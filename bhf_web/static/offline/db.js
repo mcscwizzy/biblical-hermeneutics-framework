@@ -597,7 +597,7 @@
 
   async function importSnapshot(snapshot) {
     if (!snapshot || snapshot.app !== "bhf-bible-reader" || !snapshot.stores || typeof snapshot.stores !== "object") {
-      throw new Error("This is not a BHF offline snapshot.");
+      throw new Error("Choose a compatible offline snapshot.");
     }
     const counts = {};
     let imported = 0;
@@ -884,7 +884,7 @@
 
   async function mergeSnapshot(snapshot) {
     if (!snapshot || snapshot.app !== "bhf-bible-reader" || !snapshot.stores || typeof snapshot.stores !== "object") {
-      throw new Error("This is not a BHF study vault.");
+      throw new Error("Choose a compatible study vault.");
     }
     const counts = {};
     const conflicts = [];

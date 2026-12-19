@@ -31,15 +31,15 @@ def load_runtime_config() -> dict[str, Any]:
         api_base_url,
     )
     return {
-        "appName": "BHF Bible Reader",
-        "shortName": "BHF Bible",
+        "appName": "PLAISIO",
+        "shortName": "PLAISIO",
         "mode": mode,
         "backendMode": backend_mode,
         "apiBaseUrl": api_base_url,
         "backendConfigError": backend_config_error,
         "breakpoints": dict(DEFAULT_BREAKPOINTS),
-        "themeColor": "#245b82",
-        "backgroundColor": "#f6f7f8",
+        "themeColor": "#F5F1E7",
+        "backgroundColor": "#F5F1E7",
         "enableServiceWorker": mode != "capacitor",
         "offlinePath": "/offline",
         # Study and map packs are optional, on-demand datasets. Building them

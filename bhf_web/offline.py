@@ -86,6 +86,7 @@ def build_offline_manifest() -> dict[str, Any]:
                 ],
                 "assets": [
                     "/static/style.css",
+                    "/static/styles/theme.css",
                     "/static/styles/companion.css",
                     "/static/styles/discoveries.css",
                     "/static/api/http.js",
@@ -106,6 +107,7 @@ def build_offline_manifest() -> dict[str, Any]:
                     "/static/companion-discoveries.js",
                     "/static/study-companion.js",
                     "/static/pwa.js",
+                    "/static/icons/icon.svg",
                     "/static/icons/icon-192.png",
                     "/static/icons/icon-512.png",
                     "/static/icons/maskable.png",

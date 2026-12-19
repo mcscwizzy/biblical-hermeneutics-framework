@@ -5,32 +5,32 @@
 
 .companion-presentation-status {
   margin: 10px 0 0;
-  color: var(--muted, #64707c);
+  color: var(--page-muted);
   font-size: .78rem;
   line-height: 1.4;
 }
 
 .companion-presentation-status[data-enhancement-state="generated"] {
-  color: var(--accent-text, #18496d);
+  color: var(--accent-text);
 }
 
 .companion-discovery-card {
   display: grid;
   gap: 8px;
   padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--accent, #245b82) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--accent, #245b82) 7%, var(--surface, #fff));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
 }
 
 .companion-land-card {
   border-color: color-mix(in srgb, #7a5b2d 38%, transparent);
-  background: color-mix(in srgb, #b88943 9%, var(--surface, #fff));
+  background: color-mix(in srgb, #b88943 9%, var(--surface));
 }
 
 .companion-significance-card {
   border-color: color-mix(in srgb, #6b4f87 34%, transparent);
-  background: color-mix(in srgb, #8a68a8 8%, var(--surface, #fff));
+  background: color-mix(in srgb, #8a68a8 8%, var(--surface));
 }
 
 .companion-discovery-card h4,
@@ -48,7 +48,7 @@
 }
 
 .companion-discovery-meta {
-  color: var(--muted, #64707c);
+  color: var(--page-muted);
   font-size: .76rem;
 }
 
@@ -59,7 +59,7 @@
 
 .companion-discovery-details summary {
   width: fit-content;
-  color: var(--accent-text, #18496d);
+  color: var(--accent-text);
   cursor: pointer;
   font-weight: 700;
 }
@@ -75,14 +75,14 @@
   gap: 5px;
   margin-top: 12px;
   padding: 11px;
-  border-left: 3px solid color-mix(in srgb, var(--accent, #245b82) 52%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--accent) 52%, transparent);
   border-radius: 0 10px 10px 0;
-  background: color-mix(in srgb, var(--accent, #245b82) 6%, var(--surface, #fff));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
 }
 
 .companion-discovery-details h5 {
   margin: 0;
-  color: var(--muted, #64707c);
+  color: var(--page-muted);
   font-size: .72rem;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -97,7 +97,7 @@
   gap: 4px;
   padding: 10px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--surface, #fff) 82%, transparent);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
 }
 
 .companion-evidence-detail p {
@@ -105,7 +105,7 @@
 }
 
 .companion-evidence-detail small {
-  color: var(--muted, #64707c);
+  color: var(--page-muted);
   line-height: 1.35;
 }
 

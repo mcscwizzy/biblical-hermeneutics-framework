@@ -207,23 +207,26 @@ def create_app() -> FastAPI:
         manifest_data = {
             "name": runtime_config["appName"],
             "short_name": runtime_config["shortName"],
+            # The original manifest's implicit ID resolves to its start URL.
+            "id": "/",
             "start_url": "/",
             "scope": "/",
             "display": "standalone",
+            "description": "Read Scripture, explore its context, and reflect with your own notes and study journal.",
             "background_color": runtime_config["backgroundColor"],
             "theme_color": runtime_config["themeColor"],
             "icons": [
                 {
-                    "src": "/static/icons/icon-192.png",
-                    "sizes": "192x192",
+                    "src": f"/static/icons/{name}.png?v=20261219brand1",
+                    "sizes": f"{size}x{size}",
                     "type": "image/png",
-                },
-                {
-                    "src": "/static/icons/maskable.png",
-                    "sizes": "512x512",
-                    "type": "image/png",
-                    "purpose": "maskable any",
-                },
+                    "purpose": purpose,
+                }
+                for name, size, purpose in (
+                    ("icon-192", 192, "any"),
+                    ("icon-512", 512, "any"),
+                    ("maskable", 512, "maskable"),
+                )
             ],
         }
         return Response(
