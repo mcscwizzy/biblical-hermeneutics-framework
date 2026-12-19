@@ -1133,6 +1133,35 @@ class CompactPassageRepositoryTests(unittest.TestCase):
         self.assertTrue(all("geojson" not in item for item in maps["routes"]))
         self.assertTrue(all("media" not in item for item in archaeology))
 
+    def test_archaeology_summary_orders_multiple_anchors_for_one_item(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "study.sqlite"
+            initialize_database(path)
+            with sqlite3.connect(path) as connection:
+                connection.executemany(
+                    """
+                    INSERT INTO archaeology_scripture_links (
+                        id, item_id, book, chapter, verse_start, verse_end,
+                        relationship_type, notes
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    [
+                        ("determinism-v10", "pilate-stone", "John", 9, 10, 10, "possible_association", ""),
+                        ("determinism-v2", "pilate-stone", "John", 9, 2, 2, "historical_context", ""),
+                    ],
+                )
+
+            rows = list_archaeology_passage_summaries(
+                "John", 9, 1, 20, path=path, prepare_schema=False
+            )
+            anchors = [
+                (row["verse_start"], row["relationship"])
+                for row in rows
+                if row["id"] == "pilate-stone"
+            ]
+
+        self.assertEqual(anchors, [(2, "historical_context"), (10, "possible_association")])
+
 
 class CompanionContextRouteTests(unittest.TestCase):
     @patch("bhf_web.services.companion_context.list_archaeology_passage_summaries", return_value=[])

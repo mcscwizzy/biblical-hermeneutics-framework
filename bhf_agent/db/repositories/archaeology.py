@@ -216,7 +216,8 @@ def list_archaeology_passage_summaries(
               AND l.chapter = ?
               AND l.verse_start <= ?
               AND l.verse_end >= ?
-            ORDER BY i.confidence_rank DESC, i.name, i.id
+            ORDER BY i.confidence_rank DESC, i.name, i.id,
+                     l.verse_start, l.verse_end, l.relationship_type, l.id
             LIMIT ?
             """,
             (str(book).strip(), int(chapter), int(verse_end), int(verse_start), bounded_limit),
