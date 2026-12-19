@@ -9,6 +9,11 @@ let noteAutoSaveTimer = null;
 let noteAutoSaveInFlight = false;
 let noteDraftDirty = false;
 let noteCloseAfterSave = false;
+let noteDraftVersion = 0;
+let noteEditorSession = 0;
+let notePendingOpen = null;
+let noteSavePromise = null;
+let noteSaveFailed = false;
 
 function hasNoteReference(note) {
   return Boolean(note?.book && note?.chapter);
@@ -53,9 +58,6 @@ function loadNotes(book, chapter) {
         renderNotes(notesForCurrentPassage());
       }
       applyVerseStateIndicatorsToReader();
-      if (count && notesView === "passage") {
-        count.textContent = String(notesForCurrentPassage().length);
-      }
     })
     .catch((error) => {
       list.innerHTML = errorHtml(error.message || "Could not load notes.");
@@ -230,15 +232,17 @@ function renderNotes(notes) {
     return;
   }
   const count = document.querySelector("#notes-count");
-  if (count) {
-    count.textContent = String(notes.length);
-  }
-  if (notes.length === 0) {
-    list.innerHTML = `<p class="empty">${notesView === "all" ? "No notes yet. Capture your next thought with New note." : "No notes for this passage yet."}</p>`;
+  const query = document.querySelector("[data-notes-search]")?.value.trim().toLocaleLowerCase() || "";
+  const filteredNotes = notes.filter((note) => !query || [note.body, formatReference(note.book, note.chapter, note.start_verse, note.end_verse)]
+    .some((value) => String(value || "").toLocaleLowerCase().includes(query)));
+  if (filteredNotes.length === 0) {
+    if (count) count.textContent = String(query ? 0 : notes.length);
+    list.innerHTML = `<p class="empty">${query ? "No notes match that search." : notesView === "all" ? "No notes yet. Capture your next thought with New note." : "No notes for this passage yet."}</p>`;
     return;
   }
+  if (count) count.textContent = String(filteredNotes.length);
   list.innerHTML = "";
-  for (const note of notes) {
+  for (const note of filteredNotes) {
     const article = document.createElement("article");
     article.className = "note";
     article.dataset.noteId = note.id;
@@ -249,7 +253,7 @@ function renderNotes(notes) {
       reference.className = "note-reference-button";
       reference.addEventListener("click", () => openNoteReference(note));
     }
-    reference.textContent = formatReference(note.book, note.chapter, note.start_verse, note.end_verse);
+    reference.textContent = hasNoteReference(note) ? formatReference(note.book, note.chapter, note.start_verse, note.end_verse) : "Standalone note";
 
     const body = document.createElement("p");
     body.textContent = note.body;
@@ -312,6 +316,18 @@ async function openNoteReference(note) {
 }
 
 function openNoteEditor(existingNote) {
+  const editorBody = document.querySelector("#note-editor [name='body']")?.value.trim();
+  if (noteAutoSaveInFlight || (noteDraftDirty && editorBody)) {
+    notePendingOpen = existingNote ? {...existingNote} : null;
+    noteCloseAfterSave = false;
+    setNoteSaveStatus("Saving current note before switching…");
+    window.clearTimeout(noteAutoSaveTimer);
+    noteAutoSaveTimer = null;
+    if (!noteAutoSaveInFlight) void persistCurrentNote();
+    return;
+  }
+  noteEditorSession += 1;
+  notePendingOpen = undefined;
   activateAppSection("notes");
   activateWorkspaceTab("notes");
   const editor = document.querySelector("#note-editor");
@@ -349,6 +365,21 @@ function openNoteEditor(existingNote) {
   editor.hidden = false;
   editor.elements.id.value = noteContext.id || "";
   editor.elements.body.value = noteContext.body || "";
+  const hearButton = editor.querySelector("[data-insert-hear-template]");
+  if (hearButton && !hearButton.dataset.bound) {
+    hearButton.dataset.bound = "true";
+    hearButton.addEventListener("click", () => {
+      const bodyField = editor.elements.body;
+      const template = `\n\nHighlight — What passage stands out?\n\nExplain — What does the passage communicate in its context?\n\nApply — How does this passage relate to my life?\n\nRespond — How should I respond?`;
+      if (!bodyField.value.includes("Highlight — What passage stands out?")) {
+        bodyField.value = `${bodyField.value.trimEnd()}${template}`.trimStart();
+        noteDraftDirty = true;
+        noteDraftVersion += 1;
+        scheduleNoteAutoSave();
+        bodyField.focus();
+      }
+    });
+  }
   if (editor.elements.canonical_object_ids) {
     editor.elements.canonical_object_ids.value = canonicalObjectIdsToString(
       noteContext.canonical_object_ids || getCanonicalObjectIdsFromAnswerPanel()
@@ -406,6 +437,7 @@ function attachCurrentSelectionToNote() {
     selected_text: currentSelection.text,
   };
   noteDraftDirty = true;
+  noteDraftVersion += 1;
   updateNoteEditorReference();
   scheduleNoteAutoSave();
 }
@@ -423,6 +455,7 @@ function clearNoteReference() {
     selected_text: "",
   };
   noteDraftDirty = true;
+  noteDraftVersion += 1;
   updateNoteEditorReference();
   scheduleNoteAutoSave();
 }
@@ -446,6 +479,7 @@ function finishClosingNoteEditor() {
   }
   noteContext = null;
   noteDraftDirty = false;
+  noteDraftVersion = 0;
   noteCloseAfterSave = false;
 }
 
@@ -465,13 +499,20 @@ function scheduleNoteAutoSave() {
   }, 650);
 }
 
+function markNoteDraftChanged() {
+  noteDraftDirty = true;
+  noteSaveFailed = false;
+  noteDraftVersion += 1;
+  scheduleNoteAutoSave();
+}
+
 function persistCurrentNote({close = false} = {}) {
   if (!noteContext) {
     return Promise.resolve();
   }
   if (noteAutoSaveInFlight) {
     noteCloseAfterSave = noteCloseAfterSave || close;
-    return Promise.resolve();
+    return noteSavePromise || Promise.resolve();
   }
   const form = document.querySelector("#note-editor");
   if (!form) {
@@ -491,11 +532,14 @@ function persistCurrentNote({close = false} = {}) {
     canonical_object_ids: canonicalObjectIdsFromInput(form.elements.canonical_object_ids?.value || ""),
   };
   const noteId = form.elements.id.value;
+  const session = noteEditorSession;
+  const version = noteDraftVersion;
   const url = noteId ? `/api/notes/${encodeURIComponent(noteId)}` : "/api/notes";
   const method = noteId ? "PUT" : "POST";
   noteAutoSaveInFlight = true;
+  noteSaveFailed = false;
   setNoteSaveStatus("Saving…");
-  return requestJson(url, {
+  noteSavePromise = requestJson(url, {
     method,
     headers: {
       "Accept": "application/json",
@@ -504,10 +548,17 @@ function persistCurrentNote({close = false} = {}) {
     body: JSON.stringify(payload)
   }, "Could not save note.")
     .then((saved) => {
-      noteContext = {...noteContext, ...saved};
+      if (session !== noteEditorSession || !noteContext) return;
+      if (version === noteDraftVersion) {
+        noteContext = {...noteContext, ...saved};
+        noteDraftDirty = false;
+        setNoteSaveStatus("Saved");
+      } else {
+        // A stale response may assign a newly created record ID, but must not
+        // replace Scripture or research metadata edited while it was pending.
+        noteContext = {...noteContext, id: saved.id || noteContext.id};
+      }
       form.elements.id.value = noteContext.id || "";
-      noteDraftDirty = false;
-      setNoteSaveStatus("Saved");
       const reloads = [];
       if (currentChapter) {
         reloads.push(loadNotes(currentChapter.book, currentChapter.chapter));
@@ -518,18 +569,30 @@ function persistCurrentNote({close = false} = {}) {
       return Promise.all(reloads);
     })
     .then(() => {
-      if (close || noteCloseAfterSave) {
+      if ((close || noteCloseAfterSave) && !noteDraftDirty) {
         noteCloseAfterSave = false;
         finishClosingNoteEditor();
       }
     })
     .catch((error) => {
-      setNoteSaveStatus(error.message || "Could not save note");
-      throw error;
+      noteDraftDirty = true;
+      noteSaveFailed = true;
+      noteCloseAfterSave = false;
+      notePendingOpen = undefined;
+      setNoteSaveStatus(`${error.message || "Could not save note"} Your changes are still here. Retry save.`);
+      return false;
     })
     .finally(() => {
       noteAutoSaveInFlight = false;
-      if (noteDraftDirty && !close) {
+      noteSavePromise = null;
+      if (notePendingOpen !== undefined && !noteDraftDirty) {
+        const next = notePendingOpen;
+        notePendingOpen = undefined;
+        openNoteEditor(next);
+      } else if (noteDraftDirty && !noteSaveFailed && (close || noteCloseAfterSave)) {
+        noteCloseAfterSave = true;
+        void persistCurrentNote({close: true});
+      } else if (noteDraftDirty && !noteSaveFailed) {
         scheduleNoteAutoSave();
       }
     });
@@ -1687,6 +1750,7 @@ function appendCanonicalObjectToCurrentNote(objectId) {
   input.value = canonicalObjectIdsToString(ids);
   if (noteContext) {
     noteContext.canonical_object_ids = ids;
+    markNoteDraftChanged();
   }
   activateWorkspaceTab("notes");
 }
@@ -1772,3 +1836,11 @@ function openScriptureReference(reference) {
 }
 
 document.addEventListener("DOMContentLoaded", initializeCanonicalBrowser);
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelector("[data-notes-search]")?.addEventListener("input", () => {
+    renderNotes(notesView === "all" ? allNotes : notesForCurrentPassage());
+  });
+  const editor = document.querySelector("#note-editor");
+  editor?.elements.body?.addEventListener("input", markNoteDraftChanged);
+  editor?.elements.canonical_object_ids?.addEventListener("input", markNoteDraftChanged);
+});

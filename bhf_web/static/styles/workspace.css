@@ -1643,6 +1643,25 @@ body.reader-mode .chapter-text {
   margin: 12px 0;
 }
 
+.notes-search-label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--muted-text, #52616f);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+[data-notes-search] {
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 12px;
+}
+
+.hear-template-button {
+  justify-self: start;
+  margin: 0 0 12px;
+}
+
 .note-link-actions {
   margin-top: -4px;
 }

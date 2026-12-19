@@ -205,6 +205,6 @@ test("reader navigation wiring, recent row, testament groups, and cache version 
   assert.match(template, /data-prev-chapter/);
   assert.match(template, /data-next-chapter/);
   assert.match(template, /v=20261219passagenav1/);
-  assert.match(worker, /CACHE_VERSION = "v63"/);
+  assert.match(worker, /CACHE_VERSION = "v65"/);
   assert.match(worker, /reader-navigation\.js\?v=20261219passagenav1/);
 });

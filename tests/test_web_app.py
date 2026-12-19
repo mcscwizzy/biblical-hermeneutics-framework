@@ -1321,14 +1321,16 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=20261219passagenav1"', response["body"])
-        self.assertIn('src="/static/htmx-lite.js?v=20261219passagenav1"', response["body"])
+        self.assertIn('href="/static/style.css?v=20261219personalstudy1"', response["body"])
+        self.assertIn('src="/static/htmx-lite.js?v=20261219personalstudy1"', response["body"])
+        self.assertIn('src="/static/htmx-study-panels.js?v=20261219personalstudy1"', response["body"])
         self.assertIn('src="/static/reader-gesture.js?v=20261219passagenav1"', response["body"])
         self.assertIn('src="/static/reader-navigation.js?v=20261219passagenav1"', response["body"])
         self.assertIn('data-recent-passages', response["body"])
         self.assertIn('<optgroup label="Old Testament">', response["body"])
         self.assertIn('<optgroup label="New Testament">', response["body"])
         self.assertIn("@import url(\"./styles/reader.css?v=20261219passagenav1\");", Path("bhf_web/static/style.css").read_text(encoding="utf-8"))
+        self.assertIn("@import url(\"./styles/workspace.css?v=20261219personalstudy1\");", Path("bhf_web/static/style.css").read_text(encoding="utf-8"))
         for asset in (
             "companion-context.js", "companion-discoveries.js",
         ):
@@ -1379,8 +1381,9 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('/static/reader-navigation.js', service_worker["body"])
         self.assertIn('/static/reader-navigation.js?v=20261219passagenav1', service_worker["body"])
         self.assertIn('/static/reader-selection.js', service_worker["body"])
-        self.assertIn('/static/style.css?v=20261219passagenav1', service_worker["body"])
-        self.assertIn('/static/htmx-lite.js?v=20261219passagenav1', service_worker["body"])
+        self.assertIn('/static/style.css?v=20261219personalstudy1', service_worker["body"])
+        self.assertIn('/static/htmx-study-panels.js?v=20261219personalstudy1', service_worker["body"])
+        self.assertIn('/static/htmx-lite.js?v=20261219personalstudy1', service_worker["body"])
         self.assertIn('/static/companion-context.js', service_worker["body"])
         self.assertIn('/static/companion-context-controller.js', service_worker["body"])
         self.assertIn('/static/saved-passage-state.js', service_worker["body"])
