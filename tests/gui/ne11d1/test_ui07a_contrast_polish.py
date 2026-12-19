@@ -7,6 +7,7 @@ import pytest
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from tests.gui.pages import HomePage
@@ -52,7 +53,19 @@ def _contrast_report(driver, selector):
     return driver.execute_script(
         """
         const parse = value => {
-          const srgb = value.match(/color\\(srgb\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
+          const oklab = value.match(/oklab\\(\\s*([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/i);
+          if (oklab) {
+            const L=Number(oklab[1]), a=Number(oklab[2]), b=Number(oklab[3]);
+            const l=(L+0.3963377774*a+0.2158037573*b)**3;
+            const m=(L-0.1055613458*a-0.0638541728*b)**3;
+            const s=(L-0.0894841775*a-1.291485548*b)**3;
+            const linear=[4.0767416621*l-3.3077115913*m+0.2309699292*s,
+              -1.2684380046*l+2.6097574011*m-0.3413193965*s,
+              -0.0041960863*l-0.7034186147*m+1.707614701*s];
+            const encode=channel=>255*Math.max(0,Math.min(1,channel<=0.0031308?12.92*channel:1.055*channel**(1/2.4)-0.055));
+            return [...linear.map(encode),Number(oklab[4]??1)];
+          }
+          const srgb = value.match(/color\\(srgb\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
           if (srgb) return [Number(srgb[1]) * 255, Number(srgb[2]) * 255, Number(srgb[3]) * 255, Number(srgb[4] ?? 1)];
           const numbers = value.match(/[\\d.]+/g)?.map(Number) || [];
           return [numbers[0] || 0, numbers[1] || 0, numbers[2] || 0, numbers[3] ?? 1];
@@ -81,7 +94,7 @@ def _contrast_report(driver, selector):
           const computedBackground = background.slice(0, 3);
           const computedForeground = composite(foreground, computedBackground);
           return {
-            text: element.textContent.trim().replace(/\\s+/g, ' ').slice(0, 90),
+            text: element.textContent.trim().replace(/\\s+/g, ' ').slice(0, 180),
             color: getComputedStyle(element).color,
             background: `rgb(${computedBackground.join(', ')})`,
             ratio: Number(contrast(computedForeground, computedBackground).toFixed(2)),
@@ -138,88 +151,24 @@ def _open_responsive_companion(driver, wait, page):
     ))
 
 
-def _render_status_fixture(driver):
-    return driver.execute_script(
-        """
-        const states = ['available', 'available', 'partial', 'unknown', 'not_represented', 'partial'];
-        const projection = {
-          passage: {reference: 'Jonah 1:17'},
-          sections: window.BHFNarrativeExplorer.SECTIONS.map((section, index) => ({
-            id: section.id,
-            state: states[index],
-            item_ids: states[index] === 'available' || states[index] === 'partial' ? [`fixture-${index}`] : [],
-            source_domains: [],
-          })),
-          items: [], connections: [], coverage: [],
-          related_passages: {state: 'unknown'},
-        };
-        const fixture = window.BHFNarrativeExplorer.renderOverview(projection);
-        fixture.dataset.contrastStatusFixture = 'true';
-        fixture.style.cssText = 'position:fixed;left:-10000px;top:0;width:900px;z-index:-1';
-        document.body.append(fixture);
-        return Array.from(fixture.querySelectorAll('.narrative-explorer-category-card')).map(card => ({
-          title: card.querySelector('.narrative-explorer-category-title').textContent,
-          status: card.querySelector('.narrative-explorer-category-availability').textContent,
-          statusClass: card.querySelector('.narrative-explorer-category-availability').className,
-          count: card.querySelector('.narrative-explorer-category-count')?.textContent || null,
-          titleWeight: getComputedStyle(card.querySelector('.narrative-explorer-category-title')).fontWeight,
-          descriptionWeight: getComputedStyle(card.querySelector('.narrative-explorer-category-description')).fontWeight,
-          statusWeight: getComputedStyle(card.querySelector('.narrative-explorer-category-availability')).fontWeight,
-          countWeight: card.querySelector('.narrative-explorer-category-count')
-            ? getComputedStyle(card.querySelector('.narrative-explorer-category-count')).fontWeight : null,
-        }));
-        """,
-    )
-
-
-def _contrast_status_fixture(driver):
-    return _contrast_report(
-        driver,
-        "[data-contrast-status-fixture] .narrative-explorer-category-title, "
-        "[data-contrast-status-fixture] .narrative-explorer-category-description, "
-        "[data-contrast-status-fixture] .narrative-explorer-category-availability, "
-        "[data-contrast-status-fixture] .narrative-explorer-category-count",
-    )
-
-
-def _status_border_contrast(driver):
-    return driver.execute_script(
-        """
-        const parse=value=>{
-          const srgb=value.match(/color\\(srgb\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
-          if(srgb)return [Number(srgb[1])*255,Number(srgb[2])*255,Number(srgb[3])*255,Number(srgb[4]??1)];
-          const numbers=value.match(/[\\d.]+/g)?.map(Number)||[];
-          return [numbers[0]||0,numbers[1]||0,numbers[2]||0,numbers[3]??1];
-        };
-        const composite=(front,back)=>front.map((value,index)=>index<3?value*front[3]+back[index]*(1-front[3]):1);
-        const luminance=([r,g,b])=>{
-          const linear=channel=>channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4;
-          return 0.2126*linear(r/255)+0.7152*linear(g/255)+0.0722*linear(b/255);
-        };
-        const contrast=(first,second)=>{
-          const a=luminance(first),b=luminance(second);
-          return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
-        };
-        return Array.from(document.querySelectorAll('[data-contrast-status-fixture] .narrative-explorer-category-availability')).map(element=>{
-          let adjacent=[255,255,255,1], ancestors=[];
-          for(let current=element.parentElement;current;current=current.parentElement)ancestors.push(current);
-          ancestors.reverse().forEach(current=>{const color=parse(getComputedStyle(current).backgroundColor);if(color[3]>0)adjacent=composite(color,adjacent);});
-          const border=parse(getComputedStyle(element).borderTopColor);
-          return {text:element.textContent.trim(),borderColor:getComputedStyle(element).borderTopColor,
-            adjacentBackground:`rgb(${adjacent.slice(0,3).join(', ')})`,
-            ratio:Number(contrast(composite(border,adjacent.slice(0,3)),adjacent.slice(0,3)).toFixed(2)),
-            borderStyle:getComputedStyle(element).borderTopStyle};
-        });
-        """
-    )
-
-
 def _active_focus_state(driver):
     return driver.execute_script(
         """
         const element=document.activeElement, style=getComputedStyle(element);
         const parse=value=>{
-          const srgb=value.match(/color\\(srgb\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
+          const oklab=value.match(/oklab\\(\\s*([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/i);
+          if(oklab){
+            const L=Number(oklab[1]),a=Number(oklab[2]),b=Number(oklab[3]);
+            const l=(L+0.3963377774*a+0.2158037573*b)**3;
+            const m=(L-0.1055613458*a-0.0638541728*b)**3;
+            const s=(L-0.0894841775*a-1.291485548*b)**3;
+            const linear=[4.0767416621*l-3.3077115913*m+0.2309699292*s,
+              -1.2684380046*l+2.6097574011*m-0.3413193965*s,
+              -0.0041960863*l-0.7034186147*m+1.707614701*s];
+            const encode=channel=>255*Math.max(0,Math.min(1,channel<=0.0031308?12.92*channel:1.055*channel**(1/2.4)-0.055));
+            return [...linear.map(encode),Number(oklab[4]??1)];
+          }
+          const srgb=value.match(/color\\(srgb\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
           if(srgb)return [Number(srgb[1])*255,Number(srgb[2])*255,Number(srgb[3])*255,Number(srgb[4]??1)];
           const numbers=value.match(/[\\d.]+/g)?.map(Number)||[];
           return [numbers[0]||0,numbers[1]||0,numbers[2]||0,numbers[3]??1];
@@ -257,13 +206,10 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
         ".narrative-explorer-follow-connection, .narrative-explorer-availability, "
         ".narrative-explorer-understand-passage strong, .narrative-explorer-understand-passage span, "
         ".narrative-explorer-category-icon, .narrative-explorer-category-title, "
-        ".narrative-explorer-category-description, .narrative-explorer-category-availability, "
-        ".narrative-explorer-category-count, .narrative-explorer-browse-sources"
+        ".narrative-explorer-category-description"
     )
 
     surfaces = {}
-    status_fixture = {}
-    status_border_contrast = {}
     interaction_contrast = {}
     source_control_contrast = {}
 
@@ -322,12 +268,6 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
         ActionChains(driver).move_to_element(driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-header")).perform()
         _capture(driver, f"after-{theme}-narrative-explorer-desktop.png")
         contrast_results[theme]["narrative_explorer"] = _contrast_report(driver, explorer_selectors)
-        status_fixture[theme] = _render_status_fixture(driver)
-        contrast_results[theme]["status_fixture"] = _contrast_status_fixture(driver)
-        status_border_contrast[theme] = _status_border_contrast(driver)
-        assert all(item["ratio"] >= 3 for item in status_border_contrast[theme]), status_border_contrast[theme]
-        driver.execute_script("document.querySelector('[data-contrast-status-fixture]')?.remove();")
-
         expected_titles = {
             "Biblical Narrative",
             "Archaeology & Ancient History",
@@ -342,8 +282,7 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
         ActionChains(driver).move_to_element(first_category).perform()
         interaction_contrast[theme] = _contrast_report(
             driver,
-            ".narrative-explorer-category-title, .narrative-explorer-category-description, "
-            ".narrative-explorer-category-availability, .narrative-explorer-category-count",
+            ".narrative-explorer-category-title, .narrative-explorer-category-description",
         )
         follow = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-follow-connection")
         ActionChains(driver).move_to_element(follow).perform()
@@ -354,6 +293,15 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
         context_entry = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-understand-passage")
         driver.execute_script("arguments[0].focus();", context_entry)
         context_entry.send_keys(Keys.TAB)
+        focused_follow = driver.execute_script(
+            "const e=document.activeElement,s=getComputedStyle(e); return {className:e.className, visible:e.matches(':focus-visible'), "
+            "outline:s.outline, outlineWidth:s.outlineWidth};"
+        )
+        assert "narrative-explorer-follow-connection" in focused_follow["className"]
+        assert focused_follow["visible"] and focused_follow["outlineWidth"] == "3px", focused_follow
+        focus_state = _active_focus_state(driver)
+        assert focus_state["contrast"] >= 3 and focus_state["outlineStyle"] != "none", focus_state
+        driver.switch_to.active_element.send_keys(Keys.TAB)
         focused_category = driver.execute_script(
             "const e=document.activeElement,s=getComputedStyle(e); return {className:e.className, visible:e.matches(':focus-visible'), "
             "outline:s.outline, outlineWidth:s.outlineWidth};"
@@ -364,13 +312,18 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
         assert focus_state["contrast"] >= 3 and focus_state["outlineStyle"] != "none", focus_state
 
         driver.find_element(By.CSS_SELECTOR, "[data-section-id='biblical_geography']").click()
-        wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, ".narrative-explorer-inspect"))
-        disabled_inspect = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect")
-        assert disabled_inspect.get_attribute("disabled") is not None
-        assert disabled_inspect.text == "No records available"
-        contrast_results[theme]["disabled_no_results"] = _contrast_report(
-            driver, ".narrative-explorer-inspect:disabled"
+        empty_topic = wait.until(lambda browser: browser.find_element(
+            By.CSS_SELECTOR,
+            ".narrative-explorer-empty-topic[data-section-id='biblical_geography']",
+        ))
+        assert empty_topic.is_displayed() and empty_topic.text
+        contrast_results[theme]["empty_topic"] = _contrast_report(
+            driver,
+            ".narrative-explorer-empty-topic[data-section-id='biblical_geography']",
         )
+        assert contrast_results[theme]["empty_topic"] and all(
+            item["ratio"] >= 4.5 for item in contrast_results[theme]["empty_topic"]
+        ), contrast_results[theme]["empty_topic"]
         driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-back-topics").click()
 
         if theme == "dark":
@@ -383,39 +336,55 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
                 "matched_rules": _matched_declarations(driver, ".narrative-explorer-category-card"),
             }
 
-        driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-browse-sources").click()
-        source_controls = wait.until(lambda browser: browser.find_elements(
+        driver.execute_script(
+            "window.BHFStudyCompanion.showPersonalResource('canonical-browser', 'Canonical Knowledge');"
+            "window.BHFStudyActions.openWorkspaceTab('context');"
+        )
+        search_input = wait.until(lambda browser: browser.find_element(
             By.CSS_SELECTOR,
-            ".companion-research-sources-view .narrative-explorer-category-controls button",
+            '[data-testid="canonical-search-input"]',
         ))
-        assert len(source_controls) == 2
-        _capture(driver, f"after-{theme}-browse-sources-desktop.png")
-        source_control_contrast[theme] = _contrast_report(
-            driver,
-            ".companion-research-sources-view .narrative-explorer-category-controls button",
-        )
-        back_button, return_button = source_controls
-        driver.execute_script("arguments[0].focus();", back_button)
-        back_button.send_keys(Keys.TAB)
+        assert search_input.is_displayed()
+        search_input.send_keys("Jonah")
+        HomePage(driver, wait, ne11d1_base_url).click('[data-testid="canonical-search-button"]')
+        wait.until(lambda browser: int(browser.find_element(By.CSS_SELECTOR, "[data-canonical-browser-count]").text) > 0)
+        wait.until(lambda browser: "Jonah" in browser.find_element(
+            By.CSS_SELECTOR,
+            "[data-canonical-browser-results]",
+        ).text)
+        search_buttons_selector = '[data-testid="canonical-search-button"], [data-testid="canonical-search-clear"]'
+        search_controls = wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, search_buttons_selector))
+        assert len(search_controls) == 2 and all(button.is_displayed() for button in search_controls)
+        _capture(driver, f"after-{theme}-canonical-library-search-desktop.png")
+        source_control_contrast[theme] = _contrast_report(driver, search_buttons_selector)
+        search_button, clear_button = search_controls
+        driver.execute_script("arguments[0].focus();", search_button)
+        ActionChains(driver).send_keys(Keys.TAB).perform()
         assert driver.execute_script(
-            "return document.activeElement === arguments[0] && document.activeElement.matches(':focus-visible');",
-            return_button,
+            "return document.activeElement.matches('[data-testid=\"canonical-search-clear\"]') "
+            "&& document.activeElement.matches(':focus-visible');"
         )
-        assert driver.execute_script("return getComputedStyle(arguments[0]).outlineWidth;", return_button) == "3px"
         focus_state = _active_focus_state(driver)
-        assert focus_state["contrast"] >= 3 and focus_state["focusVisible"], focus_state
-        return_button.send_keys(Keys.SHIFT, Keys.TAB)
+        assert focus_state["contrast"] >= 3 and focus_state["focusVisible"] and focus_state["outlineStyle"] != "none", focus_state
+        ActionChains(driver).key_down(Keys.SHIFT).send_keys(Keys.TAB).key_up(Keys.SHIFT).perform()
         assert driver.execute_script(
-            "return document.activeElement === arguments[0] && document.activeElement.matches(':focus-visible');",
-            back_button,
+            "return document.activeElement.matches('[data-testid=\"canonical-search-button\"]') "
+            "&& document.activeElement.matches(':focus-visible');"
         )
-        assert driver.execute_script("return getComputedStyle(arguments[0]).outlineWidth;", back_button) == "3px"
         focus_state = _active_focus_state(driver)
-        assert focus_state["contrast"] >= 3 and focus_state["focusVisible"], focus_state
-        back_button.click()
-        wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, ".narrative-explorer-follow-connection"))
-        driver.find_element(By.CSS_SELECTOR, ".companion-back").click()
-        wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, "[data-companion-primary-research]"))
+        assert focus_state["contrast"] >= 3 and focus_state["focusVisible"] and focus_state["outlineStyle"] != "none", focus_state
+        driver.back()
+        wait.until(lambda browser: browser.execute_script(
+            "return window.BHFStudyCompanion.getState().resource === 'narrative_explorer' "
+            "&& window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
+        ))
+        wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card"))
+        driver.find_element(By.CSS_SELECTOR, "[data-companion-back]").click()
+        wait.until(lambda browser: browser.execute_script(
+            "return window.BHFStudyCompanion.getState().resource === null "
+            "&& window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
+        ))
+        wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-primary-research .companion-narrative-card")))
 
     print("UI-07A rendered minimum contrast:", json.dumps({
         theme: round(min(
@@ -433,21 +402,26 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
             return {key: item[key] for key in ("text", "color", "background", "ratio")}
 
         explorer = views["narrative_explorer"]
-        fixture = views["status_fixture"]
         representative[theme] = {
             "dig_deeper_title": select(views["dig_deeper"], lambda text: text == "Explore the Narrative"),
             "dig_deeper_description": select(views["dig_deeper"], lambda text: text.startswith("Follow connections across")),
             "follow_button": select(explorer, lambda text: text == "Follow a Connection"),
             "topic_title": select(explorer, lambda text: text == "Biblical Narrative"),
             "topic_description": select(explorer, lambda text: text.startswith("Story, structure, and literary observations.")),
-            "available_status": select(fixture, lambda text: text == "Source lookup complete"),
-            "partial_status": select(fixture, lambda text: text == "Some results may be missing"),
-            "unknown_status": select(fixture, lambda text: text == "Availability could not be checked"),
-            "unavailable_status": select(fixture, lambda text: text == "No linked records returned"),
-            "linked_record_count": select(fixture, lambda text: "linked record" in text),
-            "status_border_contrast": status_border_contrast[theme],
-            "disabled_no_records": select(views["disabled_no_results"], lambda text: text == "No records available"),
-            "browse_sources": select(explorer, lambda text: text == "Browse research sources"),
+            "empty_topic": select(
+                views["empty_topic"],
+                lambda text: text in {
+                    "Source availability could not be checked just now.",
+                    "No findings are assigned to this topic in the completed source lookup; some linked records may not be classified for it.",
+                    "No eligible findings are ready to show; results may be incomplete.",
+                    "No eligible findings are available for this topic and passage.",
+                    "No findings met this topic's reader criteria.",
+                },
+            ),
+            "canonical_library_search": select(
+                source_control_contrast[theme],
+                lambda text: text == "Search",
+            ),
             "source_navigation": [
                 {key: item[key] for key in ("text", "color", "background", "ratio")}
                 for item in source_control_contrast[theme]
@@ -465,18 +439,13 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
         for theme, entries in all_contrast.items()
     }
     assert all(not entries for entries in failing.values()), json.dumps(failing, indent=2)
-    assert all(len(cards) == 2 and cards[0] == cards[1] for cards in surfaces.values()), json.dumps(surfaces, indent=2)
-    assert all(len(items) == 6 for items in status_fixture.values()), json.dumps(status_fixture, indent=2)
-    for statuses in status_fixture.values():
-        assert {item["status"] for item in statuses} == {
-            "Source lookup complete", "Some results may be missing",
-            "Availability could not be checked", "No linked records returned",
-        }, statuses
-        assert statuses[3]["count"] is None and statuses[4]["count"] is None, statuses
-        assert all(item["titleWeight"] == "760" for item in statuses), statuses
-        assert all(item["descriptionWeight"] == "500" for item in statuses), statuses
-        assert all(item["statusWeight"] == "700" for item in statuses), statuses
-        assert all(item["countWeight"] in (None, "500") for item in statuses), statuses
+    for theme, cards in surfaces.items():
+        assert len(cards) == 2, (theme, cards)
+        primary, secondary = cards
+        assert primary["color"] == secondary["color"], (theme, cards)
+        assert primary["icon"] == secondary["icon"] and primary["arrow"] == secondary["arrow"], (theme, cards)
+        assert primary["background"] != secondary["background"], (theme, cards)
+        assert primary["border"] != secondary["border"], (theme, cards)
 
 
 def test_ui07a_cards_fit_desktop_tablet_and_chrome_mobile(driver, ne11d1_base_url):

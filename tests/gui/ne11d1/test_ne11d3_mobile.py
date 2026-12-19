@@ -93,10 +93,12 @@ def _journey(driver, base_url, width, mobile, artifacts_dir):
     assert discovery_readability["clipped"] == [], discovery_readability
     assert driver.save_screenshot(str(artifacts_dir / f"ne11d4-discovery-{width}.png"))
     article = _route_article(driver, wait, "jonah-1-17-matthew-12-40-sign-of-jonah")
-    assert "Jonah 1:17 → Matthew 12:40" in article.text
+    assert "Later use of Scripture" in article.text
+    assert "The earlier text is Jonah 1:17; the later passage is Matthew 12:40." in article.text
     details = article.find_element(By.CSS_SELECTOR, ".narrative-explorer-related-passage-details")
     driver.execute_script("arguments[0].open = true;", details)
-    assert "jonah-masoretic" in details.text
+    assert "Masoretic Text of Jonah" in details.text
+    assert "New Testament sign-of-Jonah passages" in details.text
     assert "chronology" in details.text.lower()
     route_readability = _clipping_report(driver, article)
     assert route_readability["widths"][0] > 0, route_readability

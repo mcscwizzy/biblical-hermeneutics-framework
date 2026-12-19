@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pytest
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait, Select
 
@@ -80,7 +79,19 @@ def _minimum_text_contrast(driver, selector):
     return driver.execute_script(
         """
         const parse = value => {
-          const srgb = value.match(/color\\(srgb\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
+          const oklab = value.match(/oklab\\(\\s*([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/i);
+          if (oklab) {
+            const L=Number(oklab[1]), a=Number(oklab[2]), b=Number(oklab[3]);
+            const l=(L+0.3963377774*a+0.2158037573*b)**3;
+            const m=(L-0.1055613458*a-0.0638541728*b)**3;
+            const s=(L-0.0894841775*a-1.291485548*b)**3;
+            const linear=[4.0767416621*l-3.3077115913*m+0.2309699292*s,
+              -1.2684380046*l+2.6097574011*m-0.3413193965*s,
+              -0.0041960863*l-0.7034186147*m+1.707614701*s];
+            const encode=channel=>255*Math.max(0,Math.min(1,channel<=0.0031308?12.92*channel:1.055*channel**(1/2.4)-0.055));
+            return [...linear.map(encode),Number(oklab[4]??1)];
+          }
+          const srgb = value.match(/color\\(srgb\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)\\s+([+-]?[\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
           if (srgb) return [Number(srgb[1]) * 255, Number(srgb[2]) * 255, Number(srgb[3]) * 255, Number(srgb[4] ?? 1)];
           const numbers = value.match(/[\\d.]+/g)?.map(Number) || [];
           return [numbers[0] || 0, numbers[1] || 0, numbers[2] || 0, numbers[3] ?? 1];
@@ -107,7 +118,14 @@ def _minimum_text_contrast(driver, selector):
             const layer = parse(getComputedStyle(ancestor).backgroundColor);
             if (layer[3] > 0) background = composite(layer, background);
           });
-          return {text: element.textContent.trim().slice(0, 60), ratio: ratio(foreground, background)};
+          const style = getComputedStyle(element);
+          return {
+            text: element.textContent.trim().slice(0, 60),
+            color: style.color,
+            background: `rgb(${background.slice(0, 3).join(', ')})`,
+            opacity: style.opacity,
+            ratio: ratio(foreground, background),
+          };
         });
         """,
         selector,
@@ -163,12 +181,26 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     driver.execute_script("arguments[0].open = true;", passage_view.find_element(By.CSS_SELECTOR, "details"))
     passage_view = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]")
     assert "Certainty: probable" in passage_view.text
-    assert "Dispute: under discussion" in passage_view.text
-    assert "Status: draft" in passage_view.text
-    assert "Review: in review" in passage_view.text
-    assert "Human review required" in passage_view.text
     assert "Recorded source historical_context · section 2" in passage_view.text
-    assert "separate from Narrative Explorer evidence records" in passage_view.text
+    historical_lead = driver.execute_script(
+        "const lead = window.BHFStudyCompanion.getContextRecord()?.context?.summaries?.narration?.by_context?.historical_context?.lead;"
+        "return lead ? {certainty: lead.certainty, disputeStatus: lead.dispute_status, contentStatus: lead.content_status, "
+        "reviewStatus: lead.review_status, humanReviewRequired: lead.human_review_required, claimIds: lead.claim_ids, "
+        "sourceIds: lead.source_ids, sourceDetails: lead.source_details} : null;"
+    )
+    assert historical_lead == {
+        "certainty": "probable",
+        "disputeStatus": "under_discussion",
+        "contentStatus": "draft",
+        "reviewStatus": "in_review",
+        "humanReviewRequired": True,
+        "claimIds": ["claim-historical_context"],
+        "sourceIds": ["source-historical"],
+        "sourceDetails": [{"id": "source-historical", "title": "Recorded source historical_context", "locator": "section 2"}],
+    }
+    assert not any(token in passage_view.text for token in (
+        "under discussion", "Status: draft", "Review: in review", "Human review required",
+    ))
     assert driver.execute_script(
         "return performance.getEntriesByType('resource').filter(entry => entry.name.includes('/api/narrative-explorer/v1/passages/')).length;"
     ) == projection_count
@@ -211,17 +243,23 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     ).text)
 
     driver.back()
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
     wait.until(lambda browser: browser.execute_script(
-        "return document.activeElement?.dataset?.narrativeFocusId === 'understand-passage';"
+        "return window.BHFStudySelection.getState().reference === 'Jonah 1:16' "
+        "&& window.history.state?.bhfStudyCompanion?.narrativeView?.kind === 'understand_passage';"
     ))
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-understand-passage]")))
+    assert "Passage: Jonah 1:16." in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
     driver.forward()
     wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[data-context-topic-id='historical_context']").get_attribute("aria-pressed") == "true")
+    wait.until(lambda browser: browser.execute_script(
+        "return window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
+    ))
+    assert "Passage: Jonah 1:17." in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
     driver.find_element(By.CSS_SELECTOR, "[data-context-topic-id='original_audience']").click()
     wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text.find("Original audience wording remains attributed.") >= 0)
     assert "Historical setting preserved from the Companion." not in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
 
-    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.ESCAPE)
+    driver.find_element(By.CSS_SELECTOR, ".companion-context-return").click()
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
     wait.until(lambda browser: browser.execute_script(
         "return document.activeElement?.dataset?.narrativeFocusId === 'understand-passage';"
@@ -264,25 +302,32 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     ))
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
 
-    driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-browse-sources").click()
-    sources = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-research-sources-view")))
-    assert "Open Canonical Knowledge" in sources.text
-    assert "Open Maps Explorer" in sources.text
-    assert "Browse All Archaeology" in sources.text
-    assert "Archaeology for this Passage" in sources.text
-    assert "Open Cross References" in sources.text
+    driver.execute_script(
+        "window.BHFStudyCompanion.showPersonalResource('canonical-browser', 'Canonical Knowledge');"
+        "window.BHFStudyActions.openWorkspaceTab('context');"
+    )
+    search_input = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="canonical-search-input"]')))
+    assert "Canonical Knowledge Library" in driver.find_element(By.CSS_SELECTOR, "#canonical-browser-heading").text
+    search_input.send_keys("Jonah")
+    HomePage(driver, wait, ne11d1_base_url).click('[data-testid="canonical-search-button"]')
+    wait.until(lambda browser: int(browser.find_element(By.CSS_SELECTOR, "[data-canonical-browser-count]").text) > 0)
+    assert "Jonah" in driver.find_element(By.CSS_SELECTOR, "[data-canonical-browser-results]").text
 
+    driver.back()
+    wait.until(lambda browser: browser.execute_script(
+        "return window.BHFStudyCompanion.getState().resource === 'narrative_explorer' "
+        "&& window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
+    ))
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
     driver.set_window_size(390, 844)
     wait.until(lambda browser: browser.execute_script("return window.innerWidth === 390;"))
-    HomePage(driver, wait, ne11d1_base_url).click(".companion-research-sources-view nav button")
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
     _save_screenshot(driver, "after-overview-mobile-390.png")
     overview_contrast = _minimum_text_contrast(
         driver,
         ".narrative-explorer-follow-connection, "
         ".narrative-explorer-understand-passage strong, "
         ".narrative-explorer-understand-passage span, "
-        ".narrative-explorer-category-title, .narrative-explorer-browse-sources",
+        ".narrative-explorer-category-title",
     )
     assert overview_contrast and min(item["ratio"] for item in overview_contrast) >= 4.5, overview_contrast
     overflow = driver.execute_script(

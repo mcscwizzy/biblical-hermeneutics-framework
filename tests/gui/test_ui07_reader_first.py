@@ -139,7 +139,20 @@ def test_feature_disabled_context_fallback_explains_offline_lookup(driver, wait,
         driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="understand_passage"]').click()
         status = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-context-topic-status")))
         assert "unavailable offline" in status.text.casefold()
-        assert driver.find_element(By.CSS_SELECTOR, ".companion-browse-research").is_displayed()
+        driver.find_element(By.CSS_SELECTOR, ".companion-back").click()
+        fallback = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-research-fallback")))
+        browse = fallback.find_element(
+            By.CSS_SELECTOR,
+            '[data-companion-resource="browse_research"]',
+        )
+        assert browse.is_displayed()
+        browse.click()
+        sources = wait.until(EC.visibility_of_element_located((
+            By.CSS_SELECTOR,
+            "[data-companion-resource-host] .companion-research-sources-view",
+        )))
+        assert "Open Canonical Knowledge" in sources.text
+        assert "Browse All Archaeology" in sources.text
     finally:
         driver.execute_cdp_cmd("Network.emulateNetworkConditions", {
             "offline": False,

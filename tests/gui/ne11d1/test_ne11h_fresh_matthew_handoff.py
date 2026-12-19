@@ -36,17 +36,17 @@ def test_fresh_matthew_session_follows_jonah_source_without_prior_jonah_visit(dr
 
     article = _route_article(driver, wait, "jonah-1-17-matthew-12-40-sign-of-jonah")
     route_text = article.text.casefold()
-    assert "later canonical reception" in route_text
-    assert "jonah 1:17 → matthew 12:40" in route_text
-    assert "mt/lxx jonah 2:1" in route_text
+    assert "later use of scripture" in route_text
+    assert "the earlier text is jonah 1:17; the later passage is matthew 12:40." in route_text
+    assert "standard english numbering for mt/lxx jonah 2:1" in route_text
     details = article.find_element(
         "css selector", ".narrative-explorer-related-passage-details"
     )
     driver.execute_script("arguments[0].open = true;", details)
-    detail_text = details.text.casefold()
-    assert "chronology" in detail_text
-    assert "idiom" in detail_text
-    assert "heart of the earth" in detail_text
+    assert "cited sources" in details.text.casefold()
+    assert "chronology" in route_text
+    assert "idiom" in route_text
+    assert "heart of the earth" in route_text
 
     _click_related_passage(driver, wait, article, "Jonah 1:17")
     assert driver.execute_script(

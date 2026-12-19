@@ -103,18 +103,19 @@
         if (narrativeView.kind === "understand_passage") narrativeReturnFocusId = "understand-passage";
         else if (narrativeView.kind === "research_sources") narrativeReturnFocusId = "browse-sources";
       }
-      if (resourceId === "narrative_explorer"
-        && activeResourceId === "narrative_explorer"
-        && isManagedReaderSelection(options.getSelection?.() || {})
-        && !viewChanged) return true;
-      cancelManagedReaderSelection();
-      cancelPendingRouteHandoff();
-      if (isNarrativeExplorer) narrativeView = requestedView;
-      if (isNarrativeExplorer) selectedNarrativeRouteId = "";
       const requestedTrail = isNarrativeExplorer ? routeOptions.trail || null : null;
       const selection = isNarrativeExplorer && requestedTrail
         ? explorer.trailCurrentSelection(requestedTrail) || options.getSelection?.() || {}
         : options.getSelection?.() || {};
+      if (resourceId === "narrative_explorer"
+        && activeResourceId === "narrative_explorer"
+        && isManagedReaderSelection(options.getSelection?.() || {})
+        && !viewChanged
+        && !requestedTrail) return true;
+      cancelManagedReaderSelection();
+      cancelPendingRouteHandoff();
+      if (isNarrativeExplorer) narrativeView = requestedView;
+      if (isNarrativeExplorer) selectedNarrativeRouteId = "";
       if (isNarrativeExplorer && window.BHFRuntimeConfig?.narrativeExplorerEnabled !== true) return false;
       let passageKey = "";
       const wasActiveNarrative = activeResourceId === "narrative_explorer";

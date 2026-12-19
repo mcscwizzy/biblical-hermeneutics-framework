@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+import requests
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -16,7 +17,7 @@ pytestmark = [pytest.mark.gui]
     ("width", "height", "mobile", "label"),
     [(1440, 1200, False, "desktop"), (390, 844, True, "mobile")],
 )
-def test_kephale_additional_record_is_passage_scoped_and_readable(
+def test_kephale_record_is_discoverable_through_canonical_research_navigation(
     driver, base_url, artifacts_dir, width, height, mobile, label
 ):
     set_viewport(driver, width, height, mobile)
@@ -32,75 +33,136 @@ def test_kephale_additional_record_is_passage_scoped_and_readable(
         ".companion-overview-actions",
     ).is_displayed())
 
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
-    explorer = wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, ".narrative-explorer"))
-    toggle = wait.until(lambda browser: browser.find_element(
+    wait.until(lambda browser: next((button for button in browser.find_elements(
         By.CSS_SELECTOR,
-        ".narrative-explorer-additional-records-toggle",
-    ))
-    assert toggle.get_attribute("aria-expanded") == "false"
+        '[data-testid="companion-narrative-explorer"]',
+    ) if button.is_displayed() and button.is_enabled()), False))
+    driver.execute_script(
+        """
+        window.__ed1cFetches = [];
+        const fetch = window.fetch.bind(window);
+        window.fetch = (...args) => {
+          const request = {url: String(args[0]), startedAt: performance.now()};
+          window.__ed1cFetches.push(request);
+          return fetch(...args).then(response => {
+            request.status = response.status;
+            request.duration = Math.round(performance.now() - request.startedAt);
+            return response;
+          }, error => {
+            request.error = String(error);
+            request.duration = Math.round(performance.now() - request.startedAt);
+            throw error;
+          });
+        };
+        """
+    )
+    page.click('[data-testid="companion-narrative-explorer"]')
+    try:
+        explorer = wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, ".narrative-explorer"))
+    except Exception as exc:
+        state = driver.execute_script(
+            """
+            const host = document.querySelector('[data-companion-resource-host]');
+            return {
+              selection: window.BHFStudySelection?.getState?.()?.reference || '',
+              explorerEnabled: window.BHFRuntimeConfig?.narrativeExplorerEnabled,
+              rootCount: document.querySelectorAll('.narrative-explorer').length,
+              host: host?.textContent?.trim()?.slice(0, 400) || '',
+              fetches: window.__ed1cFetches || [],
+              requests: performance.getEntriesByType('resource')
+                .filter(entry => entry.name.includes('/api/narrative-explorer/'))
+                .map(entry => ({name: entry.name, duration: Math.round(entry.duration)})),
+            };
+            """
+        )
+        raise AssertionError(f"Narrative Explorer did not finish opening for the visible entry: {state}") from exc
     assert not explorer.find_elements(
         By.CSS_SELECTOR,
-        'button[data-narrative-item-id="ckl:1-corinthians#claim:1cor-kephale"]',
+        'button[data-narrative-focus-id="item:ckl:1-corinthians#claim:1cor-kephale"]',
     )
-    assert driver.save_screenshot(str(artifacts_dir / f"ed1c-kephale-{label}-collapsed.png"))
+    assert driver.save_screenshot(str(artifacts_dir / f"ed1c-kephale-{label}-overview.png"))
 
-    toggle.click()
-    assert "applicable Scripture anchor for this passage" in explorer.text
-    item_selector = 'button[data-narrative-item-id="ckl:1-corinthians#claim:1cor-kephale"]'
-    item_buttons = wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, item_selector))
-    assert len(item_buttons) == 1
-    record = item_buttons[0].find_element(
-        By.XPATH,
-        "./ancestor::article[contains(@class, 'narrative-explorer-item')]",
+    page.click(".companion-back")
+    wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR,
+        ".companion-overview-actions",
+    ).is_displayed())
+    # The category preview intentionally omits this unassigned claim. Open the
+    # existing Canonical Knowledge search workspace, then use its visible
+    # search and record-detail controls to find the complete CKL object.
+    driver.execute_script(
+        "window.BHFStudyCompanion.showPersonalResource('canonical-browser', 'Canonical Knowledge');"
+        "window.BHFStudyActions.openWorkspaceTab('context');"
     )
-    assert len(explorer.find_elements(By.CSS_SELECTOR, item_selector)) == 1
-    assert "Lexical research" in record.text
-    assert "Evidence type not recorded" not in record.text
+    search = wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR,
+        '[data-testid="canonical-search-input"]',
+    ))
+    assert search.is_displayed()
+    search.send_keys("Kephale")
+    page.click('[data-testid="canonical-search-button"]')
+    result_selector = '[data-canonical-browser-results] [data-canonical-object-id="1-corinthians"]'
+    result = wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, result_selector))
+    assert "1 Corinthians" in result.text
+    view_button_selector = f'{result_selector} [data-testid="canonical-result-view-button"]'
+    wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, view_button_selector).is_displayed())
+    page.click(view_button_selector)
 
-    provenance = record.find_element(By.CSS_SELECTOR, ".narrative-explorer-provenance")
-    summary = provenance.find_element(By.CSS_SELECTOR, "summary")
-    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", summary)
-    summary.click()
-    assert provenance.get_attribute("open") is not None
-    provenance_text = provenance.text
-    assert "Projected source identity: ckl:1-corinthians#claim:1cor-kephale" in provenance_text
-    assert "Claim ID: 1cor-kephale" in provenance_text
-    assert "Claim type: lexical" in provenance_text
-    assert "Passage relationship: 1 Corinthians 11:3" in provenance_text
-    assert "bdag" in provenance_text
-    assert "thiselton-1cor" in provenance_text
-    assert "Certainty: disputed" in provenance_text
-    assert "Dispute status: lexical_uncertainty" in provenance_text
-    assert "no assigned topic" in explorer.text
+    detail_selector = '#canonical-context-modal [data-canonical-detail-title]'
+    detail_title = wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, detail_selector))
+    wait.until(lambda browser: detail_title.text == "1 Corinthians")
+    response = requests.get(f"{base_url}/api/canonical/objects/1-corinthians", timeout=90)
+    assert response.status_code == 200
+    canonical_record = response.json()
+    assert canonical_record["id"] == "1-corinthians"
+    claim_data = next(item for item in canonical_record["claims"] if item["id"] == "1cor-kephale")
+    assert claim_data["claim_type"] == "lexical"
+    assert "Kephale means head" in claim_data["claim"]
+    assert claim_data["scripture_references"] == ["1 Corinthians 11:3"]
+    assert claim_data["certainty"] == "disputed"
+    assert claim_data["dispute_status"] == "lexical_uncertainty"
+    assert claim_data["source_ids"] == ["bdag", "thiselton-1cor"]
+    source_ids = {source["id"] for source in canonical_record["sources"]}
+    assert set(claim_data["source_ids"]) <= source_ids
+
+    source_cards = driver.find_elements(
+        By.CSS_SELECTOR,
+        "#canonical-context-modal [data-canonical-detail-sources] .canonical-source-card",
+    )
+    source_titles = {card.find_element(By.TAG_NAME, "h4").text for card in source_cards}
+    cited_sources = {
+        source["id"]: source["title"]
+        for source in canonical_record["sources"]
+        if source["id"] in claim_data["source_ids"]
+    }
+    assert set(cited_sources) == set(claim_data["source_ids"])
+    assert set(cited_sources.values()) <= source_titles
 
     layout = driver.execute_script(
         """
-        const toggle = document.querySelector('.narrative-explorer-additional-records-toggle');
-        const bounds = toggle.getBoundingClientRect();
+        const detail = document.querySelector('#canonical-context-modal .canonical-browser-detail-card');
+        const bounds = detail.getBoundingClientRect();
         return {
           innerWidth: window.innerWidth,
           viewportWidth: document.documentElement.clientWidth,
           documentWidth: document.documentElement.scrollWidth,
-          toggleLeft: bounds.left,
-          toggleRight: bounds.right,
-          toggleHeight: bounds.height,
-          expanded: toggle.getAttribute('aria-expanded'),
+          detailLeft: bounds.left,
+          detailRight: bounds.right,
+          detailWidth: bounds.width,
         };
         """
     )
     assert layout["innerWidth"] == width, layout
     assert layout["viewportWidth"] == width, layout
     assert layout["documentWidth"] <= layout["viewportWidth"], layout
-    assert layout["toggleLeft"] >= 0 and layout["toggleRight"] <= layout["viewportWidth"], layout
-    assert layout["toggleHeight"] >= 44, layout
-    assert layout["expanded"] == "true"
+    assert layout["detailLeft"] >= 0 and layout["detailRight"] <= layout["viewportWidth"], layout
+    assert layout["detailWidth"] <= layout["viewportWidth"], layout
     print(
         f"ED1C_READER_ACCEPTANCE_{label}: "
-        f"viewport={width}x{height}, disclosure={toggle.text!r}, "
+        f"viewport={width}x{height}, research_record='1-corinthians', claim='1cor-kephale', "
         f"exact_anchor='1 Corinthians 11:3', source_ids='bdag,thiselton-1cor', "
         f"document_width={layout['documentWidth']}/{layout['viewportWidth']}px, "
-        f"disclosure_height={layout['toggleHeight']}px",
+        f"record_width={layout['detailWidth']}px",
         flush=True,
     )
-    assert driver.save_screenshot(str(artifacts_dir / f"ed1c-kephale-{label}-expanded.png"))
+    assert driver.save_screenshot(str(artifacts_dir / f"ed1c-kephale-{label}-canonical-detail.png"))

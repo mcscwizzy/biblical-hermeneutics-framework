@@ -54,6 +54,12 @@ def test_controlled_empty_projection_has_no_actions_and_recovers(driver, ne11d1_
               authored_relationships: [],
               evidence_backed_bridges: [],
             };
+            window.__ne11d4EmptyFixtureProjection = {
+              description: projection.related_passages.description,
+              queryStatus: projection.related_passages.query_status,
+              authoredCount: projection.related_passages.authored_relationships.length,
+              bridgeCount: projection.related_passages.evidence_backed_bridges.length,
+            };
             window.__ne11d4EmptyFixtureCalls += 1;
             return new Response(JSON.stringify(projection), {
               status: 200, headers: {"Content-Type": "application/json"},
@@ -70,19 +76,30 @@ def test_controlled_empty_projection_has_no_actions_and_recovers(driver, ne11d1_
     wait.until(lambda browser: browser.execute_script("return window.__ne11d4EmptyFixtureCalls > 0"))
     wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, ".narrative-explorer"))
     explorer = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer")
-    assert "Jonah 1:17" in explorer.text
+    assert "Jonah 1:17" in explorer.find_element(
+        By.CSS_SELECTOR,
+        ".narrative-explorer-header h3",
+    ).get_attribute("aria-label")
     assert len(explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card")) == 6
     assert not explorer.find_elements(By.CSS_SELECTOR, "article.narrative-explorer-item")
     assert not explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-related-passage")
     explorer.find_element(By.CSS_SELECTOR, '[data-section-id="themes_biblical_connections"]').click()
-    wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, ".narrative-explorer-related-passages"))
+    empty_topic = wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR,
+        '.narrative-explorer-empty-topic[data-section-id="themes_biblical_connections"]',
+    ))
+    fixture_projection = driver.execute_script("return window.__ne11d4EmptyFixtureProjection")
+    assert fixture_projection == {
+        "description": "No linked passage routes were found in this controlled empty-response fixture.",
+        "queryStatus": "complete",
+        "authoredCount": 0,
+        "bridgeCount": 0,
+    }
     explorer = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer")
-    assert "No linked passage routes were found in this controlled empty-response fixture." in explorer.text
     assert not explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-related-passage")
     assert not explorer.find_elements(By.CSS_SELECTOR, "button[data-narrative-focus-id^='related-passage:']")
-    empty_controls = explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-inspect")
-    assert empty_controls and all(control.get_attribute("disabled") is not None for control in empty_controls)
-    assert all(control.text == "No records available" for control in empty_controls)
+    assert empty_topic.text == "No eligible findings are available for this topic and passage."
+    assert not explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-item-action")
     selected = driver.execute_script("return window.BHFStudySelection.getState()")
     assert selected["reference"] == "Jonah 1:17" and selected["selectedVerses"] == [17], selected
     trail = driver.execute_script("return window.history.state?.bhfStudyCompanion?.trail || null")
@@ -96,7 +113,8 @@ def test_controlled_empty_projection_has_no_actions_and_recovers(driver, ne11d1_
     assert driver.execute_script("return window.BHFStudySelection.getState().reference") == "Jonah 1:17"
     _open_follow_connection(driver, wait)
     article = _route_article(driver, wait, "jonah-1-17-matthew-12-40-sign-of-jonah")
-    assert "Jonah 1:17 → Matthew 12:40" in article.text
+    assert "Later use of Scripture" in article.text
+    assert "The earlier text is Jonah 1:17; the later passage is Matthew 12:40." in article.text
     _click_related_passage(driver, wait, article, "Matthew 12:40")
     assert driver.execute_script("return window.BHFStudySelection.getState().reference") == "Matthew 12:40"
 
