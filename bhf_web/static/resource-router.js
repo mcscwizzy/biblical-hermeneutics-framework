@@ -2549,6 +2549,10 @@
       const sources = Array.isArray(relationship.sources) ? relationship.sources.filter(Boolean) : [];
       appendDiscoveryField(section, "Supporting sources", sources.length
         ? sources.join(" · ")
+        : relationship.sourceResolutionStatus === "unavailable"
+          ? "The curated relationship’s CKL source records could not be resolved."
+          : relationship.sourceResolutionStatus === "not_recorded"
+            ? "No supporting CKL sources are recorded for this curated relationship."
         : options.sourceUnavailable
           ? "The full research record could not be loaded, so its additional source details are unavailable."
           : "Full source details are available in the research record below.");
@@ -2612,7 +2616,11 @@
         direct: "Direct textual relationship",
         direct_textual_relationship: "Direct textual relationship",
         historical_context: "Historical context",
+        historical_setting: "Historical setting",
+        cultural_context: "Cultural context",
+        comparative_context: "Comparative context",
         possible_association: "Possible association",
+        disputed_association: "Disputed association",
         interpretive_association: "Interpretive connection",
         comparative: "Comparison",
         related_context: "Related context",

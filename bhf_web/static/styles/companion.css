@@ -2124,6 +2124,11 @@ body.companion-sheet-full {
   font-size: .78rem;
 }
 
+.companion-discovery-copy > .companion-discovery-uncertainty {
+  color: var(--page-muted);
+  font-size: .84rem;
+}
+
 .companion-discovery-chevron {
   flex: 0 0 auto;
   color: var(--accent);

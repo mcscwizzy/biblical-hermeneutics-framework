@@ -83,6 +83,11 @@ class _WordService:
 class _CanonicalLibrary:
     def __init__(self, objects=None):
         self.objects = list(objects or [])
+        self.objects_by_id = {
+            str(getattr(item, "id", "")): item
+            for item in self.objects
+            if getattr(item, "id", None)
+        }
         self.calls = []
 
     def retrieve_by_scripture_reference(self, reference, **options):
@@ -202,6 +207,19 @@ class CompanionContextServiceTests(unittest.TestCase):
         curated = next(item for item in discovery["records"] if item["record_kind"] == "curated_relationship")
         self.assertEqual(curated["navigation"]["target_id"], "temple-theme")
         self.assertEqual(curated["evidence_category"], "interpretive_association")
+        self.assertEqual(curated["supporting_ckl_sources"], [{
+            "id": "isaiah-6",
+            "object_id": "what-is-holiness",
+            "title": "Isaiah 6",
+            "author": "",
+            "publisher": "",
+            "year": None,
+            "locator": "",
+            "url": "",
+            "source_type": "scripture",
+            "supports": [],
+            "notes": "",
+        }])
         self.assertEqual(curated["applicable_passage_anchors"][0]["reference"], "Isaiah 6:1-8")
         self.assertEqual(curated["curation"]["ckl_evidence_certainty"]["status"], "not_recorded")
         self.assertEqual(curated["caution"], curated["curation"]["uncertainty"])
@@ -273,6 +291,9 @@ class CompanionContextServiceTests(unittest.TestCase):
         )
         self.assertEqual(_discovery_relationship_scope("2 Kings 18:13-19:37"), "broader_range")
         self.assertEqual(_discovery_relationship_scope("2 Kings 18-20"), "broader_range")
+        self.assertEqual(_discovery_relationship_scope("Isaiah 6:1-13"), "full_chapter")
+        self.assertEqual(_discovery_relationship_scope("Isaiah 6:1-12"), "partial_chapter")
+        self.assertEqual(_discovery_relationship_scope("Isaiah 6:13"), "verse_specific")
 
     def test_compact_presentation_evidence_exposes_complete_ckl_record_identity(self):
         bundle = EvidenceBundle(

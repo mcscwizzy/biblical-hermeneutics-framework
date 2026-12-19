@@ -483,6 +483,17 @@
     }).slice(0, 3);
   }
 
+  function filterPassageDiscoveryRecords(records, selection) {
+    const selectedVerses = normalizedSelectedVerses(selection);
+    if (!selectedVerses.length) return Array.isArray(records) ? records : [];
+    return (Array.isArray(records) ? records : []).map((item) => ({
+      ...item,
+      applicable_passage_anchors: (Array.isArray(item?.applicable_passage_anchors)
+        ? item.applicable_passage_anchors
+        : []).filter((anchor) => anchorMatchesSelection(anchor, selection, selectedVerses)),
+    })).filter((item) => item.applicable_passage_anchors.length > 0);
+  }
+
   function anchorMatchesSelection(anchor, selection, selectedVerses) {
     if (!selectedVerses.length) return true;
     const selectedBook = normalizeBookIdentifier(selection?.book);
@@ -565,7 +576,7 @@
     })[relationshipScope(anchor)] || "Recorded Scripture relationship";
   }
 
-  function discoveryEvidenceLabel(item) {
+  function discoveryEvidenceLabel(item, anchor = null) {
     const kind = String(item?.evidence_category || item?.claim_type || "").toLowerCase().replaceAll("-", "_");
     const labels = {
       textual_observation: "Textual observation",
@@ -578,8 +589,31 @@
       manuscript: "Manuscript evidence",
       literary: "Literary observation",
     };
-    if (item?.domain === "archaeology") return "Archaeological evidence";
+    if (item?.domain === "archaeology") {
+      const relationship = String(anchor?.relationship || item?.relationship || "");
+      return ({
+        direct: "Direct relationship",
+        direct_context: "Direct passage context",
+        textual_witness: "Textual witness",
+        historical_context: "Historical context",
+        historical_setting: "Historical setting",
+        cultural_context: "Cultural context",
+        comparative_context: "Comparative context",
+        possible_association: "Possible association",
+        disputed_association: "Disputed association",
+        context: "Context",
+        related_context: "Related context",
+      })[relationship] || "Archaeology record";
+    }
     return labels[kind] || (kind ? titleCase(kind) : "Research observation");
+  }
+
+  function discoveryRelationshipQualifier(anchor) {
+    return ({
+      comparative_context: "Comparative context is not evidence for the passage.",
+      possible_association: "The identification is uncertain.",
+      disputed_association: "The association is disputed.",
+    })[String(anchor?.relationship || "")] || "";
   }
 
   function titleCase(value) {
@@ -596,7 +630,9 @@
   return Object.freeze({
     dispatchAction,
     discoveryEvidenceLabel,
+    discoveryRelationshipQualifier,
     discoveryScopeLabel,
+    filterPassageDiscoveryRecords,
     findVerifiedConnections,
     rankPassageDiscoveries,
     render,

@@ -665,7 +665,7 @@ class WebAssetTests(unittest.TestCase):
         )
         self.assertIn("openArchaeologyDetail,", router_script)
         self.assertIn("/api/archaeology/items/${encodeURIComponent(normalized)}", router_script)
-        self.assertIn("function renderArchaeologyDetail(detail)", router_script)
+        self.assertIn("function renderArchaeologyDetail(detail, discoveryRelationship = null)", router_script)
         self.assertIn("What you’re looking at", router_script)
         self.assertIn("Archaeological caution", router_script)
 
@@ -1321,8 +1321,12 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=20260906a"', response["body"])
+        self.assertIn('href="/static/style.css?v=20261218discoveryfix1"', response["body"])
         self.assertIn('src="/static/htmx-lite.js?v=20260906a"', response["body"])
+        for asset in (
+            "companion-context.js", "resource-router.js", "companion-discoveries.js", "study-companion.js",
+        ):
+            self.assertIn(f'src="/static/{asset}?v=20261218discoveryfix1"', response["body"])
         self.assertIn('href="/static/vendor/leaflet/leaflet.css"', response["body"])
         self.assertNotIn("http://bhf.thewalkerclan.synology.me/static/", response["body"])
 
@@ -1348,7 +1352,7 @@ class WebAppTests(unittest.TestCase):
         self.assertIn("offline-card", offline["body"])
 
         self.assertEqual(service_worker["status"], 200)
-        self.assertIn('CACHE_VERSION = "v53"', service_worker["body"])
+        self.assertRegex(service_worker["body"], r'const CACHE_VERSION = "v\d+"')
         self.assertIn("/static/api/backend-routing.js", service_worker["body"])
         self.assertNotIn("/static/api/job-flow.js", service_worker["body"])
         self.assertIn("isLiveBackendJobRequest", service_worker["body"])

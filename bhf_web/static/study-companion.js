@@ -363,9 +363,29 @@
       button.dataset.companionResource = resource;
       button.dataset.companionDetailId = targetId;
       const curation = item.curation && typeof item.curation === "object" ? item.curation : {};
-      const sources = Array.isArray(item.sources)
-        ? item.sources.map((source) => source?.title || source?.bibliographic_details?.title || source?.id).filter(Boolean)
+      const curatedRelationship = item.record_kind === "curated_relationship";
+      const sourceReferences = Array.isArray(curation.supporting_ckl_sources)
+        ? curation.supporting_ckl_sources
         : [];
+      const supportingSources = curatedRelationship
+        ? (Array.isArray(item.supporting_ckl_sources) ? item.supporting_ckl_sources : [])
+        : (Array.isArray(item.sources) ? item.sources : []);
+      const sources = supportingSources.map(discoverySourceLabel).filter(Boolean);
+      const sourceResolutionStatus = curatedRelationship
+        ? sourceReferences.length
+          ? sources.length ? "resolved" : "unavailable"
+          : "not_recorded"
+        : "";
+      const overviewLabel = window.BHFCompanionDiscoveries?.discoveryEvidenceLabel?.(item, anchor)
+        || "Research observation";
+      const evidenceLabel = resource === "archaeology"
+        ? discoveryEvidenceTypeLabel(item)
+        : overviewLabel;
+      const relationshipQualifier = resource === "archaeology"
+        ? window.BHFCompanionDiscoveries?.discoveryRelationshipQualifier?.(anchor) || ""
+        : "";
+      const interpretiveLimit = [relationshipQualifier, caution || curation.uncertainty]
+        .filter(Boolean).join(" ");
       button.dataset.companionDiscoveryRelationship = JSON.stringify({
         passageReference: selection?.reference || record.context?.reference || "",
         anchorReference: anchor.reference,
@@ -373,34 +393,42 @@
         relationshipScope: anchor.relationship_scope || "",
         summary,
         evidenceCategory: item.evidence_category || item.claim_type || "",
-        evidenceLabel: window.BHFCompanionDiscoveries?.discoveryEvidenceLabel?.(item) || "Research observation",
+        evidenceLabel,
         textualObservation: curation.textual_observation || "",
         confidence: item.confidence || "",
         certainty: item.certainty || "",
         interpretationState: item.interpretation_state || "",
         why: curation.why || "",
-        uncertainty: caution || curation.uncertainty || "",
+        uncertainty: interpretiveLimit,
         selectionScopeNote: relationshipSelectionNote(anchor, selection),
-        sources: [...new Set(sources)].slice(0, 8),
+        sources: curatedRelationship
+          ? [...new Set(sources)]
+          : [...new Set(sources)].slice(0, 8),
+        sourceResolutionStatus,
       });
       const title = document.createElement("strong");
       title.textContent = item.title || anchor.reference;
       const meta = document.createElement("p");
       meta.className = "companion-summary-meta";
       const scopeLabel = window.BHFCompanionDiscoveries?.discoveryScopeLabel?.(anchor) || "Scripture relationship";
-      const evidenceLabel = window.BHFCompanionDiscoveries?.discoveryEvidenceLabel?.(item) || "Research observation";
-      meta.textContent = `${evidenceLabel} · ${scopeLabel} · ${anchor.reference}`;
+      meta.textContent = `${overviewLabel} · ${scopeLabel} · ${anchor.reference}`;
       const text = document.createElement("p");
       text.textContent = summary;
       const copy = document.createElement("span");
       copy.className = "companion-discovery-copy";
       copy.append(title, meta, text);
+      if (interpretiveLimit) {
+        const limit = document.createElement("p");
+        limit.className = "companion-discovery-uncertainty";
+        limit.textContent = `Limit: ${interpretiveLimit}`;
+        copy.append(limit);
+      }
       const chevron = document.createElement("span");
       chevron.className = "companion-discovery-chevron";
       chevron.setAttribute("aria-hidden", "true");
       chevron.textContent = "→";
       button.append(copy, chevron);
-      button.setAttribute("aria-label", `Open ${item.title || anchor.reference}: ${evidenceLabel}, ${scopeLabel}`);
+      button.setAttribute("aria-label", `Open ${item.title || anchor.reference}: ${overviewLabel}, ${scopeLabel}`);
       row.append(button);
       return row;
     });
@@ -414,6 +442,22 @@
     } else {
       status.textContent = rows.length ? "" : "BHF has no discoveries to show for this selection.";
     }
+  }
+
+  function discoverySourceLabel(source) {
+    if (!source || typeof source !== "object") return String(source || "");
+    const title = source.title || source.bibliographic_details?.title || source.id || "";
+    const author = source.author || "";
+    const year = source.year ? String(source.year) : "";
+    const locator = source.locator || "";
+    const attribution = [author, year].filter(Boolean).join(", ");
+    return `${title}${attribution ? ` (${attribution})` : ""}${locator ? ` · ${locator}` : ""}`;
+  }
+
+  function discoveryEvidenceTypeLabel(item) {
+    return String(item?.evidence_category || "Archaeology record")
+      .replaceAll("_", " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
 
   function renderPassageActionContext() {

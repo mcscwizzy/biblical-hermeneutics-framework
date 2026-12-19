@@ -7,10 +7,11 @@ import os
 import threading
 import time
 from collections.abc import Callable, Iterable, Mapping
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from bhf_agent.bible import normalize_book_name
+from bhf_agent.bible import normalize_book_name, resolve_chapter
 from bhf_agent.ckl import load_canonical_library
 from bhf_agent.lexicon import WordStudyService
 from bhf_agent.presentation import (
@@ -304,7 +305,9 @@ class CompanionContextService:
         canonical_discoveries = None if canonical is None else self._probe(
             "passage_discovery",
             subsystems,
-            lambda: _canonical_discovery_records(reference, canonical_results, selected),
+            lambda: _canonical_discovery_records(
+                reference, canonical_results, selected, self._canonical_library
+            ),
         )
         return {
             "reference": reference,
@@ -812,6 +815,7 @@ def _canonical_discovery_records(
     reference: str,
     results: list[Any],
     selected_verses: tuple[int, ...] = (),
+    canonical_library: Any | None = None,
 ) -> list[dict[str, Any]]:
     items, connections = project_canonical_passage_research(reference, results)
     by_id = {item.id: item for item in items}
@@ -870,6 +874,9 @@ def _canonical_discovery_records(
         ]
         if not anchors:
             continue
+        supporting_sources = _resolve_curated_relationship_sources(
+            curation.get("supporting_ckl_sources"), canonical_library
+        )
         records.append({
             "id": edge.id,
             "domain": "ckl",
@@ -881,10 +888,68 @@ def _canonical_discovery_records(
             "original_relationship_type": edge.original_relationship_type,
             "relationship_mode": edge.relationship_mode,
             "curation": curation,
+            # Relationship sources can belong to any CKL object named by the
+            # reviewed curation. Resolve their exact identities in that
+            # object's provenance instead of borrowing the target's sources.
+            "supporting_ckl_sources": supporting_sources,
             "caution": curation["uncertainty"],
             "navigation": target.navigation.to_dict(),
         })
     return records
+
+
+def _resolve_curated_relationship_sources(
+    references: Any,
+    canonical_library: Any | None,
+) -> list[dict[str, Any]]:
+    """Resolve reviewed relationship citations through their owning CKL objects."""
+
+    inventory = getattr(canonical_library, "objects_by_id", None)
+    getter = getattr(inventory, "get", None)
+    if not callable(getter) or not isinstance(references, list):
+        return []
+    resolved: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for reference in references:
+        if not isinstance(reference, Mapping):
+            continue
+        object_id = str(reference.get("object_id") or "").strip()
+        source_id = str(reference.get("source_id") or "").strip()
+        identity = (object_id, source_id)
+        if not object_id or not source_id or identity in seen:
+            continue
+        seen.add(identity)
+        try:
+            parent = getter(object_id)
+        except Exception:  # noqa: BLE001 - unavailable provenance is not a citation
+            continue
+        parent_id = parent.get("id") if isinstance(parent, Mapping) else getattr(parent, "id", None)
+        if parent is None or str(parent_id or "") != object_id:
+            continue
+        source_values = getattr(parent, "sources", None)
+        if isinstance(parent, Mapping):
+            source_values = parent.get("sources")
+        if not isinstance(source_values, (list, tuple)):
+            continue
+        for source in source_values:
+            to_dict = getattr(source, "to_dict", None)
+            value = to_dict() if callable(to_dict) else source
+            if not isinstance(value, Mapping) or str(value.get("id") or "") != source_id:
+                continue
+            resolved.append({
+                "id": source_id,
+                "object_id": object_id,
+                **{
+                    key: value[key]
+                    for key in (
+                        "title", "author", "publisher", "year", "locator", "url",
+                        "source_type", "supports", "notes",
+                    )
+                    if key in value
+                },
+            })
+            break
+    return resolved
 
 
 def _archaeology_discovery_records(
@@ -962,6 +1027,12 @@ def _discovery_relationship_scope(reference: str) -> str:
         return "broader_range"
     if specificity == "chapter":
         return "full_chapter"
+    if specificity == "verse" and len(spans) == 1:
+        span = spans[0]
+        if span.start_verse == 1 and span.end_verse is not None:
+            verse_count = _canonical_chapter_verse_count(span.book, span.start_chapter)
+            if verse_count is not None and span.end_verse == verse_count:
+                return "full_chapter"
     if specificity == "verse" and any(
         span.end_verse is not None and span.end_verse != span.start_verse
         for span in spans
@@ -970,6 +1041,19 @@ def _discovery_relationship_scope(reference: str) -> str:
     if specificity == "verse":
         return "verse_specific"
     return "unknown"
+
+
+@lru_cache(maxsize=512)
+def _canonical_chapter_verse_count(book: str, chapter: int) -> int | None:
+    """Use the bundled canonical verse inventory when classifying authored ranges."""
+
+    if not book or not chapter:
+        return None
+    try:
+        verses = resolve_chapter(book, chapter).get("verses")
+    except Exception:  # noqa: BLE001 - unavailable canon data preserves the conservative scope
+        return None
+    return len(verses) if isinstance(verses, list) and verses else None
 
 
 def _anchor_matches_selection(
