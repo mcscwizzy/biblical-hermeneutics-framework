@@ -100,8 +100,30 @@
     if (["canonical", "archaeology"].includes(resource) && typeof value.detailId === "string") {
       const detailId = historyText(value.detailId, 240);
       if (detailId) snapshot.detailId = detailId;
+      const discoveryRelationship = normalizeDiscoveryRelationship(value.discoveryRelationship);
+      if (discoveryRelationship) snapshot.discoveryRelationship = discoveryRelationship;
     }
     return snapshot;
+  }
+
+  function normalizeDiscoveryRelationship(value) {
+    if (!value || typeof value !== "object") return null;
+    const result = {};
+    [
+      ["passageReference", 160], ["anchorReference", 160], ["relationship", 120],
+      ["relationshipScope", 40], ["summary", 1200], ["evidenceCategory", 120],
+      ["evidenceLabel", 120], ["textualObservation", 1200], ["confidence", 80], ["certainty", 80],
+      ["interpretationState", 80], ["why", 800], ["uncertainty", 1000],
+      ["selectionScopeNote", 400],
+    ].forEach(([key, limit]) => {
+      const text = historyText(value[key], limit);
+      if (text) result[key] = text;
+    });
+    if (Array.isArray(value.sources)) {
+      const sources = value.sources.map((source) => historyText(source, 240)).filter(Boolean).slice(0, 8);
+      if (sources.length) result.sources = sources;
+    }
+    return Object.keys(result).length ? result : null;
   }
 
   function normalizeNarrativeView(value) {

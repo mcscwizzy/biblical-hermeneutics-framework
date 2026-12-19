@@ -819,6 +819,90 @@ def test_browser_back_unwinds_resource_then_companion_overview(driver, wait, bas
     assert driver.execute_script("return window.BHFStudySelection.getState().reference;") == selection
 
 
+def test_discovery_keeps_nonconsecutive_scope_relationship_and_browser_history(driver, wait, base_url):
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    driver.execute_script(
+        """
+        const context = {
+          reference: 'Isaiah 6:1-3',
+          passage_discovery: {
+            status: 'complete',
+            records: [{
+              id: 'connection:temple-vision',
+              domain: 'ckl',
+              record_kind: 'curated_relationship',
+              title: 'Temple vision',
+              summary: 'Isaiah describes the Holy One enthroned in a temple setting.',
+              evidence_category: 'interpretive_association',
+              caution: 'This is an interpretive connection, not proof of a specific event.',
+              curation: {
+                curation_status: 'curated_for_explorer',
+                textual_observation: 'Isaiah describes the Holy One enthroned in a temple setting.',
+                why: 'The temple setting shapes the vision imagery.',
+                uncertainty: 'This is an interpretation, not proof of a specific historical event.'
+              },
+              applicable_passage_anchors: [{
+                reference: 'Isaiah 6:1-8',
+                relationship: 'interpretive_association',
+                scope: 'verse',
+                relationship_scope: 'partial_chapter'
+              }],
+              navigation: {kind: 'canonical_object', target_id: 'temple-theme'},
+              sources: [{title: 'Isaiah Study'}]
+            }]
+          }
+        };
+        const canonical = {
+          id: 'temple-theme', title: 'Temple', summary: 'Temple imagery in Isaiah.',
+          scripture_references: ['Isaiah 6:1-8'], sources: [], evidence_items: [], claims: []
+        };
+        const originalRequest = window.BHFApi.requestJson.bind(window.BHFApi);
+        window.BHFCompanionContext.clear();
+        window.BHFApi.requestJson = async (url, ...args) => {
+          if (String(url).startsWith('/api/study/companion-context?')) return context;
+          if (url === '/api/canonical/objects/temple-theme') return canonical;
+          return originalRequest(url, ...args);
+        };
+        window.BHFStudySelection.setSelection({
+          book: 'Isaiah', chapter: 6, startVerse: 1, endVerse: 3,
+          selectedVerses: [1, 3], selectedText: 'Selected verses', translation: 'asv',
+        }, 'discovery-test');
+        window.BHFStudyCompanion.showOverview({focus: false});
+        """
+    )
+    entry = wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR, ".companion-discovery-entry",
+    ))
+    scope_note = driver.find_element(By.CSS_SELECTOR, "[data-companion-discovery-scope-note]")
+    assert "This view covers Isaiah 6:1-3" in scope_note.text
+    assert "selected verses are 1, 3" in scope_note.text
+    entry.click()
+
+    relationship = wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR, ".companion-discovery-relationship",
+    ))
+    assert "Partial-chapter relationship" in relationship.text
+    assert "Isaiah 6:1-8" in relationship.text
+    assert "Textual observation" in relationship.text
+    assert "Interpretive connection" in relationship.text
+    assert "your selected verses are 1, 3" in relationship.text
+    assert "Isaiah Study" in relationship.text
+    assert "interpretation, not proof" in relationship.text
+
+    selection = driver.execute_script("return window.BHFStudySelection.getState();")
+    assert selection["selectedVerses"] == [1, 3]
+    driver.back()
+    wait.until(lambda browser: not browser.find_elements(
+        By.CSS_SELECTOR, ".companion-discovery-relationship",
+    ))
+    driver.forward()
+    relationship = wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR, ".companion-discovery-relationship",
+    ))
+    assert "Isaiah 6:1-8" in relationship.text
+    assert driver.execute_script("return window.BHFStudySelection.getState().selectedVerses.join(',');") == "1,3"
+
+
 def test_breakpoint_and_orientation_transitions_preserve_resource_and_selection(driver, wait, base_url):
     driver.set_window_size(1024, 768)
     HomePage(driver, wait, base_url).open().wait_loaded()

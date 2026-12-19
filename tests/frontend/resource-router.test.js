@@ -65,7 +65,14 @@ function fixture(options = {}) {
       if (selector === "[data-narrative-route-focus-id]" && currentView?.options?.selectedRouteId) return [heading];
       return [];
     },
-    querySelector() { return null; },
+    querySelector(selector) {
+      const marker = selector === "[data-discovery-relationship-focus]"
+        ? "discoveryRelationshipFocus"
+        : selector === "[data-discovery-general-record-heading]"
+          ? "discoveryGeneralRecordHeading"
+          : "";
+      return marker ? nodesWithin(currentView).find((node) => node.dataset?.[marker] !== undefined) || null : null;
+    },
     get content() { return currentView; },
   };
   const panel = {querySelector: (selector) => selector === "[data-companion-resource-host]" ? host : null};
@@ -78,12 +85,15 @@ function fixture(options = {}) {
         attributes: {},
         dataset: {},
         children: [],
+        isConnected: true,
         listeners: {},
         textContent: "",
         classList: {add(...values) { this.values = [...new Set([...(this.values || []), ...values])]; }},
         setAttribute(name, value) { this.attributes[name] = String(value); },
         addEventListener(name, callback) { this.listeners[name] = callback; },
         append(...children) { this.children.push(...children); },
+        focus() { this.focused = true; },
+        scrollIntoView() { this.scrolled = true; },
         click() { this.listeners.click?.({currentTarget: this, target: this}); },
       };
     },
@@ -224,6 +234,67 @@ test("discovery routes request just the canonical or archaeology detail", async 
   assert.deepEqual(archaeology.records.apiRequests, ["/api/archaeology/items/linked-item"]);
   assert.match(renderedText(archaeology.host.content), /Linked object/);
   assert.doesNotMatch(renderedText(archaeology.host.content), /Back to evidence/);
+});
+
+
+test("discovery detail starts with its passage relationship and keeps the general record available", async () => {
+  const relationship = {
+    passageReference: "Isaiah 6:1-8",
+    anchorReference: "Isaiah 6:1-8",
+    relationship: "interpretive_association",
+    relationshipScope: "partial_chapter",
+    summary: "The vision describes the Holy One enthroned in a temple setting.",
+    evidenceCategory: "interpretive_association",
+    evidenceLabel: "Interpretive connection",
+    confidence: "medium",
+    why: "The temple setting informs the vision's imagery.",
+    uncertainty: "This connection is an interpretation, not proof of a specific event.",
+    sources: ["Isaiah commentary"],
+  };
+  const value = fixture({canonicalDetail: {id: "temple-theme", title: "Temple"}});
+  assert.equal(await value.router.open("canonical", {
+    mode: "passage", detailId: "temple-theme", discoveryRelationship: relationship,
+  }), true);
+  const content = renderedText(value.host.content);
+  assert.match(content, /Why this appears for Isaiah 6:1-8/);
+  assert.match(content, /Partial-chapter relationship.*Isaiah 6:1-8.*Interpretive connection/);
+  assert.match(content, /The vision describes the Holy One enthroned in a temple setting/);
+  assert.match(content, /Interpretive limit.*This connection is an interpretation/);
+  assert.match(content, /Supporting sources.*Isaiah commentary/);
+  assert.match(content, /Full research record/);
+
+  const focusHeading = nodesWithin(value.host.content).find((node) => node.dataset?.discoveryRelationshipFocus !== undefined);
+  assert.equal(focusHeading.focused, true);
+  const generalButton = nodesWithin(value.host.content).find((node) => node.dataset?.discoveryGeneralRecord !== undefined);
+  assert.equal(generalButton.textContent, "Open the full research record");
+  generalButton.closest = (selector) => selector === "[data-discovery-general-record]" ? generalButton : null;
+  value.host.listeners.click({target: generalButton});
+  const fullRecordHeading = nodesWithin(value.host.content).find((node) => node.dataset?.discoveryGeneralRecordHeading !== undefined);
+  assert.equal(fullRecordHeading.focused, true);
+});
+
+
+test("failed discovery detail keeps the recorded passage relationship and its qualification visible", async () => {
+  const relationship = {
+    passageReference: "2 Kings 18",
+    anchorReference: "2 Kings 18:17-37",
+    relationship: "historical_context",
+    relationshipScope: "partial_chapter",
+    summary: "The record describes the Assyrian campaign setting.",
+    evidenceLabel: "Archaeological evidence",
+    uncertainty: "The object does not independently verify the biblical account.",
+  };
+  const value = fixture({api: {async requestJson() { throw new Error("offline"); }}});
+  assert.equal(await value.router.open("archaeology", {
+    mode: "passage", detailId: "campaign-record", discoveryRelationship: relationship,
+  }), true);
+  const content = renderedText(value.host.content);
+  assert.match(content, /offline/);
+  assert.match(content, /Why this appears for 2 Kings 18/);
+  assert.match(content, /The record describes the Assyrian campaign setting/);
+  assert.match(content, /does not independently verify the biblical account/);
+  assert.match(content, /source details are unavailable/i);
+  assert.doesNotMatch(content, /Open the full research record/);
 });
 
 test("verified route handoff retains verse scope, records its overview and focused view, and focuses the selected route", async () => {

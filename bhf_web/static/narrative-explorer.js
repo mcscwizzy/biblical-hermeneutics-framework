@@ -210,6 +210,15 @@
     return `This view covers ${reference || "a continuous verse range"}. Your selected verses are ${verses.join(", ")}; research records are shown for the continuous range.`;
   }
 
+  function selectionScopeNote(selection, reference = "") {
+    const snapshot = selectionSnapshot(selection);
+    if (!snapshot) return "";
+    return sparseSelectionScopeNote(
+      {passage: {reference: readerText(reference) || snapshot.reference}},
+      {originSelection: snapshot},
+    );
+  }
+
   function coverageDomainLabels(entries) {
     return [...new Set((Array.isArray(entries) ? entries : [])
       .map((entry) => SOURCE_LABELS[entry?.source_domain] || readerText(entry?.source_domain))
@@ -2941,6 +2950,7 @@
     trailReturnFocusId,
     currentRelationshipHops,
     validateScriptureReference,
+    selectionScopeNote,
     subjectMatchesId,
     renderOverview,
     renderTrailHeader,

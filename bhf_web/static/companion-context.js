@@ -21,6 +21,8 @@
       Number(selection?.chapter || 0),
       Number(selection?.startVerse || 0),
       Number(selection?.endVerse || 0),
+      [...new Set((Array.isArray(selection?.selectedVerses) ? selection.selectedVerses : [])
+        .map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))].sort((a, b) => a - b).join(","),
       String(selection?.translation || "").trim().toLowerCase(),
     ].join("|");
   }
@@ -32,6 +34,9 @@
     });
     if (selection.startVerse) parameters.set("verse_start", String(selection.startVerse));
     if (selection.endVerse) parameters.set("verse_end", String(selection.endVerse));
+    const selectedVerses = [...new Set((Array.isArray(selection.selectedVerses) ? selection.selectedVerses : [])
+      .map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))].sort((a, b) => a - b);
+    if (selectedVerses.length) parameters.set("selected_verses", selectedVerses.join(","));
     if (selection.translation) parameters.set("translation", String(selection.translation));
     return `/api/study/companion-context?${parameters.toString()}`;
   }
