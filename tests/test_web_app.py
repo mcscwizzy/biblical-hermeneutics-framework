@@ -1324,9 +1324,12 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('href="/static/style.css?v=20261218discoveryfix1"', response["body"])
         self.assertIn('src="/static/htmx-lite.js?v=20260906a"', response["body"])
         for asset in (
-            "companion-context.js", "resource-router.js", "companion-discoveries.js", "study-companion.js",
+            "companion-context.js", "companion-discoveries.js",
         ):
             self.assertIn(f'src="/static/{asset}?v=20261218discoveryfix1"', response["body"])
+        self.assertIn('src="/static/resource-router.js?v=20261219historyrestore1"', response["body"])
+        self.assertIn('src="/static/companion-history.js?v=20261218historystatus1"', response["body"])
+        self.assertIn('src="/static/study-companion.js?v=20261219historyorigin1"', response["body"])
         self.assertIn('href="/static/vendor/leaflet/leaflet.css"', response["body"])
         self.assertNotIn("http://bhf.thewalkerclan.synology.me/static/", response["body"])
 

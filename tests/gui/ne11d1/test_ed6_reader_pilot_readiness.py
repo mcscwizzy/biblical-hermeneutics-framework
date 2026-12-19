@@ -54,12 +54,12 @@ def test_ed6_passage_tasks_show_exact_source_and_natural_uncertainty(
         By.CSS_SELECTOR,
         f'.narrative-explorer-section[data-section-id="{case["section_id"]}"]',
     ))
-    section.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
+    assert section.is_displayed()
     button = wait.until(lambda page: next((item for item in page.find_elements(
         By.CSS_SELECTOR,
-        f'button[data-narrative-item-id="{case["record_id"]}"]',
+        f'button[data-narrative-focus-id="item:{case["record_id"]}"]',
     ) if item.is_displayed()), False))
-    assert button.get_attribute("data-narrative-item-id") == case["record_id"]
+    assert button.get_attribute("data-narrative-focus-id") == f'item:{case["record_id"]}'
     record = button.find_element(
         By.XPATH,
         "./ancestor::article[contains(@class, 'narrative-explorer-item')]",

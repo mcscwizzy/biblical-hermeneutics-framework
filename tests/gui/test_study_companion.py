@@ -315,7 +315,7 @@ def test_chapter_companion_uses_one_compact_context_request(driver, wait, base_u
         "return window.BHFStudySelection.getState().translation;"
     )).lower()
     assert requests == [
-        "/api/study/companion-context?book=John&chapter=1&verse_start=2&verse_end=2"
+        "/api/study/companion-context?book=John&chapter=1&verse_start=2&verse_end=2&selected_verses=2"
         f"&translation={translation}"
     ]
     assert "passage_text" not in requests[0]
@@ -819,8 +819,8 @@ def test_browser_back_unwinds_resource_then_companion_overview(driver, wait, bas
     assert driver.execute_script("return window.BHFStudySelection.getState().reference;") == selection
 
 
-def test_discovery_keeps_nonconsecutive_scope_relationship_and_browser_history(driver, wait, base_url):
-    HomePage(driver, wait, base_url).open().wait_loaded()
+def test_discovery_keeps_nonconsecutive_scope_relationship_and_browser_history(driver, wait, ne11d1_base_url):
+    HomePage(driver, wait, ne11d1_base_url).open().wait_loaded()
     driver.execute_script(
         """
         const context = {
@@ -839,7 +839,8 @@ def test_discovery_keeps_nonconsecutive_scope_relationship_and_browser_history(d
                 curation_status: 'curated_for_explorer',
                 textual_observation: 'Isaiah describes the Holy One enthroned in a temple setting.',
                 why: 'The temple setting shapes the vision imagery.',
-                uncertainty: 'This is an interpretation, not proof of a specific historical event.'
+                uncertainty: 'This is an interpretation, not proof of a specific historical event.',
+                supporting_ckl_sources: [{object_id: 'temple-theme', source_id: 'isaiah-study'}]
               },
               applicable_passage_anchors: [{
                 reference: 'Isaiah 6:1-8',
@@ -848,7 +849,10 @@ def test_discovery_keeps_nonconsecutive_scope_relationship_and_browser_history(d
                 relationship_scope: 'partial_chapter'
               }],
               navigation: {kind: 'canonical_object', target_id: 'temple-theme'},
-              sources: [{title: 'Isaiah Study'}]
+              supporting_ckl_sources: [{
+                id: 'isaiah-study', object_id: 'temple-theme', title: 'Isaiah Study',
+                author: 'A. Scholar', year: 2001, locator: 'pp. 2–4'
+              }]
             }]
           }
         };
@@ -887,7 +891,7 @@ def test_discovery_keeps_nonconsecutive_scope_relationship_and_browser_history(d
     assert "Interpretive connection" in relationship.text
     assert "your selected verses are 1, 3" in relationship.text
     assert "Isaiah Study" in relationship.text
-    assert "interpretation, not proof" in relationship.text
+    assert "interpretive connection, not proof" in relationship.text
 
     selection = driver.execute_script("return window.BHFStudySelection.getState();")
     assert selection["selectedVerses"] == [1, 3]
@@ -1006,7 +1010,7 @@ def test_explore_canonical_entity_detail_stays_native(driver, wait, base_url):
     wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "closed")
 
 
-def test_archaeology_record_opens_its_curated_evidence_detail(driver, wait, base_url):
+def test_archaeology_passage_card_shows_its_curated_evidence_and_provenance(driver, wait, base_url):
     driver.set_window_size(390, 844)
     HomePage(driver, wait, base_url).open().wait_loaded()
     driver.execute_script(
@@ -1018,6 +1022,9 @@ def test_archaeology_record_opens_its_curated_evidence_detail(driver, wait, base
         }, "archaeology-detail-test");
         """
     )
+    wait.until(lambda browser: browser.execute_script(
+        "return window.BHFStudySelection.getState().reference === 'John 9:7-11';"
+    ))
     driver.execute_async_script(
         """
         const done = arguments[arguments.length - 1];
@@ -1026,16 +1033,19 @@ def test_archaeology_record_opens_its_curated_evidence_detail(driver, wait, base
           .catch((error) => done(String(error)));
         """
     )
-    card = wait.until(EC.element_to_be_clickable((
+    card = wait.until(EC.visibility_of_element_located((
         By.CSS_SELECTOR,
-        '[data-companion-resource-host] [data-archaeology-id="pool-of-siloam"]',
+        '[data-companion-resource-host] .companion-archaeology-passage-card[data-archaeology-scope="passage_linked"]',
     )))
-    card.click()
-    host = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]")
-    wait.until(lambda _driver: "What you’re looking at" in host.text)
-    assert "Pool of Siloam" in host.text
-    assert "Related Scripture" in host.text
-    assert host.find_element(By.CSS_SELECTOR, "[data-native-resource-back]").is_displayed()
+    assert card.find_element(By.CSS_SELECTOR, "h4").text == "Pool of Siloam"
+    card_text = card.text
+    assert "John 9:7-11 · Direct passage context" in card_text
+    assert "The record identifies the place, object, or setting named in the passage." in card_text
+    assert "Direct passage evidence" in card_text
+    assert "It is direct topographical context for John 9:7–11" in card_text
+    assert "Source record" in card_text
+    assert "External evidence sources" in card_text
+    assert "Uncertainty" in card_text
 
 
 def test_word_study_choice_updates_and_restores_shared_selection(driver, wait, base_url):
@@ -1237,7 +1247,14 @@ def test_reader_chapter_change_starts_tyndale_loading_before_scripture_response(
         )
 
     wait.until(lambda _driver: "Genesis 4" in _driver.find_element(By.CSS_SELECTOR, "#chapter-reader h3").text)
-    wait.until(lambda _driver: "New Genesis chapter four note." in _driver.find_element(By.CSS_SELECTOR, "[data-companion-tyndale-card-slot]").text)
+    note = wait.until(EC.visibility_of_element_located((
+        By.CSS_SELECTOR,
+        '.companion-tyndale-card .tyndale-note[data-tyndale-entry-id="genesis-chapter-four"]',
+    )))
+    assert "Genesis 4 chapter note" in note.text
+    note.find_element(By.CSS_SELECTOR, ".tyndale-note-details > summary").click()
+    wait.until(lambda _driver: note.find_element(By.CSS_SELECTOR, ".tyndale-note-details").get_attribute("open") is not None)
+    assert "New Genesis chapter four note." in note.text
 
 
 def test_tyndale_context_card_tracks_selection_accessibility_and_restored_tabs(driver, wait, base_url):

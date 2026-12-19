@@ -23,7 +23,8 @@ def test_fresh_matthew_handoff(driver, base_url):
 
     _open_follow_connection(driver, wait)
     article = _route_article(driver, wait, "jonah-1-17-matthew-12-40-sign-of-jonah")
-    assert "Jonah 1:17 → Matthew 12:40" in article.text
+    assert "Later use of Scripture" in article.text
+    assert "The earlier text is Jonah 1:17; the later passage is Matthew 12:40." in article.text
     _click_related_passage(driver, wait, article, "Jonah 1:17")
     trail = driver.execute_script("return window.history.state?.bhfStudyCompanion?.trail || null;")
     assert trail is not None and trail["activeIndex"] > 0

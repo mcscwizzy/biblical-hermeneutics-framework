@@ -116,6 +116,21 @@ def _render_real_projection(driver):
             queryStatus: projection?.related_passages?.query_status || '',
             authoredRoutes: (projection?.related_passages?.authored_relationships || []).map(route => route.id),
             bridgeRoutes: (projection?.related_passages?.evidence_backed_bridges || []).map(route => route.id),
+            authoredRouteDetails: (projection?.related_passages?.authored_relationships || []).map(route => ({
+              id: route.id,
+              relationshipCategory: route.relationship_category || '',
+              sourcePassage: route.source_passage || '',
+              destinationPassage: route.destination_passage || '',
+              supportingSourceIds: (route.supporting_ckl_sources || []).map(source =>
+                `ckl:${source.object_id}#source:${source.source_id}`),
+            })),
+            bridgeRouteDetails: (projection?.related_passages?.evidence_backed_bridges || []).map(route => ({
+              id: route.id,
+              relationshipCategory: route.relationship_category || '',
+              explanation: route.explanation || '',
+              uncertainty: route.uncertainty || '',
+              supportingSourceIds: (route.supporting_sources || []).map(source => source.id).filter(Boolean),
+            })),
             matches,
             actionCount: document.querySelectorAll("[data-presentation-action='explore_connection']").length,
           };
@@ -203,22 +218,26 @@ def test_real_ckl_jonah_and_matthew_handoffs_preserve_direction_and_return(
     assert "later becomes important in Matthew 12:40" in source_evidence["claim"]
     assert {"jonah-masoretic", "jonah-new-testament"} <= set(source_evidence["sourceIds"])
 
-    _open_follow_connection(driver, wait)
+    projection = _render_real_projection(driver)
     route_id = "jonah-1-17-matthew-12-40-sign-of-jonah"
+    route_record = next(route for route in projection["bridgeRouteDetails"] if route["id"] == route_id)
+    assert route_record["relationshipCategory"] == "later_canonical_reception"
+    assert {"jonah-masoretic", "jonah-new-testament"} <= set(route_record["supportingSourceIds"])
+
+    _open_follow_connection(driver, wait)
     article = _route_article(driver, wait, route_id)
     route_text = article.text.casefold()
-    assert "later canonical reception" in route_text
-    assert "jonah 1:17 → matthew 12:40" in route_text
-    assert "this route can be followed from either passage" in route_text
+    assert "later use of scripture" in route_text
+    assert "the earlier text is jonah 1:17; the later passage is matthew 12:40." in route_text
+    assert "you can follow this link from either passage" in route_text
+    assert "chronology" in route_text
+    assert "idiom" in route_text
+    assert "heart of the earth" in route_text
     details = article.find_element(By.CSS_SELECTOR, ".narrative-explorer-related-passage-details")
     driver.execute_script("arguments[0].open = true;", details)
     details_text = details.text
-    assert "ckl:jonah#claim:jonah-three-days" in details_text
-    assert "jonah-masoretic" in details_text
-    assert "jonah-new-testament" in details_text
-    assert "chronology" in details_text.casefold()
-    assert "idiom" in details_text.casefold()
-    assert "heart of the earth" in details_text.casefold()
+    assert "Masoretic Text of Jonah" in details_text
+    assert "New Testament sign-of-Jonah passages" in details_text
     _click_related_passage(driver, wait, article, "Matthew 12:40")
     source_trail = driver.execute_script(
         "return window.history.state?.bhfStudyCompanion?.trail || null;"
@@ -248,8 +267,8 @@ def test_real_ckl_jonah_and_matthew_handoffs_preserve_direction_and_return(
         By.CSS_SELECTOR,
         ".narrative-explorer-related-passage-direction",
     ).text
-    assert "Jonah 1:17 → Matthew 12:40" in direction
-    assert "followed from either passage" in direction
+    assert "The earlier text is Jonah 1:17; the later passage is Matthew 12:40." in direction
+    assert "You can follow this link from either passage." in direction
     _click_related_passage(driver, wait, reverse_article, "Jonah 1:17")
     reverse_trail = driver.execute_script(
         "return window.history.state?.bhfStudyCompanion?.trail || null;"
@@ -276,15 +295,17 @@ def test_real_ckl_genesis_john_handoff_is_unchanged(driver, base_url):
         if _context_identity(browser, "john-logos")["cited"] else False)
     assert genesis_evidence["reference"] == "Genesis 1:1-5"
     assert genesis_evidence["identity"] == identity
+    projection = _render_real_projection(driver)
+    route_id = "genesis-1-john-1-creation-word"
+    route_record = next(route for route in projection["bridgeRouteDetails"] if route["id"] == route_id)
+    assert route_record["relationshipCategory"] == "interpretive_association"
+    assert "not proof of direct borrowing" in route_record["uncertainty"].casefold()
     _open_follow_connection(driver, wait)
 
-    route_id = "genesis-1-john-1-creation-word"
     article = _route_article(driver, wait, route_id)
     route_text = article.text.casefold()
     assert "interpretive association" in route_text
-    details = article.find_element(By.CSS_SELECTOR, ".narrative-explorer-related-passage-details")
-    driver.execute_script("arguments[0].open = true;", details)
-    assert "not proof of direct borrowing" in details.text.casefold()
+    assert "not proof of direct borrowing" in route_text
     _click_related_passage(driver, wait, article, "John 1:1-5")
     trail = driver.execute_script(
         "return window.history.state?.bhfStudyCompanion?.trail || null;"

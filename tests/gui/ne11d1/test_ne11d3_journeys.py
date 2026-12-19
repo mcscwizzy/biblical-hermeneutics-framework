@@ -5,7 +5,6 @@ from tests.gui.pages import HomePage
 from tests.gui.ne11d1.test_real_ckl_handoff import (
     _select_verses,
     _render_real_projection,
-    _open_follow_connection,
     _return_to_origin,
 )
 
@@ -63,25 +62,40 @@ def test_exodus_geography_and_cosmic_categories_keep_distinct_availability(drive
     assert "Current passage: Exodus 3:2" not in explorer.text
     assert "Exodus 3:2" in explorer.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").get_attribute("aria-label")
 
+    section_states = driver.execute_async_script(
+        """
+        const done = arguments[0];
+        window.BHFNarrativeExplorer.load(window.BHFStudySelection.getState()).then(projection => done(
+          Object.fromEntries((projection.sections || []).map(section => [section.id, {
+            state: section.state,
+            itemCount: (section.item_ids || []).length,
+          }]))
+        )).catch(error => done({error: String(error)}));
+        """
+    )
+    assert section_states["biblical_geography"]["state"] == "available", section_states
+    assert section_states["biblical_geography"]["itemCount"] > 0, section_states
+    assert section_states["divine_council_cosmic_geography"]["state"] == "unknown", section_states
+
     explorer.find_element(By.CSS_SELECTOR, '[data-section-id="biblical_geography"]').click()
     geography = wait.until(lambda b:b.find_element(
         By.CSS_SELECTOR,
-        ".narrative-explorer-section[data-section-id='biblical_geography']",
+        ".narrative-explorer-empty-topic[data-section-id='biblical_geography']",
     ))
-    assert "Biblical Geography" in driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").text
-    assert geography.find_elements(By.CSS_SELECTOR, ".narrative-explorer-previews article")
+    assert "No findings met this topic's reader criteria." == geography.text
+    explorer = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer")
+    assert not explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-item-action")
 
     driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-back-topics").click()
     explorer = wait.until(lambda b:b.find_element(By.CSS_SELECTOR, ".narrative-explorer-topic-choices"))
     cosmic_card = explorer.find_element(By.CSS_SELECTOR, '[data-section-id="divine_council_cosmic_geography"]')
-    assert "Availability could not be checked" in cosmic_card.text
     cosmic_card.click()
     cosmic = wait.until(lambda b:b.find_element(
         By.CSS_SELECTOR,
         ".narrative-explorer-empty-topic[data-section-id='divine_council_cosmic_geography']",
     ))
-    assert "Availability could not be checked" in cosmic.text
-    assert not cosmic.find_elements(By.CSS_SELECTOR, ".narrative-explorer-item-action")
+    assert "No findings are assigned to this topic in the completed source lookup; some linked records may not be classified for it." == cosmic.text
+    assert not driver.find_elements(By.CSS_SELECTOR, ".narrative-explorer-item-action")
     assert "Open map" not in cosmic.text
     assert not any(token in cosmic.text.lower() for token in ("latitude", "longitude", "coordinates"))
 
@@ -101,6 +115,18 @@ def test_acts_authored_psalm_route_and_return(driver, base_url):
     assert "psalm-110-acts-2-enthronement" not in result["bridgeRoutes"]
     assert len(result["authoredRoutes"]) >= 2, result
     assert result["matches"] == [] and result["actionCount"] == 0, result
+    psalm_routes = [
+        route for route in result["authoredRouteDetails"]
+        if route["destinationPassage"] == "Psalm 110:1-7"
+    ]
+    assert psalm_routes
+    assert all(route["relationshipCategory"] == "later_canonical_reception" for route in psalm_routes)
+    expected_sources = {
+        "ckl:messiah-theme#source:luke-24",
+        "ckl:messiah-theme#source:psalm-110",
+        "ckl:resurrection-theme#source:1-corinthians-15",
+    }
+    assert any(expected_sources <= set(route["supportingSourceIds"]) for route in psalm_routes)
     driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
     wait.until(lambda b: b.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card"))
     driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-follow-connection").click()
@@ -108,10 +134,10 @@ def test_acts_authored_psalm_route_and_return(driver, base_url):
     details = article.find_element(By.CSS_SELECTOR, ".narrative-explorer-related-passage-details")
     driver.execute_script("arguments[0].open = true;", details)
     detail_text = details.text
-    assert "authored CKL relationship" in detail_text
-    assert "ckl:messiah-theme#source:luke-24" in detail_text
-    assert "ckl:messiah-theme#source:psalm-110" in detail_text
-    assert "ckl:resurrection-theme#source:1-corinthians-15" in detail_text
+    assert "Cited sources" in detail_text
+    assert "Later use of Scripture" in article.text
+    assert "separately authored reverse edge" in article.text
+    assert "later Christian reception" in article.text
     button = article.find_element(By.CSS_SELECTOR, "button[data-narrative-focus-id^='related-passage:']")
     button.click()
     wait.until(lambda b: b.execute_script("return window.BHFStudySelection?.getState?.().book === 'Psalms' && window.BHFStudySelection?.getState?.().chapter === 110"))
@@ -131,15 +157,16 @@ def test_psalm_22_generic_cross_references_do_not_promote_held_bridge(driver, ba
     result = _render_real_projection(driver)
     assert result["queryStatus"] == "complete"
     assert result["bridgeRoutes"] == [] and result["matches"] == [] and result["actionCount"] == 0
-    related = _open_follow_connection(driver, wait)
-    assert related.get_attribute("data-coverage-state") in {
-        "available", "not_represented", "unknown", "partial",
-    }
-    assert not related.find_elements(
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
+    follow = wait.until(lambda b: b.find_element(By.CSS_SELECTOR, ".narrative-explorer-follow-connection"))
+    follow.click()
+    wait.until(lambda b: b.find_element(
         By.CSS_SELECTOR,
-        '[data-route-id="psalm-22-mark-15"]',
-    )
-    assert not related.find_elements(
+        ".narrative-explorer-header h3",
+    ).text == "Themes & Biblical Connections")
+    explorer = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer")
+    assert not explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-related-passages")
+    assert not explorer.find_elements(
         By.CSS_SELECTOR,
         "button[data-narrative-focus-id^='related-passage:']",
     )

@@ -123,6 +123,9 @@
       const sources = value.sources.map((source) => historyText(source, 240)).filter(Boolean).slice(0, 8);
       if (sources.length) result.sources = sources;
     }
+    if (["resolved", "unavailable", "not_recorded"].includes(value.sourceResolutionStatus)) {
+      result.sourceResolutionStatus = value.sourceResolutionStatus;
+    }
     return Object.keys(result).length ? result : null;
   }
 

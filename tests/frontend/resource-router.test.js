@@ -885,6 +885,41 @@ test("router-driven destination selection preserves the existing origin trail", 
   assert.equal(value.router.getNarrativeTrail().nodes[value.router.getNarrativeTrail().activeIndex].reference, "Matthew 12:40");
 });
 
+test("history restoration follows its requested trail after a managed passage handoff", async () => {
+  const category = {kind: "category", categoryId: "themes_biblical_connections"};
+  const destination = {
+    book: "Matthew",
+    chapter: 12,
+    startVerse: 40,
+    endVerse: 40,
+    selectedVerses: [40],
+    reference: "Matthew 12:40",
+  };
+  const value = fixture({
+    loadProjection: (selection) => Promise.resolve(projection({
+      passage: {
+        reference: selection.reference,
+        book: selection.book,
+        chapter: selection.chapter,
+        verse_start: selection.startVerse,
+        verse_end: selection.endVerse,
+      },
+    })),
+  });
+
+  assert.equal(await value.router.open("narrative_explorer", {view: category}), true);
+  const originTrail = value.router.getNarrativeTrail();
+  const controls = value.records.rendered.at(-1);
+  await controls.onOpenPassage(destination, route, {
+    dataset: {narrativeFocusId: `related-passage:${route.id}`},
+  });
+  assert.equal(value.getSelection().reference, "Matthew 12:40");
+
+  assert.equal(await value.router.open("narrative_explorer", {trail: originTrail}), true);
+  assert.equal(value.getSelection().reference, "Jonah 1:17");
+  assert.equal(value.router.getNarrativeTrail().nodes[value.router.getNarrativeTrail().activeIndex].reference, "Jonah 1:17");
+});
+
 test("Narrative Explorer router restores a focused category from its view option without another projection", async () => {
   const value = fixture();
   const view = {kind: "category", categoryId: "themes_biblical_connections"};

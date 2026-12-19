@@ -130,46 +130,51 @@ test("Companion Back and Forward restore the exact bounded Narrative Explorer tr
 });
 
 
-test("Companion history preserves the reader passage selection and exposes forward navigation", async () => {
-  const {controller, browserHistory, restore} = loadHistoryController();
-  const applied = [];
-  const history = controller.create({apply: async (snapshot) => applied.push(snapshot)});
+test("Companion Back and Forward restore every source-resolution status", async () => {
   const selection = {
     book: "Exodus", chapter: 3, startVerse: 1, endVerse: 6, selectedVerses: [1, 3, 6],
     selectedText: "Selected reader text", translation: "asv", reference: "Exodus 3:1,3,6",
   };
-  const discoveryRelationship = {
-    passageReference: "Exodus 3:1, 3, 6",
-    anchorReference: "Exodus 3:1-6",
-    relationship: "possible_association",
-    relationshipScope: "partial_chapter",
-    summary: "The source records a connection across this range.",
-    evidenceLabel: "Historical context",
-    uncertainty: "The interpretation has limits.",
-    selectionScopeNote: "The relationship covers Exodus 3:1-6; selected verses are 1, 3, 6.",
-    sources: ["Source A"],
-  };
-  try {
-    history.initialize({state: "study", mode: "passage", resource: null, selection});
-    assert.deepEqual(history.current().selection, {...selection, selectedWord: null});
-    history.push({
-      state: "study", mode: "passage", resource: "archaeology", selection,
-      detailId: "linked-item", discoveryRelationship,
-    });
-    assert.equal(history.current().resource, "archaeology");
-    assert.deepEqual(history.current().discoveryRelationship, discoveryRelationship);
-    history.backFromResource();
-    await new Promise((resolve) => setImmediate(resolve));
-    assert.equal(history.current().resource, null);
-    assert.equal(history.forward(), true);
-    await new Promise((resolve) => setImmediate(resolve));
-    assert.equal(history.current().resource, "archaeology");
-    assert.deepEqual(applied.at(-1).selection, {...selection, selectedWord: null});
-    assert.equal(applied.at(-1).detailId, "linked-item");
-    assert.deepEqual(applied.at(-1).discoveryRelationship, discoveryRelationship);
-  } finally {
-    history.destroy();
-    restore();
+  for (const sourceResolutionStatus of ["resolved", "unavailable", "not_recorded"]) {
+    const {controller, restore} = loadHistoryController();
+    const applied = [];
+    const history = controller.create({apply: async (snapshot) => applied.push(snapshot)});
+    const discoveryRelationship = {
+      passageReference: "Exodus 3:1, 3, 6",
+      anchorReference: "Exodus 3:1-6",
+      relationship: "possible_association",
+      relationshipScope: "partial_chapter",
+      summary: "The source records a connection across this range.",
+      evidenceLabel: "Historical context",
+      uncertainty: "The interpretation has limits.",
+      selectionScopeNote: "The relationship covers Exodus 3:1-6; selected verses are 1, 3, 6.",
+      sources: ["Source A"],
+      sourceResolutionStatus,
+    };
+    try {
+      history.initialize({state: "study", mode: "passage", resource: null, selection});
+      assert.deepEqual(history.current().selection, {...selection, selectedWord: null});
+      history.push({
+        state: "study", mode: "passage", resource: "archaeology", selection,
+        detailId: "linked-item", discoveryRelationship,
+      });
+      assert.equal(history.current().resource, "archaeology");
+      assert.deepEqual(history.current().discoveryRelationship, discoveryRelationship);
+      assert.equal(history.backFromResource(), true);
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.equal(history.current().resource, null, sourceResolutionStatus);
+      assert.equal(history.forward(), true);
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.equal(history.current().resource, "archaeology", sourceResolutionStatus);
+      assert.deepEqual(history.current().discoveryRelationship, discoveryRelationship, sourceResolutionStatus);
+      assert.deepEqual(applied.at(-1).selection, {...selection, selectedWord: null});
+      assert.equal(applied.at(-1).detailId, "linked-item");
+      assert.deepEqual(applied.at(-1).discoveryRelationship, discoveryRelationship, sourceResolutionStatus);
+      assert.equal(applied.length, 2, sourceResolutionStatus);
+    } finally {
+      history.destroy();
+      restore();
+    }
   }
 });
 

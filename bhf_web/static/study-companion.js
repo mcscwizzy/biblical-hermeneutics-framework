@@ -314,7 +314,7 @@
       && change?.source !== "subscribe"
       && selection?.book && selection?.chapter
       && selectionHistoryKey(previousSelection) !== selectionHistoryKey(selection)
-      && !(currentResource === "narrative_explorer" && !managedNarrativeSelection)) {
+      && currentResource !== "narrative_explorer") {
       const snapshot = historySnapshot();
       if (!sameHistorySelection(historyController?.current?.()?.selection, snapshot.selection)) {
         historyController?.push(snapshot);

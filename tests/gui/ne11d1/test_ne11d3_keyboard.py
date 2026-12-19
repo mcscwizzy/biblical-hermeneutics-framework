@@ -115,7 +115,7 @@ def test_keyboard_discovery_route_focus_and_escape(driver, base_url, width, mobi
         article,
     )
     assert {"tag": "H3", "text": "Themes & Biblical Connections"} in accessibility["headings"], accessibility
-    assert {"tag": "H4", "text": "Related Biblical Passages"} in accessibility["headings"], accessibility
+    assert {"tag": "H4", "text": "Connections to other passages"} in accessibility["headings"], accessibility
     assert accessibility["routeName"] == "Connection to Jonah 1:17", accessibility
     assert accessibility["liveMode"] == "polite", accessibility
     assert accessibility["liveText"] == "Matthew 12:40", accessibility
