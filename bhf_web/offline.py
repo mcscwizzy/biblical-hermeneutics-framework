@@ -91,6 +91,7 @@ def build_offline_manifest() -> dict[str, Any]:
                     "/static/api/http.js",
                     "/static/offline/db.js",
                     "/static/reader-selection.js",
+                    "/static/reader-navigation.js",
                     "/static/htmx-lite.js",
                     "/static/htmx-study-panels.js",
                     "/static/htmx-search.js",
