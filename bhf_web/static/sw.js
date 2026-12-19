@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v58";
+const CACHE_VERSION = "v59";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 const API_CACHE = `bhf-api-${CACHE_VERSION}`;
@@ -22,6 +22,8 @@ const STATIC_ASSETS = [
   "/static/styles/workspace.css",
   "/static/styles/companion.css",
   "/static/styles/discoveries.css",
+  "/static/styles/reader.css",
+  "/static/styles/reader.css?v=20261219readerux1",
   "/static/api/http.js",
   "/static/api/backend-routing.js",
   "/static/offline/db.js",

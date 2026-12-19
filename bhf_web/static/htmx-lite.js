@@ -106,6 +106,9 @@ let pendingReaderTabsPersistence = null;
 let wordStudyNavigationStack = [];
 let lastArchaeologyStudyAction = null;
 const BHF_HTTP = window.BHFApi || {};
+const READER_TAP_MOVE_TOLERANCE_PX = 12;
+const READER_TAP_LONG_PRESS_MS = 650;
+let readerTapGesture = null;
 
 document.addEventListener("DOMContentLoaded", function () {
   initializeTheme();
@@ -859,6 +862,10 @@ async function initializeReader() {
       try {
         const tab = activeReaderTab();
         if (tab) {
+          const anchorVerse = currentReaderAnchorVerse();
+          if (anchorVerse) {
+            tab.verse = anchorVerse;
+          }
           tab.translation = requestedTranslation;
           tab.data = null;
         }
@@ -903,6 +910,9 @@ async function initializeReader() {
   }
   document.addEventListener("selectionchange", updateSelectionFromDocument);
   window.addEventListener("scroll", rememberVisibleReaderVerse, {passive: true});
+  reader.addEventListener("pointerdown", handleReaderPointerDown, {passive: true});
+  reader.addEventListener("pointermove", handleReaderPointerMove, {passive: true});
+  reader.addEventListener("pointercancel", resetReaderTapGesture, {passive: true});
   reader.addEventListener("click", handleReaderActionButtonClick);
   reader.addEventListener("click", handleTranslationSelectorClick);
   document.addEventListener("click", handleChapterNavigationClick);
@@ -2100,6 +2110,9 @@ function handleReaderSurfaceTap(event) {
   if (!document.body.classList.contains("reader-mode")) {
     return;
   }
+  if (isAccidentalReaderTap(event)) {
+    return;
+  }
   if (
     event.target.closest(
       "button, a, input, select, textarea, summary, [role='button']",
@@ -2915,6 +2928,9 @@ function createReaderPane(data, tab) {
     const savedSelection = selectedVerseNumbers(tab.selection);
     const isSelected = savedSelection.includes(Number(verse.verse));
     verseSpan.classList.toggle("selected", isSelected);
+    if (isSelected) {
+      verseSpan.dataset.selected = "true";
+    }
 
     const number = document.createElement("button");
     number.type = "button";
@@ -3378,6 +3394,10 @@ async function reloadCurrentReaderChapter() {
   const chapter = chapterSelect?.value || currentChapter?.chapter || "1";
   const tab = activeReaderTab();
   if (tab) {
+    const anchorVerse = currentReaderAnchorVerse();
+    if (anchorVerse) {
+      tab.verse = anchorVerse;
+    }
     tab.data = null;
   }
   await loadReaderChapter(book, chapter, {useCache: false});
@@ -3956,8 +3976,71 @@ function createChapterNavButton(direction, label) {
   return button;
 }
 
+function handleReaderPointerDown(event) {
+  if (event.pointerType === "mouse" && event.button !== 0) {
+    return;
+  }
+  readerTapGesture = {
+    pointerId: event.pointerId,
+    x: Number(event.clientX || 0),
+    y: Number(event.clientY || 0),
+    time: Date.now(),
+    moved: false,
+    multiTouch: event.isPrimary === false,
+  };
+}
+
+function handleReaderPointerMove(event) {
+  const gesture = readerTapGesture;
+  if (!gesture || gesture.pointerId !== event.pointerId) {
+    return;
+  }
+  const deltaX = Number(event.clientX || 0) - gesture.x;
+  const deltaY = Number(event.clientY || 0) - gesture.y;
+  if (Math.hypot(deltaX, deltaY) > READER_TAP_MOVE_TOLERANCE_PX) {
+    gesture.moved = true;
+  }
+}
+
+function resetReaderTapGesture() {
+  readerTapGesture = null;
+}
+
+function isAccidentalReaderTap(event) {
+  if (!event || event.detail === 0) {
+    return false;
+  }
+  const gesture = readerTapGesture;
+  if (!gesture) {
+    return false;
+  }
+  const gestureRef = gesture;
+  window.setTimeout(() => {
+    if (readerTapGesture === gestureRef) {
+      readerTapGesture = null;
+    }
+  }, 0);
+  if (gesture.moved || gesture.multiTouch) {
+    return true;
+  }
+  return Date.now() - gesture.time > READER_TAP_LONG_PRESS_MS;
+}
+
+function currentReaderAnchorVerse() {
+  const selected = selectedVerseNumbers(currentSelection);
+  if (selected.length) {
+    return Number(selected[0]);
+  }
+  return getVisibleReaderVerse();
+}
+
 function handleVerseSelectionClick(event, verse) {
   if (!verse || !currentChapter) {
+    return;
+  }
+  if (isAccidentalReaderTap(event)) {
+    event.preventDefault();
+    event.stopPropagation();
     return;
   }
 
@@ -3999,6 +4082,10 @@ function handleVerseSelectionClick(event, verse) {
 }
 
 function handleReaderActionButtonClick(event) {
+  if (isAccidentalReaderTap(event)) {
+    event.preventDefault();
+    return;
+  }
   activateReaderPaneForElement(event.target);
   const verseSelect = event.target.closest("[data-verse-select]");
   if (!verseSelect) {
@@ -5210,6 +5297,11 @@ function applySelectionContext(context) {
     const selected = selectedVerses.includes(verseNumber);
 
     verse.classList.toggle("selected", selected);
+    if (selected) {
+      verse.dataset.selected = "true";
+    } else {
+      delete verse.dataset.selected;
+    }
 
     const verseButton = verse.querySelector("[data-verse-select]");
     if (verseButton) {
@@ -5235,6 +5327,7 @@ function clearReaderSelection() {
   if (reader) {
     reader.querySelectorAll("[data-verse]").forEach((verse) => {
       verse.classList.remove("selected");
+      delete verse.dataset.selected;
 
       const verseNumber = Number(verse.dataset.verse || "0");
       const verseButton = verse.querySelector("[data-verse-select]");

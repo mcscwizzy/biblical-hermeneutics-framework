@@ -1321,7 +1321,7 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=20261218discoveryfix1"', response["body"])
+        self.assertIn('href="/static/style.css?v=20261219readerux1"', response["body"])
         self.assertIn('src="/static/htmx-lite.js?v=20260906a"', response["body"])
         for asset in (
             "companion-context.js", "companion-discoveries.js",
