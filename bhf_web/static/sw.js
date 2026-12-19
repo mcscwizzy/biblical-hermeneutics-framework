@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v64";
+const CACHE_VERSION = "v65";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 const API_CACHE = `bhf-api-${CACHE_VERSION}`;
@@ -33,6 +33,7 @@ const STATIC_ASSETS = [
   "/static/study-vault.js",
   "/static/htmx-lite.js",
   "/static/htmx-study-panels.js?v=20261219personalstudy1",
+  "/static/htmx-lite.js?v=20261219personalstudy1",
   "/static/htmx-lite.js?v=20261219passagenav1",
   "/static/reader-selection.js",
   "/static/reader-selection.js?v=20261219passagenav1",

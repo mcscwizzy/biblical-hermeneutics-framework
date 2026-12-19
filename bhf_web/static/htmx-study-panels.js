@@ -58,9 +58,6 @@ function loadNotes(book, chapter) {
         renderNotes(notesForCurrentPassage());
       }
       applyVerseStateIndicatorsToReader();
-      if (count && notesView === "passage") {
-        count.textContent = String(notesForCurrentPassage().length);
-      }
     })
     .catch((error) => {
       list.innerHTML = errorHtml(error.message || "Could not load notes.");
@@ -552,12 +549,16 @@ function persistCurrentNote({close = false} = {}) {
   }, "Could not save note.")
     .then((saved) => {
       if (session !== noteEditorSession || !noteContext) return;
-      noteContext = {...noteContext, ...saved};
-      form.elements.id.value = noteContext.id || "";
       if (version === noteDraftVersion) {
+        noteContext = {...noteContext, ...saved};
         noteDraftDirty = false;
         setNoteSaveStatus("Saved");
+      } else {
+        // A stale response may assign a newly created record ID, but must not
+        // replace Scripture or research metadata edited while it was pending.
+        noteContext = {...noteContext, id: saved.id || noteContext.id};
       }
+      form.elements.id.value = noteContext.id || "";
       const reloads = [];
       if (currentChapter) {
         reloads.push(loadNotes(currentChapter.book, currentChapter.chapter));
@@ -588,7 +589,7 @@ function persistCurrentNote({close = false} = {}) {
         const next = notePendingOpen;
         notePendingOpen = undefined;
         openNoteEditor(next);
-      } else if (noteDraftDirty && (close || noteCloseAfterSave)) {
+      } else if (noteDraftDirty && !noteSaveFailed && (close || noteCloseAfterSave)) {
         noteCloseAfterSave = true;
         void persistCurrentNote({close: true});
       } else if (noteDraftDirty && !noteSaveFailed) {
@@ -1749,6 +1750,7 @@ function appendCanonicalObjectToCurrentNote(objectId) {
   input.value = canonicalObjectIdsToString(ids);
   if (noteContext) {
     noteContext.canonical_object_ids = ids;
+    markNoteDraftChanged();
   }
   activateWorkspaceTab("notes");
 }

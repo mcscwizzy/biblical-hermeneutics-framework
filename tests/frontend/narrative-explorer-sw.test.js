@@ -118,6 +118,7 @@ test("service worker precaches the explorer module and retires the previous cach
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js?v=20261219passagenav1"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219personalstudy1"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-study-panels.js?v=20261219personalstudy1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-lite.js?v=20261219personalstudy1"), true);
 
   let activatePromise;
   worker.listeners.get("activate")({

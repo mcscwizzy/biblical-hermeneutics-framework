@@ -1187,14 +1187,6 @@ async function initializeReader() {
   const noteEditor = document.querySelector("#note-editor");
   if (noteEditor) {
     noteEditor.addEventListener("submit", saveNote);
-    noteEditor.elements.body.addEventListener("input", () => {
-      noteDraftDirty = true;
-      scheduleNoteAutoSave();
-    });
-    noteEditor.elements.canonical_object_ids?.addEventListener("input", () => {
-      noteDraftDirty = true;
-      scheduleNoteAutoSave();
-    });
   }
   const cancelNote = document.querySelector("[data-cancel-note]");
   if (cancelNote) {
