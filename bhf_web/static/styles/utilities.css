@@ -888,6 +888,34 @@ html[data-theme="dark"] .app-dock {
   box-shadow: 0 14px 34px rgb(0 0 0 / 36%);
 }
 
+html[data-theme="dark"] .app-dock-item {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--page-muted);
+}
+
+html[data-theme="dark"] .app-dock-item:hover,
+html[data-theme="dark"] .app-dock-item:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface-muted);
+  color: var(--page-text);
+}
+
+html[data-theme="dark"] .app-dock-item.is-active,
+html[data-theme="dark"] .app-dock-item[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+html[data-theme="dark"] .app-dock-item.is-active:hover,
+html[data-theme="dark"] .app-dock-item.is-active:focus-visible,
+html[data-theme="dark"] .app-dock-item[aria-pressed="true"]:hover,
+html[data-theme="dark"] .app-dock-item[aria-pressed="true"]:focus-visible {
+  background: var(--accent-soft-2);
+  color: var(--accent-text);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-dock {
     transition: none;

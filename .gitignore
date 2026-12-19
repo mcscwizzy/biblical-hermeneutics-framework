@@ -70,3 +70,7 @@ sources/openscriptures/
 !.bhf-data/bhf-commentary-candidates/renderer-qualification-v1/gpt-5.6-sol/
 .bhf-data/bhf-commentary-candidates/renderer-qualification-v1/gpt-5.6-sol/*
 !.bhf-data/bhf-commentary-candidates/renderer-qualification-v1/gpt-5.6-sol/chatgpt-handoff/
+
+# GUI browser artifacts
+tests/gui/artifacts/*
+!tests/gui/artifacts/.gitkeep

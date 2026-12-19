@@ -323,6 +323,11 @@ def driver(request: pytest.FixtureRequest, artifacts_dir: Path, browser_remote_u
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-gpu")
     options.add_argument("--hide-scrollbars")
+    configured_base_url = os.environ.get("BHF_GUI_BASE_URL", "").strip().rstrip("/")
+    if configured_base_url.startswith("http://"):
+        # Remote Docker GUI runs use an HTTP service host. Treat only that
+        # configured origin as secure so service-worker offline checks can run.
+        options.add_argument(f"--unsafely-treat-insecure-origin-as-secure={configured_base_url}")
     options.set_capability("goog:loggingPrefs", {"browser": "ALL"})
 
     browser = None

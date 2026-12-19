@@ -103,6 +103,19 @@
     return state;
   }
 
+  function toggleSelectedVerse(verses, verseNumber) {
+    const number = positiveInteger(verseNumber);
+    if (!number) return selectedVerseNumbers(verses);
+    const selected = selectedVerseNumbers(verses);
+    const index = selected.indexOf(number);
+    if (index >= 0) {
+      selected.splice(index, 1);
+    } else {
+      selected.push(number);
+    }
+    return selected.sort((left, right) => left - right);
+  }
+
   function setChapter(value, source = "reader") {
     return publish({
       book: value?.book,
@@ -138,5 +151,6 @@
     subscribe,
     normalize,
     formatReference,
+    toggleSelectedVerse,
   });
 })();

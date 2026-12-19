@@ -1,0 +1,447 @@
+/* Phase 1 Bible reader refinement: quieter controls and comfortable Scripture. */
+:root {
+  --reader-measure: 68ch;
+  --reader-selection-bg: #dcecf8;
+  --reader-selection-edge: #245b82;
+  --reader-verse-number: #4b5d6c;
+}
+
+html[data-theme="dark"] {
+  --reader-selection-bg: #27435b;
+  --reader-selection-edge: #8cc5ff;
+  --reader-verse-number: #b9c9d7;
+}
+
+/* Reading measure and typographic hierarchy */
+.chapter-reader {
+  padding: 18px 0 36px;
+}
+
+.reader-pane-grid {
+  gap: 18px;
+}
+
+.chapter-reader h3 {
+  color: var(--page-text);
+  font-size: 1.32rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.reader-chapter-header {
+  max-width: var(--reader-measure);
+  margin: 0 auto 14px;
+}
+
+.chapter-text {
+  max-width: var(--reader-measure);
+  margin: 0 auto;
+  color: var(--page-text);
+  font-size: clamp(1.08rem, 1.01rem + 0.2vw, 1.2rem);
+  letter-spacing: 0.002em;
+  line-height: 1.82;
+  text-wrap: pretty;
+}
+
+body.reader-mode .chapter-text {
+  font-size: clamp(1.12rem, 1.02rem + 0.22vw, 1.28rem);
+  line-height: 1.9;
+}
+
+body.reader-mode .chapter-reader {
+  padding-top: 16px;
+}
+
+/* Verse flow and selection */
+.verse {
+  border-radius: 4px;
+  padding: 0.05em 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  scroll-margin-block: 20px calc(var(--app-dock-height) + 36px);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.verse.selected:not(.highlight-yellow):not(.highlight-green):not(.highlight-blue):not(.highlight-pink) {
+  background: var(--reader-selection-bg);
+  box-shadow: inset 0 -2px 0 var(--reader-selection-edge);
+}
+
+/* Verse numbers stay subordinate to the words of Scripture */
+.verse-number {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.28em 0 0.08em;
+  padding: 0.06em 0.24em;
+  min-width: 1.35em;
+  min-height: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--reader-verse-number);
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.15;
+  vertical-align: super;
+  cursor: pointer;
+  appearance: none;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.verse-number::before {
+  position: absolute;
+  inset: -14px -10px;
+  content: "";
+}
+
+.verse-number:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.verse-number:focus-visible {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.verse.selected .verse-number {
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.verse-state-indicators {
+  margin-right: 0.2em;
+  vertical-align: 0.1em;
+}
+
+/* Calmer reader toolbar: reading controls lead, search stays secondary */
+.reader-page > .header {
+  margin-bottom: 6px;
+  border-bottom-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.reader-toolbar {
+  max-width: var(--reader-measure);
+  margin: 0 auto;
+  gap: 12px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.reader-toolbar-main {
+  align-items: end;
+  gap: 10px 16px;
+}
+
+.reader-toolbar h2 {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reader-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.reader-controls label {
+  display: grid;
+  flex: 1 1 138px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.reader-controls label:nth-child(2) {
+  flex: 0 1 96px;
+}
+
+.reader-controls label > span,
+.reader-search-field > span {
+  color: var(--page-muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.reader-toolbar select,
+.reader-search input {
+  min-height: 38px;
+  font-size: 0.92rem;
+}
+
+.reader-controls [data-reader-translation-import] {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding-inline: 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.reader-controls [data-reader-translation-import]:hover,
+.reader-controls [data-reader-translation-import]:focus-visible {
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.reader-toolbar .reader-search {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.reader-toolbar .reader-search input {
+  background: var(--surface-alt);
+}
+
+.reader-tabs {
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.reader-tab,
+.reader-tab-close,
+.reader-new-tab {
+  min-height: 34px;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.reader-tab {
+  max-width: 200px;
+  color: var(--page-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.reader-tab[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent-text);
+}
+
+.reader-tab:hover,
+.reader-tab:focus-visible,
+.reader-tab-close:hover,
+.reader-tab-close:focus-visible,
+.reader-new-tab:hover,
+.reader-new-tab:focus-visible {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+/* Selected-passage strip stays readable, including on narrow screens */
+.passage-action-strip {
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
+}
+
+.passage-action-reference {
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.passage-action-list button {
+  font-weight: 650;
+}
+
+/* Visible keyboard focus for reading controls */
+.reader-toolbar select:focus-visible,
+.reader-toolbar input:focus-visible,
+.reader-toolbar button:focus-visible,
+.reader-tab:focus-visible,
+.reader-tab-close:focus-visible,
+.reader-new-tab:focus-visible,
+.reader-chapter-footer button:focus-visible,
+.passage-action-list button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Dark mode keeps selection and controls legible */
+html[data-theme="dark"] .verse-number {
+  color: var(--reader-verse-number);
+  background: transparent;
+}
+
+html[data-theme="dark"] .verse-number:hover {
+  color: #ffffff;
+  background: rgb(156 200 239 / 22%);
+}
+
+html[data-theme="dark"] .verse-number:focus-visible {
+  color: #ffffff;
+  background: rgb(156 200 239 / 26%);
+  outline-color: var(--accent);
+}
+
+html[data-theme="dark"] .verse.selected .verse-number {
+  color: #d8ebfa;
+  background: rgb(124 183 230 / 30%);
+}
+
+html[data-theme="dark"] .verse.selected:not(.highlight-yellow):not(.highlight-green):not(.highlight-blue):not(.highlight-pink) {
+  background: var(--reader-selection-bg);
+  box-shadow: inset 0 -2px 0 var(--reader-selection-edge);
+}
+
+html[data-theme="dark"] .reader-tab,
+html[data-theme="dark"] .reader-tab-close,
+html[data-theme="dark"] .reader-new-tab {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--page-muted);
+}
+
+html[data-theme="dark"] .reader-tab[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+html[data-theme="dark"] .reader-controls [data-reader-translation-import] {
+  background: transparent;
+  color: var(--accent-text);
+}
+
+html[data-theme="dark"] .reader-controls [data-reader-translation-import]:hover,
+html[data-theme="dark"] .reader-controls [data-reader-translation-import]:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .passage-action-strip {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+
+/* Mobile: use the screen width while keeping comfortable line spacing */
+@media (max-width: 900px) {
+  .reader-page {
+    width: min(100% - 20px, 1440px);
+  }
+
+  .reader-toolbar {
+    max-width: none;
+  }
+
+  .reader-tab,
+  .reader-tab-close,
+  .reader-new-tab,
+  .reader-controls [data-reader-translation-import],
+  .reader-toolbar select,
+  .reader-search input {
+    min-height: 44px;
+  }
+
+  .reader-tab-close,
+  .reader-new-tab {
+    min-width: 44px;
+  }
+
+  .passage-action-list button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 680px) {
+  .reader-toolbar {
+    gap: 10px;
+    padding: 12px 0 14px;
+  }
+
+  .reader-toolbar-main {
+    display: grid;
+    gap: 8px;
+  }
+
+  .reader-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(84px, 0.55fr);
+    gap: 8px 10px;
+  }
+
+  .reader-controls label,
+  .reader-controls label:nth-child(2) {
+    flex: none;
+  }
+
+  .reader-controls label:nth-child(3),
+  .reader-controls [data-reader-translation-import] {
+    grid-column: 1 / -1;
+  }
+
+  .reader-controls [data-reader-translation-import] {
+    justify-self: start;
+    padding-inline: 8px;
+  }
+
+  .reader-toolbar .reader-search {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    padding-top: 8px;
+  }
+
+  .chapter-reader {
+    padding: 14px 0 30px;
+  }
+
+  .chapter-reader h3 {
+    font-size: 1.22rem;
+  }
+
+  .chapter-text {
+    max-width: none;
+    font-size: clamp(1.04rem, 1rem + 0.35vw, 1.12rem);
+    line-height: 1.78;
+  }
+
+  .reader-chapter-header {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .passage-action-strip {
+    gap: 3px;
+    padding: 6px 5px;
+  }
+
+  .passage-action-reference {
+    display: block;
+    padding-inline: 4px;
+    overflow: hidden;
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .chapter-text {
+    font-size: 1.02rem;
+    line-height: 1.74;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verse,
+  .verse-number {
+    transition: none;
+  }
+}

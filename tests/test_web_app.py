@@ -1321,8 +1321,10 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=20261218discoveryfix1"', response["body"])
-        self.assertIn('src="/static/htmx-lite.js?v=20260906a"', response["body"])
+        self.assertIn('href="/static/style.css?v=20261219readerux3"', response["body"])
+        self.assertIn('src="/static/htmx-lite.js?v=20261219readerux3"', response["body"])
+        self.assertIn('src="/static/reader-gesture.js?v=20261219readerux3"', response["body"])
+        self.assertIn("@import url(\"./styles/reader.css?v=20261219readerux3\");", Path("bhf_web/static/style.css").read_text(encoding="utf-8"))
         for asset in (
             "companion-context.js", "companion-discoveries.js",
         ):
@@ -1366,7 +1368,13 @@ class WebAppTests(unittest.TestCase):
         )
         self.assertIn('/static/styles/companion.css', service_worker["body"])
         self.assertIn('/static/styles/discoveries.css', service_worker["body"])
+        self.assertIn('/static/styles/reader.css', service_worker["body"])
+        self.assertIn('/static/styles/reader.css?v=20261219readerux3', service_worker["body"])
+        self.assertIn('/static/reader-gesture.js', service_worker["body"])
+        self.assertIn('/static/reader-gesture.js?v=20261219readerux3', service_worker["body"])
         self.assertIn('/static/reader-selection.js', service_worker["body"])
+        self.assertIn('/static/style.css?v=20261219readerux3', service_worker["body"])
+        self.assertIn('/static/htmx-lite.js?v=20261219readerux3', service_worker["body"])
         self.assertIn('/static/companion-context.js', service_worker["body"])
         self.assertIn('/static/companion-context-controller.js', service_worker["body"])
         self.assertIn('/static/saved-passage-state.js', service_worker["body"])
