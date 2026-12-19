@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v62";
+const CACHE_VERSION = "v63";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 const API_CACHE = `bhf-api-${CACHE_VERSION}`;
@@ -16,7 +16,7 @@ const SHELL_ASSETS = [
 
 const STATIC_ASSETS = [
   "/static/style.css",
-  "/static/style.css?v=20261219readerux3",
+  "/static/style.css?v=20261219passagenav1",
   "/static/styles/layout.css",
   "/static/styles/maps.css",
   "/static/styles/utilities.css",
@@ -24,17 +24,19 @@ const STATIC_ASSETS = [
   "/static/styles/companion.css",
   "/static/styles/discoveries.css",
   "/static/styles/reader.css",
-  "/static/styles/reader.css?v=20261219readerux3",
+  "/static/styles/reader.css?v=20261219passagenav1",
   "/static/api/http.js",
   "/static/api/backend-routing.js",
   "/static/offline/db.js",
   "/static/study-vault.js",
   "/static/htmx-lite.js",
-  "/static/htmx-lite.js?v=20261219readerux3",
+  "/static/htmx-lite.js?v=20261219passagenav1",
   "/static/reader-selection.js",
-  "/static/reader-selection.js?v=20261219readerux3",
+  "/static/reader-selection.js?v=20261219passagenav1",
   "/static/reader-gesture.js",
-  "/static/reader-gesture.js?v=20261219readerux3",
+  "/static/reader-gesture.js?v=20261219passagenav1",
+  "/static/reader-navigation.js",
+  "/static/reader-navigation.js?v=20261219passagenav1",
   "/static/study-recommendations.js",
   "/static/companion-context.js",
   "/static/companion-context-controller.js",

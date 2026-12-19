@@ -14,6 +14,9 @@ the authoritative reviewed research source.
   design summary and before/after browser captures.
 - [Bible Reader UX Phase 1](bible-reader/phase-1-refinement.md) — Scripture
   typography, verse selection clarity, calm reader controls, and verification.
+- [Bible Reader UX Phase 2](bible-reader/phase-2-passage-navigation.md) —
+  direct passage references, faster book and chapter navigation, recent
+  passages, and reading-position restoration.
 - [Docker](docker.md) — local install, configuration, persistent data, and
   operations.
 - [Local development](local-development.md) — setup, databases, tests, and

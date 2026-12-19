@@ -160,8 +160,26 @@ body.reader-mode .chapter-reader {
   min-width: 0;
 }
 
-.reader-controls label:nth-child(2) {
-  flex: 0 1 96px;
+.reader-chapter-nav {
+  display: flex;
+  flex: 1 1 210px;
+  align-items: end;
+  gap: 6px;
+  min-width: 0;
+}
+
+.reader-chapter-nav label {
+  flex: 1 1 auto;
+}
+
+.reader-chapter-step {
+  flex: 0 0 auto;
+  min-width: 38px;
+  min-height: 38px;
+  padding-inline: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  line-height: 1;
 }
 
 .reader-controls label > span,
@@ -235,6 +253,55 @@ body.reader-mode .chapter-reader {
   color: var(--accent-text);
 }
 
+/* Recent passages stay a quiet row under the reading tabs */
+.reader-recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  max-width: var(--reader-measure);
+  margin: 2px auto 0;
+  padding: 2px 0;
+}
+
+.reader-recent[hidden] {
+  display: none;
+}
+
+.reader-recent-label {
+  color: var(--page-muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.reader-recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.reader-recent-item {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--page-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.reader-recent-item:hover,
+.reader-recent-item:focus-visible {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+  color: var(--accent-text);
+}
+
 .reader-tab:hover,
 .reader-tab:focus-visible,
 .reader-tab-close:hover,
@@ -268,6 +335,8 @@ body.reader-mode .chapter-reader {
 .reader-tab:focus-visible,
 .reader-tab-close:focus-visible,
 .reader-new-tab:focus-visible,
+.reader-chapter-step:focus-visible,
+.reader-recent-item:focus-visible,
 .reader-chapter-footer button:focus-visible,
 .passage-action-list button:focus-visible {
   outline: 3px solid var(--accent);
@@ -315,6 +384,20 @@ html[data-theme="dark"] .reader-tab[aria-selected="true"] {
   color: var(--accent-text);
 }
 
+html[data-theme="dark"] .reader-chapter-step,
+html[data-theme="dark"] .reader-recent-item {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--page-muted);
+}
+
+html[data-theme="dark"] .reader-recent-item:hover,
+html[data-theme="dark"] .reader-recent-item:focus-visible {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+  color: var(--accent-text);
+}
+
 html[data-theme="dark"] .reader-controls [data-reader-translation-import] {
   background: transparent;
   color: var(--accent-text);
@@ -344,14 +427,21 @@ html[data-theme="dark"] .passage-action-strip {
   .reader-tab-close,
   .reader-new-tab,
   .reader-controls [data-reader-translation-import],
+  .reader-chapter-step,
+  .reader-recent-item,
   .reader-toolbar select,
   .reader-search input {
     min-height: 44px;
   }
 
   .reader-tab-close,
-  .reader-new-tab {
+  .reader-new-tab,
+  .reader-chapter-step {
     min-width: 44px;
+  }
+
+  .reader-recent {
+    max-width: none;
   }
 
   .passage-action-list button {
@@ -372,22 +462,36 @@ html[data-theme="dark"] .passage-action-strip {
 
   .reader-controls {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(84px, 0.55fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px 10px;
   }
 
   .reader-controls label,
-  .reader-controls label:nth-child(2) {
+  .reader-chapter-nav label {
     flex: none;
   }
 
-  .reader-controls label:nth-child(3),
-  .reader-controls [data-reader-translation-import] {
+  .reader-controls > label:first-child {
+    grid-column: 1;
+  }
+
+  .reader-controls > label:nth-child(3) {
+    grid-column: 1;
+  }
+
+  .reader-chapter-nav {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: end;
+    gap: 6px;
+    width: 100%;
   }
 
   .reader-controls [data-reader-translation-import] {
+    grid-column: 2;
     justify-self: start;
+    align-self: end;
     padding-inline: 8px;
   }
 

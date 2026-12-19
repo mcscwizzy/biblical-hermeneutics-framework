@@ -16,6 +16,27 @@ async function submitBibleSearch(event) {
     return;
   }
 
+  const navigation = window.BHFReaderNavigation;
+  if (navigation?.looksLikePassageReference?.(query)) {
+    BHF_BIBLE_SEARCH_STATE.latestBibleSearchRequestId += 1;
+    const result = await window.BHFReader?.navigateFromReference?.(query, {source: "search"});
+    if (result?.ok) {
+      if (queryInput) {
+        queryInput.value = "";
+      }
+      clearBibleSearchResults();
+      syncBibleSearchClearState();
+    } else {
+      showBibleSearchResults();
+      updateBibleSearchSummary("Passage reference not found");
+      setBibleSearchStatus(
+        result?.error || "Enter a valid Scripture reference, like John 3:16.",
+        "error",
+      );
+    }
+    return;
+  }
+
   const requestId = ++BHF_BIBLE_SEARCH_STATE.latestBibleSearchRequestId;
   updateBibleSearchSummary(`Searching ${translationLabel} for “${query}”`);
   setBibleSearchStatus(`Searching local ${translationLabel} text...`, "loading");

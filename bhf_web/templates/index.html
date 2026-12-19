@@ -29,7 +29,7 @@
     window.BHFTestMode = {{ test_mode|tojson }};
     window.BHFRuntimeConfig = {{ runtime_config|tojson }};
   </script>
-  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261219readerux3">
+  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261219passagenav1">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
   {# static_asset('/style.css') }}?v=20260906a #}
@@ -41,9 +41,10 @@
   <script src="{{ static_asset('/htmx-status.js') }}?v=20260820a" defer></script>
   <script src="{{ static_asset('/htmx-study-panels.js') }}?v=20260820a" defer></script>
   <script src="{{ static_asset('/htmx-search.js') }}?v=20260906a" defer></script>
-  <script src="{{ static_asset('/reader-selection.js') }}?v=20261219readerux3" defer></script>
-  <script src="{{ static_asset('/reader-gesture.js') }}?v=20261219readerux3" defer></script>
-  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261219readerux3" defer></script>
+  <script src="{{ static_asset('/reader-selection.js') }}?v=20261219passagenav1" defer></script>
+  <script src="{{ static_asset('/reader-gesture.js') }}?v=20261219passagenav1" defer></script>
+  <script src="{{ static_asset('/reader-navigation.js') }}?v=20261219passagenav1" defer></script>
+  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261219passagenav1" defer></script>
   <script src="{{ static_asset('/study-recommendations.js') }}?v=20261007a" defer></script>
   <script src="{{ static_asset('/companion-context.js') }}?v=20261218discoveryfix1" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20260901b" defer></script>
@@ -92,15 +93,26 @@
               <label>
                 <span>Book</span>
                 <select id="book-select" data-reader-book data-testid="book-select">
-                  {% for book in books %}
-                    <option value="{{ book.name }}" data-chapters="{{ book.chapters }}" {% if book.name == "John" %}selected{% endif %}>{{ book.name }}</option>
-                  {% endfor %}
+                  <optgroup label="Old Testament">
+                    {% for book in books[:39] %}
+                      <option value="{{ book.name }}" data-chapters="{{ book.chapters }}" {% if book.name == "John" %}selected{% endif %}>{{ book.name }}</option>
+                    {% endfor %}
+                  </optgroup>
+                  <optgroup label="New Testament">
+                    {% for book in books[39:] %}
+                      <option value="{{ book.name }}" data-chapters="{{ book.chapters }}" {% if book.name == "John" %}selected{% endif %}>{{ book.name }}</option>
+                    {% endfor %}
+                  </optgroup>
                 </select>
               </label>
-              <label>
-                <span>Chapter</span>
-                <select id="chapter-select" data-reader-chapter data-testid="chapter-input"></select>
-              </label>
+              <div class="reader-chapter-nav">
+                <button type="button" class="secondary reader-chapter-step" data-prev-chapter aria-label="Previous chapter" title="Previous chapter">◀</button>
+                <label>
+                  <span>Chapter</span>
+                  <select id="chapter-select" data-reader-chapter data-testid="chapter-input"></select>
+                </label>
+                <button type="button" class="secondary reader-chapter-step" data-next-chapter aria-label="Next chapter" title="Next chapter">▶</button>
+              </div>
               <label>
                 <span>Version</span>
                 <select id="translation-select" data-reader-translation data-default-translation="{{ default_translation }}" data-testid="translation-select">
@@ -112,8 +124,8 @@
           </div>
           <form class="reader-search" data-bible-search>
             <label class="reader-search-field">
-              <span>Search Scripture</span>
-              <input type="search" name="query" placeholder="Search Scripture" autocomplete="off" data-testid="bible-search-input">
+              <span>Search Scripture or go to passage</span>
+              <input type="search" name="query" placeholder="Search Scripture or enter John 3:16" autocomplete="off" data-testid="bible-search-input">
             </label>
             <div class="reader-search-actions">
               <button type="submit" data-testid="bible-search-button">Search</button>
@@ -137,6 +149,11 @@
             aria-label="Open a new reading tab"
             title="Open a new reading tab"
           >+</button>
+        </div>
+
+        <div class="reader-recent" data-recent-passages aria-label="Recent passages" hidden>
+          <span class="reader-recent-label">Recent</span>
+          <div class="reader-recent-list" data-recent-passages-list></div>
         </div>
 
         <section id="reader-search-results" class="reader-search-results" hidden aria-live="polite">
