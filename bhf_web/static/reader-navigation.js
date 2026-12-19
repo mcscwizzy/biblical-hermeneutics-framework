@@ -172,7 +172,20 @@
     if (!text) {
       return false;
     }
-    return /^(?:[1-3]\s*)?[\p{L}][\p{L} .'’&-]*\s+\d+(?:\s*[:,\-;]\s*\d+)*\s*$/u.test(text);
+    const match = text.match(
+      /^((?:[1-3]\s*)?[\p{L}][\p{L} .'’&-]*)\s+\d+(?:\s*[:,\-;]\s*\d+)*\s*$/u,
+    );
+    if (!match) {
+      return false;
+    }
+    const bookPart = match[1].trim();
+    if (resolveBookName(bookPart)) {
+      return true;
+    }
+    // Unknown book names only count as references when the query has explicit
+    // chapter/verse punctuation. This keeps ordinary keyword searches that
+    // end in a number, such as "commandments 10", as text searches.
+    return /[:;,\-]/.test(text.slice(bookPart.length));
   }
 
   function parsePassageReference(reference, options = {}) {
@@ -273,8 +286,26 @@
     if (!book || !Number.isInteger(chapter) || chapter < 1) {
       return null;
     }
-    const start = Number(source.verseStart ?? source.startVerse ?? 0);
-    const end = Number(source.verseEnd ?? source.endVerse ?? 0);
+    let start = Number(source.verseStart ?? source.startVerse ?? 0);
+    let end = Number(source.verseEnd ?? source.endVerse ?? 0);
+    const selected = Array.isArray(source.selectedVerses)
+      ? Array.from(new Set(source.selectedVerses
+          .map(Number)
+          .filter((verse) => Number.isInteger(verse) && verse > 0)))
+          .sort((left, right) => left - right)
+      : [];
+    if (selected.length) {
+      const contiguous = selected.every(
+        (verse, index) => index === 0 || verse === selected[index - 1] + 1,
+      );
+      if (!contiguous) {
+        // Recent passages reopen through a single reference, so sparse verse
+        // sets are excluded instead of being widened into continuous ranges.
+        return null;
+      }
+      start = selected[0];
+      end = selected[selected.length - 1];
+    }
     const verseStart = Number.isInteger(start) && start > 0 ? start : null;
     const verseEnd = Number.isInteger(end) && end > 0 && end >= (verseStart || end)
       ? end

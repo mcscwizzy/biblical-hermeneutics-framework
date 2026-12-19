@@ -91,9 +91,44 @@ test("passage references are distinguished from ordinary Scripture search querie
     "In the beginning was the Word",
     "Psalm",
     "John",
+    "commandments 10",
+    "love 1",
+    "faith 2",
+    "Psalm 23 shepherd",
   ]) {
     assert.equal(navigation.looksLikePassageReference(query), false, query);
   }
+});
+
+test("recent passages exclude nonconsecutive verse sets instead of widening ranges", () => {
+  let list = navigation.recordRecentPassage(
+    [],
+    {book: "John", chapter: 3, verseStart: 16, verseEnd: 18, selectedVerses: [16, 18]},
+    6,
+    () => "t1",
+  );
+  assert.deepEqual(list, []);
+
+  list = navigation.recordRecentPassage(
+    list,
+    {book: "John", chapter: 3, verseStart: 16, verseEnd: 18, selectedVerses: [16, 17, 18]},
+    6,
+    () => "t2",
+  );
+  assert.equal(list.length, 1);
+  assert.equal(list[0].reference, "John 3:16-18");
+
+  const normalized = navigation.normalizeRecentPassages([
+    {
+      book: "John",
+      chapter: 3,
+      verseStart: 16,
+      verseEnd: 18,
+      selectedVerses: [16, 18],
+      reference: "John 3:16-18",
+    },
+  ]);
+  assert.deepEqual(normalized, []);
 });
 
 test("recent passages deduplicate, move to the front, and stay bounded", () => {
@@ -153,6 +188,14 @@ test("reader navigation wiring, recent row, testament groups, and cache version 
   assert.match(script, /bhf-recent-passages/);
   assert.match(script, /restoreSavedReaderLocation/);
   assert.match(script, /verseOffset/);
+  assert.match(script, /function normalizeReaderVerseOffset\(/);
+  assert.match(script, /readerNavigationToken/);
+  const navigateFromReferenceSource = script.slice(
+    script.indexOf("async function navigateFromReference("),
+    script.indexOf("async function openPassageReference("),
+  );
+  assert.ok(navigateFromReferenceSource);
+  assert.doesNotMatch(navigateFromReferenceSource, /openNewReaderTab\(/);
   assert.match(searchScript, /looksLikePassageReference/);
   assert.match(searchScript, /navigateFromReference/);
   assert.match(template, /reader-navigation\.js/);

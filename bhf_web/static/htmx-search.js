@@ -20,6 +20,9 @@ async function submitBibleSearch(event) {
   if (navigation?.looksLikePassageReference?.(query)) {
     BHF_BIBLE_SEARCH_STATE.latestBibleSearchRequestId += 1;
     const result = await window.BHFReader?.navigateFromReference?.(query, {source: "search"});
+    if (result?.cancelled) {
+      return;
+    }
     if (result?.ok) {
       if (queryInput) {
         queryInput.value = "";

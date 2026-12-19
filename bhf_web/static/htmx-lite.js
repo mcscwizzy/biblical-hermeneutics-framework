@@ -78,6 +78,7 @@ let readerTabs = [];
 let activeReaderTabId = null;
 let readerTabSequence = 0;
 let readerLoadToken = 0;
+let readerNavigationToken = 0;
 let readerSpeechState = "idle";
 let readerSpeechSession = 0;
 let readerSpeechVerseIndex = null;
@@ -168,6 +169,7 @@ function activateReaderPaneForElement(element) {
   }
   stopReaderSpeech();
   saveCurrentReaderTabState();
+  readerNavigationToken += 1;
   activeReaderTabId = tab.id;
   currentChapter = tab.data || null;
   currentSelection = tab.selection ? {...tab.selection} : null;
@@ -210,13 +212,22 @@ function normalizeReaderTab(value, index = 0) {
     chapter,
     translation: String(tab.translation || readerDefaultTranslationId()).trim().toLowerCase() || readerDefaultTranslationId(),
     verse: Number.isInteger(Number(tab.verse)) && Number(tab.verse) > 0 ? Number(tab.verse) : null,
-    verseOffset: Number.isFinite(Number(tab.verseOffset))
-      ? Math.min(0.9, Math.max(0.1, Number(tab.verseOffset)))
-      : null,
+    verseOffset: normalizeReaderVerseOffset(tab.verseOffset),
     selection,
     data: null,
     updatedAt: String(tab.updatedAt || ""),
   };
+}
+
+function normalizeReaderVerseOffset(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) {
+    return null;
+  }
+  return Math.min(0.9, Math.max(0.1, numeric));
 }
 
 function normalizeReaderTabsPayload(value) {
@@ -375,6 +386,9 @@ async function selectReaderTab(tabId, options = {}) {
   if (!tab) {
     return false;
   }
+  if (!options.preserveNavigation) {
+    readerNavigationToken += 1;
+  }
   if (activeReaderTabId !== tab.id) {
     stopReaderSpeech();
     saveCurrentReaderTabState();
@@ -387,6 +401,7 @@ async function selectReaderTab(tabId, options = {}) {
     translation: tab.translation,
     persistLocation: false,
     useCache: options.useCache !== false,
+    preserveNavigation: true,
   });
   if (
     currentChapter
@@ -398,7 +413,7 @@ async function selectReaderTab(tabId, options = {}) {
   return true;
 }
 
-async function openNewReaderTab() {
+async function openNewReaderTab(options = {}) {
   if (readerTabs.length >= READER_TAB_LIMIT) {
     return false;
   }
@@ -422,7 +437,9 @@ async function openNewReaderTab() {
   readerTabs.push(tab);
   activeReaderTabId = tab.id;
   renderReaderTabs();
-  await selectReaderTab(tab.id);
+  await selectReaderTab(tab.id, {
+    preserveNavigation: options.preserveNavigation === true,
+  });
   return true;
 }
 
@@ -847,7 +864,7 @@ function persistRecentPassages() {
   }
 }
 
-function recordRecentPassage(book, chapter, verseStart = null, verseEnd = null) {
+function recordRecentPassage(book, chapter, verseStart = null, verseEnd = null, selectedVerses = null) {
   const nav = window.BHFReaderNavigation;
   if (!nav || typeof nav.recordRecentPassage !== "function") {
     return;
@@ -857,6 +874,9 @@ function recordRecentPassage(book, chapter, verseStart = null, verseEnd = null) 
     chapter: Number(chapter),
     verseStart: verseStart ? Number(verseStart) : null,
     verseEnd: verseEnd ? Number(verseEnd) : null,
+    selectedVerses: Array.isArray(selectedVerses) && selectedVerses.length
+      ? selectedVerses
+      : null,
   };
   if (!entry.book || !Number.isInteger(entry.chapter) || entry.chapter < 1) {
     return;
@@ -1069,6 +1089,7 @@ async function initializeReader() {
           tab.translation = requestedTranslation;
           tab.data = null;
         }
+        readerNavigationToken += 1;
         await persistReaderDefaultTranslation(requestedTranslation);
         await loadReaderChapter(bookSelect.value, chapterSelect.value);
       } catch (error) {
@@ -2746,6 +2767,9 @@ async function loadReadableTranslations() {
 }
 
 async function loadReaderChapter(book, chapter, options = {}) {
+  if (!options.preserveNavigation) {
+    readerNavigationToken += 1;
+  }
   const continuationToken = options.readerSpeechContinuationToken;
   const shouldResumeReaderSpeech = Number.isInteger(continuationToken);
   stopReaderSpeech({preserveReaderSpeechContinuation: shouldResumeReaderSpeech});
@@ -2862,6 +2886,9 @@ async function loadReaderChapter(book, chapter, options = {}) {
       );
     }
   } catch (error) {
+    if (requestToken !== readerLoadToken) {
+      return;
+    }
     const fallbackTranslation = readerDefaultTranslationId();
     if (translationId !== fallbackTranslation) {
       if (tab) {
@@ -2916,7 +2943,16 @@ async function preloadRestoredReaderTabs(activeTabId) {
   // Do not replace a chapter the user started loading after refresh. The
   // active-tab loader owns the visible pane once the user switches tabs.
   if (activeReaderTabId === activeTabId) {
+    const activeTab = activeReaderTab();
     renderChapter(currentChapter);
+    if (activeTab?.verse) {
+      const availableVerses = (currentChapter?.verses || [])
+        .map((candidate) => Number(candidate.verse));
+      const anchorVerse = nearestAvailableVerseNumber(availableVerses, activeTab.verse);
+      if (anchorVerse) {
+        scrollToVerseWithOffset(anchorVerse, activeTab.verseOffset ?? 0.5, "auto");
+      }
+    }
   }
 }
 
@@ -2927,8 +2963,12 @@ function clearReaderSearchState() {
 }
 
 async function navigateToPassage(book, chapter, verseStart, verseEnd, options = {}) {
+  const navigationToken = (readerNavigationToken += 1);
   if (options.newTab) {
-    await openNewReaderTab();
+    await openNewReaderTab({preserveNavigation: true});
+  }
+  if (navigationToken !== readerNavigationToken) {
+    return false;
   }
   const bookSelect = document.querySelector("[data-reader-book]");
   const chapterSelect = document.querySelector("[data-reader-chapter]");
@@ -2948,40 +2988,70 @@ async function navigateToPassage(book, chapter, verseStart, verseEnd, options = 
   await loadReaderChapter(book, chapter, {
     translation: options.translation,
     data: options.data,
+    preserveNavigation: true,
   });
-  if (
+  if (navigationToken !== readerNavigationToken) {
+    return false;
+  }
+  const chapterMatches = Boolean(
     currentChapter
     && String(currentChapter.book).toLowerCase() === String(book).toLowerCase()
     && Number(currentChapter.chapter) === Number(chapter)
-  ) {
-    recordRecentPassage(
-      currentChapter.book,
-      currentChapter.chapter,
-      verseStart,
-      verseEnd,
-    );
+  );
+  const requestedSelectedVerses = (
+    Array.isArray(options.selectedVerses) && options.selectedVerses.length
+      ? options.selectedVerses
+      : (verseStart && Number(verseEnd || verseStart) >= Number(verseStart)
+          ? Array.from(
+              {length: Number(verseEnd || verseStart) - Number(verseStart) + 1},
+              (_value, index) => Number(verseStart) + index,
+            )
+          : [])
+  )
+    .map(Number)
+    .filter((verse) => Number.isInteger(verse) && verse > 0)
+    .filter((verse, index, list) => list.indexOf(verse) === index)
+    .sort((left, right) => left - right);
+  const availableVerses = new Set(
+    (currentChapter?.verses || [])
+      .map((candidate) => Number(candidate.verse))
+      .filter((verse) => Number.isInteger(verse) && verse > 0),
+  );
+  const selectedVerses = requestedSelectedVerses.filter((verse) =>
+    availableVerses.has(verse),
+  );
+  if (chapterMatches) {
+    if (verseStart) {
+      if (selectedVerses.length) {
+        recordRecentPassage(
+          currentChapter.book,
+          currentChapter.chapter,
+          selectedVerses[0],
+          selectedVerses[selectedVerses.length - 1],
+          selectedVerses,
+        );
+      }
+    } else {
+      recordRecentPassage(currentChapter.book, currentChapter.chapter);
+    }
   }
-  if (!verseStart) {
+  if (!verseStart || !selectedVerses.length) {
     clearReaderSelection();
-    return;
+    return true;
   }
   const context = {
     book,
     chapter: Number(chapter),
-    startVerse: Number(verseStart),
-    endVerse: Number(verseEnd || verseStart),
-    selectedVerses: Array.isArray(options.selectedVerses) && options.selectedVerses.length
-      ? options.selectedVerses.map(Number).filter((verse) => Number.isInteger(verse) && verse > 0)
-      : Array.from({length: Number(verseEnd || verseStart) - Number(verseStart) + 1}, (_value, index) => Number(verseStart) + index),
-    text: options.selectedText || collectSelectedVerseText(
-      Number(verseStart),
-      Number(verseEnd || verseStart),
-    ),
+    startVerse: selectedVerses[0],
+    endVerse: selectedVerses[selectedVerses.length - 1],
+    selectedVerses,
+    text: options.selectedText || collectSelectedVerseTextForNumbers(selectedVerses),
     selectedWord: options.selectedWord || null,
-    isSelection: Number(verseEnd || verseStart) !== Number(verseStart),
+    isSelection: selectedVerses.length > 1,
   };
   applySelectionContext(context);
-  scrollToVerse(Number(verseStart));
+  scrollToVerse(selectedVerses[0]);
+  return true;
 }
 
 function goToNextChapter(options = {}) {
@@ -3123,21 +3193,25 @@ async function resolveReaderPassageReference(reference) {
 }
 
 async function navigateFromReference(reference, options = {}) {
+  const navigationToken = (readerNavigationToken += 1);
   const resolved = await resolveReaderPassageReference(reference);
+  if (navigationToken !== readerNavigationToken) {
+    return {ok: false, reason: "superseded", cancelled: true, error: ""};
+  }
   if (!resolved.ok) {
     return resolved;
   }
   const {parsed, data} = resolved;
-  if (options.newTab) {
-    await openNewReaderTab();
-  }
-  await navigateToPassage(
+  const navigated = await navigateToPassage(
     parsed.book,
     parsed.chapter,
     parsed.verseStart,
     parsed.verseEnd,
     {...options, data},
   );
+  if (navigated === false) {
+    return {ok: false, reason: "superseded", cancelled: true, error: ""};
+  }
   return {ok: true, parsed, reference: parsed.reference};
 }
 
@@ -4448,6 +4522,19 @@ function collectSelectedVerseText(startVerse, endVerse) {
     )
     .join(" ")
     .trim();
+}
+
+function collectSelectedVerseTextForNumbers(verseNumbers) {
+  const reader = activeReaderPane() || document.querySelector("#chapter-reader");
+  if (!reader) {
+    return "";
+  }
+  return (verseNumbers || [])
+    .map((verseNumber) => reader.querySelector(
+      `[data-verse="${String(verseNumber)}"] .verse-text`,
+    )?.textContent.trim() || "")
+    .filter(Boolean)
+    .join(" ");
 }
 
 function scrollToVerseWithOffset(verseNumber, offset = 0.5, behavior = "smooth") {
