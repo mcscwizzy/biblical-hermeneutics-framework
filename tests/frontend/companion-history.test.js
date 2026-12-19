@@ -148,6 +148,7 @@ test("Companion history preserves the reader passage selection and exposes forwa
     uncertainty: "The interpretation has limits.",
     selectionScopeNote: "The relationship covers Exodus 3:1-6; selected verses are 1, 3, 6.",
     sources: ["Source A"],
+    sourceResolutionStatus: "resolved",
   };
   try {
     history.initialize({state: "study", mode: "passage", resource: null, selection});
@@ -167,6 +168,7 @@ test("Companion history preserves the reader passage selection and exposes forwa
     assert.deepEqual(applied.at(-1).selection, {...selection, selectedWord: null});
     assert.equal(applied.at(-1).detailId, "linked-item");
     assert.deepEqual(applied.at(-1).discoveryRelationship, discoveryRelationship);
+    assert.equal(applied.at(-1).discoveryRelationship.sourceResolutionStatus, "resolved");
   } finally {
     history.destroy();
     restore();
