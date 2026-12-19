@@ -233,12 +233,15 @@ function renderNotes(notes) {
   if (count) {
     count.textContent = String(notes.length);
   }
-  if (notes.length === 0) {
-    list.innerHTML = `<p class="empty">${notesView === "all" ? "No notes yet. Capture your next thought with New note." : "No notes for this passage yet."}</p>`;
+  const query = document.querySelector("[data-notes-search]")?.value.trim().toLocaleLowerCase() || "";
+  const filteredNotes = notes.filter((note) => !query || [note.body, formatReference(note.book, note.chapter, note.start_verse, note.end_verse)]
+    .some((value) => String(value || "").toLocaleLowerCase().includes(query)));
+  if (filteredNotes.length === 0) {
+    list.innerHTML = `<p class="empty">${query ? "No notes match that search." : notesView === "all" ? "No notes yet. Capture your next thought with New note." : "No notes for this passage yet."}</p>`;
     return;
   }
   list.innerHTML = "";
-  for (const note of notes) {
+  for (const note of filteredNotes) {
     const article = document.createElement("article");
     article.className = "note";
     article.dataset.noteId = note.id;
@@ -249,7 +252,7 @@ function renderNotes(notes) {
       reference.className = "note-reference-button";
       reference.addEventListener("click", () => openNoteReference(note));
     }
-    reference.textContent = formatReference(note.book, note.chapter, note.start_verse, note.end_verse);
+    reference.textContent = hasNoteReference(note) ? formatReference(note.book, note.chapter, note.start_verse, note.end_verse) : "Standalone note";
 
     const body = document.createElement("p");
     body.textContent = note.body;
@@ -349,6 +352,20 @@ function openNoteEditor(existingNote) {
   editor.hidden = false;
   editor.elements.id.value = noteContext.id || "";
   editor.elements.body.value = noteContext.body || "";
+  const hearButton = editor.querySelector("[data-insert-hear-template]");
+  if (hearButton && !hearButton.dataset.bound) {
+    hearButton.dataset.bound = "true";
+    hearButton.addEventListener("click", () => {
+      const bodyField = editor.elements.body;
+      const template = `\n\nHighlight — What passage stands out?\n\nExplain — What does the passage communicate in its context?\n\nApply — How does this passage relate to my life?\n\nRespond — How should I respond?`;
+      if (!bodyField.value.includes("Highlight — What passage stands out?")) {
+        bodyField.value = `${bodyField.value.trim()}${template}`.trimStart();
+        noteDraftDirty = true;
+        scheduleNoteAutoSave();
+        bodyField.focus();
+      }
+    });
+  }
   if (editor.elements.canonical_object_ids) {
     editor.elements.canonical_object_ids.value = canonicalObjectIdsToString(
       noteContext.canonical_object_ids || getCanonicalObjectIdsFromAnswerPanel()
@@ -1772,3 +1789,8 @@ function openScriptureReference(reference) {
 }
 
 document.addEventListener("DOMContentLoaded", initializeCanonicalBrowser);
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelector("[data-notes-search]")?.addEventListener("input", () => {
+    renderNotes(notesView === "all" ? allNotes : notesForCurrentPassage());
+  });
+});
