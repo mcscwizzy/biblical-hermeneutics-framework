@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v63";
+const CACHE_VERSION = "v64";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 const API_CACHE = `bhf-api-${CACHE_VERSION}`;
@@ -17,10 +17,12 @@ const SHELL_ASSETS = [
 const STATIC_ASSETS = [
   "/static/style.css",
   "/static/style.css?v=20261219passagenav1",
+  "/static/style.css?v=20261219personalstudy1",
   "/static/styles/layout.css",
   "/static/styles/maps.css",
   "/static/styles/utilities.css",
   "/static/styles/workspace.css",
+  "/static/styles/workspace.css?v=20261219personalstudy1",
   "/static/styles/companion.css",
   "/static/styles/discoveries.css",
   "/static/styles/reader.css",
@@ -30,6 +32,7 @@ const STATIC_ASSETS = [
   "/static/offline/db.js",
   "/static/study-vault.js",
   "/static/htmx-lite.js",
+  "/static/htmx-study-panels.js?v=20261219personalstudy1",
   "/static/htmx-lite.js?v=20261219passagenav1",
   "/static/reader-selection.js",
   "/static/reader-selection.js?v=20261219passagenav1",

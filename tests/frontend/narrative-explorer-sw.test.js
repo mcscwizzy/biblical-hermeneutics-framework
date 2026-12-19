@@ -116,7 +116,8 @@ test("service worker precaches the explorer module and retires the previous cach
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/styles/reader.css"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js?v=20261219passagenav1"), true);
-  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219passagenav1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219personalstudy1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-study-panels.js?v=20261219personalstudy1"), true);
 
   let activatePromise;
   worker.listeners.get("activate")({
@@ -161,16 +162,16 @@ test("the versioned reader stylesheet stays available after an offline reload", 
     path.join(__dirname, "../../bhf_web/static/style.css"),
     "utf8",
   );
-  const readerImport = styleSource.match(/@import url\("\.\/styles\/reader\.css\?v=([^"']+)"\);/);
-  assert.ok(readerImport, "style bundle must import the reader stylesheet");
-  assert.equal(readerImport[1], styleVersion);
+  const workspaceImport = styleSource.match(/@import url\("\.\/styles\/workspace\.css\?v=([^"']+)"\);/);
+  assert.ok(workspaceImport, "style bundle must import the workspace stylesheet");
+  assert.equal(workspaceImport[1], "20261219personalstudy1");
 
   const worker = createWorker({fetchResponse: async () => { throw new Error("offline"); }});
   let installPromise;
   worker.listeners.get("install")({waitUntil: (promise) => { installPromise = promise; }});
   await installPromise;
 
-  const url = `https://reader.example/static/styles/reader.css?v=${readerImport[1]}`;
+  const url = `https://reader.example/static/styles/workspace.css?v=${workspaceImport[1]}`;
   let responsePromise = null;
   worker.listeners.get("fetch")({
     request: new Request(url),
@@ -178,7 +179,7 @@ test("the versioned reader stylesheet stays available after an offline reload", 
   });
   const response = await responsePromise;
   assert.equal(response.status, 200);
-  assert.equal(await response.text(), `cached /static/styles/reader.css?v=${readerImport[1]}`);
+  assert.equal(await response.text(), `cached /static/styles/workspace.css?v=${workspaceImport[1]}`);
 });
 
 

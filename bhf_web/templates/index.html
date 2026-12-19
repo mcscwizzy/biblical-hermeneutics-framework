@@ -29,7 +29,7 @@
     window.BHFTestMode = {{ test_mode|tojson }};
     window.BHFRuntimeConfig = {{ runtime_config|tojson }};
   </script>
-  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261219passagenav1">
+  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261219personalstudy1">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
   {# static_asset('/style.css') }}?v=20260906a #}
@@ -39,7 +39,7 @@
   <script src="{{ static_asset('/api/backend-routing.js') }}?v=20260822a" defer></script>
   <script src="{{ static_asset('/api/http.js') }}?v=20260821a" defer></script>
   <script src="{{ static_asset('/htmx-status.js') }}?v=20260820a" defer></script>
-  <script src="{{ static_asset('/htmx-study-panels.js') }}?v=20260820a" defer></script>
+  <script src="{{ static_asset('/htmx-study-panels.js') }}?v=20261219personalstudy1" defer></script>
   <script src="{{ static_asset('/htmx-search.js') }}?v=20260906a" defer></script>
   <script src="{{ static_asset('/reader-selection.js') }}?v=20261219passagenav1" defer></script>
   <script src="{{ static_asset('/reader-gesture.js') }}?v=20261219passagenav1" defer></script>
@@ -535,6 +535,7 @@
                     <span id="note-reference">Note</span>
                     <textarea name="body" rows="4" required data-testid="note-textarea"></textarea>
                   </label>
+                  <p class="note-editor-hint">Verse links are stored as a continuous range. Nonconsecutive selections cannot be preserved exactly in the current note format.</p>
                   <button type="button" class="secondary hear-template-button" data-insert-hear-template>Insert optional HEAR prompts</button>
                   <div class="note-link-actions">
                     <button type="button" class="secondary" data-attach-note-selection>Attach current verse selection</button>
