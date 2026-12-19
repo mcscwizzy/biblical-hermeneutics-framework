@@ -2039,6 +2039,31 @@ body.companion-sheet-full {
   margin-top: 20px;
 }
 
+.companion-passage-discovery h3 {
+  margin: 0;
+}
+
+.companion-passage-discovery ul {
+  display: grid;
+  gap: .65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.companion-passage-discovery li {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: .5rem;
+}
+
+.companion-passage-discovery p {
+  margin: .25rem 0 0;
+}
+
+.companion-passage-discovery p:empty {
+  display: none;
+}
+
 .companion-dig-deeper {
   margin-top: 28px;
   padding-top: 18px;

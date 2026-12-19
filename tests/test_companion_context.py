@@ -1,4 +1,5 @@
 import asyncio
+import json
 import sqlite3
 import tempfile
 import threading
@@ -151,6 +152,77 @@ class CompanionContextServiceTests(unittest.TestCase):
             presentation_engine=presentation_engine,
         )
         return service, library
+
+    @patch("bhf_web.services.companion_context.list_passage_map_summaries", return_value={})
+    @patch("bhf_web.services.companion_context.list_archaeology_passage_summaries")
+    def test_isaiah_discovery_keeps_authored_relationships_and_uncertainty(self, archaeology, maps):
+        maps.return_value = {"places": [], "routes": []}
+        objects = Path(__file__).resolve().parents[1] / "framework/canonical_library/objects"
+        service, library = self._service(objects=[
+            SimpleNamespace(**json.loads((objects / relative).read_text()))
+            for relative in (
+                "books/isaiah.json", "themes/temple-theme.json",
+                "faq/what-is-holiness.json", "books/mark.json",
+            )
+        ])
+        link = {
+            "id": "test-archaeology-record",
+            "title": "Test record",
+            "item_type": "inscription",
+            "summary": "Recorded historical context.",
+            "relationship": "possible_association",
+            "confidence": "low",
+            "caution": "The identification is uncertain.",
+            "verse_start": 1,
+            "verse_end": 1,
+        }
+        archaeology.return_value = [link, dict(link), {**link, "relationship": "historical_context"}]
+        result = service.build(book="Isaiah", chapter=6, verse_start=1, verse_end=8)
+        discovery = result["passage_discovery"]
+        self.assertEqual(discovery["status"], "complete")
+        records = {item["id"]: item for item in discovery["records"]}
+        self.assertNotIn("ckl:mark", records)
+        temple = records["ckl:temple-theme"]
+        self.assertEqual(temple["applicable_passage_anchors"], [{
+            "reference": "Isaiah 6:1-8",
+            "relationship": "supporting",
+            "notes": "holy throne-room vision",
+            "scope": "verse",
+        }])
+        self.assertIsNone(temple["evidence_category"])
+        self.assertTrue(temple["human_review_required"])
+        claim = records["ckl:isaiah#claim:isaiah-superscription-prophet"]
+        self.assertEqual(claim["certainty"], "textually_explicit")
+        self.assertEqual(claim["dispute_status"], "minor_scholarly_disagreement")
+        self.assertEqual(claim["interpretation_state"], "disputed")
+        self.assertTrue(claim["sources"])
+        self.assertIsNone(claim["applicable_passage_anchors"][0].get("relationship"))
+        curated = next(item for item in discovery["records"] if item["record_kind"] == "curated_relationship")
+        self.assertEqual(curated["navigation"]["target_id"], "temple-theme")
+        self.assertEqual(curated["evidence_category"], "interpretive_association")
+        self.assertEqual(curated["applicable_passage_anchors"][0]["reference"], "Isaiah 6:1-8")
+        self.assertEqual(curated["curation"]["ckl_evidence_certainty"]["status"], "not_recorded")
+        self.assertEqual(curated["caution"], curated["curation"]["uncertainty"])
+        artifact = records["archaeology:test-archaeology-record"]
+        self.assertEqual(artifact["evidence_category"], "inscription")
+        self.assertEqual(artifact["confidence"], "low")
+        self.assertEqual(artifact["caution"], link["caution"])
+        self.assertEqual([anchor["relationship"] for anchor in artifact["applicable_passage_anchors"]],
+                         ["possible_association", "historical_context"])
+        self.assertEqual(len(records), len(discovery["records"]))
+        self.assertEqual(result["summaries"]["archaeology"], archaeology.return_value)
+
+        archaeology.return_value = []
+        empty = service.build(book="Philemon", chapter=1, verse_start=1)["passage_discovery"]
+        self.assertEqual(empty, {"status": "complete", "records": []})
+        archaeology.side_effect = RuntimeError("unavailable")
+        partial = service.build(book="Isaiah", chapter=6, verse_start=1, verse_end=8)["passage_discovery"]
+        self.assertEqual(partial["status"], "partial")
+        self.assertTrue(partial["records"])
+
+        with patch.object(library, "retrieve_by_scripture_reference", side_effect=RuntimeError("unavailable")):
+            unavailable = service.build(book="Isaiah", chapter=6, verse_start=1, verse_end=8)["passage_discovery"]
+        self.assertEqual(unavailable, {"status": "unavailable", "records": []})
 
     def test_compact_presentation_evidence_exposes_complete_ckl_record_identity(self):
         bundle = EvidenceBundle(
@@ -1125,7 +1197,13 @@ class CompanionContextRouteTests(unittest.TestCase):
                 response = asyncio.run(request_context())
 
             self.assertEqual(response.status_code, 200)
-            summaries = response.json()["summaries"]["canonical"]
+            payload = response.json()
+            self.assertEqual(payload["passage_discovery"]["status"], "complete")
+            discovered = {item["id"]: item for item in payload["passage_discovery"]["records"]}
+            anchor = discovered["ckl:draft-genesis-context"]["applicable_passage_anchors"][0]
+            self.assertEqual(anchor["scope"], "chapter")
+            self.assertEqual(anchor["relationship"], "direct")
+            summaries = payload["summaries"]["canonical"]
             by_id = {item["id"]: item for item in summaries}
             self.assertEqual(by_id["draft-genesis-context"]["content_status"], "draft")
             self.assertEqual(by_id["draft-genesis-context"]["review_status"], "in_review")

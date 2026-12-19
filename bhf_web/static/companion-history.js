@@ -97,6 +97,10 @@
         ? value.contextTopicId
         : "historical_context";
     }
+    if (["canonical", "archaeology"].includes(resource) && typeof value.detailId === "string") {
+      const detailId = historyText(value.detailId, 240);
+      if (detailId) snapshot.detailId = detailId;
+    }
     return snapshot;
   }
 

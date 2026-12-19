@@ -141,7 +141,7 @@ test("Companion history preserves the reader passage selection and exposes forwa
   try {
     history.initialize({state: "study", mode: "passage", resource: null, selection});
     assert.deepEqual(history.current().selection, {...selection, selectedWord: null});
-    history.push({state: "study", mode: "passage", resource: "archaeology", selection});
+    history.push({state: "study", mode: "passage", resource: "archaeology", selection, detailId: "linked-item"});
     assert.equal(history.current().resource, "archaeology");
     history.backFromResource();
     await new Promise((resolve) => setImmediate(resolve));
@@ -150,6 +150,7 @@ test("Companion history preserves the reader passage selection and exposes forwa
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(history.current().resource, "archaeology");
     assert.deepEqual(applied.at(-1).selection, {...selection, selectedWord: null});
+    assert.equal(applied.at(-1).detailId, "linked-item");
   } finally {
     history.destroy();
     restore();

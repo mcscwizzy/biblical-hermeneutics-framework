@@ -26,6 +26,8 @@ from bhf_agent.presentation.eligibility import (
     canonical_narration_material,
     is_canonical_object_passage_eligible,
 )
+from bhf_agent.presentation.narrative_explorer import project_canonical_passage_research
+from bhf_agent.presentation.references import anchor_specificity, references_overlap
 from bhf_agent.runtime_paths import RUNTIME_DATA_PATHS
 from bhf_agent.study_db import (
     list_archaeology_passage_summaries,
@@ -296,12 +298,28 @@ class CompanionContextService:
         resources["discoveries"] = _resource_from_count(visible_discoveries)
 
         presentation_payload = _presentation_payload(evidence_bundle, presentation)
+        canonical_discoveries = None if canonical is None else self._probe(
+            "passage_discovery",
+            subsystems,
+            lambda: _canonical_discovery_records(reference, canonical_results),
+        )
         return {
             "reference": reference,
             "scope": "passage" if start is not None else "chapter",
             "resources": resources,
             "entities": entities,
             "summaries": summaries,
+            "passage_discovery": {
+                "status": (
+                    "unavailable" if canonical_discoveries is None and archaeology is None
+                    else "partial" if canonical_discoveries is None or archaeology is None
+                    else "complete"
+                ),
+                "records": [
+                    *(canonical_discoveries or []),
+                    *_archaeology_discovery_records(canonical_book, chapter_number, archaeology or []),
+                ],
+            },
             # A dedicated source-grounded list, independent of compact map
             # summaries, People & Places chips, and presentation ranking.
             "locations": locations,
@@ -783,6 +801,99 @@ def _visible_discovery_count(cards: list[Any], locations: Any) -> int:
         if not consolidated:
             count += 1
     return count
+
+
+def _canonical_discovery_records(reference: str, results: list[Any]) -> list[dict[str, Any]]:
+    items, connections = project_canonical_passage_research(reference, results)
+    by_id = {item.id: item for item in items}
+    records = []
+    for item in items:
+        anchors = [
+            {**anchor, "scope": anchor_specificity(anchor["reference"])}
+            for anchor in item.applicable_passage_anchors
+            if anchor_specificity(anchor["reference"]) in {"verse", "chapter"}
+        ]
+        if not anchors or item.navigation is None:
+            continue
+        records.append({
+            "id": item.id,
+            "domain": item.domain,
+            "record_kind": item.record_kind,
+            "title": item.title,
+            "summary": item.claim_text,
+            "evidence_category": item.evidence_category,
+            "claim_type": item.claim_type,
+            "assertion_type": item.assertion_type,
+            "applicable_passage_anchors": anchors,
+            "certainty": item.certainty,
+            "confidence": item.confidence,
+            "dispute_status": item.dispute_status,
+            "interpretation_state": item.interpretation_state,
+            "review_status": item.review_status,
+            "content_status": item.content_status,
+            "human_review_required": item.human_review_required,
+            "sources": [source.to_dict() for source in item.sources],
+            "navigation": item.navigation.to_dict(),
+        })
+    for edge in connections:
+        curation = edge.curation
+        target = by_id.get(edge.target_id)
+        # Evidence-to-evidence edges stay in Narrative Explorer, where both
+        # evidence records can be checked against the reader policy.
+        if curation["relationship_kind"] != "object" or not target or not target.navigation:
+            continue
+        anchors = [
+            {"reference": anchor, "scope": "verse", "relationship": edge.connection_type}
+            for anchor in curation["applicable_passages"]
+            if anchor_specificity(anchor) == "verse" and references_overlap(reference, anchor)
+        ]
+        if not anchors:
+            continue
+        records.append({
+            "id": edge.id,
+            "domain": "ckl",
+            "record_kind": "curated_relationship",
+            "title": target.title,
+            "summary": curation["textual_observation"],
+            "evidence_category": edge.connection_type,
+            "applicable_passage_anchors": anchors,
+            "original_relationship_type": edge.original_relationship_type,
+            "relationship_mode": edge.relationship_mode,
+            "curation": curation,
+            "caution": curation["uncertainty"],
+            "navigation": target.navigation.to_dict(),
+        })
+    return records
+
+
+def _archaeology_discovery_records(book: str, chapter: int, summaries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    records: dict[str, dict[str, Any]] = {}
+    for summary in summaries:
+        target_id = summary.get("id")
+        start, end = summary.get("verse_start"), summary.get("verse_end")
+        relationship = summary.get("relationship")
+        if not target_id or not relationship or start is None or end is None:
+            continue
+        anchor = {
+            "reference": _format_reference(book, chapter, start, end),
+            "relationship": relationship,
+            "scope": "verse",
+        }
+        record = records.setdefault(target_id, {
+            "id": f"archaeology:{target_id}",
+            "domain": "archaeology",
+            "record_kind": "archaeology_item",
+            "title": summary.get("title"),
+            "summary": summary.get("summary"),
+            "evidence_category": summary.get("item_type"),
+            "confidence": summary.get("confidence"),
+            "caution": summary.get("caution"),
+            "applicable_passage_anchors": [],
+            "navigation": {"kind": "archaeology_item", "target_id": target_id},
+        })
+        if anchor not in record["applicable_passage_anchors"]:
+            record["applicable_passage_anchors"].append(anchor)
+    return list(records.values())
 
 
 def _presentation_payload(
