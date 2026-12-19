@@ -167,19 +167,26 @@ def _install_offline_packs(driver, *pack_ids: str) -> None:
 
 
 def _refresh_all_offline_data(driver) -> None:
-    result = driver.execute_async_script(
-        """
-        const done = arguments[0];
-        (async () => {
-          if (!window.BHFPWA || typeof window.BHFPWA.refreshAllOfflineData !== "function") {
-            done("offline refresh unavailable");
-            return;
-          }
-          const result = await window.BHFPWA.refreshAllOfflineData(document.createElement("button"));
-          done(result);
-        })().catch((error) => done(String(error && error.message || error)));
-        """
-    )
+    # Refreshing all installed packs rewrites the large study pack again, so
+    # allow the same headroom as _install_offline_packs.
+    previous_script_timeout = driver.timeouts.script
+    driver.set_script_timeout(120)
+    try:
+        result = driver.execute_async_script(
+            """
+            const done = arguments[0];
+            (async () => {
+              if (!window.BHFPWA || typeof window.BHFPWA.refreshAllOfflineData !== "function") {
+                done("offline refresh unavailable");
+                return;
+              }
+              const result = await window.BHFPWA.refreshAllOfflineData(document.createElement("button"));
+              done(result);
+            })().catch((error) => done(String(error && error.message || error)));
+            """
+        )
+    finally:
+        driver.set_script_timeout(previous_script_timeout)
     assert "study" in result["refreshed_packs"]
     assert "maps" in result["refreshed_packs"]
     assert "sources" in result["refreshed_packs"]

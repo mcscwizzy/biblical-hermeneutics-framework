@@ -106,9 +106,9 @@ let pendingReaderTabsPersistence = null;
 let wordStudyNavigationStack = [];
 let lastArchaeologyStudyAction = null;
 const BHF_HTTP = window.BHFApi || {};
-const READER_TAP_MOVE_TOLERANCE_PX = 12;
-const READER_TAP_LONG_PRESS_MS = 650;
-let readerTapGesture = null;
+const readerGestureTracker = window.BHFReaderGesture?.createGestureTracker
+  ? window.BHFReaderGesture.createGestureTracker()
+  : null;
 
 document.addEventListener("DOMContentLoaded", function () {
   initializeTheme();
@@ -689,27 +689,58 @@ function flushReaderLocationPersistence() {
   void Promise.all(writes).catch(() => undefined);
 }
 
+function readerReadingViewport(reader) {
+  if (!reader) {
+    return null;
+  }
+  const rect = reader.getBoundingClientRect();
+  const internallyScrolling = reader.scrollHeight > reader.clientHeight + 1;
+  if (internallyScrolling) {
+    if (rect.bottom < 0 || rect.top > window.innerHeight) {
+      return null;
+    }
+    const top = Math.max(0, rect.top);
+    const bottom = Math.min(window.innerHeight, rect.bottom);
+    if (bottom <= top) {
+      return null;
+    }
+    return {top, bottom, line: top + (bottom - top) / 2, internallyScrolling};
+  }
+  return {
+    top: 0,
+    bottom: window.innerHeight,
+    line: window.innerHeight / 2,
+    internallyScrolling,
+  };
+}
+
 function getVisibleReaderVerse() {
   const reader = activeReaderPane();
   if (!reader || !currentChapter) {
     return null;
   }
-  const readerRect = reader.getBoundingClientRect();
-  if (readerRect.bottom < 0 || readerRect.top > window.innerHeight) {
+  const viewport = readerReadingViewport(reader);
+  if (!viewport) {
     return null;
   }
-  const targetY = readerRect.top + Math.min(readerRect.height * 0.35, 280);
   let closestVerse = null;
   let closestDistance = Number.POSITIVE_INFINITY;
   for (const verse of reader.querySelectorAll("[data-verse]")) {
     const rect = verse.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > window.innerHeight) {
+    if (rect.bottom <= viewport.top || rect.top >= viewport.bottom) {
       continue;
     }
-    const distance = Math.abs(rect.top - targetY);
+    const verseNumber = Number(verse.dataset.verse || 0);
+    if (rect.top <= viewport.line && viewport.line <= rect.bottom) {
+      return verseNumber || null;
+    }
+    const distance = Math.min(
+      Math.abs(rect.top - viewport.line),
+      Math.abs(rect.bottom - viewport.line),
+    );
     if (distance < closestDistance) {
       closestDistance = distance;
-      closestVerse = Number(verse.dataset.verse || 0);
+      closestVerse = verseNumber;
     }
   }
   return closestVerse || null;
@@ -862,9 +893,10 @@ async function initializeReader() {
       try {
         const tab = activeReaderTab();
         if (tab) {
-          const anchorVerse = currentReaderAnchorVerse();
-          if (anchorVerse) {
-            tab.verse = anchorVerse;
+          const readingPosition = currentReaderReadingPosition();
+          if (readingPosition) {
+            tab.verse = readingPosition.verse;
+            tab.verseOffset = readingPosition.offset;
           }
           tab.translation = requestedTranslation;
           tab.data = null;
@@ -911,8 +943,10 @@ async function initializeReader() {
   document.addEventListener("selectionchange", updateSelectionFromDocument);
   window.addEventListener("scroll", rememberVisibleReaderVerse, {passive: true});
   reader.addEventListener("pointerdown", handleReaderPointerDown, {passive: true});
-  reader.addEventListener("pointermove", handleReaderPointerMove, {passive: true});
-  reader.addEventListener("pointercancel", resetReaderTapGesture, {passive: true});
+  window.addEventListener("pointermove", handleReaderPointerMove, {passive: true});
+  window.addEventListener("pointerup", handleReaderPointerUp, {passive: true});
+  window.addEventListener("pointercancel", handleReaderPointerCancel, {passive: true});
+  window.addEventListener("blur", resetReaderTapGesture);
   reader.addEventListener("click", handleReaderActionButtonClick);
   reader.addEventListener("click", handleTranslationSelectorClick);
   document.addEventListener("click", handleChapterNavigationClick);
@@ -2602,11 +2636,10 @@ async function loadReaderChapter(book, chapter, options = {}) {
       applySelectionContext(savedSelection);
     }
     if (tab?.verse) {
-      const verseExists = data.verses?.some(
-        (candidate) => Number(candidate.verse) === Number(tab.verse),
-      );
-      if (verseExists) {
-        scrollToVerse(Number(tab.verse), "auto");
+      const availableVerses = (data.verses || []).map((candidate) => Number(candidate.verse));
+      const anchorVerse = nearestAvailableVerseNumber(availableVerses, tab.verse);
+      if (anchorVerse) {
+        scrollToVerseWithOffset(anchorVerse, tab.verseOffset ?? 0.5, "auto");
       }
     }
     if (persistLocation) {
@@ -3394,9 +3427,10 @@ async function reloadCurrentReaderChapter() {
   const chapter = chapterSelect?.value || currentChapter?.chapter || "1";
   const tab = activeReaderTab();
   if (tab) {
-    const anchorVerse = currentReaderAnchorVerse();
-    if (anchorVerse) {
-      tab.verse = anchorVerse;
+    const readingPosition = currentReaderReadingPosition();
+    if (readingPosition) {
+      tab.verse = readingPosition.verse;
+      tab.verseOffset = readingPosition.offset;
     }
     tab.data = null;
   }
@@ -3977,61 +4011,93 @@ function createChapterNavButton(direction, label) {
 }
 
 function handleReaderPointerDown(event) {
-  if (event.pointerType === "mouse" && event.button !== 0) {
-    return;
-  }
-  readerTapGesture = {
-    pointerId: event.pointerId,
-    x: Number(event.clientX || 0),
-    y: Number(event.clientY || 0),
-    time: Date.now(),
-    moved: false,
-    multiTouch: event.isPrimary === false,
-  };
+  readerGestureTracker?.pointerDown(event);
 }
 
 function handleReaderPointerMove(event) {
-  const gesture = readerTapGesture;
-  if (!gesture || gesture.pointerId !== event.pointerId) {
-    return;
-  }
-  const deltaX = Number(event.clientX || 0) - gesture.x;
-  const deltaY = Number(event.clientY || 0) - gesture.y;
-  if (Math.hypot(deltaX, deltaY) > READER_TAP_MOVE_TOLERANCE_PX) {
-    gesture.moved = true;
-  }
+  readerGestureTracker?.pointerMove(event);
+}
+
+function handleReaderPointerUp(event) {
+  readerGestureTracker?.pointerUp(event);
+}
+
+function handleReaderPointerCancel(event) {
+  readerGestureTracker?.pointerCancel(event);
 }
 
 function resetReaderTapGesture() {
-  readerTapGesture = null;
+  readerGestureTracker?.reset();
 }
 
 function isAccidentalReaderTap(event) {
-  if (!event || event.detail === 0) {
-    return false;
-  }
-  const gesture = readerTapGesture;
-  if (!gesture) {
-    return false;
-  }
-  const gestureRef = gesture;
-  window.setTimeout(() => {
-    if (readerTapGesture === gestureRef) {
-      readerTapGesture = null;
-    }
-  }, 0);
-  if (gesture.moved || gesture.multiTouch) {
-    return true;
-  }
-  return Date.now() - gesture.time > READER_TAP_LONG_PRESS_MS;
+  return Boolean(readerGestureTracker?.shouldSuppress(event));
 }
 
-function currentReaderAnchorVerse() {
+function nearestAvailableVerseNumber(verses, targetVerse) {
+  const target = Number(targetVerse);
+  if (!Number.isFinite(target) || target <= 0) {
+    return null;
+  }
+  const available = Array.from(
+    new Set(
+      (verses || [])
+        .map((verse) => Number(verse))
+        .filter((verse) => Number.isInteger(verse) && verse > 0),
+    ),
+  ).sort((left, right) => left - right);
+  if (!available.length) {
+    return null;
+  }
+  if (available.includes(target)) {
+    return target;
+  }
+  return available.reduce((closest, verse) => {
+    const distance = Math.abs(verse - target);
+    const closestDistance = Math.abs(closest - target);
+    if (distance < closestDistance) return verse;
+    if (distance === closestDistance && verse < closest) return verse;
+    return closest;
+  }, available[0]);
+}
+
+function currentReaderReadingPosition() {
   const selected = selectedVerseNumbers(currentSelection);
   if (selected.length) {
-    return Number(selected[0]);
+    return {verse: Number(selected[0]), offset: 0.5};
   }
-  return getVisibleReaderVerse();
+  const reader = activeReaderPane();
+  const viewport = readerReadingViewport(reader);
+  if (!reader || !viewport) {
+    return null;
+  }
+  let closest = null;
+  let closestDistance = Number.POSITIVE_INFINITY;
+  for (const verse of reader.querySelectorAll("[data-verse]")) {
+    const rect = verse.getBoundingClientRect();
+    if (rect.bottom <= viewport.top || rect.top >= viewport.bottom || rect.height <= 0) {
+      continue;
+    }
+    const verseNumber = Number(verse.dataset.verse || 0);
+    if (!verseNumber) continue;
+    if (rect.top <= viewport.line && viewport.line <= rect.bottom) {
+      const offset = Math.min(0.9, Math.max(0.1, (viewport.line - rect.top) / rect.height));
+      return {verse: verseNumber, offset};
+    }
+    const distance = Math.min(
+      Math.abs(rect.top - viewport.line),
+      Math.abs(rect.bottom - viewport.line),
+    );
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      const rawOffset = (viewport.line - rect.top) / rect.height;
+      closest = {
+        verse: verseNumber,
+        offset: Math.min(0.9, Math.max(0.1, rawOffset)),
+      };
+    }
+  }
+  return closest;
 }
 
 function handleVerseSelectionClick(event, verse) {
@@ -4065,13 +4131,18 @@ function handleVerseSelectionClick(event, verse) {
     return;
   }
 
-  const selectedVerses = selectedVerseNumbers(currentSelection);
-  const selectedIndex = selectedVerses.indexOf(verseNumber);
-  if (selectedIndex >= 0) {
-    selectedVerses.splice(selectedIndex, 1);
-  } else {
-    selectedVerses.push(verseNumber);
-  }
+  const selectedVerses = window.BHFStudySelection?.toggleSelectedVerse
+    ? window.BHFStudySelection.toggleSelectedVerse(
+        selectedVerseNumbers(currentSelection),
+        verseNumber,
+      )
+    : (() => {
+        const next = selectedVerseNumbers(currentSelection);
+        const index = next.indexOf(verseNumber);
+        if (index >= 0) next.splice(index, 1);
+        else next.push(verseNumber);
+        return next.sort((left, right) => left - right);
+      })();
 
   const context = contextFromVerseNumbers(selectedVerses);
   if (context) {
@@ -4121,13 +4192,37 @@ function collectSelectedVerseText(startVerse, endVerse) {
     .trim();
 }
 
-function scrollToVerse(verseNumber, behavior = "smooth") {
+function scrollToVerseWithOffset(verseNumber, offset = 0.5, behavior = "smooth") {
   const reader = activeReaderPane() || document.querySelector("#chapter-reader");
   const verse = reader?.querySelector(`[data-verse="${String(verseNumber)}"]`);
   if (!verse) {
-    return;
+    return false;
   }
-  verse.scrollIntoView({behavior, block: "center"});
+  const safeOffset = Math.min(0.9, Math.max(0.1, Number(offset) || 0.5));
+  const rect = verse.getBoundingClientRect();
+  if (reader.scrollHeight > reader.clientHeight + 1) {
+    const readerRect = reader.getBoundingClientRect();
+    const targetTop = readerRect.top + reader.clientHeight / 2 - rect.height * safeOffset;
+    const delta = rect.top - targetTop;
+    if (behavior === "smooth" && typeof reader.scrollTo === "function") {
+      reader.scrollTo({top: reader.scrollTop + delta, behavior: "smooth"});
+    } else {
+      reader.scrollTop += delta;
+    }
+    return true;
+  }
+  const targetTop = window.innerHeight / 2 - rect.height * safeOffset;
+  const delta = rect.top - targetTop;
+  if (behavior === "smooth") {
+    window.scrollTo({top: Math.max(0, window.scrollY + delta), behavior: "smooth"});
+  } else {
+    window.scrollTo(0, Math.max(0, window.scrollY + delta));
+  }
+  return true;
+}
+
+function scrollToVerse(verseNumber, behavior = "smooth") {
+  return scrollToVerseWithOffset(verseNumber, 0.5, behavior);
 }
 
 function selectionContextFromDocument() {

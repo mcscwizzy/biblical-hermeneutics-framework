@@ -113,6 +113,10 @@ test("service worker precaches the explorer module and retires the previous cach
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/companion-places-locations.js"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/commentary.js"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/commentary.js?v=20261030a"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/styles/reader.css"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js?v=20261219readerux3"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219readerux3"), true);
 
   let activatePromise;
   worker.listeners.get("activate")({
@@ -145,6 +149,38 @@ test("the exact versioned Tyndale script stays available after an offline reload
   assert.equal(await response.text(), "cached /static/commentary.js?v=20261030a");
   assert.deepEqual(worker.networkRequests, [url]);
 });
+
+test("the versioned reader stylesheet stays available after an offline reload", async () => {
+  const indexSource = fs.readFileSync(
+    path.join(__dirname, "../../bhf_web/templates/index.html"),
+    "utf8",
+  );
+  const styleVersion = indexSource.match(/static_asset\('\/style\.css'\) \}\}\?v=([^"']+)/)?.[1];
+  assert.ok(styleVersion, "index shell must reference a versioned active stylesheet");
+  const styleSource = fs.readFileSync(
+    path.join(__dirname, "../../bhf_web/static/style.css"),
+    "utf8",
+  );
+  const readerImport = styleSource.match(/@import url\("\.\/styles\/reader\.css\?v=([^"']+)"\);/);
+  assert.ok(readerImport, "style bundle must import the reader stylesheet");
+  assert.equal(readerImport[1], styleVersion);
+
+  const worker = createWorker({fetchResponse: async () => { throw new Error("offline"); }});
+  let installPromise;
+  worker.listeners.get("install")({waitUntil: (promise) => { installPromise = promise; }});
+  await installPromise;
+
+  const url = `https://reader.example/static/styles/reader.css?v=${readerImport[1]}`;
+  let responsePromise = null;
+  worker.listeners.get("fetch")({
+    request: new Request(url),
+    respondWith: (promise) => { responsePromise = promise; },
+  });
+  const response = await responsePromise;
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), `cached /static/styles/reader.css?v=${readerImport[1]}`);
+});
+
 
 test("Narrative Explorer API requests bypass service-worker caching", async () => {
   const worker = createWorker();
