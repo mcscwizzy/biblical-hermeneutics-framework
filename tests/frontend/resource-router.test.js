@@ -212,6 +212,20 @@ function handoff(overrides = {}) {
   };
 }
 
+test("discovery routes request just the canonical or archaeology detail", async () => {
+  const canonical = fixture({canonicalDetail: {id: "temple-theme", title: "Temple"}});
+  assert.equal(await canonical.router.open("canonical", {mode: "passage", detailId: "temple-theme"}), true);
+  assert.deepEqual(canonical.records.apiRequests, ["/api/canonical/objects/temple-theme"]);
+  assert.match(renderedText(canonical.host.content), /Temple/);
+  assert.doesNotMatch(renderedText(canonical.host.content), /Back to results/);
+
+  const archaeology = fixture({canonicalDetail: {id: "linked-item", title: "Linked object"}});
+  assert.equal(await archaeology.router.open("archaeology", {mode: "passage", detailId: "linked-item"}), true);
+  assert.deepEqual(archaeology.records.apiRequests, ["/api/archaeology/items/linked-item"]);
+  assert.match(renderedText(archaeology.host.content), /Linked object/);
+  assert.doesNotMatch(renderedText(archaeology.host.content), /Back to evidence/);
+});
+
 test("verified route handoff retains verse scope, records its overview and focused view, and focuses the selected route", async () => {
   const value = fixture();
   const opened = await value.router.open("narrative_explorer", {routeHandoff: handoff()});

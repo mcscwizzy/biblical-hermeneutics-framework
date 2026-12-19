@@ -2,10 +2,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
+const policy = require("../../bhf_web/static/narrative-presentation-policy.js");
 
 
 function node() {
   return {
+    children: [],
     dataset: {},
     hidden: false,
     inert: false,
@@ -15,6 +17,9 @@ function node() {
     querySelectorAll() { return []; },
     setAttribute() {},
     removeAttribute() {},
+    append(...children) { this.children.push(...children); },
+    prepend(...children) { this.children.unshift(...children); },
+    replaceChildren(...children) { this.children = children; },
   };
 }
 
@@ -25,12 +30,18 @@ function loadCompanion(options = {}) {
   const panelListeners = new Map();
   const shell = node();
   const overview = node();
+  const discovery = node();
+  const discoveryList = node();
+  const discoveryStatus = node();
+  discovery.querySelector = (selector) => selector === "ul" ? discoveryList : discoveryStatus;
   panel.addEventListener = (type, callback) => panelListeners.set(type, callback);
   panel.querySelector = (selector) => ({
     ".study-companion": shell,
     "[data-companion-overview]": overview,
+    "[data-companion-passage-discovery]": options.discovery ? discovery : null,
   })[selector] || null;
   const document = {
+    createElement: node,
     body: node(),
     addEventListener(type, callback) { listeners.set(type, callback); },
     querySelector(selector) { return selector === "[data-study-companion]" ? panel : null; },
@@ -46,6 +57,7 @@ function loadCompanion(options = {}) {
   let historyApply = null;
   const window = {
     BHFRuntimeConfig: {narrativeExplorerEnabled: options.narrativeExplorerEnabled !== false},
+    BHFReaderPresentationPolicy: policy,
     matchMedia: () => ({matches: false}),
     addEventListener() {},
     requestAnimationFrame(callback) { callback(); },
@@ -134,6 +146,8 @@ function loadCompanion(options = {}) {
     companion: window.BHFStudyCompanion,
     panel,
     contextOptions,
+    discoveryList,
+    discoveryStatus,
     select(next) { selectionListener(next); },
     routerCalls,
     historyCalls,
@@ -493,4 +507,132 @@ test("failed route handoff leaves the Companion origin and browser history uncha
   assert.equal(result, false);
   assert.equal(fixture.historyCalls.length, 0);
   assert.equal(fixture.companion.getState().resource, null);
+});
+
+test("passage overview uses recorded evidence, limits cards, and restores the detail route", async () => {
+  const selection = {book: "Isaiah", chapter: 6, startVerse: 1, endVerse: 8, reference: "Isaiah 6:1-8"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  const anchor = {reference: "Isaiah 6:1", relationship: "possible_association", scope: "verse"};
+  const archaeology = (id) => ({
+    id: "archaeology:" + id,
+    domain: "archaeology",
+    title: "Record " + id,
+    summary: "Historical context for the setting.",
+    caution: "The identification is uncertain.",
+    evidence_category: "inscription",
+    applicable_passage_anchors: [anchor],
+    navigation: {kind: "archaeology_item", target_id: id},
+  });
+  const ckl = {
+    ...archaeology("temple"), id: "ckl:temple-theme", domain: "ckl", record_kind: "object",
+    navigation: {kind: "canonical_object", target_id: "temple-theme"},
+  };
+  const unlinked = {...archaeology("unlinked"), applicable_passage_anchors: [{...anchor, scope: "chapter"}]};
+  const withoutCaution = {...archaeology("no-caution"), caution: ""};
+  fixture.contextOptions.onReady({passage_discovery: {
+    status: "complete", records: [ckl, unlinked, withoutCaution, archaeology("one"), archaeology("one"),
+      archaeology("two"), archaeology("three"), archaeology("four")],
+  }});
+  const rows = fixture.discoveryList.children;
+  assert.deepEqual(rows.map(row => row.children[0].textContent), ["Record one", "Record two", "Record three"]);
+  assert.match(rows[0].children[1].textContent, /inscription.*Isaiah 6:1.*possible association/i);
+  assert.equal(rows[0].children[3].textContent, "The identification is uncertain.");
+  const button = rows[0].children[0];
+  button.closest = selector => selector === "[data-companion-resource]" ? button : null;
+  fixture.clickPanel(button);
+  await fixture.flush();
+  assert.equal(fixture.routerCalls.at(-1)[0], "archaeology");
+  assert.equal(fixture.routerCalls.at(-1)[1].detailId, "one");
+  const snapshot = fixture.historyCalls.at(-1).snapshot;
+  assert.equal(snapshot.detailId, "one");
+  assert.equal(snapshot.selection.reference, selection.reference);
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
+  assert.equal(fixture.routerCalls.length, 1);
+  await fixture.applyHistory({...snapshot, selection: null});
+  assert.equal(fixture.routerCalls.at(-1)[1].detailId, "one");
+});
+
+
+test("passage discovery clears prior cards through loading, sparse results, and failures", () => {
+  const selection = {book: "Nahum", chapter: 3, reference: "Nahum 3:8-9"};
+  const fixture = loadCompanion({
+    discovery: true,
+    selection,
+  });
+  fixture.select(selection);
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: [{
+    id: "ckl:nahum#evidence:nahum-3-8-9-one-city-text-critical-proposal",
+    domain: "ckl",
+    record_kind: "evidence",
+    applicable_passage_anchors: [{reference: "Nahum 3:8-9", relationship: "direct", scope: "verse"}],
+    navigation: {kind: "canonical_object", target_id: "nahum"},
+  }]}});
+  assert.match(fixture.discoveryList.children[0].children[3].textContent, /disputed/);
+  fixture.contextOptions.onLoading();
+  assert.equal(fixture.discoveryList.children.length, 0);
+  assert.match(fixture.discoveryStatus.textContent, /Looking/);
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
+  assert.match(fixture.discoveryStatus.textContent, /no discoveries/);
+  fixture.contextOptions.onReady({passage_discovery: {status: "partial", records: []}});
+  assert.match(fixture.discoveryStatus.textContent, /Some research sources/);
+  fixture.contextOptions.onError("Network error");
+  assert.match(fixture.discoveryStatus.textContent, /unavailable/);
+  fixture.contextOptions.onReady({resources: {}});
+  assert.match(fixture.discoveryStatus.textContent, /unavailable/);
+});
+
+test("Isaiah discovery presents the curated temple link with its interpretive limits", async () => {
+  const selection = {book: "Isaiah", chapter: 6, reference: "Isaiah 6:1-8"};
+  const fixture = loadCompanion({discovery: true, narrativeExplorerEnabled: false});
+  fixture.select(selection);
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: [{
+    id: "connection:temple-holiness",
+    domain: "ckl",
+    record_kind: "curated_relationship",
+    title: "Temple",
+    summary: "Isaiah’s vision places the Holy One enthroned in a temple setting.",
+    evidence_category: "interpretive_association",
+    curation: {curation_status: "curated_for_explorer"},
+    caution: "The association has limits.",
+    applicable_passage_anchors: [{reference: "Isaiah 6:1-8", relationship: "interpretive_association", scope: "verse"}],
+    navigation: {kind: "canonical_object", target_id: "temple-theme"},
+  }]}});
+  const [button, metadata, summary, caution] = fixture.discoveryList.children[0].children;
+  assert.equal(button.textContent, "Temple");
+  assert.match(metadata.textContent, /interpretive association.*Isaiah 6:1-8/);
+  assert.match(summary.textContent, /temple setting/);
+  assert.match(caution.textContent, /association has limits/);
+  button.closest = selector => selector === "[data-companion-resource]" ? button : null;
+  fixture.clickPanel(button);
+  await fixture.flush();
+  assert.equal(fixture.routerCalls.at(-1)[0], "canonical");
+  assert.equal(fixture.routerCalls.at(-1)[1].detailId, "temple-theme");
+});
+
+
+test("late companion responses cannot publish discoveries for a previous selection", async () => {
+  const requests = [];
+  const ready = [];
+  const window = {
+    setTimeout,
+    clearTimeout,
+    BHFCompanionContext: {
+      requestKey: selection => selection.reference,
+      load: (_, {signal}) => new Promise(resolve => requests.push({signal, resolve})),
+    },
+  };
+  vm.runInNewContext(fs.readFileSync("bhf_web/static/companion-context-controller.js", "utf8"),
+    {window, AbortController});
+  const controller = window.BHFCompanionContextController.create({delay: 0, onReady: data => ready.push(data)});
+  controller.setSelection({book: "Isaiah", chapter: 6, reference: "Isaiah 6:1-8"});
+  await new Promise(resolve => setTimeout(resolve, 1));
+  controller.setSelection({book: "Isaiah", chapter: 6, reference: "Isaiah 6:9-10"});
+  await new Promise(resolve => setTimeout(resolve, 1));
+  assert.equal(requests[0].signal.aborted, true);
+  requests[1].resolve({passage_discovery: {status: "complete", records: []}});
+  requests[0].resolve({passage_discovery: {status: "complete", records: [{id: "stale"}]}});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ready.length, 1);
+  assert.equal(controller.getRecord().context.passage_discovery.records.length, 0);
 });

@@ -24,6 +24,7 @@
   let currentState = "closed";
   let currentMode = "passage";
   let currentResource = null;
+  let currentDetailId = "";
   let selection = null;
   let contextController = null;
   let sheetController = null;
@@ -132,6 +133,7 @@
     contextController = window.BHFCompanionContextController?.create?.({
       onLoading: () => {
         if (currentMode !== "passage") return;
+        if (!currentResource) renderPassageDiscovery({status: "loading"});
         if (currentResource === "narrative_explorer"
           && resourceRouter?.getNarrativeView?.().kind === "understand_passage") {
           resourceRouter.refreshContextView?.({suppressFocus: true});
@@ -146,6 +148,7 @@
           resourceRouter.refreshContextView?.({suppressFocus: true});
         } else if (!currentResource) {
           renderRecommendations({resources: context?.resources || {}});
+          renderPassageDiscovery({status: "ready", context});
         }
       },
       onError: (message) => {
@@ -157,6 +160,7 @@
           resourceRouter.refreshContextView?.({suppressFocus: true, message});
         } else if (!currentResource) {
           renderAvailabilityError(message);
+          renderPassageDiscovery({status: "error"});
         }
       },
     });
@@ -297,6 +301,7 @@
       historyController?.replace(historySnapshot());
     }
     if (selection?.book && selection?.chapter) {
+      if (contextChange.changed && !restoringHistorySelection) currentDetailId = "";
       if (contextChange.changed && isPassageContextResourceActive() && !managedNarrativeSelection) {
         void resourceRouter?.open?.(currentResource, {mode: currentMode});
       }
@@ -317,6 +322,7 @@
   }
 
   function renderSelectionContext() {
+    renderPassageDiscovery(contextController?.getRecord?.());
     if (!selection) return;
     if (exploreCatalogue && currentMode !== "explore") exploreCatalogue.hidden = true;
     const reference = selection.reference || "Chapter Companion";
@@ -326,6 +332,80 @@
     setText("[data-companion-selected-text]", selectedText);
     renderPassageActionContext();
     renderSuggestions();
+  }
+
+  function renderPassageDiscovery(record = {}) {
+    const section = panel.querySelector("[data-companion-passage-discovery]");
+    if (!section) return;
+    section.hidden = currentMode !== "passage" || !selection?.book || !selection?.chapter;
+    if (section.hidden) return;
+    const list = section.querySelector("ul");
+    const status = section.querySelector("[role='status']");
+    const discovery = record.context?.passage_discovery;
+    const policy = window.BHFReaderPresentationPolicy;
+    const rows = [];
+    const seen = new Set();
+    const records = Array.isArray(discovery?.records) ? discovery.records : [];
+    const isCuratedLink = (item) => item?.record_kind === "curated_relationship";
+    const ordered = [...records.filter(item => !isCuratedLink(item)), ...records.filter(isCuratedLink)];
+    for (const item of ordered) {
+      const navigation = item?.navigation;
+      const resource = {canonical_object: "canonical", archaeology_item: "archaeology"}[navigation?.kind];
+      const anchors = item?.applicable_passage_anchors?.filter((anchor) =>
+        anchor.scope === "verse" && anchor.reference && anchor.relationship
+        && anchor.relationship !== "related_context") || [];
+      if (!["canonical", "archaeology"].includes(resource) || !navigation.target_id || !anchors.length) continue;
+      const tier = policy?.tierFor?.(item);
+      const featured = resource === "canonical" && tier === "featured_discovery"
+        && policy.featuredDiscoveryForId(item.id);
+      const curated = resource === "canonical" && item.domain === "ckl"
+        && isCuratedLink(item)
+        && item.curation?.curation_status === "curated_for_explorer"
+        && item.evidence_category && item.caution;
+      const archaeology = item.domain === "archaeology" && resource === "archaeology"
+        && tier === "available_on_demand" && item.evidence_category && item.caution;
+      if (!featured && !curated && !archaeology) continue;
+      const summary = featured?.notice || item.summary;
+      if (!summary) continue;
+      const key = resource + ":" + navigation.target_id;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const row = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "companion-text-button";
+      button.dataset.companionResource = resource;
+      button.dataset.companionDetailId = navigation.target_id;
+      button.textContent = item.title || anchors[0].reference;
+      const meta = document.createElement("p");
+      meta.className = "companion-summary-meta";
+      const label = (value) => String(value || "").replace(/[-_]/g, " ");
+      meta.textContent = [
+        label(item.evidence_category || item.claim_type),
+        ...anchors.map((anchor) => curated ? anchor.reference : anchor.reference + " · " + (
+          archaeology ? resourceRouter?.archaeologyRelationshipLabel?.(anchor.relationship)
+            || label(anchor.relationship) : label(anchor.relationship)
+        )),
+      ].filter(Boolean).join(" · ");
+      const text = document.createElement("p");
+      text.textContent = summary;
+      const caution = document.createElement("p");
+      caution.className = "companion-summary-meta";
+      caution.textContent = featured?.uncertainty || item.caution;
+      row.append(button, meta, text, caution);
+      rows.push(row);
+      if (rows.length === 3) break;
+    }
+    list.replaceChildren(...rows);
+    if (record.status === "loading" || record.status === "idle") {
+      status.textContent = "Looking for research linked to this passage…";
+    } else if (record.status === "error" || !discovery || discovery.status === "unavailable") {
+      status.textContent = "Passage discoveries are unavailable right now.";
+    } else if (discovery.status === "partial") {
+      status.textContent = "Some research sources are unavailable for this passage.";
+    } else {
+      status.textContent = rows.length ? "" : "BHF has no discoveries to show for this selection.";
+    }
   }
 
   function renderPassageActionContext() {
@@ -387,6 +467,7 @@
   }
 
   function renderExploreOverview() {
+    renderPassageDiscovery();
     if (exploreCatalogue) exploreCatalogue.hidden = false;
     const engine = window.BHFStudyRecommendations;
     const ids = ["archaeology", "people", "themes", "timeline", "commentary", "canonical"];
@@ -614,6 +695,7 @@
     cancelDiscoveryProjection();
     resourceRouter?.close?.();
     currentResource = null;
+    currentDetailId = "";
     delete shell.dataset.companionResource;
     currentMode = options.mode || currentMode || "passage";
     if (exploreCatalogue) exploreCatalogue.hidden = currentMode !== "explore";
@@ -681,7 +763,10 @@
     if (!(resourceId === "narrative_explorer" && currentResource === resourceId)) {
       ensureResourceVisible(resourceId, resource, {state: options.state});
     }
-    if (options.history !== false && historyController?.current()?.resource !== resourceId) {
+    currentDetailId = ["canonical", "archaeology"].includes(resourceId) ? options.detailId || "" : "";
+    const previous = historyController?.current?.();
+    if (options.history !== false && (previous?.resource !== resourceId
+      || (previous?.detailId || "") !== currentDetailId)) {
       historyController?.push(historySnapshot());
     }
 
@@ -693,6 +778,7 @@
         : {}),
       ...(options.contextTopicId ? {contextTopicId: options.contextTopicId} : {}),
       trigger: options.trigger,
+      ...(currentDetailId ? {detailId: currentDetailId} : {}),
     });
     if (opened) {
       if ((options.narrativeView || options.view) && historyController) {
@@ -786,6 +872,7 @@
     const engine = window.BHFStudyRecommendations;
     const resolved = resource || engine?.resources?.[resourceId] || {label: "Study Resource"};
     currentResource = resourceId;
+    currentDetailId = "";
     if (!options.preserveResourceRouter) resourceRouter?.close?.();
     shell.dataset.companionResource = resourceId;
     shell.classList.add("is-resource-detail");
@@ -820,6 +907,7 @@
       openResource(resource.dataset.companionResource, {
         trigger: resource,
         label: resource.dataset.companionResourceLabel,
+        detailId: resource.dataset.companionDetailId,
         ...(categoryId ? {narrativeView: {kind: "category", categoryId}} : {}),
       });
       return;
@@ -898,6 +986,7 @@
       historyController?.replace(historySnapshot());
     } else if (section === "notes") {
       currentResource = "my-study";
+      currentDetailId = "";
       shell.dataset.companionResource = "my-study";
       shell.classList.add("is-resource-detail");
       overview.hidden = true;
@@ -976,6 +1065,7 @@
         trail: snapshot.trail,
         narrativeView: snapshot.narrativeView,
         contextTopicId: snapshot.contextTopicId,
+        detailId: snapshot.detailId,
       });
       return;
     }
@@ -992,6 +1082,7 @@
       state: currentState,
       mode: currentMode,
       resource: currentResource,
+      ...(currentResource && currentDetailId ? {detailId: currentDetailId} : {}),
       selection: selection ? {
         book: selection.book,
         chapter: selection.chapter,
@@ -1069,7 +1160,7 @@
     // Only passage resources backed by the context response need a refresh.
     // Reopening an independent resource (for example translation comparison)
     // can replace its live DOM when the initial context request finishes.
-    return Boolean(PASSAGE_CONTEXT_RESOURCES.has(currentResource) && currentMode === "passage");
+    return Boolean(!currentDetailId && PASSAGE_CONTEXT_RESOURCES.has(currentResource) && currentMode === "passage");
   }
 
   function renderResourceHeader(resourceId, resource = null) {

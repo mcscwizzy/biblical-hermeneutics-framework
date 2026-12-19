@@ -186,6 +186,10 @@
             if (selectedKey && selectedKey !== passageKey && !(await navigateReaderToSelection(selection))) return false;
           }
           await narrativeSession.open(selection, {force: routeOptions.force === true});
+        } else if (routeOptions.detailId && resourceId === "canonical") {
+          await openCanonicalDetail(routeOptions.detailId, null, {rememberBack: false});
+        } else if (routeOptions.detailId && resourceId === "archaeology") {
+          await openArchaeologyDetail(routeOptions.detailId, null, {rememberBack: false});
         } else if (routeOptions.mode === "explore") {
           await renderExplore(resourceId, requestSequence, controller.signal);
         } else {
@@ -2011,10 +2015,10 @@
       interactiveCard.click();
     }
 
-    async function openCanonicalDetail(objectId, trigger = null) {
+    async function openCanonicalDetail(objectId, trigger = null, {rememberBack = true} = {}) {
       const normalized = String(objectId || "").trim();
       if (!normalized) return;
-      saveNativeBackView("[data-canonical-id]", trigger);
+      if (rememberBack) saveNativeBackView("[data-canonical-id]", trigger);
       sequence += 1;
       const requestSequence = sequence;
       controller?.abort();
@@ -2034,10 +2038,10 @@
       }
     }
 
-    async function openArchaeologyDetail(itemId, trigger = null) {
+    async function openArchaeologyDetail(itemId, trigger = null, {rememberBack = true} = {}) {
       const normalized = String(itemId || "").trim();
       if (!normalized) return;
-      saveNativeBackView("[data-archaeology-id]", trigger);
+      if (rememberBack) saveNativeBackView("[data-archaeology-id]", trigger);
       sequence += 1;
       const requestSequence = sequence;
       controller?.abort();
@@ -2089,10 +2093,13 @@
       appendCanonicalSources(body, detail);
       appendCanonicalEvidence(body, detail);
       appendCanonicalClaims(body, detail);
-      const back = actionButton("← Back to results", "");
-      delete back.dataset.openLegacyResource;
-      back.dataset.nativeResourceBack = "";
-      body.append(back, actionButton("Open Canonical Knowledge →", "canonical"));
+      if (nativeBackView) {
+        const back = actionButton("← Back to results", "");
+        delete back.dataset.openLegacyResource;
+        back.dataset.nativeResourceBack = "";
+        body.append(back);
+      }
+      body.append(actionButton("Open Canonical Knowledge →", "canonical"));
       commit(body);
     }
 
@@ -2464,10 +2471,13 @@
       }
       appendArchaeologySource(body, detail.source);
       appendArchaeologyExternalSources(body, evidence.external_references);
-      const back = actionButton("← Back to evidence", "");
-      delete back.dataset.openLegacyResource;
-      back.dataset.nativeResourceBack = "";
-      body.append(back, actionButton("Browse All Archaeology →", "archaeology"));
+      if (nativeBackView) {
+        const back = actionButton("← Back to evidence", "");
+        delete back.dataset.openLegacyResource;
+        back.dataset.nativeResourceBack = "";
+        body.append(back);
+      }
+      body.append(actionButton("Browse All Archaeology →", "archaeology"));
       commit(body);
     }
 
@@ -2626,6 +2636,7 @@
       restoreNarrativeTrail,
       openCanonicalDetail,
       openArchaeologyDetail,
+      archaeologyRelationshipLabel,
       cancelPendingRouteHandoff,
       isManagedReaderSelection,
       handleReaderSelectionChange,

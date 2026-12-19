@@ -29,7 +29,7 @@
     window.BHFTestMode = {{ test_mode|tojson }};
     window.BHFRuntimeConfig = {{ runtime_config|tojson }};
   </script>
-  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261116archaeology1">
+  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261218discovery">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
   {# static_asset('/style.css') }}?v=20260906a #}
@@ -47,18 +47,18 @@
   <script src="{{ static_asset('/companion-context.js') }}?v=20260901c" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20260901b" defer></script>
   <script src="{{ static_asset('/saved-passage-state.js') }}?v=20260811d" defer></script>
-  <script src="{{ static_asset('/companion-history.js') }}?v=20261217audit1" defer></script>
+  <script src="{{ static_asset('/companion-history.js') }}?v=20261218discovery" defer></script>
   <script src="{{ static_asset('/companion-viewport.js') }}?v=20260811c" defer></script>
   <script src="{{ static_asset('/companion-sheet.js') }}?v=20260811c" defer></script>
+  <script src="{{ static_asset('/narrative-presentation-policy.js') }}?v=20261116ed7b" defer></script>
   {% if runtime_config.narrativeExplorerEnabled %}
-    <script src="{{ static_asset('/narrative-presentation-policy.js') }}?v=20261116ed7b" defer></script>
     <script src="{{ static_asset('/narrative-explorer.js') }}?v=20261217audit1" defer></script>
   {% endif %}
-  <script src="{{ static_asset('/resource-router.js') }}?v=20261217audit2" defer></script>
+  <script src="{{ static_asset('/resource-router.js') }}?v=20261218discovery" defer></script>
   <script src="{{ static_asset('/companion-discoveries.js') }}?v=20261116ed7b" defer></script>
   <script src="{{ static_asset('/companion-locations.js') }}?v=20261026a" defer></script>
   <script src="{{ static_asset('/companion-places-locations.js') }}?v=20261031a" defer></script>
-  <script src="{{ static_asset('/study-companion.js') }}?v=20261217audit1" defer></script>
+  <script src="{{ static_asset('/study-companion.js') }}?v=20261218discovery" defer></script>
   <script src="{{ static_asset('/commentary.js') }}?v=20261030a" defer></script>
   <script src="{{ static_asset('/pwa.js') }}?v=20260806a" defer></script>
   {% if not test_mode %}
@@ -240,10 +240,15 @@
 
             <section class="companion-tyndale-card-slot" data-companion-tyndale-card-slot aria-label="Tyndale passage notes" hidden></section>
 
+            <section class="companion-section companion-passage-discovery" data-companion-passage-discovery aria-labelledby="companion-discovery-title" hidden>
+              <h3 id="companion-discovery-title">Explore this passage</h3>
+              <p class="companion-summary-meta" role="status"></p>
+              <ul></ul>
+            </section>
+
             <section class="companion-section companion-dig-deeper" data-companion-dig-deeper aria-labelledby="companion-deeper-title">
               <div class="companion-section-heading companion-dig-deeper-heading">
                 <div><span aria-hidden="true">⌄</span><h3 id="companion-deeper-title">Dig Deeper</h3></div>
-                <p>Explore this passage through BHF research.</p>
               </div>
 
               <div class="companion-primary-research" data-companion-primary-research>

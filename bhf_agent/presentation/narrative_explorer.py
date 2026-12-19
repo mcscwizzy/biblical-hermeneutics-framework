@@ -335,6 +335,16 @@ class NarrativeExplorerProjection:
         return result
 
 
+def project_canonical_passage_research(
+    passage_ref: str, records: Sequence[Any],
+) -> tuple[list[ProjectedItem], list[ProjectionConnection]]:
+    """Reuse the canonical projection and its curated edges without building passage routes."""
+    passage = _normalize_passage(passage_ref)
+    items, edges = _project_ckl_lookup(passage, DomainLookup("ckl", records))
+    curated = [curate_connection(edge, passage.reference) for edge in edges]
+    return items, [edge for edge in curated if edge.curation]
+
+
 def project_narrative_explorer(
     passage_ref: str,
     *,
