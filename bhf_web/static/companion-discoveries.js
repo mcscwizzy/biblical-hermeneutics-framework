@@ -395,9 +395,30 @@
   }
 
   function parsePassageRange(value) {
-    const match = normalizeReference(value).match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);
+    const normalized = normalizeReference(value);
+    const chapterRange = normalized.match(/^(.+?)\s+(\d+)\s*-\s*(\d+)$/);
+    if (chapterRange) {
+      const book = normalizeBookIdentifier(chapterRange[1]);
+      const chapter = Number(chapterRange[2]);
+      const endChapter = Number(chapterRange[3]);
+      if (book && chapter && endChapter >= chapter) {
+        return {book, chapter, endChapter, startVerse: 1, endVerse: Number.MAX_SAFE_INTEGER, hasVerseRange: false};
+      }
+    }
+    const crossChapterRange = normalized.match(/^(.+?)\s+(\d+):(\d+)\s*-\s*(\d+):(\d+)$/);
+    if (crossChapterRange) {
+      const book = normalizeBookIdentifier(crossChapterRange[1]);
+      const chapter = Number(crossChapterRange[2]);
+      const startVerse = Number(crossChapterRange[3]);
+      const endChapter = Number(crossChapterRange[4]);
+      const endVerse = Number(crossChapterRange[5]);
+      if (book && chapter && startVerse && endChapter >= chapter && endVerse) {
+        return {book, chapter, endChapter, startVerse, endVerse, hasVerseRange: true};
+      }
+    }
+    const match = normalized.match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);
     if (!match) return null;
-    const book = match[1].replace(/[^\p{L}\p{N}]/gu, "").replace(/^psalms$/, "psalm");
+    const book = normalizeBookIdentifier(match[1]);
     const chapter = Number(match[2]);
     const startVerse = match[3] ? Number(match[3]) : 1;
     const endVerse = match[4] ? Number(match[4]) : match[3] ? startVerse : Number.MAX_SAFE_INTEGER;
@@ -405,5 +426,215 @@
     return {book, chapter, startVerse, endVerse};
   }
 
-  return Object.freeze({dispatchAction, findVerifiedConnections, render});
+  function rankPassageDiscoveries(records, selection, policy) {
+    const candidates = [];
+    const selectedVerses = normalizedSelectedVerses(selection);
+    (Array.isArray(records) ? records : []).forEach((item) => {
+      const navigation = item?.navigation;
+      const resource = {canonical_object: "canonical", archaeology_item: "archaeology"}[navigation?.kind];
+      if (!["canonical", "archaeology"].includes(resource) || !navigation.target_id) return;
+      const anchors = (Array.isArray(item.applicable_passage_anchors) ? item.applicable_passage_anchors : [])
+        .filter((anchor) => anchor?.reference && anchor.relationship !== "related_context")
+        .filter((anchor) => anchorMatchesSelection(anchor, selection, selectedVerses));
+      if (!anchors.length) return;
+
+      const tier = policy?.tierFor?.(item);
+      const featured = resource === "canonical" && tier === "featured_discovery"
+        ? policy?.featuredDiscoveryForId?.(item.id)
+        : null;
+      const curated = resource === "canonical" && item.domain === "ckl"
+        && item.record_kind === "curated_relationship"
+        && item.curation?.curation_status === "curated_for_explorer"
+        && item.evidence_category && (item.caution || item.curation?.uncertainty);
+      const archaeology = item.domain === "archaeology" && resource === "archaeology"
+        && tier === "available_on_demand" && item.evidence_category && item.caution;
+      if (!featured && !curated && !archaeology) return;
+
+      const summary = featured?.notice || item.summary;
+      if (!summary) return;
+      const anchor = [...anchors].sort((left, right) =>
+        relationshipScopeScore(right) - relationshipScopeScore(left)
+          || stableTextCompare(left.reference, right.reference)
+          || stableTextCompare(left.relationship, right.relationship),
+      )[0];
+      const key = `${resource}:${navigation.target_id}`;
+      candidates.push({
+        item,
+        resource,
+        targetId: navigation.target_id,
+        key,
+        anchor,
+        summary,
+        caution: featured?.uncertainty || item.caution || item.curation?.uncertainty || "",
+        score: relationshipScopeScore(anchor) * 100 + reviewedRelationshipScore(item)
+          + evidenceQualityScore(item),
+      });
+    });
+
+    candidates.sort((left, right) => right.score - left.score
+      || stableTextCompare(left.item.title, right.item.title)
+      || stableTextCompare(left.item.evidence_category, right.item.evidence_category)
+      || stableTextCompare(left.item.id, right.item.id));
+    const destinations = new Set();
+    return candidates.filter((candidate) => {
+      if (destinations.has(candidate.key)) return false;
+      destinations.add(candidate.key);
+      return true;
+    }).slice(0, 3);
+  }
+
+  function filterPassageDiscoveryRecords(records, selection) {
+    const selectedVerses = normalizedSelectedVerses(selection);
+    if (!selectedVerses.length) return Array.isArray(records) ? records : [];
+    return (Array.isArray(records) ? records : []).map((item) => ({
+      ...item,
+      applicable_passage_anchors: (Array.isArray(item?.applicable_passage_anchors)
+        ? item.applicable_passage_anchors
+        : []).filter((anchor) => anchorMatchesSelection(anchor, selection, selectedVerses)),
+    })).filter((item) => item.applicable_passage_anchors.length > 0);
+  }
+
+  function anchorMatchesSelection(anchor, selection, selectedVerses) {
+    if (!selectedVerses.length) return true;
+    const selectedBook = normalizeBookIdentifier(selection?.book);
+    const anchorBookMatch = normalizeReference(anchor.reference).match(/^(.+?)\s+\d/);
+    const anchorBook = normalizeBookIdentifier(anchorBookMatch?.[1]);
+    if (!selectedBook || (anchorBook && anchorBook !== selectedBook)) return false;
+    const range = parsePassageRange(anchor.reference);
+    if (!range) return true;
+    const selectedChapter = Number(selection?.chapter || 0);
+    if (selectedBook !== range.book) return false;
+    if (selectedChapter && (range.chapter > selectedChapter || (range.endChapter || range.chapter) < selectedChapter)) return false;
+    const scope = relationshipScope(anchor);
+    if (scope === "full_chapter") return true;
+    if (scope === "broader_range") {
+      if (!range.hasVerseRange || selectedChapter > range.chapter && selectedChapter < range.endChapter) return true;
+      if (selectedChapter === range.chapter) return selectedVerses.some((verse) => verse >= range.startVerse);
+      if (selectedChapter === range.endChapter) return selectedVerses.some((verse) => verse <= range.endVerse);
+      return true;
+    }
+    return selectedVerses.some((verse) => verse >= range.startVerse && verse <= range.endVerse);
+  }
+
+  function normalizedSelectedVerses(selection) {
+    return [...new Set((Array.isArray(selection?.selectedVerses) ? selection.selectedVerses : [])
+      .map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))]
+      .sort((left, right) => left - right);
+  }
+
+  function normalizeBookIdentifier(value) {
+    const book = normalizeReference(value).replace(/[^\p{L}\p{N}]/gu, "");
+    return ({
+      psalms: "psalm",
+      songofsolomon: "songofsongs",
+      canticles: "songofsongs",
+    })[book] || book;
+  }
+
+  function relationshipScope(anchor) {
+    const recorded = String(anchor?.relationship_scope || "").toLowerCase();
+    if (["verse_specific", "partial_chapter", "full_chapter", "broader_range"].includes(recorded)) return recorded;
+    const range = parsePassageRange(anchor?.reference);
+    if (!range) return "broader_range";
+    if (range.endChapter && range.endChapter !== range.chapter) return "broader_range";
+    if (range.startVerse === 1 && range.endVerse === Number.MAX_SAFE_INTEGER) {
+      return range.endChapter ? "broader_range" : "full_chapter";
+    }
+    return range.startVerse === range.endVerse ? "verse_specific" : "partial_chapter";
+  }
+
+  function relationshipScopeScore(anchor) {
+    return ({verse_specific: 3, partial_chapter: 2, full_chapter: 1, broader_range: 0})[
+      relationshipScope(anchor)
+    ] ?? 0;
+  }
+
+  function reviewedRelationshipScore(item) {
+    const curation = item?.curation || {};
+    let score = curation.curation_status === "curated_for_explorer" ? 20 : 0;
+    const review = String(item?.review_status || "").toLowerCase();
+    if (["reviewed", "approved", "published"].includes(review)) score += 8;
+    if (item?.human_review_required === false) score += 2;
+    return score;
+  }
+
+  function evidenceQualityScore(item) {
+    const confidence = String(item?.confidence || item?.certainty || "").toLowerCase();
+    const certainty = String(item?.certainty || "").toLowerCase();
+    const sources = Array.isArray(item?.sources) ? item.sources.length : 0;
+    let score = ({high: 8, strong: 8, medium: 4, moderate: 4, low: 1})[confidence] || 0;
+    if (["textually_explicit", "well_supported", "highly_certain"].includes(certainty)) score += 5;
+    return score + Math.min(sources, 5);
+  }
+
+  function discoveryScopeLabel(anchor) {
+    return ({
+      verse_specific: "Verse-specific relationship",
+      partial_chapter: "Partial-chapter relationship",
+      full_chapter: "Full-chapter relationship",
+      broader_range: "Wider chapter range",
+    })[relationshipScope(anchor)] || "Recorded Scripture relationship";
+  }
+
+  function discoveryEvidenceLabel(item, anchor = null) {
+    const kind = String(item?.evidence_category || item?.claim_type || "").toLowerCase().replaceAll("-", "_");
+    const labels = {
+      textual_observation: "Textual observation",
+      interpretive_association: "Interpretive connection",
+      direct_textual_relationship: "Direct textual relationship",
+      historical_context: "Historical context",
+      possible_association: "Possible association",
+      archaeological_context: "Archaeological context",
+      inscription: "Inscription",
+      manuscript: "Manuscript evidence",
+      literary: "Literary observation",
+    };
+    if (item?.domain === "archaeology") {
+      const relationship = String(anchor?.relationship || item?.relationship || "");
+      return ({
+        direct: "Direct relationship",
+        direct_context: "Direct passage context",
+        textual_witness: "Textual witness",
+        historical_context: "Historical context",
+        historical_setting: "Historical setting",
+        cultural_context: "Cultural context",
+        comparative_context: "Comparative context",
+        possible_association: "Possible association",
+        disputed_association: "Disputed association",
+        context: "Context",
+        related_context: "Related context",
+      })[relationship] || "Archaeology record";
+    }
+    return labels[kind] || (kind ? titleCase(kind) : "Research observation");
+  }
+
+  function discoveryRelationshipQualifier(anchor) {
+    return ({
+      comparative_context: "Comparative context is not evidence for the passage.",
+      possible_association: "The identification is uncertain.",
+      disputed_association: "The association is disputed.",
+    })[String(anchor?.relationship || "")] || "";
+  }
+
+  function titleCase(value) {
+    return String(value || "").replaceAll("_", " ").replaceAll("-", " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  }
+
+  function stableTextCompare(left, right) {
+    const first = String(left || "").toLowerCase();
+    const second = String(right || "").toLowerCase();
+    return first < second ? -1 : first > second ? 1 : 0;
+  }
+
+  return Object.freeze({
+    dispatchAction,
+    discoveryEvidenceLabel,
+    discoveryRelationshipQualifier,
+    discoveryScopeLabel,
+    filterPassageDiscoveryRecords,
+    findVerifiedConnections,
+    rankPassageDiscoveries,
+    render,
+  });
 });

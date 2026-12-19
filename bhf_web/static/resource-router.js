@@ -187,9 +187,15 @@
           }
           await narrativeSession.open(selection, {force: routeOptions.force === true});
         } else if (routeOptions.detailId && resourceId === "canonical") {
-          await openCanonicalDetail(routeOptions.detailId, null, {rememberBack: false});
+          await openCanonicalDetail(routeOptions.detailId, null, {
+            rememberBack: false,
+            discoveryRelationship: routeOptions.discoveryRelationship,
+          });
         } else if (routeOptions.detailId && resourceId === "archaeology") {
-          await openArchaeologyDetail(routeOptions.detailId, null, {rememberBack: false});
+          await openArchaeologyDetail(routeOptions.detailId, null, {
+            rememberBack: false,
+            discoveryRelationship: routeOptions.discoveryRelationship,
+          });
         } else if (routeOptions.mode === "explore") {
           await renderExplore(resourceId, requestSequence, controller.signal);
         } else {
@@ -1975,6 +1981,13 @@
     }
 
     function handleClick(event) {
+      const generalRecord = event.target.closest("[data-discovery-general-record]");
+      if (generalRecord) {
+        const target = host.querySelector("[data-discovery-general-record-heading]");
+        target?.scrollIntoView?.({block: "start"});
+        target?.focus?.({preventScroll: true});
+        return;
+      }
       const translationManagement = event.target.closest("[data-open-translation-management]");
       if (translationManagement) {
         void options.openTranslationManager?.(translationManagement);
@@ -2015,7 +2028,8 @@
       interactiveCard.click();
     }
 
-    async function openCanonicalDetail(objectId, trigger = null, {rememberBack = true} = {}) {
+    async function openCanonicalDetail(objectId, trigger = null, options = {}) {
+      const {rememberBack = true, discoveryRelationship = null} = options;
       const normalized = String(objectId || "").trim();
       if (!normalized) return;
       if (rememberBack) saveNativeBackView("[data-canonical-id]", trigger);
@@ -2030,15 +2044,17 @@
         if (String(detail?.id || "").trim() !== normalized) {
           throw new Error("The canonical object returned does not match the selected canonical record.");
         }
-        renderCanonicalDetail(detail);
+        renderCanonicalDetail(detail, discoveryRelationship);
       } catch (error) {
         if (error?.name !== "AbortError" && requestSequence === sequence) {
-          renderError(host, error?.message || "This entity could not be loaded.");
+          if (discoveryRelationship) renderDiscoveryFailure(error?.message || "This entity could not be loaded.", discoveryRelationship);
+          else renderError(host, error?.message || "This entity could not be loaded.");
         }
       }
     }
 
-    async function openArchaeologyDetail(itemId, trigger = null, {rememberBack = true} = {}) {
+    async function openArchaeologyDetail(itemId, trigger = null, options = {}) {
+      const {rememberBack = true, discoveryRelationship = null} = options;
       const normalized = String(itemId || "").trim();
       if (!normalized) return;
       if (rememberBack) saveNativeBackView("[data-archaeology-id]", trigger);
@@ -2050,17 +2066,20 @@
       try {
         const detail = await requestJson(`/api/archaeology/items/${encodeURIComponent(normalized)}`, controller.signal);
         if (requestSequence !== sequence) return;
-        renderArchaeologyDetail(detail);
+        renderArchaeologyDetail(detail, discoveryRelationship);
       } catch (error) {
         if (error?.name !== "AbortError" && requestSequence === sequence) {
-          renderError(host, error?.message || "This archaeology record could not be loaded.");
+          if (discoveryRelationship) renderDiscoveryFailure(error?.message || "This archaeology record could not be loaded.", discoveryRelationship);
+          else renderError(host, error?.message || "This archaeology record could not be loaded.");
         }
       }
     }
 
-    function renderCanonicalDetail(detail) {
+    function renderCanonicalDetail(detail, discoveryRelationship = null) {
       const body = resourceBody(detail.title || detail.name || detail.id, detail.summary || "Canonical knowledge detail");
       body.dataset.canonicalObjectId = String(detail.id || "");
+      appendDiscoveryRelationship(body, discoveryRelationship);
+      if (discoveryRelationship) appendFullRecordHeading(body);
       if (
         detail.content_status === "draft"
         && detail.review_status === "in_review"
@@ -2430,7 +2449,7 @@
       container.append(field);
     }
 
-    function renderArchaeologyDetail(detail) {
+    function renderArchaeologyDetail(detail, discoveryRelationship = null) {
       const evidence = detail?.evidence_details && typeof detail.evidence_details === "object"
         ? detail.evidence_details
         : {};
@@ -2438,6 +2457,8 @@
         detail.name || detail.title || detail.id,
         detail.why_it_matters || evidence.biblical_relevance || "Curated archaeological evidence",
       );
+      appendDiscoveryRelationship(body, discoveryRelationship);
+      if (discoveryRelationship) appendFullRecordHeading(body);
       const metadata = [detail.item_type, evidence.date_display || detail.period, detail.confidence]
         .filter(Boolean)
         .join(" · ");
@@ -2491,6 +2512,130 @@
         section.append(heading, text);
         body.append(section);
       });
+    }
+
+    function appendDiscoveryRelationship(body, relationship, options = {}) {
+      if (!relationship || typeof relationship !== "object") return;
+      const section = document.createElement("section");
+      section.className = "companion-discovery-relationship";
+      section.setAttribute("aria-labelledby", "companion-discovery-relationship-heading");
+      const heading = document.createElement("h3");
+      heading.id = "companion-discovery-relationship-heading";
+      heading.tabIndex = -1;
+      heading.dataset.discoveryRelationshipFocus = "";
+      heading.textContent = `Why this appears for ${relationship.passageReference || "your passage"}`;
+      section.append(heading);
+
+      const scope = relationshipScopeDescription(relationship);
+      appendDiscoveryField(section, "Recorded Scripture relationship", [
+        scope,
+        relationship.anchorReference,
+        relationship.relationship ? relationshipLabel(relationship.relationship) : "",
+      ].filter(Boolean).join(" · "));
+      if (relationship.textualObservation) {
+        appendDiscoveryField(section, "Textual observation", relationship.textualObservation);
+      }
+      if (relationship.summary && relationship.summary !== relationship.textualObservation) {
+        appendDiscoveryField(section, "What the record describes", relationship.summary);
+      }
+      appendDiscoveryField(section, "Why it matters here", relationship.why);
+      if (relationship.selectionScopeNote) {
+        appendDiscoveryField(section, "Selection scope", relationship.selectionScopeNote);
+      }
+      appendDiscoveryField(section, "Evidence classification", relationship.evidenceLabel || "Research observation");
+      const confidence = relationship.confidence || relationship.certainty || relationship.interpretationState;
+      if (confidence) appendDiscoveryField(section, "Evidence note", relationshipLabel(confidence));
+      appendDiscoveryField(section, "Interpretive limit", relationship.uncertainty);
+      const sources = Array.isArray(relationship.sources) ? relationship.sources.filter(Boolean) : [];
+      appendDiscoveryField(section, "Supporting sources", sources.length
+        ? sources.join(" · ")
+        : relationship.sourceResolutionStatus === "unavailable"
+          ? "The curated relationship’s CKL source records could not be resolved."
+          : relationship.sourceResolutionStatus === "not_recorded"
+            ? "No supporting CKL sources are recorded for this curated relationship."
+        : options.sourceUnavailable
+          ? "The full research record could not be loaded, so its additional source details are unavailable."
+          : "Full source details are available in the research record below.");
+
+      if (!options.sourceUnavailable) {
+        const general = document.createElement("button");
+        general.type = "button";
+        general.className = "secondary companion-discovery-general-link";
+        general.dataset.discoveryGeneralRecord = "";
+        general.textContent = "Open the full research record";
+        section.append(general);
+      }
+      body.append(section);
+    }
+
+    function renderDiscoveryFailure(message, relationship) {
+      const body = document.createElement("div");
+      body.className = "companion-detail-body";
+      const heading = document.createElement("h3");
+      heading.textContent = "Research record unavailable";
+      const alert = document.createElement("p");
+      alert.className = "companion-availability-error";
+      alert.setAttribute("role", "alert");
+      alert.textContent = String(message || "The full research record could not be loaded.");
+      body.append(heading, alert);
+      appendDiscoveryRelationship(body, relationship, {sourceUnavailable: true});
+      commit(body);
+    }
+
+    function appendDiscoveryField(parent, label, value) {
+      if (!value) return;
+      const field = document.createElement("section");
+      const heading = document.createElement("h4");
+      heading.textContent = label;
+      const content = document.createElement("p");
+      content.textContent = String(value);
+      field.append(heading, content);
+      parent.append(field);
+    }
+
+    function appendFullRecordHeading(body) {
+      const heading = document.createElement("h3");
+      heading.className = "companion-general-record-heading";
+      heading.tabIndex = -1;
+      heading.dataset.discoveryGeneralRecordHeading = "";
+      heading.textContent = "Full research record";
+      body.append(heading);
+    }
+
+    function relationshipScopeDescription(relationship) {
+      return ({
+        verse_specific: "Verse-specific relationship",
+        partial_chapter: "Partial-chapter relationship",
+        full_chapter: "Full-chapter relationship",
+        broader_range: "Wider chapter range",
+      })[String(relationship.relationshipScope || "").toLowerCase()] || "Recorded relationship";
+    }
+
+    function relationshipLabel(value) {
+      const labels = {
+        direct: "Direct textual relationship",
+        direct_textual_relationship: "Direct textual relationship",
+        historical_context: "Historical context",
+        historical_setting: "Historical setting",
+        cultural_context: "Cultural context",
+        comparative_context: "Comparative context",
+        possible_association: "Possible association",
+        disputed_association: "Disputed association",
+        interpretive_association: "Interpretive connection",
+        comparative: "Comparison",
+        related_context: "Related context",
+        textual_observation: "Textual observation",
+        textually_explicit: "Text explicitly records this",
+        well_supported: "Well supported",
+        disputed: "Interpretation is disputed",
+        fact: "Reported fact",
+        interpretation: "Interpretation",
+        high: "High confidence",
+        medium: "Medium confidence",
+        low: "Low confidence",
+      };
+      const normalized = String(value || "").toLowerCase().replaceAll("-", "_").replaceAll(" ", "_");
+      return labels[normalized] || String(value || "").replaceAll("_", " ").replaceAll("-", " ");
     }
 
     function formatArchaeologyPassage(link) {
@@ -2597,6 +2742,14 @@
     function commit(content) {
       host.replaceChildren(content);
       host.setAttribute("aria-busy", "false");
+      const relationshipFocus = host.querySelector("[data-discovery-relationship-focus]");
+      if (relationshipFocus) {
+        window.requestAnimationFrame?.(() => {
+          if (!relationshipFocus.isConnected) return;
+          relationshipFocus.focus?.({preventScroll: true});
+          relationshipFocus.scrollIntoView?.({block: "start"});
+        });
+      }
     }
 
     return Object.freeze({

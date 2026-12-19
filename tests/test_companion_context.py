@@ -37,6 +37,7 @@ from bhf_agent.study_db import (
 from bhf_web.routes.study import register_study_routes
 from bhf_web.services.companion_context import (
     CompanionContextService,
+    _discovery_relationship_scope,
     _presentation_payload,
 )
 from bhf_web.services.web_helpers import build_ask_question, reader_context_from_form
@@ -82,6 +83,11 @@ class _WordService:
 class _CanonicalLibrary:
     def __init__(self, objects=None):
         self.objects = list(objects or [])
+        self.objects_by_id = {
+            str(getattr(item, "id", "")): item
+            for item in self.objects
+            if getattr(item, "id", None)
+        }
         self.calls = []
 
     def retrieve_by_scripture_reference(self, reference, **options):
@@ -188,6 +194,7 @@ class CompanionContextServiceTests(unittest.TestCase):
             "relationship": "supporting",
             "notes": "holy throne-room vision",
             "scope": "verse",
+            "relationship_scope": "partial_chapter",
         }])
         self.assertIsNone(temple["evidence_category"])
         self.assertTrue(temple["human_review_required"])
@@ -200,6 +207,19 @@ class CompanionContextServiceTests(unittest.TestCase):
         curated = next(item for item in discovery["records"] if item["record_kind"] == "curated_relationship")
         self.assertEqual(curated["navigation"]["target_id"], "temple-theme")
         self.assertEqual(curated["evidence_category"], "interpretive_association")
+        self.assertEqual(curated["supporting_ckl_sources"], [{
+            "id": "isaiah-6",
+            "object_id": "what-is-holiness",
+            "title": "Isaiah 6",
+            "author": "",
+            "publisher": "",
+            "year": None,
+            "locator": "",
+            "url": "",
+            "source_type": "scripture",
+            "supports": [],
+            "notes": "",
+        }])
         self.assertEqual(curated["applicable_passage_anchors"][0]["reference"], "Isaiah 6:1-8")
         self.assertEqual(curated["curation"]["ckl_evidence_certainty"]["status"], "not_recorded")
         self.assertEqual(curated["caution"], curated["curation"]["uncertainty"])
@@ -223,6 +243,57 @@ class CompanionContextServiceTests(unittest.TestCase):
         with patch.object(library, "retrieve_by_scripture_reference", side_effect=RuntimeError("unavailable")):
             unavailable = service.build(book="Isaiah", chapter=6, verse_start=1, verse_end=8)["passage_discovery"]
         self.assertEqual(unavailable, {"status": "unavailable", "records": []})
+
+    @patch("bhf_web.services.companion_context.list_passage_map_summaries", return_value={"places": [], "routes": []})
+    @patch("bhf_web.services.companion_context.list_archaeology_passage_summaries")
+    def test_nonconsecutive_discovery_filters_actual_verses_and_retains_authored_scope(self, archaeology, _maps):
+        archaeology.return_value = [
+            {"id": "gap-only", "title": "Gap only", "item_type": "inscription", "summary": "Gap", "relationship": "historical_context", "verse_start": 2, "verse_end": 2},
+            {"id": "span", "title": "Range", "item_type": "inscription", "summary": "Range context", "relationship": "historical_context", "verse_start": 1, "verse_end": 3},
+            {"id": "selected", "title": "Selected verse", "item_type": "inscription", "summary": "Verse context", "relationship": "historical_context", "verse_start": 3, "verse_end": 3},
+        ]
+        objects = [
+            SimpleNamespace(
+                id=f"isaiah-{label}", title=f"Isaiah {reference}", type="theme",
+                summary=f"Relationship for {reference}.", historical_context="Isaiah context",
+                scripture_references=[{"reference": reference, "relationship": "direct"}],
+            )
+            for label, reference in (
+                ("one", "Isaiah 6:1"), ("gap", "Isaiah 6:2"),
+                ("three", "Isaiah 6:3"), ("range", "Isaiah 6:1-3"),
+                ("chapter", "Isaiah 6"),
+            )
+        ]
+        service, _library = self._service(objects=objects)
+        result = service.build(
+            book="Isaiah", chapter=6, verse_start=1, verse_end=3, selected_verses=[1, 3]
+        )
+        records = {item["id"]: item for item in result["passage_discovery"]["records"]}
+        self.assertNotIn("ckl:isaiah-gap", records)
+        self.assertIn("ckl:isaiah-one", records)
+        self.assertIn("ckl:isaiah-three", records)
+        self.assertEqual(
+            records["ckl:isaiah-range"]["applicable_passage_anchors"][0]["relationship_scope"],
+            "partial_chapter",
+        )
+        self.assertEqual(
+            records["ckl:isaiah-chapter"]["applicable_passage_anchors"][0]["relationship_scope"],
+            "full_chapter",
+        )
+        self.assertNotIn("archaeology:gap-only", records)
+        self.assertEqual(
+            records["archaeology:span"]["applicable_passage_anchors"][0]["relationship_scope"],
+            "partial_chapter",
+        )
+        self.assertEqual(
+            records["archaeology:selected"]["applicable_passage_anchors"][0]["relationship_scope"],
+            "verse_specific",
+        )
+        self.assertEqual(_discovery_relationship_scope("2 Kings 18:13-19:37"), "broader_range")
+        self.assertEqual(_discovery_relationship_scope("2 Kings 18-20"), "broader_range")
+        self.assertEqual(_discovery_relationship_scope("Isaiah 6:1-13"), "full_chapter")
+        self.assertEqual(_discovery_relationship_scope("Isaiah 6:1-12"), "partial_chapter")
+        self.assertEqual(_discovery_relationship_scope("Isaiah 6:13"), "verse_specific")
 
     def test_compact_presentation_evidence_exposes_complete_ckl_record_identity(self):
         bundle = EvidenceBundle(
@@ -1331,6 +1402,7 @@ class CompanionContextRouteTests(unittest.TestCase):
                         "chapter": 4,
                         "verse_start": 23,
                         "verse_end": 23,
+                        "selected_verses": "23",
                         "translation": "asv",
                     },
                 )
@@ -1350,6 +1422,7 @@ class CompanionContextRouteTests(unittest.TestCase):
                 "chapter": 4,
                 "verse_start": 23,
                 "verse_end": 23,
+                "selected_verses": "23",
                 "translation": "asv",
             }],
         )

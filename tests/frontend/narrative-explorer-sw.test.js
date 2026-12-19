@@ -8,6 +8,10 @@ const workerSource = fs.readFileSync(
   path.join(__dirname, "../../bhf_web/static/sw.js"),
   "utf8",
 );
+const CURRENT_CACHE_VERSION = workerSource.match(/const CACHE_VERSION = "([^"]+)"/)?.[1];
+const PREVIOUS_CACHE_VERSION = `v${Math.max(0, Number(String(CURRENT_CACHE_VERSION).replace(/^v/, "")) - 1)}`;
+const CURRENT_STATIC_CACHE = `bhf-static-${CURRENT_CACHE_VERSION}`;
+const CURRENT_API_CACHE = `bhf-api-${CURRENT_CACHE_VERSION}`;
 
 function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries = []} = {}) {
   const listeners = new Map();
@@ -19,10 +23,10 @@ function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries
   const cachePutCalls = [];
   for (const entry of cachedMapEntries) {
     const url = String(entry.url);
-    const entries = cacheAssets.get("bhf-api-v57") || new Set();
+    const entries = cacheAssets.get(CURRENT_API_CACHE) || new Set();
     entries.add(url);
-    cacheAssets.set("bhf-api-v57", entries);
-    cacheResponses.set(`bhf-api-v57:${url}`, entry.response.clone());
+    cacheAssets.set(CURRENT_API_CACHE, entries);
+    cacheResponses.set(`${CURRENT_API_CACHE}:${url}`, entry.response.clone());
   }
   const makeCache = (name) => ({
     add: async (asset) => {
@@ -60,7 +64,11 @@ function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries
       }
       return undefined;
     },
-    keys: async () => ["bhf-shell-v48", "bhf-static-v48", "bhf-api-v48"],
+    keys: async () => [
+      `bhf-shell-${PREVIOUS_CACHE_VERSION}`,
+      `bhf-static-${PREVIOUS_CACHE_VERSION}`,
+      `bhf-api-${PREVIOUS_CACHE_VERSION}`,
+    ],
     delete: async (name) => {
       deletedCaches.push(name);
       return true;
@@ -97,21 +105,25 @@ test("service worker precaches the explorer module and retires the previous cach
   });
   await installPromise;
 
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/narrative-explorer.js"), true);
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/narrative-presentation-policy.js"), true);
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/companion-discoveries.js"), true);
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/maps/MapFocusAcknowledgment.js"), true);
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/companion-locations.js"), true);
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/companion-places-locations.js"), true);
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/commentary.js"), true);
-  assert.equal(worker.cacheAssets.get("bhf-static-v57")?.has("/static/commentary.js?v=20261030a"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/narrative-explorer.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/narrative-presentation-policy.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/companion-discoveries.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/maps/MapFocusAcknowledgment.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/companion-locations.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/companion-places-locations.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/commentary.js"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/commentary.js?v=20261030a"), true);
 
   let activatePromise;
   worker.listeners.get("activate")({
     waitUntil: (promise) => { activatePromise = promise; },
   });
   await activatePromise;
-  assert.deepEqual(worker.deletedCaches.sort(), ["bhf-api-v48", "bhf-shell-v48", "bhf-static-v48"]);
+  assert.deepEqual(worker.deletedCaches.sort(), [
+    `bhf-api-${PREVIOUS_CACHE_VERSION}`,
+    `bhf-shell-${PREVIOUS_CACHE_VERSION}`,
+    `bhf-static-${PREVIOUS_CACHE_VERSION}`,
+  ]);
 });
 
 
@@ -306,7 +318,7 @@ test("network refresh preserves the offline-pack retention marker on the updated
 
   assert.deepEqual(await (await responsePromise).json(), {source: "current"});
   await lifetimePromise;
-  const cached = worker.cacheResponses.get(`bhf-api-v57:${url}`);
+  const cached = worker.cacheResponses.get(`${CURRENT_API_CACHE}:${url}`);
   assert.equal(cached.headers.get("X-BHF-Offline-Pack"), "maps");
   assert.deepEqual(await cached.json(), {source: "current"});
 });
@@ -332,7 +344,7 @@ test("map cache keeps a fixed number of the newest small responses", async () =>
     await lifetimePromise;
   }
 
-  const storedMapRequests = Array.from(worker.cacheAssets.get("bhf-api-v57") || [])
+  const storedMapRequests = Array.from(worker.cacheAssets.get(CURRENT_API_CACHE) || [])
     .filter((url) => url.includes("/api/maps/"));
   assert.equal(storedMapRequests.length, 32);
   assert.equal(storedMapRequests[0], "https://reader.example/api/maps/search?q=8");
@@ -404,7 +416,7 @@ test("map cache enforces an aggregate eight-megabyte bound", async () => {
     await lifetimePromise;
   }
 
-  const storedMapRequests = Array.from(worker.cacheAssets.get("bhf-api-v57") || [])
+  const storedMapRequests = Array.from(worker.cacheAssets.get(CURRENT_API_CACHE) || [])
     .filter((url) => url.includes("/api/maps/search?large="));
   assert.equal(storedMapRequests.length, 20);
   assert.equal(storedMapRequests[0], "https://reader.example/api/maps/search?large=4");

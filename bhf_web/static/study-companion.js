@@ -25,6 +25,7 @@
   let currentMode = "passage";
   let currentResource = null;
   let currentDetailId = "";
+  let currentDiscoveryRelationship = null;
   let selection = null;
   let contextController = null;
   let sheetController = null;
@@ -341,61 +342,96 @@
     if (section.hidden) return;
     const list = section.querySelector("ul");
     const status = section.querySelector("[role='status']");
+    const scopeNote = section.querySelector("[data-companion-discovery-scope-note]");
     const discovery = record.context?.passage_discovery;
     const policy = window.BHFReaderPresentationPolicy;
-    const rows = [];
-    const seen = new Set();
     const records = Array.isArray(discovery?.records) ? discovery.records : [];
-    const isCuratedLink = (item) => item?.record_kind === "curated_relationship";
-    const ordered = [...records.filter(item => !isCuratedLink(item)), ...records.filter(isCuratedLink)];
-    for (const item of ordered) {
-      const navigation = item?.navigation;
-      const resource = {canonical_object: "canonical", archaeology_item: "archaeology"}[navigation?.kind];
-      const anchors = item?.applicable_passage_anchors?.filter((anchor) =>
-        anchor.scope === "verse" && anchor.reference && anchor.relationship
-        && anchor.relationship !== "related_context") || [];
-      if (!["canonical", "archaeology"].includes(resource) || !navigation.target_id || !anchors.length) continue;
-      const tier = policy?.tierFor?.(item);
-      const featured = resource === "canonical" && tier === "featured_discovery"
-        && policy.featuredDiscoveryForId(item.id);
-      const curated = resource === "canonical" && item.domain === "ckl"
-        && isCuratedLink(item)
-        && item.curation?.curation_status === "curated_for_explorer"
-        && item.evidence_category && item.caution;
-      const archaeology = item.domain === "archaeology" && resource === "archaeology"
-        && tier === "available_on_demand" && item.evidence_category && item.caution;
-      if (!featured && !curated && !archaeology) continue;
-      const summary = featured?.notice || item.summary;
-      if (!summary) continue;
-      const key = resource + ":" + navigation.target_id;
-      if (seen.has(key)) continue;
-      seen.add(key);
+    const ranked = window.BHFCompanionDiscoveries?.rankPassageDiscoveries?.(records, selection, policy) || [];
+    if (scopeNote) {
+      const note = window.BHFNarrativeExplorer?.selectionScopeNote?.(
+        selection,
+        record.context?.reference || discoveryResearchReference(selection),
+      ) || "";
+      scopeNote.textContent = note;
+      scopeNote.hidden = !note;
+    }
+    const rows = ranked.map(({item, resource, targetId, anchor, summary, caution}) => {
       const row = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "companion-text-button";
+      button.className = "companion-discovery-entry";
       button.dataset.companionResource = resource;
-      button.dataset.companionDetailId = navigation.target_id;
-      button.textContent = item.title || anchors[0].reference;
+      button.dataset.companionDetailId = targetId;
+      const curation = item.curation && typeof item.curation === "object" ? item.curation : {};
+      const curatedRelationship = item.record_kind === "curated_relationship";
+      const sourceReferences = Array.isArray(curation.supporting_ckl_sources)
+        ? curation.supporting_ckl_sources
+        : [];
+      const supportingSources = curatedRelationship
+        ? (Array.isArray(item.supporting_ckl_sources) ? item.supporting_ckl_sources : [])
+        : (Array.isArray(item.sources) ? item.sources : []);
+      const sources = supportingSources.map(discoverySourceLabel).filter(Boolean);
+      const sourceResolutionStatus = curatedRelationship
+        ? sourceReferences.length
+          ? sources.length ? "resolved" : "unavailable"
+          : "not_recorded"
+        : "";
+      const overviewLabel = window.BHFCompanionDiscoveries?.discoveryEvidenceLabel?.(item, anchor)
+        || "Research observation";
+      const evidenceLabel = resource === "archaeology"
+        ? discoveryEvidenceTypeLabel(item)
+        : overviewLabel;
+      const relationshipQualifier = resource === "archaeology"
+        ? window.BHFCompanionDiscoveries?.discoveryRelationshipQualifier?.(anchor) || ""
+        : "";
+      const interpretiveLimit = [relationshipQualifier, caution || curation.uncertainty]
+        .filter(Boolean).join(" ");
+      button.dataset.companionDiscoveryRelationship = JSON.stringify({
+        passageReference: selection?.reference || record.context?.reference || "",
+        anchorReference: anchor.reference,
+        relationship: anchor.relationship || item.original_relationship_type || "",
+        relationshipScope: anchor.relationship_scope || "",
+        summary,
+        evidenceCategory: item.evidence_category || item.claim_type || "",
+        evidenceLabel,
+        textualObservation: curation.textual_observation || "",
+        confidence: item.confidence || "",
+        certainty: item.certainty || "",
+        interpretationState: item.interpretation_state || "",
+        why: curation.why || "",
+        uncertainty: interpretiveLimit,
+        selectionScopeNote: relationshipSelectionNote(anchor, selection),
+        sources: curatedRelationship
+          ? [...new Set(sources)]
+          : [...new Set(sources)].slice(0, 8),
+        sourceResolutionStatus,
+      });
+      const title = document.createElement("strong");
+      title.textContent = item.title || anchor.reference;
       const meta = document.createElement("p");
       meta.className = "companion-summary-meta";
-      const label = (value) => String(value || "").replace(/[-_]/g, " ");
-      meta.textContent = [
-        label(item.evidence_category || item.claim_type),
-        ...anchors.map((anchor) => curated ? anchor.reference : anchor.reference + " · " + (
-          archaeology ? resourceRouter?.archaeologyRelationshipLabel?.(anchor.relationship)
-            || label(anchor.relationship) : label(anchor.relationship)
-        )),
-      ].filter(Boolean).join(" · ");
+      const scopeLabel = window.BHFCompanionDiscoveries?.discoveryScopeLabel?.(anchor) || "Scripture relationship";
+      meta.textContent = `${overviewLabel} · ${scopeLabel} · ${anchor.reference}`;
       const text = document.createElement("p");
       text.textContent = summary;
-      const caution = document.createElement("p");
-      caution.className = "companion-summary-meta";
-      caution.textContent = featured?.uncertainty || item.caution;
-      row.append(button, meta, text, caution);
-      rows.push(row);
-      if (rows.length === 3) break;
-    }
+      const copy = document.createElement("span");
+      copy.className = "companion-discovery-copy";
+      copy.append(title, meta, text);
+      if (interpretiveLimit) {
+        const limit = document.createElement("p");
+        limit.className = "companion-discovery-uncertainty";
+        limit.textContent = `Limit: ${interpretiveLimit}`;
+        copy.append(limit);
+      }
+      const chevron = document.createElement("span");
+      chevron.className = "companion-discovery-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.textContent = "→";
+      button.append(copy, chevron);
+      button.setAttribute("aria-label", `Open ${item.title || anchor.reference}: ${overviewLabel}, ${scopeLabel}`);
+      row.append(button);
+      return row;
+    });
     list.replaceChildren(...rows);
     if (record.status === "loading" || record.status === "idle") {
       status.textContent = "Looking for research linked to this passage…";
@@ -406,6 +442,22 @@
     } else {
       status.textContent = rows.length ? "" : "BHF has no discoveries to show for this selection.";
     }
+  }
+
+  function discoverySourceLabel(source) {
+    if (!source || typeof source !== "object") return String(source || "");
+    const title = source.title || source.bibliographic_details?.title || source.id || "";
+    const author = source.author || "";
+    const year = source.year ? String(source.year) : "";
+    const locator = source.locator || "";
+    const attribution = [author, year].filter(Boolean).join(", ");
+    return `${title}${attribution ? ` (${attribution})` : ""}${locator ? ` · ${locator}` : ""}`;
+  }
+
+  function discoveryEvidenceTypeLabel(item) {
+    return String(item?.evidence_category || "Archaeology record")
+      .replaceAll("_", " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
 
   function renderPassageActionContext() {
@@ -696,6 +748,7 @@
     resourceRouter?.close?.();
     currentResource = null;
     currentDetailId = "";
+    currentDiscoveryRelationship = null;
     delete shell.dataset.companionResource;
     currentMode = options.mode || currentMode || "passage";
     if (exploreCatalogue) exploreCatalogue.hidden = currentMode !== "explore";
@@ -764,9 +817,15 @@
       ensureResourceVisible(resourceId, resource, {state: options.state});
     }
     currentDetailId = ["canonical", "archaeology"].includes(resourceId) ? options.detailId || "" : "";
+    currentDiscoveryRelationship = currentDetailId && options.discoveryRelationship
+      && typeof options.discoveryRelationship === "object"
+      ? options.discoveryRelationship
+      : null;
     const previous = historyController?.current?.();
     if (options.history !== false && (previous?.resource !== resourceId
-      || (previous?.detailId || "") !== currentDetailId)) {
+      || (previous?.detailId || "") !== currentDetailId
+      || discoveryRelationshipSignature(previous?.discoveryRelationship)
+        !== discoveryRelationshipSignature(currentDiscoveryRelationship))) {
       historyController?.push(historySnapshot());
     }
 
@@ -779,6 +838,7 @@
       ...(options.contextTopicId ? {contextTopicId: options.contextTopicId} : {}),
       trigger: options.trigger,
       ...(currentDetailId ? {detailId: currentDetailId} : {}),
+      ...(currentDiscoveryRelationship ? {discoveryRelationship: currentDiscoveryRelationship} : {}),
     });
     if (opened) {
       if ((options.narrativeView || options.view) && historyController) {
@@ -873,6 +933,7 @@
     const resolved = resource || engine?.resources?.[resourceId] || {label: "Study Resource"};
     currentResource = resourceId;
     currentDetailId = "";
+    currentDiscoveryRelationship = null;
     if (!options.preserveResourceRouter) resourceRouter?.close?.();
     shell.dataset.companionResource = resourceId;
     shell.classList.add("is-resource-detail");
@@ -904,10 +965,15 @@
     const resource = event.target.closest("[data-companion-resource]");
     if (resource && resource !== shell) {
       const categoryId = resource.dataset.companionCategory || "";
+      let discoveryRelationship = null;
+      if (resource.dataset.companionDiscoveryRelationship) {
+        try { discoveryRelationship = JSON.parse(resource.dataset.companionDiscoveryRelationship); } catch (_error) { /* ignore invalid optional detail */ }
+      }
       openResource(resource.dataset.companionResource, {
         trigger: resource,
         label: resource.dataset.companionResourceLabel,
         detailId: resource.dataset.companionDetailId,
+        ...(discoveryRelationship ? {discoveryRelationship} : {}),
         ...(categoryId ? {narrativeView: {kind: "category", categoryId}} : {}),
       });
       return;
@@ -1066,6 +1132,7 @@
         narrativeView: snapshot.narrativeView,
         contextTopicId: snapshot.contextTopicId,
         detailId: snapshot.detailId,
+        discoveryRelationship: snapshot.discoveryRelationship,
       });
       return;
     }
@@ -1083,6 +1150,9 @@
       mode: currentMode,
       resource: currentResource,
       ...(currentResource && currentDetailId ? {detailId: currentDetailId} : {}),
+      ...(currentResource && currentDetailId && currentDiscoveryRelationship
+        ? {discoveryRelationship: currentDiscoveryRelationship}
+        : {}),
       selection: selection ? {
         book: selection.book,
         chapter: selection.chapter,
@@ -1112,6 +1182,54 @@
     const start = Number(value.startVerse || value.verseStart || verses[0] || 0) || 0;
     const end = Number(value.endVerse || value.verseEnd || verses[verses.length - 1] || start) || 0;
     return JSON.stringify([String(value.book), Number(value.chapter), start, end, verses]);
+  }
+
+  function discoveryRelationshipSignature(value) {
+    if (!value || typeof value !== "object") return "";
+    return JSON.stringify([
+      value.passageReference || "",
+      value.anchorReference || "",
+      value.relationship || "",
+      value.relationshipScope || "",
+    ]);
+  }
+
+  function relationshipSelectionNote(anchor, selected) {
+    const verses = Array.isArray(selected?.selectedVerses)
+      ? [...new Set(selected.selectedVerses.map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))]
+        .sort((left, right) => left - right)
+      : [];
+    if (!verses.length || !anchor?.reference) return "";
+    const isSparse = verses.some((verse, index) => index > 0 && verse > verses[index - 1] + 1);
+    const reference = String(anchor.reference);
+    if (anchor.relationship_scope === "full_chapter" || anchor.scope === "chapter") {
+      return `This record is linked to ${reference} as a whole; your selected verses are ${verses.join(", ")}.`;
+    }
+    if (anchor.relationship_scope === "broader_range") {
+      return `The recorded Scripture link covers ${reference}; your selected verses are ${verses.join(", ")}.`;
+    }
+    const range = reference.match(/:\s*(\d+)\s*[-–]\s*(\d+)\s*$/);
+    const start = Number(range?.[1] || reference.match(/:\s*(\d+)\s*$/)?.[1] || 0);
+    const end = Number(range?.[2] || start);
+    const includesGap = isSparse && verses.some((verse, index) => index > 0
+      && verses[index - 1] < end && verse > start && verse > verses[index - 1] + 1);
+    const extendsBeyondSelection = range && (start < verses[0] || end > verses.at(-1));
+    if (!includesGap && !extendsBeyondSelection) return "";
+    return `The recorded Scripture link covers ${reference}; your selected verses are ${verses.join(", ")}.`;
+  }
+
+  function discoveryResearchReference(selected) {
+    const book = String(selected?.book || "").trim();
+    const chapter = Number(selected?.chapter || 0);
+    if (!book || !chapter) return selected?.reference || "";
+    const verses = Array.isArray(selected.selectedVerses)
+      ? [...new Set(selected.selectedVerses.map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))]
+        .sort((left, right) => left - right)
+      : [];
+    const start = Number(selected.startVerse || verses[0] || 0);
+    const end = Number(selected.endVerse || verses.at(-1) || start);
+    if (!start) return `${book} ${chapter}`;
+    return `${book} ${chapter}:${start}${end > start ? `-${end}` : ""}`;
   }
 
   function sameHistorySelection(left, right) {

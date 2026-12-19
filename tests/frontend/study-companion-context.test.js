@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const policy = require("../../bhf_web/static/narrative-presentation-policy.js");
+const discoveries = require("../../bhf_web/static/companion-discoveries.js");
+const narrativeExplorer = require("../../bhf_web/static/narrative-explorer.js");
 
 
 function node() {
@@ -33,7 +35,10 @@ function loadCompanion(options = {}) {
   const discovery = node();
   const discoveryList = node();
   const discoveryStatus = node();
-  discovery.querySelector = (selector) => selector === "ul" ? discoveryList : discoveryStatus;
+  const discoveryScopeNote = node();
+  discovery.querySelector = (selector) => selector === "ul" ? discoveryList
+    : selector === "[data-companion-discovery-scope-note]" ? discoveryScopeNote
+      : discoveryStatus;
   panel.addEventListener = (type, callback) => panelListeners.set(type, callback);
   panel.querySelector = (selector) => ({
     ".study-companion": shell,
@@ -78,11 +83,13 @@ function loadCompanion(options = {}) {
       },
     },
     BHFCompanionDiscoveries: {
+      ...discoveries,
       render(_panel, context, renderOptions) {
         discoveryRenders.push({context, renderOptions});
       },
     },
     BHFNarrativeExplorer: {
+      ...narrativeExplorer,
       urlFor(value) {
         return `/api/narrative-explorer/v1/passages/${value?.book}/${value?.chapter}`
           + (value?.startVerse ? `?verse_start=${value.startVerse}&verse_end=${value.endVerse || value.startVerse}` : "");
@@ -148,6 +155,7 @@ function loadCompanion(options = {}) {
     contextOptions,
     discoveryList,
     discoveryStatus,
+    discoveryScopeNote,
     select(next) { selectionListener(next); },
     routerCalls,
     historyCalls,
@@ -521,6 +529,7 @@ test("passage overview uses recorded evidence, limits cards, and restores the de
     summary: "Historical context for the setting.",
     caution: "The identification is uncertain.",
     evidence_category: "inscription",
+    confidence: id === "one" ? "high" : "low",
     applicable_passage_anchors: [anchor],
     navigation: {kind: "archaeology_item", target_id: id},
   });
@@ -528,24 +537,26 @@ test("passage overview uses recorded evidence, limits cards, and restores the de
     ...archaeology("temple"), id: "ckl:temple-theme", domain: "ckl", record_kind: "object",
     navigation: {kind: "canonical_object", target_id: "temple-theme"},
   };
-  const unlinked = {...archaeology("unlinked"), applicable_passage_anchors: [{...anchor, scope: "chapter"}]};
+  const unlinked = {...archaeology("unlinked"), applicable_passage_anchors: [{...anchor, relationship: "related_context", scope: "chapter"}]};
   const withoutCaution = {...archaeology("no-caution"), caution: ""};
   fixture.contextOptions.onReady({passage_discovery: {
     status: "complete", records: [ckl, unlinked, withoutCaution, archaeology("one"), archaeology("one"),
       archaeology("two"), archaeology("three"), archaeology("four")],
   }});
   const rows = fixture.discoveryList.children;
-  assert.deepEqual(rows.map(row => row.children[0].textContent), ["Record one", "Record two", "Record three"]);
-  assert.match(rows[0].children[1].textContent, /inscription.*Isaiah 6:1.*possible association/i);
-  assert.equal(rows[0].children[3].textContent, "The identification is uncertain.");
+  assert.deepEqual(rows.map(row => row.children[0].children[0].children[0].textContent), ["Record one", "Record four", "Record three"]);
+  assert.match(rows[0].children[0].children[0].children[1].textContent, /possible association.*verse-specific relationship.*Isaiah 6:1/i);
+  assert.equal(rows[0].children[0].dataset.companionDiscoveryRelationship.includes("identification is uncertain"), true);
   const button = rows[0].children[0];
   button.closest = selector => selector === "[data-companion-resource]" ? button : null;
   fixture.clickPanel(button);
   await fixture.flush();
   assert.equal(fixture.routerCalls.at(-1)[0], "archaeology");
   assert.equal(fixture.routerCalls.at(-1)[1].detailId, "one");
+  assert.equal(fixture.routerCalls.at(-1)[1].discoveryRelationship.anchorReference, "Isaiah 6:1");
   const snapshot = fixture.historyCalls.at(-1).snapshot;
   assert.equal(snapshot.detailId, "one");
+  assert.equal(snapshot.discoveryRelationship.anchorReference, "Isaiah 6:1");
   assert.equal(snapshot.selection.reference, selection.reference);
   fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
   assert.equal(fixture.routerCalls.length, 1);
@@ -565,10 +576,11 @@ test("passage discovery clears prior cards through loading, sparse results, and 
     id: "ckl:nahum#evidence:nahum-3-8-9-one-city-text-critical-proposal",
     domain: "ckl",
     record_kind: "evidence",
+    summary: "Textual differences in this passage are discussed.",
     applicable_passage_anchors: [{reference: "Nahum 3:8-9", relationship: "direct", scope: "verse"}],
     navigation: {kind: "canonical_object", target_id: "nahum"},
   }]}});
-  assert.match(fixture.discoveryList.children[0].children[3].textContent, /disputed/);
+  assert.match(fixture.discoveryList.children[0].children[0].children[0].children[1].textContent, /Nahum 3:8-9/);
   fixture.contextOptions.onLoading();
   assert.equal(fixture.discoveryList.children.length, 0);
   assert.match(fixture.discoveryStatus.textContent, /Looking/);
@@ -593,21 +605,77 @@ test("Isaiah discovery presents the curated temple link with its interpretive li
     title: "Temple",
     summary: "Isaiah’s vision places the Holy One enthroned in a temple setting.",
     evidence_category: "interpretive_association",
-    curation: {curation_status: "curated_for_explorer"},
+    curation: {
+      curation_status: "curated_for_explorer",
+      supporting_ckl_sources: [{object_id: "what-is-holiness", source_id: "isaiah-6"}],
+    },
+    sources: [{id: "target-only", title: "Target object source"}],
+    supporting_ckl_sources: [{
+      id: "isaiah-6", object_id: "what-is-holiness", title: "Isaiah 6",
+      author: "A. Scholar", year: 2001, locator: "pp. 2–4",
+    }],
     caution: "The association has limits.",
     applicable_passage_anchors: [{reference: "Isaiah 6:1-8", relationship: "interpretive_association", scope: "verse"}],
     navigation: {kind: "canonical_object", target_id: "temple-theme"},
   }]}});
-  const [button, metadata, summary, caution] = fixture.discoveryList.children[0].children;
-  assert.equal(button.textContent, "Temple");
-  assert.match(metadata.textContent, /interpretive association.*Isaiah 6:1-8/);
-  assert.match(summary.textContent, /temple setting/);
-  assert.match(caution.textContent, /association has limits/);
+  const [button] = fixture.discoveryList.children[0].children;
+  assert.equal(button.children[0].children[0].textContent, "Temple");
+  assert.match(button.children[0].children[1].textContent, /interpretive connection.*partial-chapter relationship.*Isaiah 6:1-8/i);
+  assert.match(button.children[0].children[2].textContent, /temple setting/);
+  assert.match(button.children[0].children[3].textContent, /Limit: The association has limits/);
+  assert.match(button.dataset.companionDiscoveryRelationship, /association has limits/);
+  const relationship = JSON.parse(button.dataset.companionDiscoveryRelationship);
+  assert.deepEqual(relationship.sources, ["Isaiah 6 (A. Scholar, 2001) · pp. 2–4"]);
+  assert.equal(relationship.sourceResolutionStatus, "resolved");
   button.closest = selector => selector === "[data-companion-resource]" ? button : null;
   fixture.clickPanel(button);
   await fixture.flush();
   assert.equal(fixture.routerCalls.at(-1)[0], "canonical");
   assert.equal(fixture.routerCalls.at(-1)[1].detailId, "temple-theme");
+  assert.equal(fixture.routerCalls.at(-1)[1].discoveryRelationship.evidenceLabel, "Interpretive connection");
+});
+
+
+test("archaeology discovery cards retain relationship type and essential uncertainty", () => {
+  const fixture = loadCompanion({
+    discovery: true,
+    selection: {book: "John", chapter: 1, startVerse: 1, endVerse: 5, reference: "John 1:1-5"},
+  });
+  fixture.select({book: "John", chapter: 1, startVerse: 1, endVerse: 5, reference: "John 1:1-5"});
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: [
+    {
+      id: "comparative", domain: "archaeology", title: "Comparative record",
+      summary: "A parallel is noted.", evidence_category: "inscription",
+      caution: "Comparison does not establish the passage's source or historicity.",
+      navigation: {kind: "archaeology_item", target_id: "comparative-record"},
+      applicable_passage_anchors: [{
+        reference: "John 1:1-5", relationship: "comparative_context", relationship_scope: "partial_chapter",
+      }],
+    },
+    {
+      id: "possible", domain: "archaeology", title: "Possible record",
+      summary: "An identification has been proposed.", evidence_category: "artifact",
+      caution: "The identification remains uncertain.",
+      navigation: {kind: "archaeology_item", target_id: "possible-record"},
+      applicable_passage_anchors: [{
+        reference: "John 1:1", relationship: "possible_association", relationship_scope: "verse_specific",
+      }],
+    },
+  ]}});
+  const labels = fixture.discoveryList.children.map((row) => row.children[0].children[0].children[1].textContent);
+  assert.match(labels.join("\n"), /Comparative context/);
+  assert.match(labels.join("\n"), /Possible association/);
+  assert.doesNotMatch(labels.join("\n"), /Archaeological evidence/);
+  const cardText = fixture.discoveryList.children.map((row) => row.children[0].children[0].children.at(-1).textContent).join("\n");
+  assert.match(cardText, /Comparative context is not evidence for the passage/);
+  assert.match(cardText, /does not establish the passage's source or historicity/);
+  assert.match(cardText, /identification remains uncertain/);
+  const comparativeButton = fixture.discoveryList.children.find((row) =>
+    row.children[0].children[0].children[0].textContent === "Comparative record",
+  ).children[0];
+  const comparative = JSON.parse(comparativeButton.dataset.companionDiscoveryRelationship);
+  assert.equal(comparative.relationship, "comparative_context");
+  assert.equal(comparative.evidenceLabel, "Inscription");
 });
 
 
@@ -635,4 +703,217 @@ test("late companion responses cannot publish discoveries for a previous selecti
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(ready.length, 1);
   assert.equal(controller.getRecord().context.passage_discovery.records.length, 0);
+});
+
+
+test("nonconsecutive selections show the continuous research range and filter unselected verse anchors", () => {
+  const selection = {
+    book: "Isaiah", chapter: 6, startVerse: 1, endVerse: 3,
+    selectedVerses: [1, 3], reference: "Isaiah 6:1, 3",
+  };
+  assert.equal(
+    narrativeExplorer.selectionScopeNote(selection, "Isaiah 6:1-3"),
+    "This view covers Isaiah 6:1-3. Your selected verses are 1, 3; research records are shown for the continuous range.",
+  );
+  const policyForTest = {
+    tierFor(item) { return item.domain === "archaeology" ? "available_on_demand" : "withheld_from_reader_promotion"; },
+    featuredDiscoveryForId() { return null; },
+  };
+  const record = (id, target, domain, reference, scope, overrides = {}) => ({
+    id,
+    domain,
+    record_kind: "archaeology_item",
+    title: id,
+    summary: `Observation ${id}`,
+    evidence_category: "inscription",
+    caution: "Context has limits.",
+    confidence: "medium",
+    navigation: {kind: "archaeology_item", target_id: target},
+    applicable_passage_anchors: [{reference, relationship: "historical_context", scope, relationship_scope: scope}],
+    ...overrides,
+  });
+  const ranked = discoveries.rankPassageDiscoveries([
+    record("unselected-gap", "gap", "archaeology", "Isaiah 6:2", "verse_specific"),
+    record("foreign-book", "foreign", "archaeology", "John 1:1", "verse_specific"),
+    record("verse-three", "selected", "archaeology", "Isaiah 6:3", "verse_specific"),
+    record("partial-range", "range", "archaeology", "Isaiah 6:1-3", "partial_chapter"),
+    record("full-chapter", "chapter", "archaeology", "Isaiah 6", "full_chapter"),
+  ], selection, policyForTest);
+  assert.deepEqual(ranked.map((entry) => entry.item.id), ["verse-three", "partial-range", "full-chapter"]);
+  assert.equal(discoveries.discoveryScopeLabel(ranked[1].anchor), "Partial-chapter relationship");
+  const crossChapterAnchor = (reference) => record("cross-chapter", "cross-chapter", "archaeology", reference, "broader_range");
+  assert.deepEqual(discoveries.rankPassageDiscoveries([
+    crossChapterAnchor("Isaiah 6:13-7:2"),
+  ], {...selection, selectedVerses: [1, 3]}, policyForTest), []);
+  assert.deepEqual(discoveries.rankPassageDiscoveries([
+    crossChapterAnchor("Isaiah 6:13-7:2"),
+  ], {...selection, startVerse: 13, endVerse: 13, selectedVerses: [13]}, policyForTest)
+    .map((entry) => entry.item.id), ["cross-chapter"]);
+  assert.deepEqual(discoveries.rankPassageDiscoveries([
+    crossChapterAnchor("Isaiah 7-8"),
+  ], {...selection, chapter: 7, selectedVerses: [1]}, policyForTest)
+    .map((entry) => entry.item.id), ["cross-chapter"]);
+  assert.deepEqual(discoveries.rankPassageDiscoveries([
+    record("psalm-alias", "psalm-alias", "archaeology", "Psalm 23:1", "verse_specific"),
+  ], {book: "Psalms", chapter: 23, selectedVerses: [1]}, policyForTest)
+    .map((entry) => entry.item.id), ["psalm-alias"]);
+  const widerRangeCompanion = loadCompanion({discovery: true, selection});
+  widerRangeCompanion.select(selection);
+  widerRangeCompanion.contextOptions.onReady({reference: "Isaiah 6:1-3", passage_discovery: {
+    status: "complete",
+    records: [record("wider", "wider", "archaeology", "Isaiah 6-8", "broader_range")],
+  }});
+  assert.equal(
+    JSON.parse(widerRangeCompanion.discoveryList.children[0].children[0].dataset.companionDiscoveryRelationship).selectionScopeNote,
+    "The recorded Scripture link covers Isaiah 6-8; your selected verses are 1, 3.",
+  );
+  const companion = loadCompanion({discovery: true, selection});
+  companion.select(selection);
+  companion.contextOptions.onLoading();
+  assert.match(companion.discoveryScopeNote.textContent, /view covers Isaiah 6:1-3.*selected verses are 1, 3/);
+});
+
+
+test("companion context requests include the exact selected verse set", async () => {
+  const requestUrls = [];
+  const window = {
+    BHFApi: {
+      requestJson(url) {
+        requestUrls.push(url);
+        return Promise.resolve({reference: "Isaiah 6:1-3", passage_discovery: {records: []}});
+      },
+    },
+  };
+  const document = {addEventListener() {}, dispatchEvent() {}};
+  class TestCustomEvent {
+    constructor(type, options) { this.type = type; this.detail = options?.detail; }
+  }
+  vm.runInNewContext(fs.readFileSync("bhf_web/static/companion-context.js", "utf8"), {
+    window,
+    document,
+    navigator: {onLine: true},
+    CustomEvent: TestCustomEvent,
+    URLSearchParams,
+  });
+  const selected = {
+    book: "Isaiah", chapter: 6, startVerse: 1, endVerse: 3,
+    selectedVerses: [3, 1, 3], translation: "asv",
+  };
+  const otherSelection = {...selected, selectedVerses: [1, 2, 3]};
+  assert.notEqual(
+    window.BHFCompanionContext.requestKey(selected),
+    window.BHFCompanionContext.requestKey(otherSelection),
+  );
+  await window.BHFCompanionContext.load(selected);
+  assert.equal(new URL(requestUrls[0], "https://reader.example").searchParams.get("selected_verses"), "1,3");
+});
+
+
+test("offline companion context falls back to and filters an older continuous-range cache entry", async () => {
+  const requests = [];
+  const cacheReads = [];
+  const window = {
+    BHFApi: {
+      requestJson(url) {
+        requests.push(url);
+        return Promise.reject(new Error("offline"));
+      },
+    },
+    BHFOfflineDB: {
+      async readApiResponse(url) {
+        cacheReads.push(url);
+        return {
+          reference: "Isaiah 6:1-3",
+          passage_discovery: {status: "complete", records: [
+            {id: "gap", applicable_passage_anchors: [{reference: "Isaiah 6:2"}]},
+            {id: "selected", applicable_passage_anchors: [{reference: "Isaiah 6:3"}]},
+            {id: "range", applicable_passage_anchors: [{reference: "Isaiah 6:1-3"}]},
+          ]},
+        };
+      },
+    },
+    BHFCompanionDiscoveries: discoveries,
+  };
+  const document = {addEventListener() {}, dispatchEvent() {}};
+  class TestCustomEvent {
+    constructor(type, options) { this.type = type; this.detail = options?.detail; }
+  }
+  vm.runInNewContext(fs.readFileSync("bhf_web/static/companion-context.js", "utf8"), {
+    window,
+    document,
+    navigator: {onLine: true},
+    CustomEvent: TestCustomEvent,
+    URLSearchParams,
+    Date,
+  });
+  const selection = {
+    book: "Isaiah", chapter: 6, startVerse: 1, endVerse: 3,
+    selectedVerses: [1, 3], reference: "Isaiah 6:1, 3", translation: "asv",
+  };
+  const cached = await window.BHFCompanionContext.load(selection);
+  assert.equal(requests.length, 1);
+  assert.equal(new URL(requests[0], "https://reader.example").searchParams.get("selected_verses"), "1,3");
+  assert.equal(cacheReads.length, 1);
+  const legacyParameters = new URL(cacheReads[0], "https://reader.example").searchParams;
+  assert.equal(legacyParameters.has("selected_verses"), false);
+  assert.deepEqual(cached.passage_discovery.records.map((record) => record.id), ["selected", "range"]);
+  assert.equal(cached.offline, true);
+  assert.equal(cached.cache_scope_fallback, "continuous_range");
+  assert.match(
+    narrativeExplorer.selectionScopeNote(selection, cached.reference),
+    /view covers Isaiah 6:1-3.*selected verses are 1, 3.*continuous range/,
+  );
+});
+
+
+test("reviewed relationships rank deterministically while preserving distinct contributions", () => {
+  const policyForTest = {
+    tierFor(item) { return item.domain === "archaeology" ? "available_on_demand" : "withheld_from_reader_promotion"; },
+    featuredDiscoveryForId() { return null; },
+  };
+  const record = (id, target, domain, anchor, overrides = {}) => ({
+    id,
+    domain,
+    title: id,
+    summary: `Observation ${id}`,
+    evidence_category: "textual_observation",
+    confidence: "medium",
+    caution: "The record does not establish more than this relationship.",
+    navigation: {kind: domain === "archaeology" ? "archaeology_item" : "canonical_object", target_id: target},
+    applicable_passage_anchors: [anchor],
+    ...overrides,
+  });
+  const selection = {book: "John", chapter: 1, selectedVerses: [1, 3], reference: "John 1:1, 3"};
+  const ranked = discoveries.rankPassageDiscoveries([
+    record("archaeology-chapter", "history", "archaeology", {
+      reference: "John 1", relationship: "historical_context", relationship_scope: "full_chapter",
+    }, {confidence: "high"}),
+    record("literary-range", "literary", "ckl", {
+      reference: "John 1:1-5", relationship: "interpretive_association", relationship_scope: "partial_chapter",
+    }, {
+      record_kind: "curated_relationship",
+      curation: {curation_status: "curated_for_explorer", uncertainty: "This is a reading, not proof."},
+      confidence: "medium",
+    }),
+    record("literary-specific", "literary-specific", "ckl", {
+      reference: "John 1:3", relationship: "historical_context", relationship_scope: "verse_specific",
+    }, {
+      record_kind: "curated_relationship",
+      curation: {curation_status: "curated_for_explorer", uncertainty: "This remains an interpretation."},
+      confidence: "low",
+    }),
+    record("selected-verse", "selected", "archaeology", {
+      reference: "John 1:1", relationship: "historical_context", relationship_scope: "verse_specific",
+    }, {confidence: "low"}),
+    record("selected-verse-duplicate", "selected", "archaeology", {
+      reference: "John 1:1", relationship: "historical_context", relationship_scope: "verse_specific",
+    }, {confidence: "high"}),
+  ], selection, policyForTest);
+  assert.deepEqual(ranked.map((entry) => entry.item.id), [
+    "literary-specific", "selected-verse-duplicate", "literary-range",
+  ]);
+  assert.deepEqual(ranked.map((entry) => entry.key), [
+    "canonical:literary-specific", "archaeology:selected", "canonical:literary",
+  ]);
+  assert.equal(ranked.length, 3);
 });

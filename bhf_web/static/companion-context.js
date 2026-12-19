@@ -21,6 +21,8 @@
       Number(selection?.chapter || 0),
       Number(selection?.startVerse || 0),
       Number(selection?.endVerse || 0),
+      [...new Set((Array.isArray(selection?.selectedVerses) ? selection.selectedVerses : [])
+        .map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))].sort((a, b) => a - b).join(","),
       String(selection?.translation || "").trim().toLowerCase(),
     ].join("|");
   }
@@ -32,6 +34,9 @@
     });
     if (selection.startVerse) parameters.set("verse_start", String(selection.startVerse));
     if (selection.endVerse) parameters.set("verse_end", String(selection.endVerse));
+    const selectedVerses = [...new Set((Array.isArray(selection.selectedVerses) ? selection.selectedVerses : [])
+      .map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))].sort((a, b) => a - b);
+    if (selectedVerses.length) parameters.set("selected_verses", selectedVerses.join(","));
     if (selection.translation) parameters.set("translation", String(selection.translation));
     return `/api/study/companion-context?${parameters.toString()}`;
   }
@@ -56,13 +61,50 @@
       headers: {Accept: "application/json"},
       signal: options.signal,
     };
-    const data = window.BHFApi?.requestJson
-      ? await window.BHFApi.requestJson(url, requestOptions, "Study Companion context is unavailable.")
-      : await requestWithFetch(url, requestOptions);
+    let data;
+    try {
+      data = window.BHFApi?.requestJson
+        ? await window.BHFApi.requestJson(url, requestOptions, "Study Companion context is unavailable.")
+        : await requestWithFetch(url, requestOptions);
+    } catch (error) {
+      if (options.signal?.aborted) throw error;
+      data = await legacyOfflineFallback(selection);
+      if (!data) throw error;
+    }
     if (options.signal?.aborted) throw new DOMException("Aborted", "AbortError");
     const normalized = normalize(data);
     remember(key, normalized);
     return normalized;
+  }
+
+  async function legacyOfflineFallback(selection) {
+    const selectedVerses = Array.isArray(selection?.selectedVerses)
+      ? selection.selectedVerses.map(Number).filter((verse) => Number.isInteger(verse) && verse > 0)
+      : [];
+    const offlineDb = window.BHFOfflineDB;
+    const filterRecords = window.BHFCompanionDiscoveries?.filterPassageDiscoveryRecords;
+    if (!selectedVerses.length || typeof offlineDb?.readApiResponse !== "function"
+      || typeof filterRecords !== "function") return null;
+    try {
+      // Older releases cached the continuous passage request without the
+      // selected_verses parameter. Read that local entry only after the
+      // current request fails; do not issue a second network request.
+      const cached = await offlineDb.readApiResponse(urlFor({...selection, selectedVerses: []}));
+      if (!cached || typeof cached !== "object") return null;
+      const discovery = cached.passage_discovery;
+      if (!discovery || typeof discovery !== "object") return null;
+      return {
+        ...cached,
+        offline: true,
+        cache_scope_fallback: "continuous_range",
+        passage_discovery: {
+          ...discovery,
+          records: filterRecords(discovery.records, selection),
+        },
+      };
+    } catch (_error) {
+      return null;
+    }
   }
 
   async function requestWithFetch(url, options) {

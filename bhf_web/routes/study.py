@@ -51,18 +51,24 @@ def register_study_routes(
         chapter: int,
         verse_start: int | None = None,
         verse_end: int | None = None,
+        selected_verses: str | None = None,
         translation: str | None = None,
     ) -> JSONResponse:
         """Return compact resource availability without loading resource bodies."""
 
         try:
+            build_options = {
+                "book": book,
+                "chapter": chapter,
+                "verse_start": verse_start,
+                "verse_end": verse_end,
+                "translation": translation,
+            }
+            if selected_verses is not None:
+                build_options["selected_verses"] = selected_verses
             context = await run_in_threadpool(
                 companion_context.build,
-                book=book,
-                chapter=chapter,
-                verse_start=verse_start,
-                verse_end=verse_end,
-                translation=translation,
+                **build_options,
             )
             return JSONResponse(context)
         except (ValueError, StudyDataError) as exc:

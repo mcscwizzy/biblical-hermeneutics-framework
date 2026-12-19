@@ -2052,8 +2052,7 @@ body.companion-sheet-full {
 }
 
 .companion-passage-discovery li {
-  border-block-start: 1px solid var(--border);
-  padding-block-start: .5rem;
+  margin: 0;
 }
 
 .companion-passage-discovery p {
@@ -2062,6 +2061,107 @@ body.companion-sheet-full {
 
 .companion-passage-discovery p:empty {
   display: none;
+}
+
+.companion-discovery-scope-note:not([hidden]) {
+  margin: 2px 0 10px;
+  color: var(--page-muted);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.companion-discovery-entry {
+  display: flex;
+  width: 100%;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface, transparent);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+
+.companion-discovery-entry:hover,
+.companion-discovery-entry:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface-raised, var(--surface, transparent));
+}
+
+.companion-discovery-entry:active {
+  transform: translateY(1px);
+}
+
+.companion-discovery-entry:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.companion-discovery-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.companion-discovery-copy > strong {
+  font-size: .98rem;
+  line-height: 1.35;
+}
+
+.companion-discovery-copy > p {
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.companion-discovery-copy > .companion-summary-meta {
+  color: var(--page-muted);
+  font-size: .78rem;
+}
+
+.companion-discovery-copy > .companion-discovery-uncertainty {
+  color: var(--page-muted);
+  font-size: .84rem;
+}
+
+.companion-discovery-chevron {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.companion-discovery-relationship {
+  margin-block: 0 20px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface-raised, var(--surface, transparent));
+}
+
+.companion-discovery-relationship h3,
+.companion-discovery-relationship h4 {
+  margin-block: 0 8px;
+}
+
+.companion-discovery-relationship > p {
+  margin: 6px 0 0;
+  line-height: 1.55;
+}
+
+.companion-discovery-relationship .companion-summary-meta {
+  font-size: .88rem;
+}
+
+.companion-general-record-heading {
+  margin-block: 22px 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 
 .companion-dig-deeper {
