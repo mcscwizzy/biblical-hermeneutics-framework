@@ -408,19 +408,62 @@ def test_genesis_12_source_disclosure_stays_attached_to_exact_record(
         By.CSS_SELECTOR,
         '.narrative-explorer-section[data-section-id="biblical_narrative"]',
     ))
-    section.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
-    item_selector = 'button[data-narrative-item-id="ckl:genesis#claim:genesis-blessing-for-families"]'
-    item = wait.until(lambda page: page.find_element(By.CSS_SELECTOR, item_selector))
-    record = item.find_element(
+    record_id = "ckl:genesis-abraham-call-covenant-context#evidence:g12-name-babel-reversal"
+    open_record = wait.until(lambda page: section.find_element(
+        By.CSS_SELECTOR,
+        f'button[data-narrative-focus-id="item:{record_id}"]',
+    ))
+    assert open_record.text == "Open record"
+    item = open_record.find_element(
         By.XPATH,
         "./ancestor::article[contains(@class, 'narrative-explorer-item')]",
     )
-    disclosure = record.find_element(By.CSS_SELECTOR, ".narrative-explorer-provenance")
+    assert "Human name-making and the promise to make Abram’s name great" in item.text
+    item_sources = driver.execute_async_script(
+        """
+        const recordId = arguments[0];
+        const done = arguments[arguments.length - 1];
+        window.BHFNarrativeExplorer.load(window.BHFStudySelection.getState())
+          .then(projection => {
+            const item = projection.items.find(candidate => candidate.id === recordId);
+            done(item ? {
+              id: item.id,
+              sourceIds: item.source_ids || [],
+              sourceTitles: (item.sources || []).map(source =>
+                source.bibliographic_details?.title || source.title || ''
+              ).filter(Boolean),
+              anchors: (item.applicable_passage_anchors || []).map(anchor => anchor.reference),
+            } : null);
+          }).catch(error => done({error: String(error)}));
+        """,
+        record_id,
+    )
+    assert item_sources["id"] == record_id, item_sources
+    assert item_sources["sourceIds"] == [
+        "g4a-local-genesis-1-50",
+        "g4a-local-sarna-genesis",
+        "g4a-wenham-genesis-1-15",
+    ], item_sources
+    assert "Genesis 12:1-3" in item_sources["anchors"], item_sources
+    open_record.click()
+    detail = wait.until(lambda page: page.find_element(
+        By.CSS_SELECTOR,
+        ".narrative-explorer-evidence-detail",
+    ))
+    active_record = driver.execute_script(
+        """
+        const snapshot = window.history.state?.bhfStudyCompanion;
+        const trail = snapshot?.trail;
+        const step = trail?.nodes?.[trail.activeIndex];
+        return step ? {kind: step.kind, id: step.id} : null;
+        """
+    )
+    assert active_record == {"kind": "evidence", "id": record_id}
+    disclosure = detail.find_element(By.CSS_SELECTOR, ".narrative-explorer-detail-sources")
     disclosure.find_element(By.CSS_SELECTOR, "summary").click()
     text = disclosure.text
-    assert "Projected source identity: ckl:genesis#claim:genesis-blessing-for-families" in text
-    assert "genesis-1-50" in text
-    assert "hamilton-genesis-1-17" in text
+    assert item_sources["sourceTitles"]
+    assert all(title in text for title in item_sources["sourceTitles"]), (item_sources, text)
     assert "Genesis 12:1-3" in text
     assert driver.execute_script(
         "return document.documentElement.scrollWidth <= document.documentElement.clientWidth"
@@ -429,8 +472,9 @@ def test_genesis_12_source_disclosure_stays_attached_to_exact_record(
         "viewport": driver.execute_script(
             "return {innerWidth:innerWidth, clientWidth:document.documentElement.clientWidth}"
         ),
-        "record_id": item.get_attribute("data-narrative-item-id"),
-        "source_ids": ["genesis-1-50", "hamilton-genesis-1-17"],
+        "record_id": active_record["id"],
+        "source_ids": item_sources["sourceIds"],
+        "source_titles": item_sources["sourceTitles"],
         "anchor": "Genesis 12:1-3",
     }, sort_keys=True), flush=True)
     assert driver.save_screenshot(str(artifacts_dir / f"ed5-genesis12-sources-{label}.png"))
