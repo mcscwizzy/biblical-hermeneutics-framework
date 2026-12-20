@@ -10,7 +10,7 @@ from typing import Any
 from bhf_agent.presentation.references import references_overlap
 
 
-ARCHIVE_PATH = Path(__file__).resolve().parents[2] / "framework/research/naked_bible/archive.json"
+ARCHIVE_PATH = Path(__file__).resolve().parents[1] / "data/naked_bible_public.json"
 
 
 @lru_cache(maxsize=1)
@@ -50,9 +50,11 @@ def passage_observations(
             if selected_verses and not any(references_overlap(f"{reference.split(':')[0]}:{verse}", anchor)
                                            for verse in selected_verses):
                 continue
+            from .companion_context import _discovery_relationship_scope
+            scope = _discovery_relationship_scope(anchor)
             anchors.append({"reference": anchor, "relationship": relationship.get("relationship_type"),
-                            "scope": "verse" if ":" in anchor else "chapter",
-                            "relationship_scope": "verse_specific" if ":" in anchor else "full_chapter"})
+                            "scope": "chapter" if scope == "full_chapter" else "verse" if scope in {"verse_specific", "partial_chapter"} else "broader_range",
+                            "relationship_scope": scope})
         if not anchors:
             continue
         episode = observation["episode"]
@@ -60,6 +62,7 @@ def passage_observations(
             "id": observation["id"], "domain": "naked_bible", "record_kind": "research_observation",
             "title": episode["title"], "summary": observation["original_explanation"],
             "evidence_category": observation.get("evidence_classification"),
+            "interpretive_qualifications": observation.get("interpretive_qualifications", []),
             "research_domain": observation.get("research_domain"), "review_status": "reviewed",
             "content_status": "publication_eligible", "human_review_required": False,
             "applicable_passage_anchors": anchors,

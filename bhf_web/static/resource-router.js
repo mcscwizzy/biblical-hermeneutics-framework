@@ -8,7 +8,7 @@
     "narrative_explorer",
     "themes", "timeline", "cross_references", "historical_context",
     "cultural_context", "original_audience", "literary_context", "covenant_context",
-    "understand_passage", "browse_research",
+    "understand_passage", "browse_research", "naked_bible",
   ]);
   const CONTEXT_TOPICS = [
     {id: "historical_context", title: "Historical Context"},

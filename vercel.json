@@ -12,7 +12,7 @@
     "bhf_web/app.py": {
       "maxDuration": 60,
       "excludeFiles": "{.bhf-data/**,build/**}",
-      "includeFiles": "{framework/canonical_library/**,framework/commentary/data/tyndale.sqlite}"
+      "includeFiles": "{framework/canonical_library/**,framework/commentary/data/tyndale.sqlite,bhf_web/data/naked_bible_public.json}"
     }
   }
 }

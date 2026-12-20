@@ -72,4 +72,4 @@ namespaces = true
 "bhf_agent" = [
   "data/*.json",
 ]
-"bhf_web" = ["templates/*.html", "static/**/*"]
+"bhf_web" = ["templates/*.html", "static/**/*", "data/*.json"]

@@ -310,8 +310,14 @@ class CompanionContextService:
                 reference, canonical_results, selected, self._canonical_library
             ),
         )
-        if canonical_discoveries is not None:
-            canonical_discoveries.extend(passage_observations(reference, selected))
+        naked_bible_discoveries = self._probe(
+            "naked_bible",
+            subsystems,
+            lambda: passage_observations(reference, selected),
+            fallback=None,
+        )
+        if canonical_discoveries is not None and naked_bible_discoveries is not None:
+            canonical_discoveries.extend(naked_bible_discoveries)
         return {
             "reference": reference,
             "scope": "passage" if start is not None else "chapter",
