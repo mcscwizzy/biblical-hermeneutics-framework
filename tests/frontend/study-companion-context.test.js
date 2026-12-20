@@ -660,7 +660,7 @@ test("sparse, offline, failure, and loading discovery states stay distinct and o
   fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
   assert.equal(fixture.discoveryStatus.textContent, "No reviewed research is linked to Isaiah 53 yet.");
   assert.equal(fixture.discoveryGuidance.hidden, false);
-  assert.match(fixture.discoveryGuidance.textContent, /general; they are not linked to Isaiah 53/);
+  assert.match(fixture.discoveryGuidance.textContent, /general; they are not filtered to Isaiah 53/);
   assert.equal(fixture.discoveryActions.hidden, false);
   assert.equal(fixture.discoveryRetry.hidden, true);
 
@@ -670,7 +670,7 @@ test("sparse, offline, failure, and loading discovery states stay distinct and o
 
   fixture.window.navigator = {onLine: false};
   fixture.contextOptions.onError("offline");
-  assert.equal(fixture.discoveryStatus.textContent, "Research is unavailable offline for Isaiah 53.");
+  assert.equal(fixture.discoveryStatus.textContent, "Research is not available on this device for Isaiah 53. Connect to load reviewed research.");
   assert.equal(fixture.discoveryRetry.hidden, false);
   assert.equal(fixture.discoveryActions.hidden, false);
 
@@ -679,8 +679,190 @@ test("sparse, offline, failure, and loading discovery states stay distinct and o
   assert.match(fixture.discoveryStatus.textContent, /unavailable right now because it could not be loaded/);
 
   fixture.contextOptions.onReady({offline: true, passage_discovery: {status: "complete", records: [row]}});
-  assert.equal(fixture.discoveryStatus.textContent, "Showing research saved from your last online visit.");
+  assert.equal(fixture.discoveryStatus.textContent, "Showing research available on this device.");
   assert.equal(fixture.discoveryActions.hidden, true);
+});
+
+
+test("records returned but not eligible for featured discovery are stated without exposing them", () => {
+  const selection = {book: "Psalms", chapter: 82, reference: "Psalms 82"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  fixture.contextOptions.onReady({passage_discovery: {
+    status: "complete",
+    records: [
+      {
+        id: "ckl:psalms#evidence:withheld",
+        domain: "ckl",
+        record_kind: "evidence",
+        summary: "Withheld evidence.",
+        navigation: {kind: "canonical_object", target_id: "psalms"},
+        applicable_passage_anchors: [{reference: "Psalms 82", relationship: "direct", relationship_scope: "full_chapter"}],
+      },
+      {
+        id: "ckl:psalms#claim:unfeatured",
+        domain: "ckl",
+        record_kind: "claim",
+        summary: "Unfeatured claim.",
+        applicable_passage_anchors: [{reference: "Psalms 82:1", relationship: "direct", relationship_scope: "verse_specific"}],
+      },
+    ],
+  }});
+  assert.equal(fixture.discoveryList.children.length, 0);
+  assert.equal(
+    fixture.discoveryStatus.textContent,
+    "No featured discoveries are available for this selection. Additional research may be available in Explore the Narrative.",
+  );
+  assert.match(fixture.discoveryGuidance.textContent, /not filtered to Psalms 82/);
+  assert.equal(fixture.discoveryActions.hidden, false);
+  assert.equal(fixture.discoveryRetry.hidden, true);
+});
+
+
+test("cached empty and partial responses are identified as research available on the device", () => {
+  const selection = {book: "Isaiah", chapter: 53, reference: "Isaiah 53"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  fixture.contextOptions.onReady({offline: true, passage_discovery: {status: "partial", records: []}});
+  assert.equal(
+    fixture.discoveryStatus.textContent,
+    "Research available on this device has partial coverage for this passage. Results may be incomplete.",
+  );
+  fixture.contextOptions.onReady({offline: true, passage_discovery: {status: "complete", records: []}});
+  assert.equal(
+    fixture.discoveryStatus.textContent,
+    "No reviewed research for Isaiah 53 is available on this device yet.",
+  );
+  fixture.contextOptions.onReady({offline: true, passage_discovery: {
+    status: "complete",
+    records: [{id: "unfeatured", domain: "ckl", summary: "Not eligible."}],
+  }});
+  assert.equal(
+    fixture.discoveryStatus.textContent,
+    "No featured discoveries are available for this selection in the research available on this device. Additional research may be available in Explore the Narrative.",
+  );
+});
+
+
+test("browse research collections opens the general collection view and keeps the passage in history", async () => {
+  const selection = {book: "Psalms", chapter: 82, reference: "Psalms 82"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  fixture.historyCalls.length = 0;
+  const button = {
+    dataset: {
+      companionResource: "browse_research",
+      companionResourceLabel: "Browse research collections",
+    },
+    closest(selector) {
+      return selector === "[data-companion-resource]" ? this : null;
+    },
+  };
+  fixture.clickPanel(button);
+  await fixture.flush();
+  assert.equal(fixture.routerCalls.at(-1)[0], "browse_research");
+  assert.equal(fixture.routerCalls.at(-1)[1].mode, "passage");
+  assert.equal(fixture.historyCalls.at(-1).snapshot.selection.reference, "Psalms 82");
+});
+
+
+test("explicit retry bypasses cached unavailable context and requests fresh data", async () => {
+  const requests = [];
+  let attempt = 0;
+  const window = {
+    setTimeout,
+    clearTimeout,
+    BHFApi: {
+      requestJson(url) {
+        requests.push(url);
+        attempt += 1;
+        return Promise.resolve(attempt === 1
+          ? {reference: "Isaiah 53", passage_discovery: {status: "unavailable", records: []}}
+          : {reference: "Isaiah 53", passage_discovery: {status: "complete", records: [{id: "fresh"}]}});
+      },
+    },
+  };
+  const document = {addEventListener() {}, dispatchEvent() {}};
+  class TestCustomEvent {
+    constructor(type, options) { this.type = type; this.detail = options?.detail; }
+  }
+  const sandbox = {
+    window,
+    document,
+    navigator: {onLine: true},
+    CustomEvent: TestCustomEvent,
+    URLSearchParams,
+    AbortController,
+    Date,
+    Promise,
+    setTimeout,
+    clearTimeout,
+  };
+  vm.runInNewContext(fs.readFileSync("bhf_web/static/companion-context.js", "utf8"), sandbox);
+  vm.runInNewContext(fs.readFileSync("bhf_web/static/companion-context-controller.js", "utf8"), sandbox);
+  const ready = [];
+  const controller = window.BHFCompanionContextController.create({
+    delay: 0,
+    onReady: (context) => ready.push(context),
+  });
+  controller.setSelection({book: "Isaiah", chapter: 53, reference: "Isaiah 53"});
+  await new Promise((resolve) => setTimeout(resolve, 1));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(requests.length, 1);
+  assert.equal(controller.getRecord().context.passage_discovery.status, "unavailable");
+
+  controller.invalidate(undefined, {load: true, refresh: true});
+  await new Promise((resolve) => setTimeout(resolve, 1));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(requests.length, 2);
+  assert.equal(controller.getRecord().context.passage_discovery.status, "complete");
+  assert.equal(ready.at(-1).passage_discovery.records[0].id, "fresh");
+});
+
+
+test("discovery uncertainty keeps conservative wording for variant and interpretive records", () => {
+  const selection = {book: "Psalms", chapter: 82, reference: "Psalms 82"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: [
+    {
+      id: "archaeology:variant-witness",
+      domain: "archaeology",
+      record_kind: "archaeology_item",
+      title: "Variant witness",
+      summary: "Witnesses preserve different wording.",
+      evidence_category: "manuscript",
+      caution: "The record has limits.",
+      dispute_status: "textual_variant",
+      applicable_passage_anchors: [{reference: "Psalms 82:1", relationship: "direct", relationship_scope: "verse_specific"}],
+      navigation: {kind: "archaeology_item", target_id: "variant-witness"},
+    },
+    {
+      id: "connection:interpretive",
+      domain: "ckl",
+      record_kind: "curated_relationship",
+      title: "Interpretive record",
+      summary: "An authored interpretation.",
+      evidence_category: "interpretive_association",
+      dispute_status: "interpretive_uncertainty",
+      curation: {
+        curation_status: "curated_for_explorer",
+        uncertainty: "This reading is authored as a proposal.",
+        supporting_ckl_sources: [{object_id: "psalms", source_id: "psalms-text"}],
+      },
+      supporting_ckl_sources: [{id: "psalms-text", title: "Psalms", author: "A. Scholar", year: 2001}],
+      applicable_passage_anchors: [{reference: "Psalms 82:1", relationship: "interpretive_association", relationship_scope: "verse_specific"}],
+      navigation: {kind: "canonical_object", target_id: "psalms"},
+    },
+  ]}});
+  const textByTitle = new Map(fixture.discoveryList.children.map((row) => [
+    row.children[0].children[0].children[0].textContent,
+    row.children[0].children[0].children.at(-1).textContent,
+  ]));
+  assert.match(textByTitle.get("Variant witness"), /The record has limits\. Different ancient witnesses preserve different wording\./);
+  assert.doesNotMatch(textByTitle.get("Variant witness"), /scholars disagree/i);
+  assert.match(textByTitle.get("Interpretive record"), /This reading is authored as a proposal\. This point is recorded as an interpretive uncertainty\./);
+  assert.doesNotMatch(textByTitle.get("Interpretive record"), /scholars disagree/i);
 });
 
 

@@ -653,16 +653,16 @@
   function discoveryDisputeNote(item) {
     const dispute = String(item?.dispute_status || "").toLowerCase().replace(/-/g, "_");
     if (dispute === "textual_variant") {
-      return "Different ancient witnesses preserve different wording; scholars disagree about how to explain the difference.";
+      return "Different ancient witnesses preserve different wording.";
     }
     if (dispute === "identification_uncertainty") return "Identification remains uncertain.";
     if (dispute === "major_scholarly_disagreement") return "Scholars disagree on major points about this evidence.";
     if (dispute === "minor_scholarly_disagreement") return "Scholars differ on some details.";
-    if (["interpretive_uncertainty", "disputed", "uncertain"].includes(dispute)) {
-      return "Scholars disagree about this interpretation.";
-    }
+    if (dispute === "interpretive_uncertainty") return "This point is recorded as an interpretive uncertainty.";
+    if (dispute === "disputed") return "This point is recorded as disputed.";
+    if (dispute === "uncertain") return "This point is recorded as uncertain.";
     if (!dispute && String(item?.certainty || "").toLowerCase() === "disputed") {
-      return "The evidence for this point remains disputed.";
+      return "This point is recorded as disputed.";
     }
     return "";
   }

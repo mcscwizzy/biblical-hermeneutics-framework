@@ -19,7 +19,7 @@
       return {changed, key: nextKey};
     }
 
-    function schedule() {
+    function schedule(behavior = {}) {
       if (!keyFor(selection)) return;
       window.clearTimeout(timer);
       controller?.abort();
@@ -27,10 +27,13 @@
       localContext = null;
       record = {key: keyFor(selection), status: "loading", context: null, error: ""};
       options.onLoading?.(record);
-      timer = window.setTimeout(() => load(requestSequence), Number(options.delay ?? 180));
+      timer = window.setTimeout(
+        () => load(requestSequence, {refresh: behavior.refresh === true}),
+        Number(options.delay ?? 180),
+      );
     }
 
-    async function load(requestSequence) {
+    async function load(requestSequence, behavior = {}) {
       if (!selection?.book || !selection?.chapter || !window.BHFCompanionContext) return;
       const requestedSelection = {...selection};
       const requestedKey = keyFor(requestedSelection);
@@ -39,6 +42,7 @@
       try {
         const context = await window.BHFCompanionContext.load(requestedSelection, {
           signal: requestController.signal,
+          ...(behavior.refresh === true ? {refresh: true} : {}),
         });
         if (requestSequence !== sequence || requestController.signal.aborted || requestedKey !== keyFor(selection)) return;
         localContext = context;
@@ -62,7 +66,7 @@
       const currentKey = keyFor(selection);
       if (!currentKey || (key && key !== currentKey)) return false;
       markStale(currentKey);
-      if (behavior.load !== false) schedule();
+      if (behavior.load !== false) schedule({refresh: behavior.refresh === true});
       return true;
     }
 

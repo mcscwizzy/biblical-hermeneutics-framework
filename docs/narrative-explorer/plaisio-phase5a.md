@@ -179,7 +179,36 @@ No new screenshots were captured. The approved PLAISIO brand screenshots in
 - Desktop and mobile visual appearance of the new sparse-state controls were
   not reviewed in a browser in this environment.
 
-## 9. Recommendations for Phase 5B
+## 9. Focused Phase 5A corrections
+
+Follow-up review corrected five issues without changing eligibility policy or
+research data:
+
+- An empty ranked list now separates no linked records, records that are not
+  eligible for featured discovery, partial coverage, retrieval failure, and
+  offline availability. Records present but not eligible show `No featured
+  discoveries are available for this selection. Additional research may be
+  available in Explore the Narrative.`
+- General collection guidance now says that the collections are not filtered
+  to the selected passage.
+- `Check again` now sends the existing `refresh` option through the controller
+  so an explicit retry bypasses the five-minute memory cache while keeping
+  deduplication, stale-response protection, cancellation, and offline fallback.
+  A regression test covers cached unavailable followed by a successful retry.
+- Dispute notes now keep the recorded classification without inferring
+  scholarly disagreement from a textual variant or interpretive uncertainty.
+- Cached research is described as research available on the device. Cached
+  empty and partial responses have their own wording.
+- The sparse-state action container has an explicit `.companion-overview-actions[hidden]`
+  display rule so the flex and grid declarations cannot show hidden controls.
+- Asset versions for the changed scripts, stylesheet import, and service-worker
+  cache (`v68`) were updated. The API cache `bhf-api-v65` is unchanged.
+
+A read-only eligibility report for the sparse Psalm 82, John 1:1–5, and
+Revelation 1 records is in
+[plaisio-phase5b-eligibility-report.md](plaisio-phase5b-eligibility-report.md).
+
+## 10. Recommendations for Phase 5B
 
 1. Review curation and reader-ready source coverage for the sparse scenarios:
    Psalm 82, John 1:1–5, and Revelation 1.

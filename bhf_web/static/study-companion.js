@@ -72,7 +72,7 @@
       button.addEventListener("click", () => performPersonalAction(button.dataset.companionAction));
     });
     panel.querySelector("[data-companion-discovery-retry]")?.addEventListener("click", () => {
-      contextController?.invalidate?.(undefined, {load: true});
+      contextController?.invalidate?.(undefined, {load: true, refresh: true});
     });
     panel.addEventListener("click", handleCompanionClick);
     actionStrip?.addEventListener("click", handlePassageAction);
@@ -450,27 +450,43 @@
     const failed = record.status === "error";
     const unavailable = !failed && (!discovery || discovery.status === "unavailable");
     const partial = !failed && !unavailable && discovery?.status === "partial";
+    const hasLinkedRecords = records.length > 0;
+    const additionalResearchNote = window.BHFRuntimeConfig?.narrativeExplorerEnabled === true
+      ? "Additional research may be available in Explore the Narrative."
+      : "Additional research may be available in the research collections.";
     if (loading) {
       status.textContent = "Looking for reviewed research linked to this passage…";
     } else if (failed) {
       status.textContent = offline
-        ? `Research is unavailable offline for ${reference}.`
+        ? `Research is not available on this device for ${reference}. Connect to load reviewed research.`
         : "Research is unavailable right now because it could not be loaded.";
     } else if (unavailable) {
-      status.textContent = `Reviewed research for ${reference} is unavailable right now.`;
+      status.textContent = offline
+        ? `Reviewed research for ${reference} is not available on this device right now.`
+        : `Reviewed research for ${reference} is unavailable right now.`;
     } else if (partial) {
-      status.textContent = "Some research sources are unavailable for this passage. Results may be incomplete.";
+      status.textContent = offline
+        ? "Research available on this device has partial coverage for this passage. Results may be incomplete."
+        : "Some research sources are unavailable for this passage. Results may be incomplete.";
     } else if (!rows.length) {
-      status.textContent = `No reviewed research is linked to ${reference} yet.`;
+      if (hasLinkedRecords) {
+        status.textContent = offline
+          ? `No featured discoveries are available for this selection in the research available on this device. ${additionalResearchNote}`
+          : `No featured discoveries are available for this selection. ${additionalResearchNote}`;
+      } else {
+        status.textContent = offline
+          ? `No reviewed research for ${reference} is available on this device yet.`
+          : `No reviewed research is linked to ${reference} yet.`;
+      }
     } else if (offline) {
-      status.textContent = "Showing research saved from your last online visit.";
+      status.textContent = "Showing research available on this device.";
     } else {
       status.textContent = "";
     }
     const showCollections = !loading && (failed || unavailable || !rows.length);
     if (guidance) {
       guidance.textContent = showCollections
-        ? `The research collections are general; they are not linked to ${reference}.`
+        ? `The research collections are general; they are not filtered to ${reference}.`
         : "";
       guidance.hidden = !showCollections;
     }

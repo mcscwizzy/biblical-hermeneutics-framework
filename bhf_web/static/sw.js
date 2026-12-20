@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v67";
+const CACHE_VERSION = "v68";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -22,6 +22,7 @@ const STATIC_ASSETS = [
   "/static/styles/workspace.css?v=20261219brand1",
   "/static/styles/utilities.css?v=20261219brand1",
   "/static/styles/companion.css?v=20261219brand1",
+  "/static/styles/companion.css?v=20261219research2",
   "/static/styles/discoveries.css?v=20261219brand1",
   "/static/styles/reader.css?v=20261219brand1",
   "/static/offline/db.js?v=20261219brand1",
@@ -30,6 +31,9 @@ const STATIC_ASSETS = [
   "/static/narrative-explorer.js?v=20261219research1",
   "/static/companion-discoveries.js?v=20261219research1",
   "/static/study-companion.js?v=20261219research1",
+  "/static/companion-discoveries.js?v=20261219research2",
+  "/static/study-companion.js?v=20261219research2",
+  "/static/companion-context-controller.js?v=20261219research2",
   "/static/narrative-explorer.js?v=20261219brand1",
   "/static/study-companion.js?v=20261219brand1",
   "/static/icons/icon.svg?v=20261219brand1",

@@ -37,6 +37,9 @@ the authoritative reviewed research source.
   evidence navigation, and curation inputs.
 - [PLAISIO Phase 5A research discovery](narrative-explorer/plaisio-phase5a.md) —
   passage discovery usability findings, improvements, coverage gaps, and tests.
+- [PLAISIO Phase 5B eligibility report](narrative-explorer/plaisio-phase5b-eligibility-report.md) —
+  read-only reason report for the sparse Psalm 82, John 1:1–5, and
+  Revelation 1 discovery records.
 - [Canonical Knowledge Library](canonical_knowledge_library.md) — CKL source,
   authoring, retrieval, and governance.
 - [ED-1A Evidence Depth audit](evidence-depth/ed1a/01-current-inventory.md) —

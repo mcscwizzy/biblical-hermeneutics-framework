@@ -97,6 +97,13 @@ test("passage overview keeps only the two primary research entries and hides the
 });
 
 
+test("sparse discovery controls actually hide when the hidden attribute is set", () => {
+  assert.match(template, /class="companion-overview-actions" data-companion-discovery-empty-actions hidden/);
+  assert.match(companionStyles, /\.companion-overview-actions\[hidden\][\s\S]*?display:\s*none/);
+  assert.match(companionStyles, /\.companion-overview-actions\s+\[hidden\][\s\S]*?display:\s*none/);
+});
+
+
 test("research collection cards keep spacing and wrap long text", () => {
   const gridRule = /\.companion-resource-grid\s*\{([^}]*)\}/.exec(companionStyles);
   assert.ok(gridRule, "expected a research resource grid rule");

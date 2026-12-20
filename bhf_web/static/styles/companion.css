@@ -1632,6 +1632,11 @@ body.companion-sheet-full {
   margin-bottom: 20px;
 }
 
+.companion-overview-actions[hidden],
+.companion-overview-actions [hidden] {
+  display: none;
+}
+
 .companion-overview-actions button {
   min-height: 38px;
 }
