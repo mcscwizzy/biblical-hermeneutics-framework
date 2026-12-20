@@ -154,7 +154,11 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys.map((key) => {
-          if (!ALL_CACHES.includes(key)) {
+          // API response caches hold downloaded translations and research
+          // responses. Keep them across shell releases so older supported
+          // installs can upgrade directly without losing offline data.
+          const isApiCache = /^bhf-api-v\d+$/.test(key);
+          if (!ALL_CACHES.includes(key) && !isApiCache) {
             return caches.delete(key);
           }
           return undefined;

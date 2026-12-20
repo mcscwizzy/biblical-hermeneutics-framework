@@ -41,9 +41,13 @@ respectively.
 The new manifest explicitly identifies the same app as the implicit ID from the
 original root start URL. The start URL, service-worker URL and scope, and origin
 stay the same. The versioned shell and static caches load the new visuals while
-the existing API cache retains downloaded responses. BHF package names, IndexedDB
-and local storage keys, API routes, vault formats, and deployment configuration
-continue to serve the application.
+versioned API caches retain downloaded responses across shell releases. BHF
+package names, IndexedDB and local storage keys, API routes, vault formats, and
+deployment configuration continue to serve the application.
+
+Service-worker activation removes old shell and static caches while retaining
+all versioned BHF API caches. This preserves offline API data for direct upgrades
+from older supported installations.
 
 The Chromium upgrade check loaded the old worker and manifest, saved a fixture
 note, deployed the new shell to the same local origin, and reloaded offline.
