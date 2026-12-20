@@ -4,16 +4,17 @@
 
 This checkpoint implements the development-time inventory and review control
 path. The supplied official HTML snapshot has been reconciled, but the archive
-has not been fully researched and no research integration is complete. The
+has not been fully researched and application integration is not complete. The
 snapshot reports episode 479 as its newest numbered entry. The canonical source
-is <https://nakedbiblepodcast.com/episodes/>.
+is <https://nakedbiblepodcast.com/episodes/>. Rights findings and a permission
+request draft are in [Naked Bible rights and retrieval](../naked-bible-research-rights-and-retrieval.md).
 
 No episode transcripts or audio were downloaded or copied. The archive exposes
 transcript download links for many entries, but a public link does not establish
 permission to reproduce transcript text. Transcript reuse remains unverified.
-No synthesized observations have been written or promoted. Every episode is
-therefore pending source inspection, speaker/date attribution, passage review,
-and rights review.
+One official episode page was inspected for source metadata. No synthesized
+observations have been written or promoted. Most episode source inspection,
+speaker/date attribution, passage review, and rights review remain pending.
 
 ## Architecture decision
 
@@ -49,10 +50,15 @@ comparative context, or interpretive association.
 The metadata-only CLI is `tools/naked_bible_research.py`:
 
 ```sh
-python tools/naked_bible_research.py inventory
-python tools/naked_bible_research.py inventory --html /path/to/official-archive.html --reconcile
-python tools/naked_bible_research.py validate
-python tools/naked_bible_research.py report
+python3 tools/naked_bible_research.py inventory
+python3 tools/naked_bible_research.py inventory --html /path/to/official-archive.html --reconcile
+python3 tools/naked_bible_research.py pending --limit 20
+python3 tools/naked_bible_research.py check-sources --limit 10 --delay 2
+python3 tools/naked_bible_research.py enrich --input /path/to/verified-metadata.json
+python3 tools/naked_bible_research.py add-drafts --input /path/to/draft-observations.json
+python3 tools/naked_bible_research.py validate
+python3 tools/naked_bible_research.py review-queue
+python3 tools/naked_bible_research.py report
 ```
 
 The first inventory creates the JSON checkpoint. Reconciliation preserves
@@ -60,12 +66,13 @@ review fields and observations, reports additions, changes, and entries no
 longer present, and uses a stable URL-derived identifier so duplicate episode
 numbers and multi-part entries remain distinct. The importer never fetches
 transcript or audio bodies. Episodes default to `unprocessed`; transcript links
-default to no-reuse permission; and observations require explicit validation
-of attribution, Scripture relationships, evidence classification, and review
-state. Source-page scraping currently extracts title, episode number, duration,
-episode URL, audio URL, and transcript URL. Publication dates, contributor
-names, and episode-specific Scripture passages still require episode-page
-review and must remain null/empty until verified.
+default to `linked_unchecked`, while transcript redistribution rights remain
+independently `unknown`. Source accessibility, metadata verification, research
+processing, observation review, and publication eligibility are distinct
+fields. Drafts are validated before atomic checkpointing and cannot become
+publication eligible before review. Source-page scraping currently extracts
+title, episode number, duration, episode URL, audio URL, and transcript URL.
+The metadata importer requires an official source URL and verification date.
 
 ## Archive reconciliation status (2026-12-19)
 
@@ -78,13 +85,13 @@ The preliminary independent counts of 479 episode rows and 471 transcript
 labels match this parser's results. These counts describe this snapshot, not a
 claim that all 479 episodes have been individually researched.
 
-All 479 records are `awaiting_permission`. Transcript reuse permission is
-unverified, and no episode page, transcript, or audio has been individually
-reviewed in this workflow. Speaker/contributor/date fields remain empty, and no
-Scripture relationships or observations have been inferred from episode titles.
-The 8 entries without transcript links remain in the inventory for further
-source review. Research processing can resume after rights and source access
-are resolved.
+All 479 records are `unprocessed`, 479 redistribution-rights states remain
+`unknown`, and source accessibility is unchecked except for the one inspected
+episode page. Episode 441 has a partially verified publication date and guest
+contributor; its speaker attribution remains unset. No Scripture relationships
+or observations have been inferred from episode titles. The 8 entries without
+transcript links remain in the inventory for source review. Public metadata
+catalogue work can proceed independently of transcript reuse permission.
 
 ## Completion report for this checkpoint
 
@@ -94,15 +101,18 @@ are resolved.
 | Unique episodes reconciled | 479 |
 | Transcript-linked episodes | 471 |
 | Episodes without transcript links | 8 |
+| Episode pages inspected | 1 |
+| Metadata fully / partially verified | 0 / 1 |
+| Transcript bodies verified accessible | 0 |
 | Episodes processed | 0 |
-| Episodes awaiting permission | 479 |
+| Episodes remaining | 479 |
 | Approved observations | 0 |
 | Scripture relationships created | 0 |
 | Coverage by book/chapter | Not available |
 | Duplicate episode numbers / missing numbers | 0 / 0 |
 | Unverified citations | No observations authored |
-| Processing failures | 0; episode content processing remains pending |
-| Human review queue | 479 episode source/permission reviews |
+| Processing failures | 0; episode source processing remains pending |
+| Human review queue | 479 episode source and research reviews |
 
 The counts above were reconciled against the supplied rendered archive snapshot.
 The transcript links do not establish reuse permission, and archive metadata
@@ -111,8 +121,8 @@ arguments. Those fields and research relationships remain pending source review.
 
 ## Next session
 
-1. Obtain documented rights clearance for the source material that will be
-   reviewed and establish permitted source access for each episode.
+1. Send the permission request draft to the official contact and record any
+   reply and supporting documentation. Do not mark rights granted without it.
 2. Inspect and follow each official episode URL to record publication date,
    speakers/contributors, precise episode URL, duration, and official linked
    audio/transcript URLs. Hash each normalized source record and report source
@@ -122,7 +132,7 @@ arguments. Those fields and research relationships remain pending source review.
    calling inventory complete.
 4. Review rights terms with the rights holder or verified terms. Keep transcript
    text out of Git and runtime data absent verified reuse authorization.
-5. Process controlled resumable batches from permitted source material. Mark
+5. Process controlled resumable batches from appropriately accessed source material. Mark
    non-research content `excluded_non_research`; leave inaccessible or
    unpermitted episodes pending. Never infer dates, speakers, references,
    timestamps, or citations from titles.

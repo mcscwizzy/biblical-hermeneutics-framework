@@ -24,8 +24,8 @@ def test_archive_inventory_extracts_episode_metadata_and_links():
     assert row["audio_url"] == "https://cdn.example/audio.mp3"
     assert row["transcript_url"].endswith("transcript.pdf")
     assert row["duration"] == "43:54"
-    assert row["processing_status"] == "unprocessed"
-    assert row["rights_status"] == "unknown_review_required"
+    assert row["research_processing_status"] == "unprocessed"
+    assert row["transcript_redistribution_rights"] == "unknown"
 
 
 def test_stable_episode_id_uses_episode_url_and_survives_title_changes():
@@ -45,12 +45,12 @@ def test_archive_inventory_reads_duration_from_plain_text():
 def test_reconciliation_preserves_observations_and_review_state():
     existing = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Old title</a></h4>'))
     episode = existing["episodes"][0]
-    episode["processing_status"] = "in_review"
+    episode["research_processing_status"] = "in_review"
     episode["speakers"] = ["Verified Speaker"]
     episode["contributors"] = ["Verified Contributor"]
     episode["publication_date"] = "2020-03-04"
     episode["scripture_references"] = ["Genesis 1:1"]
-    episode["rights_status"] = "permission_verified"
+    episode["transcript_redistribution_rights"] = "unknown"
     episode["research_observations"] = ["Human-authored research note"]
     episode["reviewed_by"] = "Reviewer"
     episode["reviewed_at"] = "2025-01-01"
@@ -59,8 +59,8 @@ def test_reconciliation_preserves_observations_and_review_state():
     merged, counts = nb.merge(existing, changed)
     assert counts["matched"] == 1
     assert counts["changed"] == 1
-    assert merged["episodes"][0]["processing_status"] == "in_review"
-    for key in ("speakers", "contributors", "publication_date", "scripture_references", "rights_status",
+    assert merged["episodes"][0]["research_processing_status"] == "in_review"
+    for key in ("speakers", "contributors", "publication_date", "scripture_references", "transcript_redistribution_rights",
                 "research_observations", "reviewed_by", "reviewed_at"):
         assert merged["episodes"][0][key] == episode[key]
     assert merged["observations"] == existing["observations"]
@@ -124,7 +124,8 @@ def test_nested_heading_without_episode_link_is_retained_with_title_identity():
 def test_scripture_reference_normalization_and_relationship_count_validation():
     payload = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
     payload["observations"] = [{"id": "o1", "episode_id": payload["episodes"][0]["id"], "speaker": "S",
-        "official_source_url": "https://nakedbiblepodcast.com/ep/", "review_status": "draft",
+        "official_source_url": "https://nakedbiblepodcast.com/ep/", "source_locator": "Transcript p. 2", "research_domain": "textual_observation",
+        "original_explanation": "Concise example.", "interpretive_qualifications": [], "review_status": "draft",
         "evidence_classification": "textual_observation", "scripture_relationship_count": 1,
         "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Genesis 1:1"}]}]
     assert nb.validate(payload) == []
@@ -138,6 +139,7 @@ def test_scripture_reference_normalization_and_relationship_count_validation():
 def test_report_separates_reviewed_coverage_from_drafts():
     payload = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
     base = {"episode_id": payload["episodes"][0]["id"], "speaker": "S", "official_source_url": "https://nakedbiblepodcast.com/ep/",
+        "source_locator": "Transcript p. 2", "research_domain": "textual_observation", "original_explanation": "Concise example.", "interpretive_qualifications": [],
         "evidence_classification": "textual_observation", "scripture_relationship_count": 1,
         "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Genesis 1:1"}]}
     payload["observations"] = [{**base, "id": "draft", "review_status": "draft"},
@@ -158,3 +160,52 @@ def test_parser_against_supplied_official_archive_snapshot():
     assert all(item["episode_url"].startswith("https://nakedbiblepodcast.com/") for item in rows)
     assert all(item["duration"] for item in rows)
     assert any(not item["transcript_url"] for item in rows)
+
+
+def test_status_dimensions_are_independent_and_unknown_rights_do_not_block_metadata():
+    payload = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
+    episode = payload["episodes"][0]
+    assert episode["source_accessibility"] == "unchecked"
+    assert episode["metadata_verification_status"] == "unverified"
+    assert episode["transcript_availability"] == "not_linked"
+    assert episode["transcript_redistribution_rights"] == "unknown"
+    episode.update({"source_accessibility": "accessible", "metadata_verification_status": "verified",
+                    "verified_at": "2026-12-19", "verification_sources": [episode["episode_url"]]})
+    assert nb.validate(payload) == []
+
+
+def test_migration_separates_legacy_permission_wait_from_rights_decision():
+    old = {"schema_version": "1.0", "episodes": [{"id": "nbp-old", "title": "Old", "processing_status": "awaiting_permission",
+        "transcript_url": "https://nakedbiblepodcast.com/old.pdf"}], "observations": []}
+    migrated = nb.migrate_manifest(old)
+    episode = migrated["episodes"][0]
+    assert episode["research_processing_status"] == "unprocessed"
+    assert episode["transcript_redistribution_rights"] == "unknown"
+    assert episode["transcript_availability"] == "linked_unchecked"
+    assert episode["research_processing_status"] == "unprocessed"
+
+
+def test_unreviewed_observations_cannot_be_publication_eligible():
+    payload = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
+    episode = payload["episodes"][0]
+    payload["observations"] = [{"id": "draft", "episode_id": episode["id"], "speaker": "S",
+        "official_source_url": episode["episode_url"], "review_status": "draft", "publication_status": "eligible",
+        "source_locator": "Transcript p. 2", "research_domain": "textual_observation", "original_explanation": "Concise example.", "interpretive_qualifications": [],
+        "evidence_classification": "textual_observation", "scripture_relationship_count": 1,
+        "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Psalm 82"}]}]
+    assert any("cannot be publication eligible" in error for error in nb.validate(payload))
+
+
+def test_draft_batch_is_validated_and_held_for_review():
+    payload = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
+    episode = payload["episodes"][0]
+    draft = {"id": "draft-1", "episode_id": episode["id"], "speaker": "Named speaker", "official_source_url": episode["episode_url"],
+        "source_locator": "Transcript p. 2", "review_status": "draft", "evidence_classification": "textual_observation",
+        "research_domain": "biblical narrative", "interpretive_qualifications": [],
+        "original_explanation": "An independently written concise observation.", "scripture_relationship_count": 1,
+        "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Psalms 82"}]}
+    assert nb.add_drafts(payload, [draft]) == 1
+    assert episode["observation_review_status"] == "drafts_present"
+    assert episode["publication_eligibility"] == "pending_review"
+    with __import__("pytest").raises(ValueError, match="must enter the queue"):
+        nb.add_drafts(payload, [{**draft, "id": "reviewed-1", "review_status": "reviewed"}])

@@ -18,19 +18,35 @@ from pathlib import Path
 import re
 import tempfile
 import sys
+import time
 from typing import Any
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from framework.canonical_library.scripture import (
+    build_book_alias_lookup,
+    format_scripture_reference,
+    parse_scripture_reference,
+)
+
 
 ARCHIVE_URL = "https://nakedbiblepodcast.com/episodes/"
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "framework/research/naked_bible/archive.json"
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
 EPISODE_RE = re.compile(r"\bNaked Bible\s+(\d+)\s*:\s*(.+)$", re.I)
 UNNUMBERED_RE = re.compile(r"\bNaked Bible\s*:\s*(.+)$", re.I)
 ALLOWED_EPISODE_HOSTS = {"nakedbiblepodcast.com", "www.nakedbiblepodcast.com"}
-REVIEW_STATES = {"unprocessed", "awaiting_source_material", "awaiting_permission", "in_review", "reviewed", "excluded_non_research"}
+REVIEW_STATES = {"unprocessed", "awaiting_source_material", "in_review", "reviewed", "excluded_non_research"}
+SOURCE_STATES = {"unchecked", "accessible", "failed", "restricted"}
+METADATA_STATES = {"unverified", "partially_verified", "verified"}
+TRANSCRIPT_STATES = {"not_linked", "linked_unchecked", "accessible", "failed", "restricted"}
+RIGHTS_STATES = {"unknown", "permission_requested", "permission_granted", "permission_denied", "not_applicable"}
+OBSERVATION_REVIEW_STATES = {"none", "drafts_present", "in_review", "reviewed", "rejected"}
+PUBLICATION_STATES = {"ineligible", "pending_review", "eligible", "withheld"}
 RELATIONSHIPS = {
     "primary_passage", "supporting_scripture", "explicit_cross_reference",
     "literary_theological_connection", "comparative_context", "interpretive_association",
@@ -163,9 +179,13 @@ def finish_entry(entry: dict[str, Any]) -> dict[str, Any]:
     entry["episode_url"] = entry.get("episode_url")
     entry["id"] = stable_id(entry["episode_url"] or "", title)
     entry.setdefault("duration", None)
-    entry["transcript_status"] = "available" if entry.get("transcript_url") else "not_linked"
-    entry.update({"processing_status": "unprocessed", "rights_status": "unknown_review_required", "speakers": [],
+    entry.update({"speakers": [],
                   "publication_date": None, "scripture_references": [], "contributors": [], "investigation_status": "present_in_archive"})
+    entry.update({"source_accessibility": "unchecked", "metadata_verification_status": "unverified",
+                  "transcript_availability": "linked_unchecked" if entry.get("transcript_url") else "not_linked",
+                  "transcript_redistribution_rights": "unknown", "research_processing_status": "unprocessed",
+                  "observation_review_status": "none", "publication_eligibility": "ineligible",
+                  "verified_at": None, "verification_sources": []})
     entry["source_record_sha256"] = source_fingerprint(entry)
     return entry
 
@@ -191,7 +211,6 @@ def inventory(html: str, source_url: str = ARCHIVE_URL) -> list[dict[str, Any]]:
                 if not unique[key].get(field) and entry.get(field):
                     unique[key][field] = entry[field]
     for entry in unique.values():
-        entry["transcript_status"] = "available" if entry.get("transcript_url") else "not_linked"
         entry["source_record_sha256"] = source_fingerprint(entry)
     return sorted(unique.values(), key=lambda item: (item.get("episode_number") is None,
                                                      item.get("episode_number") or 0, item["id"]))
@@ -213,7 +232,7 @@ def new_manifest(entries: list[dict[str, Any]], archive_url: str = ARCHIVE_URL) 
 def validate(manifest: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     if manifest.get("schema_version") != SCHEMA_VERSION:
-        errors.append("schema_version must be 1.0")
+        errors.append("schema_version must be 2.0")
     episodes = manifest.get("episodes")
     observations = manifest.get("observations")
     if not isinstance(episodes, list) or not isinstance(observations, list):
@@ -242,10 +261,27 @@ def validate(manifest: dict[str, Any]) -> list[str]:
             errors.append(f"episode {eid} has invalid episode_number")
         if not episode.get("title"):
             errors.append(f"episode {eid} requires title")
-        if episode.get("processing_status") not in REVIEW_STATES:
-            errors.append(f"episode {eid} has invalid processing_status")
-        if episode.get("review_status", "unreviewed") == "reviewed" and episode.get("processing_status") != "reviewed":
-            errors.append(f"episode {eid} cannot claim review without reviewed processing status")
+        if episode.get("transcript_availability") == "accessible" and not episode.get("transcript_url"):
+            errors.append(f"episode {eid} cannot mark a missing transcript URL accessible")
+        for field in ("transcript_url", "audio_url"):
+            value = episode.get(field)
+            if value and urlparse(value).scheme != "https":
+                errors.append(f"episode {eid} has non-HTTPS {field}")
+        for field, values in (("source_accessibility", SOURCE_STATES), ("metadata_verification_status", METADATA_STATES),
+                              ("transcript_availability", TRANSCRIPT_STATES), ("transcript_redistribution_rights", RIGHTS_STATES),
+                              ("research_processing_status", REVIEW_STATES), ("observation_review_status", OBSERVATION_REVIEW_STATES),
+                              ("publication_eligibility", PUBLICATION_STATES)):
+            if episode.get(field) not in values:
+                errors.append(f"episode {eid} has invalid {field}")
+        if episode.get("transcript_redistribution_rights") == "permission_granted" and not episode.get("rights_evidence"):
+            errors.append(f"episode {eid} cannot claim permission_granted without rights_evidence")
+        if episode.get("publication_eligibility") == "eligible" and episode.get("observation_review_status") != "reviewed":
+            errors.append(f"episode {eid} cannot be publication eligible without reviewed observations")
+        if episode.get("publication_eligibility") == "eligible" and not any(
+            record.get("episode_id") == eid and record.get("review_status") == "reviewed" and record.get("publication_status") == "eligible"
+            for record in observations
+        ):
+            errors.append(f"episode {eid} requires an eligible reviewed observation")
     observation_ids: set[str] = set()
     for record in observations:
         rid = record.get("id")
@@ -256,6 +292,17 @@ def validate(manifest: dict[str, Any]) -> list[str]:
             errors.append(f"observation {rid} references unknown episode")
         if not record.get("speaker") or not record.get("official_source_url"):
             errors.append(f"observation {rid} requires speaker and official_source_url")
+        if record.get("official_source_url") and urlparse(record["official_source_url"]).hostname not in ALLOWED_EPISODE_HOSTS:
+            errors.append(f"observation {rid} requires an official episode source URL")
+        episode_by_id = next((item for item in episodes if item.get("id") == record.get("episode_id")), None)
+        if episode_by_id and record.get("official_source_url") != episode_by_id.get("episode_url"):
+            errors.append(f"observation {rid} official_source_url must match its episode")
+        if not record.get("source_locator"):
+            errors.append(f"observation {rid} requires a transcript page or timestamp locator")
+        if not record.get("research_domain") or not record.get("original_explanation"):
+            errors.append(f"observation {rid} requires research_domain and original_explanation")
+        if not isinstance(record.get("interpretive_qualifications"), list):
+            errors.append(f"observation {rid} requires interpretive_qualifications array")
         if record.get("review_status") not in {"draft", "in_review", "reviewed", "rejected"}:
             errors.append(f"observation {rid} has invalid review_status")
         if record.get("review_status") == "reviewed" and not record.get("reviewed_by"):
@@ -272,26 +319,22 @@ def validate(manifest: dict[str, Any]) -> list[str]:
                     errors.append(f"observation {rid} has invalid or non-normalized Scripture reference")
             if record.get("scripture_relationship_count") != len(record["scripture_relationships"]):
                 errors.append(f"observation {rid} scripture_relationship_count does not match relationships")
-        if record.get("review_status") == "reviewed" and not record.get("source_locator"):
-            errors.append(f"reviewed observation {rid} requires verifiable source_locator")
+        if record.get("publication_status", "withheld") == "eligible" and record.get("review_status") != "reviewed":
+            errors.append(f"unreviewed observation {rid} cannot be publication eligible")
     return errors
 
 
 BOOKS = "Genesis;Exodus;Leviticus;Numbers;Deuteronomy;Joshua;Judges;Ruth;1 Samuel;2 Samuel;1 Kings;2 Kings;1 Chronicles;2 Chronicles;Ezra;Nehemiah;Esther;Job;Psalms;Proverbs;Ecclesiastes;Song of Solomon;Isaiah;Jeremiah;Lamentations;Ezekiel;Daniel;Hosea;Joel;Amos;Obadiah;Jonah;Micah;Nahum;Habakkuk;Zephaniah;Haggai;Zechariah;Malachi;Matthew;Mark;Luke;John;Acts;Romans;1 Corinthians;2 Corinthians;Galatians;Ephesians;Philippians;Colossians;1 Thessalonians;2 Thessalonians;1 Timothy;2 Timothy;Titus;Philemon;Hebrews;James;1 Peter;2 Peter;1 John;2 John;3 John;Jude;Revelation".split(";")
 BOOK_NAMES = tuple(sorted(BOOKS, key=len, reverse=True))
 REFERENCE_RE = re.compile(r"^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+)(?::(\d+))?)?)?$")
+BOOK_ALIAS_LOOKUP = build_book_alias_lookup([])
 
 
 def valid_reference(value: Any) -> bool:
     if not isinstance(value, str) or value != value.strip() or "  " in value:
         return False
-    match = REFERENCE_RE.fullmatch(value)
-    if not match or match.group(1) not in BOOK_NAMES:
-        return False
-    chapter = int(match.group(2))
-    verse_start = int(match.group(3)) if match.group(3) else None
-    verse_end = int(match.group(4)) if match.group(4) else None
-    return chapter > 0 and (verse_start is None or verse_start > 0) and (verse_end is None or verse_end >= verse_start)
+    parsed = parse_scripture_reference(value, book_alias_lookup=BOOK_ALIAS_LOOKUP)
+    return parsed is not None and format_scripture_reference(parsed) == value
 
 
 def report(manifest: dict[str, Any]) -> dict[str, Any]:
@@ -312,6 +355,22 @@ def report(manifest: dict[str, Any]) -> dict[str, Any]:
         if match:
             chapters[f"{match.group(1)} {match.group(2)}"] += refs[reference]
     classifications = Counter(item.get("evidence_classification", "unspecified") for item in observations)
+    relationship_classes = Counter(
+        relationship.get("relationship_type", "unspecified")
+        for item in observations for relationship in item.get("scripture_relationships", [])
+    )
+    pending_refs = Counter(
+        str(relationship.get("reference"))
+        for observation in draft_records
+        for relationship in observation.get("scripture_relationships", [])
+        if relationship.get("reference")
+    )
+    pending_books = Counter((REFERENCE_RE.fullmatch(reference).group(1) if REFERENCE_RE.fullmatch(reference) else "Unnormalized") for reference in pending_refs)
+    pending_chapters = Counter()
+    for reference in pending_refs:
+        match = re.match(r"^(.*?)\s+(\d+)(?::|$)", reference)
+        if match:
+            pending_chapters[f"{match.group(1)} {match.group(2)}"] += pending_refs[reference]
     publications = [publication for item in observations for publication in item.get("supporting_publications", [])]
     numbered = [item["episode_number"] for item in episodes if item.get("episode_number") is not None]
     missing_numbers = sorted(set(range(min(numbered), max(numbered) + 1)) - set(numbered)) if numbered else []
@@ -325,20 +384,34 @@ def report(manifest: dict[str, Any]) -> dict[str, Any]:
         "duplicate_records_prevented_by_url_deduplication": 0,
         "episodes_with_transcript_links": sum(bool(item.get("transcript_url")) for item in episodes),
         "episodes_without_transcript_links": sum(not item.get("transcript_url") for item in episodes),
-        "processing_status": dict(Counter(item.get("processing_status", "unprocessed") for item in episodes)),
-        "episodes_awaiting_source_permission_or_review": sum(item.get("processing_status") in {"unprocessed", "awaiting_source_material", "awaiting_permission", "in_review"} for item in episodes),
+        "processing_status": dict(Counter(item.get("research_processing_status", "unprocessed") for item in episodes)),
+        "source_pages_inspected": sum(bool(item.get("source_checked_at") or item.get("verification_sources")) for item in episodes),
+        "source_pages_accessible": sum(item.get("source_accessibility") == "accessible" for item in episodes),
+        "metadata_verified": sum(item.get("metadata_verification_status") == "verified" for item in episodes),
+        "metadata_partially_verified": sum(item.get("metadata_verification_status") == "partially_verified" for item in episodes),
+        "transcripts_accessible": sum(item.get("transcript_availability") == "accessible" for item in episodes),
+        "episodes_processed": sum(item.get("research_processing_status") in {"in_review", "reviewed", "excluded_non_research"} for item in episodes),
+        "episodes_remaining": sum(item.get("research_processing_status", item.get("processing_status")) in {"unprocessed", "awaiting_source_material", "awaiting_permission"} for item in episodes),
+        "episodes_awaiting_source_or_review": sum(item.get("research_processing_status", item.get("processing_status")) in {"unprocessed", "awaiting_source_material", "in_review"} for item in episodes),
         "observations": len(observations),
         "draft_or_pending_scripture_relationships": sum(len(item.get("scripture_relationships", [])) for item in draft_records),
         "observations_by_review_status": dict(Counter(item.get("review_status", "draft") for item in observations)),
-        "approved_research_observations": sum(item.get("review_status") == "reviewed" for item in observations),
+        "approved_research_observations": sum(item.get("review_status") == "reviewed" and item.get("publication_status") == "eligible" for item in observations),
+        "reviewed_but_not_publication_eligible_observations": sum(item.get("review_status") == "reviewed" and item.get("publication_status") != "eligible" for item in observations),
         "scripture_relationships": sum(len(item.get("scripture_relationships", [])) for item in observations),
         "scripture_coverage_by_reference": dict(sorted(refs.items())),
         "scripture_coverage_by_book": dict(sorted(books.items())),
         "scripture_coverage_by_chapter": dict(sorted(chapters.items())),
+        "pending_scripture_coverage_by_reference": dict(sorted(pending_refs.items())),
+        "pending_scripture_coverage_by_book": dict(sorted(pending_books.items())),
+        "pending_scripture_coverage_by_chapter": dict(sorted(pending_chapters.items())),
+        "scripture_relationships_by_classification": dict(sorted(relationship_classes.items())),
         "research_classification_distribution": dict(sorted(classifications.items())),
         "unverified_or_missing_publication_citations": sum(not item.get("verification_status") == "verified" for item in publications),
         "processing_failures": sum(bool(item.get("last_error")) for item in episodes),
-        "episodes_needing_human_review": sum(item.get("processing_status") in {"in_review", "unprocessed", "awaiting_permission", "awaiting_source_material"} for item in episodes),
+        "episodes_needing_human_review": sum(item.get("research_processing_status", item.get("processing_status")) in {"in_review", "unprocessed", "awaiting_source_material"} for item in episodes),
+        "failed_source_requests": sum(item.get("source_accessibility") == "failed" or item.get("transcript_availability") == "failed" for item in episodes),
+        "rights_blockers": sum(item.get("transcript_redistribution_rights", "unknown") == "unknown" for item in episodes),
         "rights_reuse_status": manifest.get("rights_reuse_status", "unknown"),
         "source_change_detection": "source_record_sha256 is compared during reconciliation",
     }
@@ -394,15 +467,17 @@ def merge(old: dict[str, Any], discovered: list[dict[str, Any]]) -> tuple[dict[s
         if current:
             counts["matched"] += 1
             preserved = {key: value for key, value in current.items() if key not in item or key in {
-                "speakers", "contributors", "publication_date", "scripture_references", "rights_status",
-                "processing_status", "review_status", "reviewed_by", "reviewed_at", "processing_notes",
+                "speakers", "contributors", "publication_date", "scripture_references", "transcript_redistribution_rights",
+                "research_processing_status", "observation_review_status", "publication_eligibility",
+                "review_status", "reviewed_by", "reviewed_at", "processing_notes",
                 "research_observations", "observations", "attempt_count", "last_error", "last_attempt_at",
                 "investigation_status", "investigation_notes"}}
             updated = dict(item)
             updated.update(preserved)
             if current.get("source_record_sha256") != item.get("source_record_sha256"):
                 counts["changed"] += 1
-            for key in ("processing_status", "review_status", "reviewed_by", "reviewed_at", "processing_notes", "attempt_count", "last_error", "last_attempt_at"):
+            for key in ("research_processing_status", "transcript_redistribution_rights", "observation_review_status", "publication_eligibility",
+                        "review_status", "reviewed_by", "reviewed_at", "processing_notes", "attempt_count", "last_error", "last_attempt_at"):
                 if key in current:
                     updated[key] = current[key]
             merged.append(updated)
@@ -423,6 +498,124 @@ def merge(old: dict[str, Any], discovered: list[dict[str, Any]]) -> tuple[dict[s
     return result, dict(counts)
 
 
+def migrate_manifest(payload: dict[str, Any]) -> dict[str, Any]:
+    """Add independent status dimensions without changing stable identities or reviewed data."""
+    migrated = dict(payload)
+    migrated["schema_version"] = SCHEMA_VERSION
+    migrated["rights_reuse_status"] = "transcript_reuse_not_verified"
+    for episode in migrated.get("episodes", []):
+        legacy = episode.get("processing_status", "unprocessed")
+        episode.setdefault("source_accessibility", "unchecked")
+        episode.setdefault("metadata_verification_status", "unverified")
+        episode.setdefault("transcript_availability", "linked_unchecked" if episode.get("transcript_url") else "not_linked")
+        # Old permission waiting was a workflow conflation, not evidence of a rights decision.
+        episode.setdefault("transcript_redistribution_rights", "unknown")
+        episode.setdefault("research_processing_status", "unprocessed" if legacy == "awaiting_permission" else legacy)
+        episode.pop("processing_status", None)
+        episode.pop("rights_status", None)
+        episode.pop("transcript_status", None)
+        episode.setdefault("observation_review_status", "none")
+        episode.setdefault("publication_eligibility", "ineligible")
+        episode.setdefault("verified_at", None)
+        episode.setdefault("verification_sources", [])
+    return migrated
+
+
+def pending(manifest: dict[str, Any], limit: int, status: str | None = None) -> list[dict[str, Any]]:
+    rows = manifest.get("episodes", [])
+    if status:
+        rows = [item for item in rows if item.get("research_processing_status", item.get("processing_status")) == status]
+    else:
+        rows = [item for item in rows if item.get("research_processing_status", item.get("processing_status")) in {"unprocessed", "awaiting_source_material"}]
+    return rows[:max(0, limit)]
+
+
+def check_sources(manifest: dict[str, Any], limit: int, delay: float) -> dict[str, Any]:
+    """Check a bounded number of official page URLs with sequential request pacing."""
+    checked: list[str] = []
+    failures: list[dict[str, str]] = []
+    targets = [item for item in manifest.get("episodes", []) if item.get("source_accessibility") == "unchecked"][:max(0, limit)]
+    for episode in targets:
+        url = episode.get("episode_url")
+        if not url:
+            episode["source_accessibility"] = "failed"
+            episode["source_failure"] = "episode URL missing from archive record"
+            failures.append({"id": episode["id"], "reason": episode["source_failure"]})
+            continue
+        try:
+            request = Request(url, headers={"User-Agent": "PLAISIO BHF metadata verification/1.0 (+official source link check)"}, method="HEAD")
+            with urlopen(request, timeout=20) as response:
+                episode["source_accessibility"] = "accessible" if 200 <= response.status < 400 else "failed"
+                episode["source_http_status"] = response.status
+        except Exception as exc:  # Persist the failure and continue with independent episodes.
+            episode["source_accessibility"] = "failed"
+            episode["source_failure"] = f"{type(exc).__name__}: {exc}"
+            failures.append({"id": episode["id"], "reason": episode["source_failure"]})
+        episode["source_checked_at"] = date.today().isoformat()
+        checked.append(episode["id"])
+        if delay and len(checked) < len(targets):
+            time.sleep(delay)
+    return {"checked": checked, "failures": failures}
+
+
+def enrich(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, int]:
+    """Apply explicitly verified metadata supplied by a human source inspector."""
+    by_id = {item["id"]: item for item in manifest.get("episodes", [])}
+    allowed = {"title", "publication_date", "speakers", "contributors", "scripture_references", "primary_passages",
+               "supporting_scripture", "academic_publications", "duration", "episode_url", "audio_url", "transcript_url",
+               "source_accessibility", "transcript_availability"}
+    counts = Counter()
+    for row in rows:
+        eid = row.get("id")
+        episode = by_id.get(eid)
+        if not episode:
+            counts["unknown_ids"] += 1
+            continue
+        source_url = row.get("verification_source_url")
+        verified_at = row.get("verified_at")
+        if not source_url or not verified_at:
+            raise ValueError(f"metadata row {eid} requires verification_source_url and verified_at")
+        if urlparse(source_url).hostname not in ALLOWED_EPISODE_HOSTS:
+            raise ValueError(f"metadata row {eid} verification_source_url must be an official episode source")
+        try:
+            date.fromisoformat(str(verified_at))
+        except ValueError as exc:
+            raise ValueError(f"metadata row {eid} verified_at must use YYYY-MM-DD") from exc
+        for field, value in row.items():
+            if field in allowed:
+                episode[field] = value
+        episode["verification_sources"] = sorted(set(episode.get("verification_sources", [])) | {source_url})
+        if row.get("source_accessibility"):
+            episode["source_checked_at"] = verified_at
+        episode["verified_at"] = verified_at
+        verification_level = row.get("metadata_verification_status", "partially_verified")
+        if verification_level not in METADATA_STATES:
+            raise ValueError(f"metadata row {eid} has invalid metadata_verification_status")
+        episode["metadata_verification_status"] = verification_level
+        episode["source_record_sha256"] = source_fingerprint(episode)
+        counts["verified"] += 1
+    return dict(counts)
+
+
+def add_drafts(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> int:
+    if not isinstance(rows, list):
+        raise ValueError("draft input must be a JSON array")
+    if any(row.get("review_status") != "draft" for row in rows):
+        raise ValueError("new observations must enter the queue with review_status=draft")
+    candidate = {**manifest, "observations": [*manifest.get("observations", []), *rows]}
+    errors = validate(candidate)
+    if errors:
+        raise ValueError("draft observations failed validation: " + "; ".join(errors))
+    manifest["observations"] = candidate["observations"]
+    for episode in manifest.get("episodes", []):
+        episode_rows = [row for row in rows if row.get("episode_id") == episode.get("id")]
+        if episode_rows:
+            episode["research_processing_status"] = "in_review"
+            episode["observation_review_status"] = "drafts_present"
+            episode["publication_eligibility"] = "pending_review"
+    return len(rows)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -435,6 +628,24 @@ def main(argv: list[str] | None = None) -> int:
     val.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     rep = sub.add_parser("report", help="print archive processing counts")
     rep.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    migrate = sub.add_parser("migrate", help="upgrade a legacy checkpoint to independent status dimensions")
+    migrate.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    queue = sub.add_parser("pending", help="list a bounded batch of research episodes")
+    queue.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    queue.add_argument("--limit", type=int, default=20)
+    queue.add_argument("--status", choices=sorted(REVIEW_STATES))
+    sources = sub.add_parser("check-sources", help="check episode page reachability with sequential pacing")
+    sources.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    sources.add_argument("--limit", type=int, default=10)
+    sources.add_argument("--delay", type=float, default=2.0)
+    enrich_cmd = sub.add_parser("enrich", help="apply a verified metadata batch in JSON form")
+    enrich_cmd.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    enrich_cmd.add_argument("--input", type=Path, required=True)
+    review_queue = sub.add_parser("review-queue", help="emit unreviewed observations for human review")
+    review_queue.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    drafts = sub.add_parser("add-drafts", help="validate and checkpoint a batch of draft observations")
+    drafts.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    drafts.add_argument("--input", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "inventory":
@@ -453,6 +664,33 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report(payload), indent=2))
             return 0
         payload = load(args.manifest)
+        if args.command == "migrate":
+            payload = migrate_manifest(payload)
+            save(args.manifest, payload)
+            print(json.dumps({"migrated": True, **report(payload)}, indent=2))
+            return 0
+        if args.command == "pending":
+            print(json.dumps({"count": len(pending(payload, args.limit, args.status)), "episodes": pending(payload, args.limit, args.status)}, indent=2))
+            return 0
+        if args.command == "check-sources":
+            result = check_sources(payload, max(0, args.limit), max(0.0, args.delay))
+            save(args.manifest, payload)
+            print(json.dumps(result, indent=2))
+            return 0
+        if args.command == "enrich":
+            result = enrich(payload, json.loads(args.input.read_text(encoding="utf-8")))
+            save(args.manifest, payload)
+            print(json.dumps(result, indent=2))
+            return 0
+        if args.command == "review-queue":
+            rows = [item for item in payload.get("observations", []) if item.get("review_status") in {"draft", "in_review"}]
+            print(json.dumps({"count": len(rows), "observations": rows}, indent=2))
+            return 0
+        if args.command == "add-drafts":
+            count = add_drafts(payload, json.loads(args.input.read_text(encoding="utf-8")))
+            save(args.manifest, payload)
+            print(json.dumps({"drafts_added": count}, indent=2))
+            return 0
         if args.command == "validate":
             errors = validate(payload)
             if errors:
