@@ -1,8 +1,8 @@
-coverage_status,book,chapter,observation_count,scripture_reference_count,verse_ranges,observation_ids
+coverage_status,book,chapter,distinct_observation_count,scripture_relationship_count,verse_ranges,observation_ids
 draft,1 Chronicles,10,1,1,1 Chronicles 10:13-14,nbp477-draft-01
 draft,1 Chronicles,24,1,1,1 Chronicles 24:1-19,nbp368-draft-01
 draft,1 Corinthians,5,1,1,1 Corinthians 5:3-5,nbp445-draft-01
-draft,1 Corinthians,7,3,3,1 Corinthians 7:10-16 | 1 Corinthians 7:25-40 | 1 Corinthians 7:8-9,nbp032-draft-01 | nbp318-draft-01
+draft,1 Corinthians,7,2,3,1 Corinthians 7:10-16 | 1 Corinthians 7:25-40 | 1 Corinthians 7:8-9,nbp032-draft-01 | nbp318-draft-01
 draft,1 Corinthians,8,1,1,1 Corinthians 8:1-13,nbp014-draft-01
 draft,1 Corinthians,10,4,4,1 Corinthians 10:1-4 | 1 Corinthians 10:14-22,nbp014-draft-01 | nbp015-draft-01 | nbp069-draft-01 | nbp407-draft-01
 draft,1 Corinthians,11,7,7,1 Corinthians 11:13-15 | 1 Corinthians 11:17-33 | 1 Corinthians 11:17-34 | 1 Corinthians 11:2-16 | 1 Corinthians 11:23-26,nbp011-draft-01 | nbp012-draft-01 | nbp013-draft-01 | nbp014-draft-01 | nbp015-draft-01 | nbp086-draft-01 | nbp108-draft-01
@@ -62,10 +62,10 @@ draft,2 Samuel,7,5,5,2 Samuel 7:12-16,nbp333-draft-01 | nbp346-draft-01 | nbp412
 draft,2 Samuel,13,1,1,2 Samuel 13:1-22,nbp022-draft-01
 draft,2 Thessalonians,2,3,3,2 Thessalonians 2:1-12 | 2 Thessalonians 2:9-12,nbp178-draft-01 | nbp210-draft-01 | nbp224-draft-01
 draft,2 Timothy,1,1,1,2 Timothy 1:16-18,nbp046-draft-01
-draft,2 Timothy,4,2,2,2 Timothy 4:1-8 | 2 Timothy 4:19-22,nbp250-draft-01
+draft,2 Timothy,4,1,2,2 Timothy 4:1-8 | 2 Timothy 4:19-22,nbp250-draft-01
 draft,Acts,1,4,4,Acts 1:1-11 | Acts 1:12-26 | Acts 1:6-8 | Acts 1:8,nbp035-draft-01 | nbp036-draft-01 | nbp044-draft-01 | nbp178-draft-01
-draft,Acts,2,10,10,Acts 2:1-21 | Acts 2:1-4 | Acts 2:14-21 | Acts 2:22-41 | Acts 2:37-41 | Acts 2:38 | Acts 2:38-41 | Acts 2:42-47 | Acts 2:5-21,nbp006-draft-01 | nbp010-draft-01 | nbp035-draft-01 | nbp037-draft-01 | nbp038-draft-01 | nbp039-draft-01 | nbp040-draft-01 | nbp042-draft-01 | nbp054-draft-01
-draft,Acts,3,3,3,Acts 3:1-10 | Acts 3:18 | Acts 3:6,nbp041-draft-01 | nbp399-draft-01
+draft,Acts,2,9,10,Acts 2:1-21 | Acts 2:1-4 | Acts 2:14-21 | Acts 2:22-41 | Acts 2:37-41 | Acts 2:38 | Acts 2:38-41 | Acts 2:42-47 | Acts 2:5-21,nbp006-draft-01 | nbp010-draft-01 | nbp035-draft-01 | nbp037-draft-01 | nbp038-draft-01 | nbp039-draft-01 | nbp040-draft-01 | nbp042-draft-01 | nbp054-draft-01
+draft,Acts,3,2,3,Acts 3:1-10 | Acts 3:18 | Acts 3:6,nbp041-draft-01 | nbp399-draft-01
 draft,Acts,4,1,1,Acts 4:32-37,nbp042-draft-01
 draft,Acts,5,1,1,Acts 5:1-11,nbp042-draft-01
 draft,Acts,6,1,1,Acts 6:8-15,nbp043-draft-01
@@ -78,11 +78,11 @@ draft,Acts,12,1,1,Acts 12:1-19,nbp048-draft-01
 draft,Acts,13,1,1,Acts 13:32-39,nbp049-draft-01
 draft,Acts,14,1,1,Acts 14:8-20,nbp050-draft-01
 draft,Acts,15,2,2,Acts 15:1-21,nbp051-draft-01 | nbp371-draft-01
-draft,Acts,16,2,2,Acts 16:16-34 | Acts 16:6-10,nbp052-draft-01
+draft,Acts,16,1,2,Acts 16:16-34 | Acts 16:6-10,nbp052-draft-01
 draft,Acts,17,2,2,Acts 17:16-34,nbp052-draft-01 | nbp187-draft-01
 draft,Acts,18,1,1,Acts 18:24-28,nbp054-draft-01
 draft,Acts,19,1,1,Acts 19:1-20,nbp054-draft-01
-draft,Acts,20,2,2,Acts 20:17-38 | Acts 20:7-12,nbp056-draft-01
+draft,Acts,20,1,2,Acts 20:17-38 | Acts 20:7-12,nbp056-draft-01
 draft,Acts,21,1,1,Acts 21:1-14,nbp056-draft-01
 draft,Acts,22,2,2,Acts 22:16 | Acts 22:17-21,nbp009-draft-01 | nbp057-draft-01
 draft,Acts,23,1,1,Acts 23:6-10,nbp058-draft-01
@@ -91,8 +91,8 @@ draft,Acts,26,1,1,Acts 26:4-8,nbp058-draft-01
 draft,Acts,27,1,1,Acts 27:1-44,nbp060-draft-01
 draft,Acts,28,1,1,Acts 28:1-31,nbp060-draft-01
 draft,Amos,9,1,1,Amos 9:11-12,nbp051-draft-01
-draft,Colossians,1,7,7,Colossians 1:1-13 | Colossians 1:13-20 | Colossians 1:15 | Colossians 1:15-20 | Colossians 1:21-2:5 | Colossians 1:24-29,nbp225-draft-01 | nbp226-draft-01 | nbp227-draft-01 | nbp228-draft-01 | nbp234-draft-01 | nbp235-draft-01
-draft,Colossians,2,11,11,Colossians 2:11-12 | Colossians 2:13-23 | Colossians 2:18-19 | Colossians 2:2 | Colossians 2:6-8 | Colossians 2:9-10,nbp001-draft-01 | nbp002-draft-01 | nbp003-draft-01 | nbp005-draft-01 | nbp006-draft-01 | nbp229-draft-01 | nbp230-draft-01 | nbp231-draft-01 | nbp232-draft-01 | nbp240-draft-01
+draft,Colossians,1,6,7,Colossians 1:1-13 | Colossians 1:13-20 | Colossians 1:15 | Colossians 1:15-20 | Colossians 1:21-2:5 | Colossians 1:24-29,nbp225-draft-01 | nbp226-draft-01 | nbp227-draft-01 | nbp228-draft-01 | nbp234-draft-01 | nbp235-draft-01
+draft,Colossians,2,10,11,Colossians 2:11-12 | Colossians 2:13-23 | Colossians 2:18-19 | Colossians 2:2 | Colossians 2:6-8 | Colossians 2:9-10,nbp001-draft-01 | nbp002-draft-01 | nbp003-draft-01 | nbp005-draft-01 | nbp006-draft-01 | nbp229-draft-01 | nbp230-draft-01 | nbp231-draft-01 | nbp232-draft-01 | nbp240-draft-01
 draft,Colossians,3,2,2,Colossians 3:1-17 | Colossians 3:17-25,nbp235-draft-01 | nbp236-draft-01
 draft,Colossians,4,1,1,Colossians 4:7-18,nbp237-draft-01
 draft,Daniel,4,1,1,Daniel 4:10-27,nbp222-draft-01
@@ -201,7 +201,7 @@ draft,Genesis,1,10,10,Genesis 1 | Genesis 1:1-11 | Genesis 1:1-11:32 | Genesis 1
 draft,Genesis,2,7,7,Genesis 2:1-3 | Genesis 2:17-3:3 | Genesis 2:4-25 | Genesis 2:8-14 | Genesis 2:8-15,nbp145-draft-01 | nbp182-draft-01 | nbp325-draft-01 | nbp335-draft-01 | nbp356-draft-01 | nbp357-draft-01 | nbp397-draft-01
 draft,Genesis,3,4,4,Genesis 3:1-24 | Genesis 3:15,nbp356-draft-01 | nbp357-draft-01 | nbp365-draft-01 | nbp413-draft-01
 draft,Genesis,4,3,3,Genesis 4:1-16,nbp211-draft-01 | nbp262-draft-01 | nbp437-draft-01
-draft,Genesis,6,15,15,Genesis 6:1-4 | Genesis 6:5-9:17 | Genesis 6:6,nbp008-draft-01 | nbp068-draft-01 | nbp094-draft-01 | nbp097-draft-01 | nbp146-draft-01 | nbp149-draft-01 | nbp191-draft-01 | nbp244-draft-01 | nbp248-draft-01 | nbp299-draft-01 | nbp301-draft-01 | nbp373-draft-01 | nbp434-draft-01 | nbp463-draft-01
+draft,Genesis,6,14,15,Genesis 6:1-4 | Genesis 6:5-9:17 | Genesis 6:6,nbp008-draft-01 | nbp068-draft-01 | nbp094-draft-01 | nbp097-draft-01 | nbp146-draft-01 | nbp149-draft-01 | nbp191-draft-01 | nbp244-draft-01 | nbp248-draft-01 | nbp299-draft-01 | nbp301-draft-01 | nbp373-draft-01 | nbp434-draft-01 | nbp463-draft-01
 draft,Genesis,9,2,2,Genesis 9:18-29 | Genesis 9:8-17,nbp159-draft-01 | nbp367-draft-01
 draft,Genesis,10,2,2,Genesis 10:1-32,nbp139-draft-01 | nbp206-draft-01
 draft,Genesis,11,1,1,Genesis 11:1-9,nbp255-draft-01
@@ -285,13 +285,9 @@ draft,Joshua,2,1,1,Joshua 2:1-24,nbp212-draft-01
 draft,Joshua,6,1,1,Joshua 6:1-27,nbp212-draft-01
 draft,Joshua,10,1,1,Joshua 10:12-15,nbp428-draft-01
 draft,Jude,1,3,3,Jude 1:1-25 | Jude 1:5-7 | Jude 1:6-7,nbp432-draft-01 | nbp442-draft-01 | nbp443-draft-01
-draft,Jude,4,1,1,Jude 4-5,nbp433-draft-01
 draft,Jude,6,2,2,Jude 6,nbp377-draft-01 | nbp434-draft-01
 draft,Jude,7,1,1,Jude 7,nbp435-draft-01
 draft,Jude,9,1,1,Jude 9,nbp436-draft-01
-draft,Jude,11,1,1,Jude 11-13,nbp437-draft-01
-draft,Jude,14,2,2,Jude 14-15 | Jude 14-16,nbp093-draft-01 | nbp438-draft-01
-draft,Jude,17,1,1,Jude 17-25,nbp439-draft-01
 draft,Judges,1,2,2,Judges 1:16 | Judges 1:19,nbp261-draft-01 | nbp321-draft-01
 draft,Judges,2,1,1,Judges 2:11-13,nbp453-draft-01
 draft,Judges,4,1,1,Judges 4:11,nbp261-draft-01
@@ -302,7 +298,7 @@ draft,Leviticus,1,2,2,Leviticus 1:1-17 | Leviticus 1:1-7:38,nbp063-draft-01 | nb
 draft,Leviticus,2,1,1,Leviticus 2:1-16,nbp065-draft-01
 draft,Leviticus,3,1,1,Leviticus 3:1-17,nbp065-draft-01
 draft,Leviticus,4,1,1,Leviticus 4:1-35,nbp066-draft-01
-draft,Leviticus,5,2,2,Leviticus 5:1-13 | Leviticus 5:14-19,nbp067-draft-01
+draft,Leviticus,5,1,2,Leviticus 5:1-13 | Leviticus 5:14-19,nbp067-draft-01
 draft,Leviticus,6,1,1,Leviticus 6:1-7:38,nbp069-draft-01
 draft,Leviticus,8,1,1,Leviticus 8:1-36,nbp072-draft-01
 draft,Leviticus,9,1,1,Leviticus 9:1-24,nbp072-draft-01
@@ -320,15 +316,15 @@ draft,Leviticus,21,1,1,Leviticus 21:1-6,nbp081-draft-01
 draft,Leviticus,23,1,1,Leviticus 23:1-44,nbp083-draft-01
 draft,Leviticus,24,1,1,Leviticus 24:5-23,nbp083-draft-01
 draft,Leviticus,25,2,2,Leviticus 25:8-13 | Leviticus 25:8-55,nbp083-draft-01 | nbp157-draft-01
-draft,Leviticus,26,4,4,Leviticus 26:1-13 | Leviticus 26:27-39 | Leviticus 26:40-45,nbp084-draft-01 | nbp115-draft-01 | nbp122-draft-01
+draft,Leviticus,26,3,4,Leviticus 26:1-13 | Leviticus 26:27-39 | Leviticus 26:40-45,nbp084-draft-01 | nbp115-draft-01 | nbp122-draft-01
 draft,Leviticus,27,1,1,Leviticus 27:1-8,nbp084-draft-01
-draft,Luke,1,5,5,Luke 1:26-38 | Luke 1:32-33 | Luke 1:5-25 | Luke 1:67-79,nbp138-draft-01 | nbp333-draft-01 | nbp343-draft-01 | nbp346-draft-01
+draft,Luke,1,4,5,Luke 1:26-38 | Luke 1:32-33 | Luke 1:5-25 | Luke 1:67-79,nbp138-draft-01 | nbp333-draft-01 | nbp343-draft-01 | nbp346-draft-01
 draft,Luke,2,2,2,Luke 2:1-20,nbp138-draft-01 | nbp195-draft-01
 draft,Luke,4,1,1,Luke 4:9-12,nbp324-draft-01
 draft,Luke,8,1,1,Luke 8:26-39,nbp430-draft-01
 draft,Luke,15,2,2,Luke 15:1-7 | Luke 15:11-32,nbp026-draft-01 | nbp300-draft-01
 draft,Luke,16,2,2,Luke 16:19-31,nbp440-draft-01 | nbp441-draft-01
-draft,Luke,22,4,4,Luke 22:19-20 | Luke 22:35-38 | Luke 22:36 | Luke 22:47-53,nbp011-draft-01 | nbp062-draft-01 | nbp205-draft-01
+draft,Luke,22,3,4,Luke 22:19-20 | Luke 22:35-38 | Luke 22:36 | Luke 22:47-53,nbp011-draft-01 | nbp062-draft-01 | nbp205-draft-01
 draft,Luke,23,1,1,Luke 23:39-43,nbp441-draft-01
 draft,Luke,24,2,2,Luke 24:36-43,nbp025-draft-01 | nbp328-draft-01
 draft,Malachi,3,2,2,Malachi 3:1-5 | Malachi 3:16-18,nbp089-draft-01 | nbp418-draft-01
@@ -423,7 +419,7 @@ draft,Romans,5,5,5,Romans 5 | Romans 5:12 | Romans 5:12-21 | Romans 5:8-10,nbp09
 draft,Romans,6,1,1,Romans 6:3-4,nbp007-draft-01
 draft,Romans,7,1,1,Romans 7:1-6,nbp371-draft-01
 draft,Romans,9,3,3,Romans 9:24-29 | Romans 9:25-26,nbp411-draft-01 | nbp421-draft-01 | nbp422-draft-01
-draft,Romans,11,2,2,Romans 11:11-24 | Romans 11:25-27,nbp102-draft-01
+draft,Romans,11,1,2,Romans 11:11-24 | Romans 11:25-27,nbp102-draft-01
 draft,Romans,12,2,2,Romans 12:1-16:27 | Romans 12:9-21,nbp233-draft-01 | nbp422-draft-01
 draft,Romans,13,1,1,Romans 13:1-7,nbp053-draft-01
 draft,Romans,14,1,1,Romans 14:1-23,nbp129-draft-01
