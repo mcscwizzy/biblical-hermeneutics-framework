@@ -28,6 +28,30 @@ def test_archive_inventory_extracts_episode_metadata_and_links():
     assert row["transcript_redistribution_rights"] == "unknown"
 
 
+def test_episode_page_metadata_extraction_reads_jsonld_and_og_dates():
+    html = '''<meta property="article:published_time" content="2018-12-02T08:00:00Z">
+    <script type="application/ld+json">{"@type":"PodcastEpisode","author":{"@type":"Person","name":"Trey Stricklin"}}</script>
+    <h1>Naked Bible 249: Judges</h1>'''
+    data = nb.extract_episode_metadata(html)
+    assert data["publication_date"] == "2018-12-02"
+    assert data["contributors"] == ["Trey Stricklin"]
+    assert data["page_title"] == "Naked Bible 249: Judges"
+
+
+def test_fetch_metadata_is_bounded_resumable_and_records_only_observed_fields(monkeypatch):
+    payload = nb.new_manifest(nb.inventory('''
+      <div class="podcast"><h4><a href="https://nakedbiblepodcast.com/a/">Naked Bible 1: A</a></h4></div>
+      <div class="podcast"><h4><a href="https://nakedbiblepodcast.com/b/">Naked Bible 2: B</a></h4></div>'''))
+    payload["episodes"][1]["source_accessibility"] = "failed"
+    monkeypatch.setattr(nb, "fetch", lambda _url: '<meta property="article:published_time" content="2018-12-02"><h1>Episode</h1>')
+    result = nb.fetch_episode_metadata(payload, 1, 0)
+    assert result["checked"] == [payload["episodes"][0]["id"]]
+    assert payload["episodes"][0]["publication_date"] == "2018-12-02"
+    assert payload["episodes"][0]["metadata_verification_status"] == "verified"
+    assert payload["episodes"][0]["contributors"] == []
+    assert nb.fetch_episode_metadata(payload, 1, 0)["checked"] == []
+
+
 def test_stable_episode_id_uses_episode_url_and_survives_title_changes():
     first = nb.stable_id("https://nakedbiblepodcast.com/episode-one/", "Naked Bible 1: Title")
     revised = nb.stable_id("https://nakedbiblepodcast.com/episode-one/", "Naked Bible 1: Revised title")

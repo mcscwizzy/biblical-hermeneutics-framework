@@ -15,14 +15,18 @@ to republish. Rights remain `unknown`; no permission is claimed. The intended
 catalogue may retain bibliographic metadata and links to official sources while
 permission for transcript-derived offline research remains a separate question.
 
-One official episode page was inspected: episode 441. Its page identifies the
-publication date as 2022-09-03 and describes Dr. Justin Bass as the guest in the
-Afterlife conversation. The archive record now stores that date and contributor
-with `partially_verified` status. Speaker attribution and transcript access
-were not inferred. Thus, current persisted progress is 479 episodes inventoried,
-1 episode page inspected, 1 partially verified metadata record, 471 transcript
-links, 0 transcript bodies verified accessible, 0 research observations, and
-0 reviewed or publication-eligible observations.
+Episode 441's page identifies the publication date as 2022-09-03 and describes
+Dr. Justin Bass as the guest in the Afterlife conversation. Its archive record
+retains that metadata with `partially_verified` status. The locally available
+official episode 249 transcript identifies its date as 2018-12-02 and credits
+Dr. Michael S. Heiser as teacher and Trey Stricklin as host. It supports one
+independently written draft observation linking Psalm 82 and Exodus 18, 21, and
+22. The draft is in the review queue and is not public research. Current
+persisted progress is 479 episodes inventoried, 1 episode with verified
+metadata, 1 partially verified metadata record, 471 transcript links, 1
+transcript available in the local source cache, 1 draft observation, and 0
+reviewed or publication eligible observations. Transcript reuse rights remain
+unknown.
 
 ## Permission request draft
 
@@ -64,17 +68,26 @@ PLAISIO project team
 ## External source retrieval workflow
 
 This environment may be unable to reach individual episode pages or transcript
-PDFs. Do not work around that restriction. The project owner can retrieve
-official pages in a normal browser, respecting the site's access rules, then
-record verified metadata in a UTF-8 JSON array and import it with:
+PDFs. The resumable `fetch-metadata` command requests official episode pages,
+extracts visible publication dates and JSON-LD/meta contributor fields, and
+checkpoints each bounded sequential batch. Run it from a normal terminal with
+network access:
 
 ```sh
-python3 tools/naked_bible_research.py enrich --input /path/to/verified-metadata.json
-python3 tools/naked_bible_research.py add-drafts --input /path/to/draft-observations.json
+python3 tools/naked_bible_research.py fetch-metadata --limit 20 --delay 1
+python3 tools/naked_bible_research.py fetch-metadata --limit 479 --delay 1
 ```
 
-Each row must use a persisted archive `id`, `verification_source_url`, and
-`verified_at` (`YYYY-MM-DD`). Example shape:
+The first command is a bounded smoke batch. Repeat the second command until all
+pages are checked. Failures are checkpointed and skipped on later default runs;
+retry them explicitly with `--retry-failed`. The extractor records only fields
+it sees in official page metadata and does not guess speakers from the
+episode sequence. A metadata status does not mark transcripts accessible or
+research reviewed.
+
+Manual `enrich` remains available for facts verified from local official
+transcripts or pages. Each row needs a persisted archive `id`,
+`verification_source_url`, and `verified_at` (`YYYY-MM-DD`):
 
 ```json
 [

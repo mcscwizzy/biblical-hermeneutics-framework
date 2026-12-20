@@ -3,6 +3,19 @@ const assert = require("node:assert/strict");
 
 const discoveries = require("../../bhf_web/static/companion-discoveries.js");
 
+test("passage ranking admits only reviewed, publication eligible Naked Bible observations", () => {
+  const eligible = {
+    id: "obs-1", domain: "naked_bible", record_kind: "research_observation",
+    review_status: "reviewed", content_status: "publication_eligible",
+    evidence_category: "secondary_source_interpretation", title: "Episode 249", summary: "Source-grounded observation.",
+    navigation: {kind: "naked_bible_observation", target_id: "obs-1"},
+    applicable_passage_anchors: [{reference: "Psalms 82", relationship_scope: "full_chapter"}],
+  };
+  const draft = {...eligible, id: "obs-draft", review_status: "draft", navigation: {kind: "naked_bible_observation", target_id: "obs-draft"}};
+  const ranked = discoveries.rankPassageDiscoveries([eligible, draft], {reference: "Psalms 82:6", book: "Psalms", chapter: 82, selectedVerses: [6]}, {});
+  assert.deepEqual(ranked.map(({resource, targetId}) => [resource, targetId]), [["naked_bible", "obs-1"]]);
+});
+
 
 class FakeElement {
   constructor(tagName, ownerDocument) {

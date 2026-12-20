@@ -6214,22 +6214,30 @@
       "episode_number": 249,
       "duration": "1:02:19",
       "id": "nbp-5fe9469b8cd2",
-      "speakers": [],
-      "publication_date": null,
+      "speakers": [
+        "Dr. Michael S. Heiser",
+        "Trey Stricklin"
+      ],
+      "publication_date": "2018-12-02",
       "scripture_references": [],
-      "contributors": [],
+      "contributors": [
+        "Dr. Michael S. Heiser",
+        "Trey Stricklin"
+      ],
       "investigation_status": "present_in_archive",
       "source_record_sha256": "b41c08bb47a3fc304673cecab948d6ed3ccd052529358f1739e8e0c76a7791af",
-      "processing_notes": "Research pending verified source access and rights review; no episode content has been inspected.",
+      "processing_notes": "Official transcript inspected from local source cache; one independently written observation is held as a draft for human review. Transcript redistribution rights remain unknown.",
       "source_accessibility": "unchecked",
-      "metadata_verification_status": "unverified",
-      "transcript_availability": "linked_unchecked",
+      "metadata_verification_status": "verified",
+      "transcript_availability": "accessible",
       "transcript_redistribution_rights": "unknown",
-      "research_processing_status": "unprocessed",
-      "observation_review_status": "none",
-      "publication_eligibility": "ineligible",
-      "verified_at": null,
-      "verification_sources": []
+      "research_processing_status": "in_review",
+      "observation_review_status": "drafts_present",
+      "publication_eligibility": "pending_review",
+      "verified_at": "2026-12-19",
+      "verification_sources": [
+        "https://nakedbiblepodcast.com/wp-content/uploads/2018/12/NB-249-Transcript.pdf"
+      ]
     },
     {
       "episode_url": "https://nakedbiblepodcast.com/podcast/naked-bible-250-the-pastoral-epistles/",
@@ -11986,8 +11994,43 @@
       "verification_sources": []
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "id": "nb249-exodus18-elohim-distinction",
+      "episode_id": "nbp-5fe9469b8cd2",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-249-did-israelites-view-their-judges-as-gods/",
+      "source_locator": "Official transcript, pp. 11–15 (approximately 30:00–45:00)",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "biblical interpretation and Hebrew Bible",
+      "interpretive_qualifications": [
+        "This records the episode speaker’s argument; it does not independently settle the referent of elohim in Psalm 82 or Exodus 21–22.",
+        "English verse numbering differs in Exodus 22: the transcript discusses Exodus 22:6–8 and notes the English numbering as 22:7–9."
+      ],
+      "original_explanation": "Heiser argues that Exodus 18:13–24 cannot by itself establish that the elohim in Exodus 22 are Israelite judges: the passage assigns human officials a judicial role but, in his reading, does not call them elohim. He then treats Exodus 21:2–6 as a separate interpretive test rather than assuming it names the same human officials. The distinction matters to his broader reading of Psalm 82, because the proposed link between these legal passages and the psalm depends on identifying their elohim, not simply on the presence of judicial activity.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Psalms 82"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 18:13-24"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 21:2-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 22:6-8"
+        }
+      ]
+    }
+  ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
-  "research_workflow_status": "blocked_pending_rights_and_episode_source_review",
-  "research_workflow_notes": "Archive metadata reconciled from the supplied official HTML snapshot. Episode content research is not started: transcript reuse permission is unverified, and episode pages/transcripts/audio have not been individually reviewed. No research observations or Scripture relationships were inferred from titles."
+  "research_workflow_status": "research_started_review_queue_active",
+  "research_workflow_notes": "The archive contains 479 episode catalogue records. Episode 249 transcript material has been inspected and one independently written observation is in the draft review queue, with four Scripture relationships. Episode 249 cover metadata is verified from the official transcript. Episode page metadata fetching is implemented but DNS was unavailable in this environment; run tools/naked_bible_research.py fetch-metadata from a network-enabled terminal. Transcript redistribution rights remain unknown. Draft observations remain ineligible for publication until review."
 }

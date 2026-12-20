@@ -174,6 +174,125 @@ class ArchiveParser(HTMLParser):
             self.current = None
 
 
+class EpisodeMetadataParser(HTMLParser):
+    """Read only metadata exposed in an official episode page."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.metadata: dict[str, list[str]] = {}
+        self.jsonld = ""
+        self.in_jsonld = False
+        self.h1_depth = 0
+        self.h1 = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "meta":
+            key = values.get("property") or values.get("name") or values.get("itemprop")
+            value = values.get("content")
+            if key and value:
+                self.metadata.setdefault(key.casefold(), []).append(value.strip())
+        if tag == "time":
+            value = values.get("datetime")
+            key = values.get("itemprop") or "datePublished"
+            if value:
+                self.metadata.setdefault(key.casefold(), []).append(value.strip())
+        if tag == "script" and "ld+json" in (values.get("type") or "").casefold():
+            self.in_jsonld = True
+        if tag == "h1":
+            self.h1_depth = 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self.in_jsonld:
+            self.in_jsonld = False
+        if tag == "h1":
+            self.h1_depth = 0
+
+    def handle_data(self, data: str) -> None:
+        if self.in_jsonld:
+            self.jsonld += data
+        if self.h1_depth:
+            self.h1 += " " + data.strip()
+
+
+def extract_episode_metadata(html: str) -> dict[str, Any]:
+    """Extract observable publication and contributor metadata, never infer it."""
+    parser = EpisodeMetadataParser()
+    parser.feed(html)
+    metadata = parser.metadata
+    structured: list[dict[str, Any]] = []
+    if parser.jsonld:
+        try:
+            raw = json.loads(parser.jsonld)
+            structured = raw if isinstance(raw, list) else [raw]
+            index = 0
+            while index < len(structured):
+                item = structured[index]
+                if isinstance(item, dict) and isinstance(item.get("@graph"), list):
+                    structured.extend(item["@graph"])
+                index += 1
+        except json.JSONDecodeError:
+            structured = []
+    publication_date = next((values[0][:10] for key in ("article:published_time", "datepublished", "date")
+                             if (values := metadata.get(key))), None)
+    contributors: list[str] = []
+    for item in structured:
+        if not isinstance(item, dict):
+            continue
+        date_value = item.get("datePublished") or item.get("dateCreated")
+        if not publication_date and isinstance(date_value, str):
+            publication_date = date_value[:10]
+        author = item.get("author") or item.get("creator")
+        authors = author if isinstance(author, list) else [author]
+        for person in authors:
+            name = person.get("name") if isinstance(person, dict) else person if isinstance(person, str) else None
+            if name and name not in contributors:
+                contributors.append(name.strip())
+    for key in ("author", "article:author"):
+        for value in metadata.get(key, []):
+            if value and value not in contributors:
+                contributors.append(value)
+    return {"page_title": re.sub(r"\s+", " ", parser.h1).strip() or None,
+            "publication_date": publication_date, "contributors": contributors}
+
+
+def fetch_episode_metadata(manifest: dict[str, Any], limit: int, delay: float, *, retry_failed: bool = False) -> dict[str, Any]:
+    """Fetch official episode HTML sequentially and checkpoint observed metadata."""
+    checked: list[str] = []
+    failures: list[dict[str, str]] = []
+    targets = [row for row in manifest.get("episodes", [])
+               if row.get("metadata_verification_status") == "unverified"
+               and (retry_failed or row.get("source_accessibility") != "failed")][:max(0, limit)]
+    for episode in targets:
+        try:
+            html = fetch(episode["episode_url"])
+            extracted = extract_episode_metadata(html)
+            updated = False
+            if extracted["publication_date"]:
+                episode["publication_date"] = extracted["publication_date"]
+                updated = True
+            if extracted["contributors"]:
+                episode["contributors"] = extracted["contributors"]
+                updated = True
+            if extracted["page_title"]:
+                episode["page_title"] = extracted["page_title"]
+            episode["source_accessibility"] = "accessible"
+            episode["source_checked_at"] = date.today().isoformat()
+            episode["verified_at"] = date.today().isoformat()
+            episode["verification_sources"] = sorted(set(episode.get("verification_sources", [])) | {episode["episode_url"]})
+            episode["metadata_verification_status"] = "verified" if updated else "partially_verified"
+            episode["source_record_sha256"] = source_fingerprint(episode)
+            checked.append(episode["id"])
+        except Exception as exc:  # Save independent successes even if a page fails.
+            episode["source_accessibility"] = "failed"
+            episode["source_failure"] = f"{type(exc).__name__}: {exc}"
+            episode["source_checked_at"] = date.today().isoformat()
+            failures.append({"id": episode["id"], "reason": episode["source_failure"]})
+        if delay and episode is not targets[-1]:
+            time.sleep(delay)
+    return {"checked": checked, "failures": failures}
+
+
 def finish_entry(entry: dict[str, Any]) -> dict[str, Any]:
     title = entry["title"]
     entry["episode_url"] = entry.get("episode_url")
@@ -638,6 +757,11 @@ def main(argv: list[str] | None = None) -> int:
     sources.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     sources.add_argument("--limit", type=int, default=10)
     sources.add_argument("--delay", type=float, default=2.0)
+    metadata = sub.add_parser("fetch-metadata", help="extract observable metadata from official episode pages")
+    metadata.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    metadata.add_argument("--limit", type=int, default=20)
+    metadata.add_argument("--delay", type=float, default=1.0)
+    metadata.add_argument("--retry-failed", action="store_true", help="include pages that failed a previous fetch")
     enrich_cmd = sub.add_parser("enrich", help="apply a verified metadata batch in JSON form")
     enrich_cmd.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     enrich_cmd.add_argument("--input", type=Path, required=True)
@@ -674,6 +798,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "check-sources":
             result = check_sources(payload, max(0, args.limit), max(0.0, args.delay))
+            save(args.manifest, payload)
+            print(json.dumps(result, indent=2))
+            return 0
+        if args.command == "fetch-metadata":
+            result = fetch_episode_metadata(payload, max(0, args.limit), max(0.0, args.delay), retry_failed=args.retry_failed)
             save(args.manifest, payload)
             print(json.dumps(result, indent=2))
             return 0

@@ -42,6 +42,7 @@ from framework.canonical_library.narration import CanonicalNarrator
 from framework.canonical_library.scripture import parse_scripture_references
 from framework.lexical.service import DEFAULT_LEXICAL_DATABASE_PATH
 from .companion_locations import compose_location_page, select_ckl_locations
+from .naked_bible import passage_observations
 
 
 AVAILABLE = "available"
@@ -309,6 +310,8 @@ class CompanionContextService:
                 reference, canonical_results, selected, self._canonical_library
             ),
         )
+        if canonical_discoveries is not None:
+            canonical_discoveries.extend(passage_observations(reference, selected))
         return {
             "reference": reference,
             "scope": "passage" if start is not None else "chapter",

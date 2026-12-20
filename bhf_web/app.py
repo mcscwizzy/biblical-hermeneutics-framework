@@ -63,6 +63,7 @@ from .routes.maps import register_map_routes
 from .routes.archaeology import register_archaeology_routes
 from .routes.commentary import register_commentary_routes
 from .routes.narrative_explorer import register_narrative_explorer_routes
+from .routes.naked_bible import register_naked_bible_routes
 from .routes.retired_commentary import router as retired_commentary_router
 from .routes.study import register_study_routes
 from .offline import build_offline_manifest, build_offline_pack
@@ -565,6 +566,7 @@ def create_app() -> FastAPI:
             return JSONResponse({"error": str(exc)}, status_code=400)
 
     register_curation_routes(web_app, study_db_path=str(STUDY_DB_PATH), templates=templates)
+    register_naked_bible_routes(web_app)
     register_canonical_routes(
         web_app,
         study_db_path=str(STUDY_DB_PATH),
