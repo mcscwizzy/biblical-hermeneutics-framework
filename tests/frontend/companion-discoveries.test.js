@@ -196,6 +196,17 @@ test("Walk the Land Dig In omits duplicate explanations while keeping evidence a
 });
 
 
+test("discovery cards show recorded interpretive qualifications", () => {
+  const {panel, selectors} = fixturePanel();
+  const qualified = card("qualified", "walk_the_land");
+  qualified.interpretive_qualifications = ["This identifies the speaker's proposal, not a settled conclusion."];
+  discoveries.render(panel, {presentation_packet: {cards: [qualified]}});
+  const rendered = selectors["[data-companion-land]"].children[0];
+  assert.equal(rendered.children[3].className, "companion-discovery-qualification");
+  assert.match(rendered.children[3].textContent, /Interpretive qualifications: This identifies the speaker's proposal/);
+});
+
+
 test("legacy standalone significance packets never render as discovery cards", () => {
   const {panel, selectors} = fixturePanel();
   discoveries.render(panel, {

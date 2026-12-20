@@ -326,8 +326,8 @@ class CompanionContextService:
             "summaries": summaries,
             "passage_discovery": {
                 "status": (
-                    "unavailable" if canonical_discoveries is None and archaeology is None
-                    else "partial" if canonical_discoveries is None or archaeology is None
+                    "unavailable" if canonical_discoveries is None and archaeology is None and naked_bible_discoveries is None
+                    else "partial" if canonical_discoveries is None or archaeology is None or naked_bible_discoveries is None
                     else "complete"
                 ),
                 "records": [

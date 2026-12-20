@@ -58,9 +58,14 @@ def passage_observations(
         if not anchors:
             continue
         episode = observation["episode"]
+        qualifications = list(observation.get("interpretive_qualifications", []))
+        summary = observation["original_explanation"]
+        if qualifications:
+            summary += "\n\nInterpretive qualifications: " + " ".join(qualifications)
         records.append({
             "id": observation["id"], "domain": "naked_bible", "record_kind": "research_observation",
-            "title": episode["title"], "summary": observation["original_explanation"],
+            "title": episode["title"], "summary": summary,
+            "interpretive_qualifications": qualifications,
             "evidence_category": observation.get("evidence_classification"),
             "interpretive_qualifications": observation.get("interpretive_qualifications", []),
             "research_domain": observation.get("research_domain"), "review_status": "reviewed",

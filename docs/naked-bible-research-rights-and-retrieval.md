@@ -78,6 +78,22 @@ python3 tools/naked_bible_research.py fetch-metadata --limit 20 --delay 1
 python3 tools/naked_bible_research.py fetch-metadata --limit 479 --delay 1
 ```
 
+To repair and recheck publication dates after a metadata parser correction, run
+these commands from a network-enabled checkout. The repair step clears only
+invalid date strings and preserves valid dates and all review/enrichment data.
+Those repaired rows become unverified, so metadata fetching will include them
+even though they had previously been marked verified. `--reverify` is also
+available to intentionally recheck any already verified record. The export
+step refuses to write if any archive date is invalid and excludes all draft or
+otherwise ineligible observations.
+
+```sh
+python3 tools/naked_bible_research.py repair-dates
+python3 tools/naked_bible_research.py fetch-metadata --limit 479 --delay 1
+python3 tools/naked_bible_research.py validate
+python3 tools/naked_bible_research.py export-public
+```
+
 The first command is a bounded smoke batch. Repeat the second command until all
 pages are checked. Failures are checkpointed and skipped on later default runs;
 retry them explicitly with `--retry-failed`. The extractor records only fields

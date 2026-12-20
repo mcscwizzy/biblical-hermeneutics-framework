@@ -38,6 +38,84 @@ def test_episode_page_metadata_extraction_reads_jsonld_and_og_dates():
     assert data["page_title"] == "Naked Bible 249: Judges"
 
 
+def test_episode_metadata_ignores_duration_and_modification_dates():
+    html = '''<time datetime="PT0H12M30S">12:30</time>
+    <time itemprop="dateModified" datetime="2026-12-19">Updated</time>
+    <meta property="article:modified_time" content="2026-12-19T10:00:00Z">
+    <script type="application/ld+json">{"@type":"PodcastEpisode","dateModified":"2026-12-19","dateCreated":"2020-01-01"}</script>'''
+    data = nb.extract_episode_metadata(html)
+    assert data["publication_date"] is None
+    assert data["contributors"] == []
+
+
+def test_episode_metadata_accepts_only_valid_calendar_publication_dates():
+    for invalid in ("PT0H12M30S", "2026-02-30", "2026-12", "not-a-date"):
+        html = f'<meta property="article:published_time" content="{invalid}">'
+        assert nb.extract_episode_metadata(html)["publication_date"] is None
+    assert nb.extract_episode_metadata('<time itemprop="datePublished" datetime="2018-12-02">Published</time>')["publication_date"] == "2018-12-02"
+
+
+def test_repair_dates_preserves_valid_metadata_and_reopens_invalid_fields():
+    manifest = {"episodes": [
+        {"id": "nbp-bad", "publication_date": "PT0H12M30S", "metadata_verification_status": "verified"},
+        {"id": "nbp-good", "publication_date": "2018-12-02", "metadata_verification_status": "verified"},
+    ]}
+    assert nb.repair_invalid_dates(manifest) == {"invalid_dates_cleared": 1, "valid_dates_preserved": 1}
+    assert manifest["episodes"][0]["publication_date"] is None
+    assert manifest["episodes"][0]["metadata_verification_status"] == "unverified"
+    assert manifest["episodes"][1]["publication_date"] == "2018-12-02"
+
+
+def test_public_projection_excludes_drafts_and_private_archive_fields():
+    episode = {"id": "nbp-test", "episode_number": 1, "title": "Test", "episode_url": "https://nakedbiblepodcast.com/ep/",
+               "source_accessibility": "accessible", "metadata_verification_status": "partially_verified",
+               "transcript_availability": "not_linked", "transcript_redistribution_rights": "unknown",
+               "research_processing_status": "in_review", "observation_review_status": "drafts_present",
+               "publication_eligibility": "pending_review", "publication_date": None, "contributors": [], "speakers": []}
+    draft = {"id": "obs-draft", "episode_id": "nbp-test", "speaker": "Recorded speaker",
+             "official_source_url": episode["episode_url"], "source_locator": "Transcript p. 1",
+             "review_status": "draft", "publication_status": "withheld", "evidence_classification": "textual_observation",
+             "research_domain": "interpretation", "scripture_relationship_count": 1,
+             "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Psalms 82"}],
+             "interpretive_qualifications": [], "original_explanation": "Private draft", "private_review_notes": "do not export"}
+    manifest = {"schema_version": "2.0", "episodes": [episode], "observations": [draft]}
+    projection = nb.public_projection(manifest)
+    assert projection["observations"] == []
+    assert "processing_notes" not in projection["episodes"][0]
+    assert "private_review_notes" not in json.dumps(projection)
+    episode["publication_date"] = "PT0H12M30S"
+    assert any("publication_date" in error for error in nb.validate(manifest))
+    try:
+        nb.public_projection(manifest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid date must block public export")
+
+
+def test_public_projection_includes_reviewed_observations_with_source_attribution():
+    episode = {"id": "nbp-test", "episode_number": 249, "title": "Naked Bible 249: Test",
+               "episode_url": "https://nakedbiblepodcast.com/ep/", "observation_review_status": "reviewed",
+               "publication_eligibility": "eligible", "metadata_verification_status": "partially_verified",
+               "source_accessibility": "accessible", "transcript_availability": "not_linked",
+               "transcript_redistribution_rights": "unknown", "research_processing_status": "reviewed",
+               "publication_date": None, "contributors": [], "speakers": []}
+    observation = {"id": "obs-approved", "episode_id": episode["id"], "speaker": "Verified speaker",
+                   "official_source_url": episode["episode_url"], "source_locator": "Transcript p. 4",
+                   "original_explanation": "Reviewed explanation", "interpretive_qualifications": ["Qualified claim."],
+                   "evidence_classification": "textual_observation", "research_domain": "interpretation",
+                   "scripture_relationship_count": 1,
+                   "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Psalms 82"}],
+                   "review_status": "reviewed", "reviewed_by": "Reviewer", "publication_status": "eligible",
+                   "private_review_notes": "private"}
+    projection = nb.public_projection({"schema_version": "2.0", "episodes": [episode], "observations": [observation]})
+    assert [row["id"] for row in projection["observations"]] == ["obs-approved"]
+    public = projection["observations"][0]
+    assert public["official_source_url"] == episode["episode_url"]
+    assert public["interpretive_qualifications"] == ["Qualified claim."]
+    assert "reviewed_by" not in public and "private_review_notes" not in json.dumps(projection)
+
+
 def test_fetch_metadata_is_bounded_resumable_and_records_only_observed_fields(monkeypatch):
     payload = nb.new_manifest(nb.inventory('''
       <div class="podcast"><h4><a href="https://nakedbiblepodcast.com/a/">Naked Bible 1: A</a></h4></div>
@@ -47,7 +125,7 @@ def test_fetch_metadata_is_bounded_resumable_and_records_only_observed_fields(mo
     result = nb.fetch_episode_metadata(payload, 1, 0)
     assert result["checked"] == [payload["episodes"][0]["id"]]
     assert payload["episodes"][0]["publication_date"] == "2018-12-02"
-    assert payload["episodes"][0]["metadata_verification_status"] == "verified"
+    assert payload["episodes"][0]["metadata_verification_status"] == "partially_verified"
     assert payload["episodes"][0]["contributors"] == []
     assert nb.fetch_episode_metadata(payload, 1, 0)["checked"] == []
 

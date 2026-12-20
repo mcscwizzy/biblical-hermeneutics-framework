@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from html.parser import HTMLParser
 import hashlib
 import json
@@ -40,6 +40,11 @@ SCHEMA_VERSION = "2.0"
 EPISODE_RE = re.compile(r"\bNaked Bible\s+(\d+)\s*:\s*(.+)$", re.I)
 UNNUMBERED_RE = re.compile(r"\bNaked Bible\s*:\s*(.+)$", re.I)
 ALLOWED_EPISODE_HOSTS = {"nakedbiblepodcast.com", "www.nakedbiblepodcast.com"}
+PUBLIC_EPISODE_FIELDS = ("id", "episode_number", "title", "duration", "publication_date", "contributors", "speakers",
+                         "episode_url", "transcript_url", "metadata_verification_status")
+PUBLIC_OBSERVATION_FIELDS = ("id", "episode_id", "speaker", "official_source_url", "source_locator", "original_explanation",
+                             "interpretive_qualifications", "evidence_classification", "research_domain", "scripture_relationships",
+                             "review_status", "publication_status")
 REVIEW_STATES = {"unprocessed", "awaiting_source_material", "in_review", "reviewed", "excluded_non_research"}
 SOURCE_STATES = {"unchecked", "accessible", "failed", "restricted"}
 METADATA_STATES = {"unverified", "partially_verified", "verified"}
@@ -194,8 +199,8 @@ class EpisodeMetadataParser(HTMLParser):
                 self.metadata.setdefault(key.casefold(), []).append(value.strip())
         if tag == "time":
             value = values.get("datetime")
-            key = values.get("itemprop") or "datePublished"
-            if value:
+            key = values.get("itemprop")
+            if value and key:
                 self.metadata.setdefault(key.casefold(), []).append(value.strip())
         if tag == "script" and "ld+json" in (values.get("type") or "").casefold():
             self.in_jsonld = True
@@ -213,6 +218,22 @@ class EpisodeMetadataParser(HTMLParser):
             self.jsonld += data
         if self.h1_depth:
             self.h1 += " " + data.strip()
+
+
+def valid_publication_date(value: Any) -> bool:
+    """Accept only a real ISO calendar date, optionally with an ISO timestamp."""
+    if not isinstance(value, str) or not value or value != value.strip():
+        return False
+    candidate = value[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", candidate):
+        return False
+    try:
+        parsed = date.fromisoformat(candidate)
+        if len(value) > 10:
+            datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.isoformat() == candidate
 
 
 def extract_episode_metadata(html: str) -> dict[str, Any]:
@@ -233,45 +254,51 @@ def extract_episode_metadata(html: str) -> dict[str, Any]:
                 index += 1
         except json.JSONDecodeError:
             structured = []
-    publication_date = next((values[0][:10] for key in ("article:published_time", "datepublished", "date")
-                             if (values := metadata.get(key))), None)
+    publication_date = next((value[:10] for key in ("article:published_time", "datepublished")
+                             for value in metadata.get(key, []) if valid_publication_date(value)), None)
     contributors: list[str] = []
     for item in structured:
         if not isinstance(item, dict):
             continue
-        date_value = item.get("datePublished") or item.get("dateCreated")
-        if not publication_date and isinstance(date_value, str):
+        date_value = item.get("datePublished")
+        if not publication_date and valid_publication_date(date_value):
             publication_date = date_value[:10]
-        author = item.get("author") or item.get("creator")
+        author = item.get("author")
         authors = author if isinstance(author, list) else [author]
         for person in authors:
             name = person.get("name") if isinstance(person, dict) else person if isinstance(person, str) else None
-            if name and name not in contributors:
+            if name and name.strip() and name.strip() not in contributors:
                 contributors.append(name.strip())
     for key in ("author", "article:author"):
         for value in metadata.get(key, []):
             if value and value not in contributors:
                 contributors.append(value)
+    # Author metadata is kept in the contributor field; podcast speakers remain
+    # separately attributed from reviewed research records.
     return {"page_title": re.sub(r"\s+", " ", parser.h1).strip() or None,
             "publication_date": publication_date, "contributors": contributors}
 
 
-def fetch_episode_metadata(manifest: dict[str, Any], limit: int, delay: float, *, retry_failed: bool = False) -> dict[str, Any]:
+def fetch_episode_metadata(manifest: dict[str, Any], limit: int, delay: float, *, retry_failed: bool = False,
+                           reverify: bool = False, episode_ids: set[str] | None = None) -> dict[str, Any]:
     """Fetch official episode HTML sequentially and checkpoint observed metadata."""
     checked: list[str] = []
     failures: list[dict[str, str]] = []
     targets = [row for row in manifest.get("episodes", [])
-               if row.get("metadata_verification_status") == "unverified"
-               and (retry_failed or row.get("source_accessibility") != "failed")][:max(0, limit)]
+               if (row.get("metadata_verification_status") == "unverified"
+                   or (retry_failed and row.get("source_accessibility") == "failed") or reverify
+                   or (episode_ids is not None and row.get("id") in episode_ids))
+               and (episode_ids is None or row.get("id") in episode_ids)
+               and (reverify or retry_failed or row.get("source_accessibility") != "failed")][:max(0, limit)]
     for episode in targets:
         try:
             html = fetch(episode["episode_url"])
             extracted = extract_episode_metadata(html)
             updated = False
-            if extracted["publication_date"]:
+            if extracted["publication_date"] and not valid_publication_date(episode.get("publication_date")):
                 episode["publication_date"] = extracted["publication_date"]
                 updated = True
-            if extracted["contributors"]:
+            if extracted["contributors"] and not episode.get("contributors"):
                 episode["contributors"] = extracted["contributors"]
                 updated = True
             if extracted["page_title"]:
@@ -280,7 +307,7 @@ def fetch_episode_metadata(manifest: dict[str, Any], limit: int, delay: float, *
             episode["source_checked_at"] = date.today().isoformat()
             episode["verified_at"] = date.today().isoformat()
             episode["verification_sources"] = sorted(set(episode.get("verification_sources", [])) | {episode["episode_url"]})
-            episode["metadata_verification_status"] = "verified" if updated else "partially_verified"
+            episode["metadata_verification_status"] = "verified" if extracted["publication_date"] and extracted["contributors"] else "partially_verified"
             episode["source_record_sha256"] = source_fingerprint(episode)
             checked.append(episode["id"])
         except Exception as exc:  # Save independent successes even if a page fails.
@@ -380,6 +407,8 @@ def validate(manifest: dict[str, Any]) -> list[str]:
             errors.append(f"episode {eid} has invalid episode_number")
         if not episode.get("title"):
             errors.append(f"episode {eid} requires title")
+        if episode.get("publication_date") is not None and not valid_publication_date(episode["publication_date"]):
+            errors.append(f"episode {eid} has invalid publication_date")
         if episode.get("transcript_availability") == "accessible" and not episode.get("transcript_url"):
             errors.append(f"episode {eid} cannot mark a missing transcript URL accessible")
         for field in ("transcript_url", "audio_url"):
@@ -441,6 +470,43 @@ def validate(manifest: dict[str, Any]) -> list[str]:
         if record.get("publication_status", "withheld") == "eligible" and record.get("review_status") != "reviewed":
             errors.append(f"unreviewed observation {rid} cannot be publication eligible")
     return errors
+
+
+def repair_invalid_dates(manifest: dict[str, Any]) -> dict[str, int]:
+    """Clear only malformed publication dates and reopen those fields for verification."""
+    repaired = 0
+    preserved = 0
+    for episode in manifest.get("episodes", []):
+        value = episode.get("publication_date")
+        if value is None:
+            continue
+        if valid_publication_date(value):
+            preserved += 1
+            continue
+        episode["publication_date"] = None
+        episode["metadata_verification_status"] = "unverified"
+        episode["verified_at"] = None
+        episode["source_record_sha256"] = source_fingerprint(episode)
+        repaired += 1
+    return {"invalid_dates_cleared": repaired, "valid_dates_preserved": preserved}
+
+
+def public_projection(manifest: dict[str, Any]) -> dict[str, Any]:
+    errors = validate(manifest)
+    if errors:
+        raise ValueError("archive failed validation: " + "; ".join(errors))
+    episodes = sorted(manifest["episodes"], key=lambda item: (item.get("episode_number") is None,
+                                                               item.get("episode_number") or 0, item["id"]))
+    public_episodes = [{key: episode.get(key) for key in PUBLIC_EPISODE_FIELDS} for episode in episodes]
+    eligible_ids = {episode["id"] for episode in episodes
+                    if episode.get("observation_review_status") == "reviewed"
+                    and episode.get("publication_eligibility") == "eligible"}
+    observations = [item for item in manifest["observations"]
+                    if item.get("episode_id") in eligible_ids and item.get("review_status") == "reviewed"
+                    and item.get("publication_status") == "eligible"]
+    public_observations = [{key: item.get(key) for key in PUBLIC_OBSERVATION_FIELDS}
+                           for item in sorted(observations, key=lambda item: item["id"])]
+    return {"schema_version": "1.0", "episodes": public_episodes, "observations": public_observations}
 
 
 BOOKS = "Genesis;Exodus;Leviticus;Numbers;Deuteronomy;Joshua;Judges;Ruth;1 Samuel;2 Samuel;1 Kings;2 Kings;1 Chronicles;2 Chronicles;Ezra;Nehemiah;Esther;Job;Psalms;Proverbs;Ecclesiastes;Song of Solomon;Isaiah;Jeremiah;Lamentations;Ezekiel;Daniel;Hosea;Joel;Amos;Obadiah;Jonah;Micah;Nahum;Habakkuk;Zephaniah;Haggai;Zechariah;Malachi;Matthew;Mark;Luke;John;Acts;Romans;1 Corinthians;2 Corinthians;Galatians;Ephesians;Philippians;Colossians;1 Thessalonians;2 Thessalonians;1 Timothy;2 Timothy;Titus;Philemon;Hebrews;James;1 Peter;2 Peter;1 John;2 John;3 John;Jude;Revelation".split(";")
@@ -762,6 +828,13 @@ def main(argv: list[str] | None = None) -> int:
     metadata.add_argument("--limit", type=int, default=20)
     metadata.add_argument("--delay", type=float, default=1.0)
     metadata.add_argument("--retry-failed", action="store_true", help="include pages that failed a previous fetch")
+    metadata.add_argument("--reverify", action="store_true", help="include previously verified metadata")
+    metadata.add_argument("--id", action="append", dest="episode_ids", help="limit re-verification to this stable episode id (repeatable)")
+    repair = sub.add_parser("repair-dates", help="clear invalid publication dates and reopen metadata verification")
+    repair.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    export = sub.add_parser("export-public", help="deterministically export safe public catalogue and approved observations")
+    export.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    export.add_argument("--output", type=Path, default=ROOT / "bhf_web/data/naked_bible_public.json")
     enrich_cmd = sub.add_parser("enrich", help="apply a verified metadata batch in JSON form")
     enrich_cmd.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     enrich_cmd.add_argument("--input", type=Path, required=True)
@@ -802,9 +875,22 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(result, indent=2))
             return 0
         if args.command == "fetch-metadata":
-            result = fetch_episode_metadata(payload, max(0, args.limit), max(0.0, args.delay), retry_failed=args.retry_failed)
+            result = fetch_episode_metadata(payload, max(0, args.limit), max(0.0, args.delay), retry_failed=args.retry_failed,
+                                            reverify=args.reverify, episode_ids=set(args.episode_ids) if args.episode_ids else None)
             save(args.manifest, payload)
             print(json.dumps(result, indent=2))
+            return 0
+        if args.command == "repair-dates":
+            result = repair_invalid_dates(payload)
+            save(args.manifest, payload)
+            print(json.dumps(result, indent=2))
+            return 0
+        if args.command == "export-public":
+            projection = public_projection(payload)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(projection, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps({"output": str(args.output), "episodes": len(projection["episodes"]),
+                              "public_observations": len(projection["observations"])}, indent=2))
             return 0
         if args.command == "enrich":
             result = enrich(payload, json.loads(args.input.read_text(encoding="utf-8")))

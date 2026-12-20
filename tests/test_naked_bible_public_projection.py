@@ -28,10 +28,14 @@ def test_public_projection_hides_drafts_and_episode_level_ineligible_records():
 
 
 def test_passage_projection_keeps_only_eligible_overlapping_observations():
-    manifest = {"episodes": [_episode()], "observations": [_observation(), _observation(id="obs-draft", review_status="draft")]}
+    manifest = {"episodes": [_episode()], "observations": [
+        _observation(interpretive_qualifications=["This records an argument, not a settled conclusion."]),
+        _observation(id="obs-draft", review_status="draft")
+    ]}
     records = passage_observations("Psalms 82:6", (6,), manifest)
     assert [row["id"] for row in records] == ["obs-test"]
     assert records[0]["applicable_passage_anchors"][0]["reference"] == "Psalms 82"
+    assert "Interpretive qualifications: This records an argument" in records[0]["summary"]
     assert passage_observations("John 10:34", (34,), manifest) == []
 
 
@@ -50,4 +54,15 @@ def test_catalogue_api_lists_episode_metadata_without_claiming_research():
         all_episodes = client.get("/api/research/naked-bible?limit=500").json()
         assert all_episodes["total"] == 479
         assert len(all_episodes["episodes"]) == 479
+
+
+def test_packaged_catalogue_keeps_all_episodes_and_exposes_no_draft_observation():
+    from bhf_web.services.naked_bible import load_archive
+
+    catalogue = load_archive()
+    assert len(catalogue["episodes"]) == 479
+    assert catalogue["observations"] == []
+    assert all(item.get("review_status") != "draft" for item in public_observations(catalogue))
+    assert all(item.get("publication_date") is None or __import__("re").fullmatch(r"\d{4}-\d{2}-\d{2}", item["publication_date"])
+               for item in catalogue["episodes"])
 
