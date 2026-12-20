@@ -266,7 +266,7 @@ test("highlight precedence, focus rings, and touch target rules stay explicit", 
     readerCss,
     /\.verse\.selected:not\(\.highlight-yellow\):not\(\.highlight-green\):not\(\.highlight-blue\):not\(\.highlight-pink\)/,
   );
-  assert.match(workspaceCss, /\.verse\.selected\.highlight-yellow,[\s\S]*?outline: 2px solid #245b82/);
+  assert.match(workspaceCss, /\.verse\.selected\.highlight-yellow,[\s\S]*?outline: 2px solid var\(--focus-ring\)/);
   assert.match(readerCss, /\.verse-number:focus-visible[\s\S]*?outline: 3px solid var\(--accent\)/);
   assert.match(readerCss, /\.reader-toolbar select:focus-visible/);
   assert.match(readerCss, /\.verse-number::before[\s\S]*?inset: -14px -10px/);

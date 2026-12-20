@@ -1,15 +1,6 @@
 /* Phase 1 Bible reader refinement: quieter controls and comfortable Scripture. */
 :root {
   --reader-measure: 68ch;
-  --reader-selection-bg: #dcecf8;
-  --reader-selection-edge: #245b82;
-  --reader-verse-number: #4b5d6c;
-}
-
-html[data-theme="dark"] {
-  --reader-selection-bg: #27435b;
-  --reader-selection-edge: #8cc5ff;
-  --reader-verse-number: #b9c9d7;
 }
 
 /* Reading measure and typographic hierarchy */
@@ -37,6 +28,7 @@ html[data-theme="dark"] {
   max-width: var(--reader-measure);
   margin: 0 auto;
   color: var(--page-text);
+  font-family: var(--font-reading);
   font-size: clamp(1.08rem, 1.01rem + 0.2vw, 1.2rem);
   letter-spacing: 0.002em;
   line-height: 1.82;
@@ -350,19 +342,19 @@ html[data-theme="dark"] .verse-number {
 }
 
 html[data-theme="dark"] .verse-number:hover {
-  color: #ffffff;
-  background: rgb(156 200 239 / 22%);
+  color: var(--page-text);
+  background: var(--accent-soft);
 }
 
 html[data-theme="dark"] .verse-number:focus-visible {
-  color: #ffffff;
-  background: rgb(156 200 239 / 26%);
+  color: var(--page-text);
+  background: var(--accent-soft-2);
   outline-color: var(--accent);
 }
 
 html[data-theme="dark"] .verse.selected .verse-number {
-  color: #d8ebfa;
-  background: rgb(124 183 230 / 30%);
+  color: var(--accent-text);
+  background: var(--accent-soft-2);
 }
 
 html[data-theme="dark"] .verse.selected:not(.highlight-yellow):not(.highlight-green):not(.highlight-blue):not(.highlight-pink) {

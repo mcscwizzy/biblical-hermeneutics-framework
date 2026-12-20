@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BHF Bible Reader</title>
+  <title>PLAISIO · Scripture in context</title>
+  <meta name="description" content="Read Scripture, explore its context, and reflect with your own notes and study journal.">
   <meta name="theme-color" content="{{ runtime_config.themeColor }}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="{{ runtime_config.shortName }}">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="{{ static_asset('/icons/icon-192.png') }}" type="image/png">
-  <link rel="apple-touch-icon" href="{{ static_asset('/icons/apple-touch-icon.png') }}">
+  <link rel="icon" href="{{ static_asset('/icons/icon.svg') }}?v=20261219brand1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ static_asset('/icons/apple-touch-icon.png') }}?v=20261219brand1">
   <script>
     (() => {
       try {
@@ -29,13 +30,13 @@
     window.BHFTestMode = {{ test_mode|tojson }};
     window.BHFRuntimeConfig = {{ runtime_config|tojson }};
   </script>
-  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261219personalstudy1">
+  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261219brand1">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
   {# static_asset('/style.css') }}?v=20260906a #}
   {# static_asset('/htmx-lite.js') }}?v=20260906a #}
-  <script src="{{ static_asset('/offline/db.js') }}?v=20260809a" defer></script>
-  <script src="{{ static_asset('/study-vault.js') }}?v=20260809a" defer></script>
+  <script src="{{ static_asset('/offline/db.js') }}?v=20261219brand1" defer></script>
+  <script src="{{ static_asset('/study-vault.js') }}?v=20261219brand1" defer></script>
   <script src="{{ static_asset('/api/backend-routing.js') }}?v=20260822a" defer></script>
   <script src="{{ static_asset('/api/http.js') }}?v=20260821a" defer></script>
   <script src="{{ static_asset('/htmx-status.js') }}?v=20260820a" defer></script>
@@ -44,7 +45,7 @@
   <script src="{{ static_asset('/reader-selection.js') }}?v=20261219passagenav1" defer></script>
   <script src="{{ static_asset('/reader-gesture.js') }}?v=20261219passagenav1" defer></script>
   <script src="{{ static_asset('/reader-navigation.js') }}?v=20261219passagenav1" defer></script>
-  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261219personalstudy1" defer></script>
+  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261219brand1" defer></script>
   <script src="{{ static_asset('/study-recommendations.js') }}?v=20261007a" defer></script>
   <script src="{{ static_asset('/companion-context.js') }}?v=20261218discoveryfix1" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20260901b" defer></script>
@@ -54,13 +55,13 @@
   <script src="{{ static_asset('/companion-sheet.js') }}?v=20260811c" defer></script>
   <script src="{{ static_asset('/narrative-presentation-policy.js') }}?v=20261116ed7b" defer></script>
   {% if runtime_config.narrativeExplorerEnabled %}
-    <script src="{{ static_asset('/narrative-explorer.js') }}?v=20261217audit1" defer></script>
+    <script src="{{ static_asset('/narrative-explorer.js') }}?v=20261219brand1" defer></script>
   {% endif %}
   <script src="{{ static_asset('/resource-router.js') }}?v=20261219historyrestore1" defer></script>
   <script src="{{ static_asset('/companion-discoveries.js') }}?v=20261218discoveryfix1" defer></script>
   <script src="{{ static_asset('/companion-locations.js') }}?v=20261026a" defer></script>
   <script src="{{ static_asset('/companion-places-locations.js') }}?v=20261031a" defer></script>
-  <script src="{{ static_asset('/study-companion.js') }}?v=20261219historyorigin1" defer></script>
+  <script src="{{ static_asset('/study-companion.js') }}?v=20261219brand1" defer></script>
   <script src="{{ static_asset('/commentary.js') }}?v=20261030a" defer></script>
   <script src="{{ static_asset('/pwa.js') }}?v=20260806a" defer></script>
   {% if not test_mode %}
@@ -74,9 +75,12 @@
 <body>
   <main class="page reader-page" data-testid="app-shell">
     <header class="header" data-testid="app-header">
-      <div>
-        <h1 data-testid="app-title"><span aria-hidden="true">BHF</span><span class="visually-hidden">Biblical Hermeneutics Framework</span></h1>
-        <p class="app-subtitle" data-testid="app-subtitle">Biblical Hermeneutics Framework</p>
+      <div class="app-brand">
+        <img class="app-brand-mark" src="{{ static_asset('/icons/icon.svg') }}?v=20261219brand1" width="38" height="38" alt="">
+        <div>
+          <h1 data-testid="app-title">PLAISIO</h1>
+          <p class="app-subtitle" data-testid="app-subtitle">Scripture in context.</p>
+        </div>
       </div>
     </header>
 
@@ -294,7 +298,7 @@
               </button>
               </div>
 
-              <section class="companion-explore-catalogue" data-companion-explore-catalogue aria-label="Explore BHF research collections" hidden>
+              <section class="companion-explore-catalogue" data-companion-explore-catalogue aria-label="Explore research collections" hidden>
               <section class="companion-section companion-research-tools" aria-labelledby="companion-research-tools-title">
                 <div class="companion-section-heading">
                   <div><span aria-hidden="true">★</span><h4 id="companion-research-tools-title">Research collections</h4></div>
@@ -367,7 +371,7 @@
               <section class="canonical-browser-panel" aria-labelledby="canonical-browser-heading">
                 <div class="panel-heading canonical-browser-heading">
                   <div>
-                    <p class="canonical-browser-kicker">CKL Workspace</p>
+                    <p class="canonical-browser-kicker">Research library</p>
                     <h2 id="canonical-browser-heading">Canonical Knowledge Library</h2>
                     <p class="canonical-browser-subtitle">Search and explore people, places, events, themes, books, and other canonical objects.</p>
                   </div>
@@ -542,10 +546,10 @@
                     <button type="button" class="secondary" data-clear-note-reference>Make standalone note</button>
                   </div>
                   <label>
-                    <span>Canonical object IDs</span>
+                    <span>Linked research records</span>
                     <input type="text" name="canonical_object_ids" value="" placeholder="shechem, abraham, covenant" data-testid="note-canonical-object-ids">
                   </label>
-                  <p class="note-editor-hint">Comma-separated CKL object IDs. Use the Canonical Context browser to add them.</p>
+                  <p class="note-editor-hint">Add links from the research library, or enter record IDs separated by commas.</p>
                   <div class="note-actions">
                     <button type="submit" data-testid="save-note-button">Done</button>
                     <button type="button" class="secondary" data-cancel-note data-testid="cancel-note-button">Close</button>
@@ -692,7 +696,7 @@
         <div class="map-modal-header">
           <div>
             <h2 id="map-modal-heading">Expanded Map Workspace</h2>
-            <p class="map-modal-subtitle">Review map context, details, and BHF fallback notes with more room.</p>
+            <p class="map-modal-subtitle">Review map context and location details.</p>
           </div>
           <button type="button" class="secondary" data-map-modal-close>Close</button>
         </div>
@@ -753,7 +757,7 @@
           <div class="reader-settings-group-heading">
             <p class="eyebrow">Display</p>
             <h3 id="settings-appearance-title">Appearance & reading</h3>
-            <p>Set how BHF looks and how the workspace opens.</p>
+            <p>Set the theme and reading layout.</p>
           </div>
           <button type="button" class="reader-setting-action" data-theme-toggle data-testid="mobile-theme-toggle" aria-pressed="false" aria-describedby="help-theme-toggle">
           <span class="reader-setting-copy">
@@ -778,21 +782,21 @@
           </div>
         <button type="button" class="reader-setting-action" data-pwa-install data-testid="pwa-install">
           <span class="reader-setting-copy">
-            <span class="reader-setting-title">Install app <span class="settings-help" tabindex="0" role="img" aria-label="Help: Add BHF to this device so it opens like an app and can support offline use." data-tooltip="Add BHF to this device so it opens like an app and can support offline use.">?</span></span>
+            <span class="reader-setting-title">Install app <span class="settings-help" tabindex="0" role="img" aria-label="Help: Add PLAISIO to this device so it opens like an app and can support offline use." data-tooltip="Add PLAISIO to this device so it opens like an app and can support offline use.">?</span></span>
             <span class="reader-setting-status" data-pwa-install-status>Choose Add to Home Screen in your browser</span>
           </span>
           <span class="reader-setting-value" data-pwa-install-label>How to install</span>
         </button>
         <button type="button" class="reader-setting-action" data-pwa-update data-testid="pwa-update">
           <span class="reader-setting-copy">
-            <span class="reader-setting-title">App update <span class="settings-help" tabindex="0" role="img" aria-label="Help: Check for a newer BHF app shell. Your notes and saved studies are not changed." data-tooltip="Check for a newer BHF app shell. Your notes and saved studies are not changed.">?</span></span>
+            <span class="reader-setting-title">App update <span class="settings-help" tabindex="0" role="img" aria-label="Help: Check for a PLAISIO update. Your notes and saved studies are not changed." data-tooltip="Check for a PLAISIO update. Your notes and saved studies are not changed.">?</span></span>
             <span class="reader-setting-status" data-pwa-update-status aria-live="polite">Service worker starting</span>
           </span>
           <span class="reader-setting-value" data-pwa-update-label>Check</span>
         </button>
         <button type="button" class="reader-setting-action" data-offline-storage-refresh data-testid="offline-storage">
           <span class="reader-setting-copy">
-            <span class="reader-setting-title">Offline storage <span class="settings-help" tabindex="0" role="img" aria-label="Help: Review browser storage used by BHF on this device." data-tooltip="Review browser storage used by BHF on this device.">?</span></span>
+            <span class="reader-setting-title">Offline storage <span class="settings-help" tabindex="0" role="img" aria-label="Help: Review browser storage used by PLAISIO on this device." data-tooltip="Review browser storage used by PLAISIO on this device.">?</span></span>
             <span class="reader-setting-status" data-offline-storage-status>Checking storage...</span>
           </span>
           <span class="reader-setting-value" data-offline-storage-label>Refresh</span>
@@ -875,9 +879,9 @@
           <summary>Cloud vault sync <span class="settings-help" tabindex="0" role="img" aria-label="Help: Sync the same encrypted vault through OneDrive or iCloud after connecting an account. The service never receives your vault passphrase." data-tooltip="Sync the same encrypted vault through OneDrive or iCloud after connecting an account. The service never receives your vault passphrase.">?</span></summary>
           <p class="field-help">OneDrive and iCloud store an encrypted vault, never its passphrase. Apple Notes and Google Keep receive readable shared copies only; they do not provide two-way sync.</p>
           <div class="vault-provider-actions">
-            <button type="button" class="secondary" data-vault-onedrive-connect data-testid="vault-onedrive-connect" title="Connect the OneDrive app folder where BHF will store its encrypted vault.">Connect OneDrive</button>
+            <button type="button" class="secondary" data-vault-onedrive-connect data-testid="vault-onedrive-connect" title="Connect the OneDrive app folder where PLAISIO will store its encrypted vault.">Connect OneDrive</button>
             <button type="button" class="secondary" data-vault-onedrive-sync data-vault-status="study-vault-status" data-vault-label="study-vault-label" data-testid="vault-onedrive-sync" disabled title="Upload or download the current encrypted vault after OneDrive is connected.">Sync encrypted vault</button>
-            <button type="button" class="secondary" data-vault-cloudkit-connect data-testid="vault-cloudkit-connect" title="Connect the private iCloud database for this BHF vault.">Connect iCloud</button>
+            <button type="button" class="secondary" data-vault-cloudkit-connect data-testid="vault-cloudkit-connect" title="Connect the private iCloud database for this study vault.">Connect iCloud</button>
             <button type="button" class="secondary" data-vault-cloudkit-sync data-vault-status="study-vault-status" data-vault-label="study-vault-label" data-testid="vault-cloudkit-sync" disabled title="Upload or download the current encrypted vault after iCloud is connected.">Sync encrypted vault</button>
           </div>
           <span id="study-vault-cloudkit-signin" class="field-help"></span>
@@ -912,7 +916,7 @@
         </button>
         <button type="button" class="reader-setting-action" data-offline-sync-retry data-testid="offline-sync-retry">
           <span class="reader-setting-copy">
-            <span class="reader-setting-title">Offline sync <span class="settings-help" tabindex="0" role="img" aria-label="Help: Retry personal changes that BHF queued while the device was offline." data-tooltip="Retry personal changes that BHF queued while the device was offline.">?</span></span>
+            <span class="reader-setting-title">Offline sync <span class="settings-help" tabindex="0" role="img" aria-label="Help: Retry personal changes queued while the device was offline." data-tooltip="Retry personal changes queued while the device was offline.">?</span></span>
             <span class="reader-setting-status" data-offline-sync-status>Queue ready</span>
           </span>
           <span class="reader-setting-value" data-offline-sync-label>Retry</span>
@@ -924,13 +928,20 @@
           </div>
         </details>
         </section>
+        <section class="reader-settings-group" aria-labelledby="settings-about-title">
+          <div class="reader-settings-group-heading">
+            <h3 id="settings-about-title">About PLAISIO</h3>
+            <p>Read. Explore. Reflect.</p>
+            <p>PLAISIO takes its name from πλαίσιο, Greek for framework or context. It is built on the Biblical Hermeneutics Framework (BHF).</p>
+          </div>
+        </section>
       </div>
     </div>
   </dialog>
   <dialog class="study-vault-passphrase-dialog" data-study-vault-passphrase-dialog aria-labelledby="study-vault-passphrase-title">
     <form method="dialog">
       <h2 id="study-vault-passphrase-title">Unlock study vault</h2>
-      <p class="field-help">This passphrase encrypts your vault before it leaves this device. BHF cannot recover it.</p>
+      <p class="field-help">This passphrase encrypts your vault before it leaves this device. PLAISIO cannot recover it.</p>
       <label>
         <span>Passphrase</span>
         <input type="password" autocomplete="new-password" minlength="12" data-study-vault-passphrase required>

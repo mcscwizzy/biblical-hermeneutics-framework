@@ -585,7 +585,7 @@ test("passage discovery clears prior cards through loading, sparse results, and 
   assert.equal(fixture.discoveryList.children.length, 0);
   assert.match(fixture.discoveryStatus.textContent, /Looking/);
   fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
-  assert.match(fixture.discoveryStatus.textContent, /no discoveries/);
+  assert.match(fixture.discoveryStatus.textContent, /no discoveries/i);
   fixture.contextOptions.onReady({passage_discovery: {status: "partial", records: []}});
   assert.match(fixture.discoveryStatus.textContent, /Some research sources/);
   fixture.contextOptions.onError("Network error");

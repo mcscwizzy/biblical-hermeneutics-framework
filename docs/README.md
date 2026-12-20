@@ -1,11 +1,12 @@
 # BHF documentation
 
-BHF is a Bible study workspace built around a documented hermeneutical method.
+PLAISIO is the Bible study workspace built on the Biblical Hermeneutics Framework (BHF).
 Narrative Explorer is the primary evidence-exploration experience, with CKL as
 the authoritative reviewed research source.
 
-## Use BHF
+## Use PLAISIO
 
+- [PLAISIO visual identity](brand/plaisio.md) — palette, application icons, and visual acceptance.
 - [Website and PWA](web-pwa.md) — reader workflow, installation, and
   offline behavior.
 - [Study Companion UI modernization roadmap](study-companion-ui-modernization-roadmap.md) —

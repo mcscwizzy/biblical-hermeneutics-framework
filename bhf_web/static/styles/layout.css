@@ -3,58 +3,11 @@
 }
 
 :root {
-  color-scheme: light;
-  --app-bg: #f6f7f8;
-  --page-text: #1d252d;
-  --page-muted: #52616f;
-  --surface: #ffffff;
-  --surface-alt: #fbfcfd;
-  --surface-muted: #f8fbfd;
-  --border: #d8dee4;
-  --border-strong: #c8d1d9;
-  --accent: #245b82;
-  --accent-strong: #1b4666;
-  --accent-soft: #e8f1f8;
-  --accent-soft-2: #d9ecfa;
-  --accent-text: #163f5d;
-  --success-bg: #f2fbf4;
-  --success-text: #245b36;
-  --warning-bg: #fff8df;
-  --warning-text: #6b5c16;
-  --danger-bg: #fff1f1;
-  --danger-text: #9a2c2c;
   --mobile-space: 14px;
   --mobile-header-height: 72px;
   --app-dock-height: 72px;
   --mobile-panel-gap: 12px;
   --mobile-panel-min-height: 280px;
-  --shadow-soft: 0 14px 28px rgb(26 42 56 / 8%);
-  --shadow-strong: 0 28px 56px rgb(17 30 41 / 22%);
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --app-bg: #0f1419;
-  --page-text: #e6edf3;
-  --page-muted: #a5b1bb;
-  --surface: #18212a;
-  --surface-alt: #121a22;
-  --surface-muted: #14202b;
-  --border: #2c3a47;
-  --border-strong: #365063;
-  --accent: #7cb7e6;
-  --accent-strong: #9cc8ef;
-  --accent-soft: #1d2a36;
-  --accent-soft-2: #18384d;
-  --accent-text: #d8ebfa;
-  --success-bg: #10251a;
-  --success-text: #88d39c;
-  --warning-bg: #2a2412;
-  --warning-text: #f2d27a;
-  --danger-bg: #2b1718;
-  --danger-text: #f4a3a3;
-  --shadow-soft: 0 16px 30px rgb(0 0 0 / 28%);
-  --shadow-strong: 0 28px 56px rgb(0 0 0 / 42%);
 }
 
 body {
@@ -523,4 +476,48 @@ body.workspace-minimized .study-panel {
 .danger {
   border-color: #d7a8a8;
   color: #8b2f2f;
+}
+
+.reader-page .app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-brand-mark {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.reader-page .app-brand h1 {
+  margin: 0;
+  font: 700 1.55rem/1.1 var(--font-reading);
+  letter-spacing: 0.08em;
+}
+
+.app-brand .app-subtitle {
+  margin-top: 3px;
+  font-size: 0.82rem;
+}
+
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .app-brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .reader-page .app-brand h1 {
+    font-size: 1.3rem;
+  }
+}
+
+::placeholder {
+  color: var(--page-muted);
+  opacity: 1;
 }

@@ -27,7 +27,7 @@
     {
       id: "biblical_geography",
       title: "Biblical Geography",
-      description: "Explore physical places and routes with the identification limits recorded by BHF.",
+      description: "Explore physical places and routes with notes on how securely locations are identified.",
     },
     {
       id: "divine_council_cosmic_geography",
@@ -1208,7 +1208,7 @@
         : "Passage connection coverage could not be checked.", "narrative-explorer-coverage-note");
     }
     if (authored.length) {
-      if (bridges.length) appendTextElement(document, section, "h5", "Connections recorded in BHF");
+      if (bridges.length) appendTextElement(document, section, "h5", "Recorded connections");
       renderPassageRouteList(document, section, authored, "authored", options);
     }
     if (bridges.length) {
@@ -1753,7 +1753,7 @@
     if (Array.isArray(item?.applicable_passage_anchors) && item.applicable_passage_anchors.length) {
       return {
         label: "Why this evidence appears",
-        text: "BHF links this record to this passage, but no short explanation is recorded.",
+        text: "This record is linked to the passage. A short explanation is unavailable.",
       };
     }
     return {label: "", text: ""};
@@ -2121,7 +2121,7 @@
     if (!document) throw new Error("A document is required to render evidence details.");
     if (presentationTier(item) === "withheld_from_reader_promotion") {
       return renderEvidenceUnavailable(
-        "Source support or a relevant passage link could not be established for reader view. The research remains available in BHF's research tools.",
+        "Source support or a relevant passage link could not be established for reader view. The research remains available in the research tools.",
         "",
         trail,
         {...options, document},
@@ -2572,7 +2572,7 @@
         appendTextElement(document, entry, "p", "A recorded comparison does not establish literary borrowing or dependence.", "narrative-explorer-caution");
       }
     } else if (edge.connection_type === "uncategorized" || !connectionCategoryLabel(edge.connection_type)) {
-      appendTextElement(document, entry, "p", "BHF has a descriptive link here; this does not establish how the two topics are related.", "narrative-explorer-caution");
+      appendTextElement(document, entry, "p", "This descriptive link does not establish how the two topics are related.", "narrative-explorer-caution");
     }
     if (outgoing) {
       if (isRelatedEvidence) {
@@ -2758,7 +2758,7 @@
         const title = readerText(link.title) || "Related topic";
         const label = connectionCategoryLabel(link.connection_type) || "Recorded association";
         appendTextElement(document, entry, "p", label, "narrative-explorer-connection-label");
-        appendTextElement(document, entry, "p", "This topic is linked in BHF's research. The link does not by itself establish a relationship between Bible passages.");
+        appendTextElement(document, entry, "p", "The research collection links to this topic. The link does not by itself establish a relationship between Bible passages.");
         if (link.curation) {
           appendCurationSummary(document, entry, link.curation, {trail, options, relationship: link});
         }

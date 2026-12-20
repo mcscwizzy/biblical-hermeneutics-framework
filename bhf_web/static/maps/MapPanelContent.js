@@ -308,7 +308,7 @@ function renderSelectedArchaeology(marker, passageContext, options = {}) {
       </section>
 
       <section class="map-detail-section map-caution">
-        <h4>BHF caution</h4>
+        <h4>Context and cautions</h4>
         <p>${escapeHtml(caution)}</p>
       </section>
 
@@ -411,7 +411,7 @@ function renderSelectedManuscript(marker, passageContext, options = {}) {
       </section>
 
       <section class="map-detail-section map-caution compact">
-        <h4>BHF caution</h4>
+        <h4>Context and cautions</h4>
         <p>${escapeHtml(caution)}</p>
       </section>
 
@@ -466,7 +466,7 @@ function renderSelectedRoute(route, passageContext, options = {}) {
       </section>
 
       <section class="map-detail-section map-caution compact">
-        <h4>BHF caution</h4>
+        <h4>Context and cautions</h4>
         <p>${escapeHtml(caution)}</p>
       </section>
 

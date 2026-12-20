@@ -11,9 +11,9 @@ const workerSource = fs.readFileSync(
 const CURRENT_CACHE_VERSION = workerSource.match(/const CACHE_VERSION = "([^"]+)"/)?.[1];
 const PREVIOUS_CACHE_VERSION = `v${Math.max(0, Number(String(CURRENT_CACHE_VERSION).replace(/^v/, "")) - 1)}`;
 const CURRENT_STATIC_CACHE = `bhf-static-${CURRENT_CACHE_VERSION}`;
-const CURRENT_API_CACHE = `bhf-api-${CURRENT_CACHE_VERSION}`;
+const CURRENT_API_CACHE = "bhf-api-v65";
 
-function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries = []} = {}) {
+function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries = [], cachedApiEntries = []} = {}) {
   const listeners = new Map();
   const cacheAssets = new Map();
   const cacheResponses = new Map();
@@ -27,6 +27,14 @@ function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries
     entries.add(url);
     cacheAssets.set(CURRENT_API_CACHE, entries);
     cacheResponses.set(`${CURRENT_API_CACHE}:${url}`, entry.response.clone());
+  }
+  for (const entry of cachedApiEntries) {
+    const cacheName = entry.cacheName || "bhf-api-v64";
+    const url = new URL(entry.url, "https://reader.example").href;
+    const entries = cacheAssets.get(cacheName) || new Set();
+    entries.add(url);
+    cacheAssets.set(cacheName, entries);
+    cacheResponses.set(`${cacheName}:${url}`, entry.response.clone());
   }
   const makeCache = (name) => ({
     add: async (asset) => {
@@ -67,7 +75,9 @@ function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries
     keys: async () => [
       `bhf-shell-${PREVIOUS_CACHE_VERSION}`,
       `bhf-static-${PREVIOUS_CACHE_VERSION}`,
-      `bhf-api-${PREVIOUS_CACHE_VERSION}`,
+      "bhf-api-v63",
+      "bhf-api-v64",
+      "bhf-api-v65",
     ],
     delete: async (name) => {
       deletedCaches.push(name);
@@ -97,7 +107,7 @@ function createWorker({fetchResponse, cachePut, cachedResponse, cachedMapEntries
   return {listeners, cacheAssets, cacheResponses, deletedCaches, deletedRequests, networkRequests, cachePutCalls};
 }
 
-test("service worker precaches the explorer module and retires the previous cache version", async () => {
+test("service worker precaches the explorer module and updates the shell while retaining offline API responses", async () => {
   const worker = createWorker();
   let installPromise;
   worker.listeners.get("install")({
@@ -116,9 +126,9 @@ test("service worker precaches the explorer module and retires the previous cach
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/styles/reader.css"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js?v=20261219passagenav1"), true);
-  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219personalstudy1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219brand1"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-study-panels.js?v=20261219personalstudy1"), true);
-  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-lite.js?v=20261219personalstudy1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-lite.js?v=20261219brand1"), true);
 
   let activatePromise;
   worker.listeners.get("activate")({
@@ -126,10 +136,38 @@ test("service worker precaches the explorer module and retires the previous cach
   });
   await activatePromise;
   assert.deepEqual(worker.deletedCaches.sort(), [
-    `bhf-api-${PREVIOUS_CACHE_VERSION}`,
     `bhf-shell-${PREVIOUS_CACHE_VERSION}`,
     `bhf-static-${PREVIOUS_CACHE_VERSION}`,
   ]);
+  assert.equal(worker.deletedCaches.includes("bhf-api-v63"), false);
+  assert.equal(worker.deletedCaches.includes("bhf-api-v64"), false);
+});
+
+test("older versioned API responses remain available through a direct shell upgrade", async () => {
+  const url = "https://reader.example/api/translations/installed";
+  const worker = createWorker({
+    fetchResponse: async () => { throw new Error("offline"); },
+    cachedApiEntries: [{
+      cacheName: "bhf-api-v63",
+      url,
+      response: new Response("previously downloaded translations", {status: 200}),
+    }],
+  });
+  let activatePromise;
+  worker.listeners.get("activate")({waitUntil: (promise) => { activatePromise = promise; }});
+  await activatePromise;
+
+  let responsePromise = null;
+  worker.listeners.get("fetch")({
+    request: new Request(url),
+    respondWith: (promise) => { responsePromise = promise; },
+    waitUntil: () => undefined,
+  });
+
+  const response = await responsePromise;
+  assert.equal(await response.text(), "previously downloaded translations");
+  assert.equal(worker.deletedCaches.includes("bhf-api-v63"), false);
+  assert.deepEqual(worker.networkRequests, []);
 });
 
 
@@ -165,7 +203,7 @@ test("the versioned reader stylesheet stays available after an offline reload", 
   );
   const workspaceImport = styleSource.match(/@import url\("\.\/styles\/workspace\.css\?v=([^"']+)"\);/);
   assert.ok(workspaceImport, "style bundle must import the workspace stylesheet");
-  assert.equal(workspaceImport[1], "20261219personalstudy1");
+  assert.equal(workspaceImport[1], "20261219brand1");
 
   const worker = createWorker({fetchResponse: async () => { throw new Error("offline"); }});
   let installPromise;

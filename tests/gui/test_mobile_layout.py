@@ -28,14 +28,13 @@ def test_mobile_branding_and_header_controls_are_compact(driver, wait, base_url)
     _set_mobile_viewport(driver)
     HomePage(driver, wait, base_url).open().wait_loaded()
 
-    assert "BHF Bible Reader" in driver.title
+    assert driver.title == "PLAISIO · Scripture in context"
     title = driver.find_element(By.CSS_SELECTOR, '[data-testid="app-title"]')
-    assert title.find_element(By.CSS_SELECTOR, '[aria-hidden="true"]').text == "BHF"
-    assert "Biblical Hermeneutics Framework" in title.text
+    assert title.text == "PLAISIO"
     assert "BHF ASV Reader" not in driver.find_element(By.TAG_NAME, "body").text
     subtitle = driver.find_element(By.CSS_SELECTOR, '[data-testid="app-subtitle"]')
     assert not subtitle.is_displayed()
-    assert subtitle.get_attribute("textContent").strip() == "Biblical Hermeneutics Framework"
+    assert subtitle.get_attribute("textContent").strip() == "Scripture in context."
     assert _hidden_or_absent(driver, '[data-testid="desktop-reader-controls-trigger"]')
     assert _hidden_or_absent(driver, '[data-testid="theme-toggle"]')
     assert _hidden_or_absent(driver, '[data-testid="reader-mode-toggle"]')

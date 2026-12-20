@@ -440,7 +440,7 @@
     } else if (discovery.status === "partial") {
       status.textContent = "Some research sources are unavailable for this passage.";
     } else {
-      status.textContent = rows.length ? "" : "BHF has no discoveries to show for this selection.";
+      status.textContent = rows.length ? "" : "No discoveries for this selection.";
     }
   }
 
@@ -526,7 +526,7 @@
     const resources = ids.map((id) => ({id, ...engine.resources[id]})).filter((item) => item.label);
     panel.querySelector("[data-companion-recommended]")?.replaceChildren(...resources.slice(0, 4).map(resourceCard));
     panel.querySelector("[data-companion-deeper]")?.replaceChildren(...resources.slice(4).map(resourceCard));
-    setText("[data-companion-recommendation-reason]", "Browse BHF’s local research collections independently of a selected passage.");
+    setText("[data-companion-recommendation-reason]", "Browse the research collections independently of a selected passage.");
     setText("[data-companion-resource-count]", `${resources.length} research collections`);
     panel.querySelector("[data-companion-entities-section]")?.setAttribute("hidden", "");
   }
@@ -756,7 +756,7 @@
     overview.hidden = false;
     panel.querySelector("[data-companion-back]").hidden = true;
     if (currentMode === "explore") {
-      setText("[data-companion-reference]", "Explore BHF");
+      setText("[data-companion-reference]", "Explore collections");
       setText("[data-companion-selected-text]", "Browse people, places, themes, maps, archaeology, commentary, and canonical knowledge.");
       renderExploreOverview();
     } else {
@@ -1285,7 +1285,7 @@
     const resolved = resource || window.BHFStudyRecommendations?.resources?.[resourceId] || {label: "Study Resource"};
     setText("[data-companion-reference]", resolved.label || "Study Resource");
     setText("[data-companion-selected-text]", currentMode === "explore"
-      ? "Explore BHF collections"
+      ? "Explore collections"
       : selection?.reference || "Study Companion");
   }
 

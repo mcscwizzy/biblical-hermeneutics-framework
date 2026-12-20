@@ -5,7 +5,7 @@
 {% set canonical_topics = canonical_context.retrieved_topics if canonical_context and canonical_context.retrieved_topics else [] %}
 {% if error %}
   <div class="error" role="alert">
-    <h2>Could not ask BHF</h2>
+    <h2>Could not submit the question</h2>
     <p>{{ error }}</p>
   </div>
 {% else %}
