@@ -47,6 +47,12 @@
     const meta = document.createElement("p");
     meta.className = "companion-discovery-meta";
     meta.textContent = `${titleCase(card.confidence || "low")} confidence · ${titleCase(card.interpretation_level || "fact")}`;
+    const qualifications = Array.isArray(card.interpretive_qualifications)
+      ? card.interpretive_qualifications.filter((value) => typeof value === "string" && value.trim())
+      : [];
+    const qualification = qualifications.length
+      ? textParagraph(`Interpretive qualifications: ${qualifications.join(" ")}`, "companion-discovery-qualification", document)
+      : null;
     const details = document.createElement("details");
     details.className = "companion-discovery-details";
     const summary = document.createElement("summary");
@@ -97,7 +103,9 @@
     if (explanation) details.append(explanation);
     if (evidence.length) details.append(evidenceList);
     if (usefulActions.length) details.append(actions);
-    article.append(headline, body, meta, details);
+    article.append(headline, body, meta);
+    if (qualification) article.append(qualification);
+    article.append(details);
     return article;
   }
 
@@ -431,8 +439,12 @@
     const selectedVerses = normalizedSelectedVerses(selection);
     (Array.isArray(records) ? records : []).forEach((item) => {
       const navigation = item?.navigation;
-      const resource = {canonical_object: "canonical", archaeology_item: "archaeology"}[navigation?.kind];
-      if (!["canonical", "archaeology"].includes(resource) || !navigation.target_id) return;
+      const resource = {
+        canonical_object: "canonical",
+        archaeology_item: "archaeology",
+        naked_bible_observation: "naked_bible",
+      }[navigation?.kind];
+      if (!["canonical", "archaeology", "naked_bible"].includes(resource) || !navigation.target_id) return;
       const anchors = (Array.isArray(item.applicable_passage_anchors) ? item.applicable_passage_anchors : [])
         .filter((anchor) => anchor?.reference && anchor.relationship !== "related_context")
         .filter((anchor) => anchorMatchesSelection(anchor, selection, selectedVerses));
@@ -448,7 +460,10 @@
         && item.evidence_category && (item.caution || item.curation?.uncertainty);
       const archaeology = item.domain === "archaeology" && resource === "archaeology"
         && tier === "available_on_demand" && item.evidence_category && item.caution;
-      if (!featured && !curated && !archaeology) return;
+      const nakedBible = item.domain === "naked_bible" && resource === "naked_bible"
+        && item.record_kind === "research_observation" && item.review_status === "reviewed"
+        && item.content_status === "publication_eligible" && item.evidence_category;
+      if (!featured && !curated && !archaeology && !nakedBible) return;
 
       const summary = featured?.notice || item.summary;
       if (!summary) return;

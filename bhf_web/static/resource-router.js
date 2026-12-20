@@ -8,7 +8,7 @@
     "narrative_explorer",
     "themes", "timeline", "cross_references", "historical_context",
     "cultural_context", "original_audience", "literary_context", "covenant_context",
-    "understand_passage", "browse_research",
+    "understand_passage", "browse_research", "naked_bible",
   ]);
   const CONTEXT_TOPICS = [
     {id: "historical_context", title: "Historical Context"},
@@ -197,6 +197,8 @@
             rememberBack: false,
             discoveryRelationship: routeOptions.discoveryRelationship,
           });
+        } else if (routeOptions.detailId && resourceId === "naked_bible") {
+          await openNakedBibleDetail(routeOptions.detailId, routeOptions.discoveryRelationship);
         } else if (routeOptions.mode === "explore") {
           await renderExplore(resourceId, requestSequence, controller.signal);
         } else {
@@ -1786,6 +1788,11 @@
       archaeology.href = "/archaeology";
       archaeology.textContent = "Browse All Archaeology";
       libraries.append(archaeology);
+      const nakedBible = document.createElement("a");
+      nakedBible.className = "companion-text-button companion-research-source-link";
+      nakedBible.href = "/research/naked-bible";
+      nakedBible.textContent = "Browse Naked Bible Podcast episodes";
+      libraries.append(nakedBible);
       body.append(libraries);
 
       const passage = document.createElement("section");
@@ -2072,6 +2079,48 @@
         if (error?.name !== "AbortError" && requestSequence === sequence) {
           if (discoveryRelationship) renderDiscoveryFailure(error?.message || "This archaeology record could not be loaded.", discoveryRelationship);
           else renderError(host, error?.message || "This archaeology record could not be loaded.");
+        }
+      }
+    }
+
+    async function openNakedBibleDetail(observationId, discoveryRelationship = null) {
+      const normalized = String(observationId || "").trim();
+      if (!normalized) return;
+      sequence += 1;
+      const requestSequence = sequence;
+      controller?.abort();
+      controller = new AbortController();
+      renderLoading(host, "Loading reviewed episode research…");
+      try {
+        const detail = await requestJson(`/api/research/naked-bible/observations/${encodeURIComponent(normalized)}`, controller.signal);
+        if (requestSequence !== sequence) return;
+        const title = detail.episode?.title || "Naked Bible Podcast observation";
+        const body = resourceBody(title, "Reviewed research observation");
+        appendDiscoveryRelationship(body, discoveryRelationship);
+        appendDiscoveryField(body, "Observation", detail.original_explanation);
+        appendDiscoveryField(body, "Speaker", detail.speaker);
+        appendDiscoveryField(body, "Source locator", detail.source_locator);
+        appendDiscoveryField(body, "Evidence classification", detail.evidence_classification?.replaceAll("_", " "));
+        (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
+        const source = document.createElement("a");
+        source.href = detail.official_source_url;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "Open official episode ↗";
+        body.append(source);
+        if (detail.episode?.transcript_url) {
+          const transcript = document.createElement("a");
+          transcript.href = detail.episode.transcript_url;
+          transcript.target = "_blank";
+          transcript.rel = "noopener noreferrer";
+          transcript.textContent = "Open official transcript ↗";
+          body.append(transcript);
+        }
+        commit(body);
+      } catch (error) {
+        if (error?.name !== "AbortError" && requestSequence === sequence) {
+          if (discoveryRelationship) renderDiscoveryFailure(error?.message || "This episode observation could not be loaded.", discoveryRelationship);
+          else renderError(host, error?.message || "This episode observation could not be loaded.");
         }
       }
     }

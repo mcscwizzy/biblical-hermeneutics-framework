@@ -37,6 +37,8 @@ the authoritative reviewed research source.
   evidence navigation, and curation inputs.
 - [PLAISIO Phase 5A research discovery](narrative-explorer/plaisio-phase5a.md) —
   passage discovery usability findings, improvements, coverage gaps, and tests.
+- [PLAISIO Phase 5C Naked Bible research integration](narrative-explorer/plaisio-phase5c.md) —
+  resumable archive inventory workflow, provenance architecture, and current completion status.
 - [PLAISIO Phase 5B eligibility report](narrative-explorer/plaisio-phase5b-eligibility-report.md) —
   read-only reason report for the sparse Psalm 82, John 1:1–5, and
   Revelation 1 discovery records.

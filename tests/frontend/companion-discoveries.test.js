@@ -3,6 +3,19 @@ const assert = require("node:assert/strict");
 
 const discoveries = require("../../bhf_web/static/companion-discoveries.js");
 
+test("passage ranking admits only reviewed, publication eligible Naked Bible observations", () => {
+  const eligible = {
+    id: "obs-1", domain: "naked_bible", record_kind: "research_observation",
+    review_status: "reviewed", content_status: "publication_eligible",
+    evidence_category: "secondary_source_interpretation", title: "Episode 249", summary: "Source-grounded observation.",
+    navigation: {kind: "naked_bible_observation", target_id: "obs-1"},
+    applicable_passage_anchors: [{reference: "Psalms 82", relationship_scope: "full_chapter"}],
+  };
+  const draft = {...eligible, id: "obs-draft", review_status: "draft", navigation: {kind: "naked_bible_observation", target_id: "obs-draft"}};
+  const ranked = discoveries.rankPassageDiscoveries([eligible, draft], {reference: "Psalms 82:6", book: "Psalms", chapter: 82, selectedVerses: [6]}, {});
+  assert.deepEqual(ranked.map(({resource, targetId}) => [resource, targetId]), [["naked_bible", "obs-1"]]);
+});
+
 
 class FakeElement {
   constructor(tagName, ownerDocument) {
@@ -180,6 +193,17 @@ test("Walk the Land Dig In omits duplicate explanations while keeping evidence a
       .some((child) => child.className === "companion-discovery-explanation"),
     false,
   );
+});
+
+
+test("discovery cards show recorded interpretive qualifications", () => {
+  const {panel, selectors} = fixturePanel();
+  const qualified = card("qualified", "walk_the_land");
+  qualified.interpretive_qualifications = ["This identifies the speaker's proposal, not a settled conclusion."];
+  discoveries.render(panel, {presentation_packet: {cards: [qualified]}});
+  const rendered = selectors["[data-companion-land]"].children[0];
+  assert.equal(rendered.children[3].className, "companion-discovery-qualification");
+  assert.match(rendered.children[3].textContent, /Interpretive qualifications: This identifies the speaker's proposal/);
 });
 
 

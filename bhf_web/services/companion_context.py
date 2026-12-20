@@ -42,6 +42,7 @@ from framework.canonical_library.narration import CanonicalNarrator
 from framework.canonical_library.scripture import parse_scripture_references
 from framework.lexical.service import DEFAULT_LEXICAL_DATABASE_PATH
 from .companion_locations import compose_location_page, select_ckl_locations
+from .naked_bible import passage_observations
 
 
 AVAILABLE = "available"
@@ -309,6 +310,14 @@ class CompanionContextService:
                 reference, canonical_results, selected, self._canonical_library
             ),
         )
+        naked_bible_discoveries = self._probe(
+            "naked_bible",
+            subsystems,
+            lambda: passage_observations(reference, selected),
+            fallback=None,
+        )
+        if canonical_discoveries is not None and naked_bible_discoveries is not None:
+            canonical_discoveries.extend(naked_bible_discoveries)
         return {
             "reference": reference,
             "scope": "passage" if start is not None else "chapter",
@@ -317,8 +326,8 @@ class CompanionContextService:
             "summaries": summaries,
             "passage_discovery": {
                 "status": (
-                    "unavailable" if canonical_discoveries is None and archaeology is None
-                    else "partial" if canonical_discoveries is None or archaeology is None
+                    "unavailable" if canonical_discoveries is None and archaeology is None and naked_bible_discoveries is None
+                    else "partial" if canonical_discoveries is None or archaeology is None or naked_bible_discoveries is None
                     else "complete"
                 ),
                 "records": [

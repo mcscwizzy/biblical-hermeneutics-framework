@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v68";
+const CACHE_VERSION = "v69";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -43,6 +43,9 @@ const STATIC_ASSETS = [
   "/static/icons/apple-touch-icon.png?v=20261219brand1",
 
   "/static/style.css",
+  "/static/styles/theme.css?v=20261219nb3",
+  "/static/style.css?v=20261219nb3",
+  "/static/naked-bible-catalog.js?v=20261219nb3",
   "/static/style.css?v=20261219passagenav1",
   "/static/style.css?v=20261219personalstudy1",
   "/static/styles/theme.css",
