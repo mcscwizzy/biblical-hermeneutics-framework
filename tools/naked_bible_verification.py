@@ -24,10 +24,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools import naked_bible_research as nb
+from framework.canonical_library.scripture import parse_scripture_reference
 
 TEXT_DIR_DEFAULT = Path.home() / "plaisio-source-cache/text"
 COVERAGE_DIR_DEFAULT = ROOT / "docs/narrative-explorer/naked-bible-transcript-audit"
 VERIFICATION_DATE = "2026-12-20"
+VERIFICATION_ENGINE_VERSION = "3"
 
 STATUS_CONFIRMED = "Source support confirmed by automated inspection"
 STATUS_CLARIFICATION = "Requires editorial clarification"
@@ -195,29 +197,57 @@ def format_locator(pages: list[int], original: str) -> str:
 
 
 def relationship_pages(pages: list[str], reference: str, episode_title: str = "") -> dict:
-    match = re.match(r"^(.*?)\s+(\d+)(?::|$)", reference)
-    single_chapter = False
-    if not match:
-        # Single-chapter book with verse range but no chapter, for example "Jude 14-15".
-        match = re.match(r"^(.*?)\s+(\d+)(?:-\d+)?$", reference)
-        single_chapter = bool(match)
-    if not match:
-        return {"status": "unparsed", "explicit_pages": [], "book_pages": []}
-    book, chapter = match.group(1), match.group(2)
-    pattern = BOOK_ALIASES.get(book, re.escape(book))
-    chapter_pattern = (r"(?:1\s*:\s*)?" + re.escape(chapter)) if single_chapter else re.escape(chapter)
-    explicit_rx = re.compile(r"(?<![A-Za-z0-9])(?:" + pattern + r")\.?\s*" + chapter_pattern + r"\b", re.I)
-    book_rx = re.compile(r"(?<![A-Za-z0-9])(?:" + pattern + r")(?![A-Za-z])", re.I)
-    explicit = [i + 1 for i, text in enumerate(pages) if explicit_rx.search(text)]
+    """Find book/chapter/verse evidence without widening verse refs to chapters.
+
+    Chapter-only mentions are deliberately not treated as verse-level support.
+    The parser canonicalizes references; aliases are used only to locate the
+    normalized span in transcript text.
+    """
+    parsed = parse_scripture_reference(reference, book_alias_lookup=nb.BOOK_ALIAS_LOOKUP)
+    empty = {"status": "unparsed", "support_level": "unsupported_or_unresolved",
+             "explicit_pages": [], "chapter_pages": [], "book_pages": [], "verse_pages": []}
+    if parsed is None:
+        return empty
+    canonical = parsed.book
+    aliases = BOOK_ALIASES.get(canonical, re.escape(canonical)).split("|")
+    book_pattern = "(?:" + "|".join(re.escape(alias) for alias in aliases) + ")"
+    book_rx = re.compile(r"(?<![A-Za-z0-9])" + book_pattern + r"\.?(?![A-Za-z])", re.I)
     book_pages = [i + 1 for i, text in enumerate(pages) if book_rx.search(text)]
-    status = "explicit_in_transcript" if explicit else "book_mentioned_only" if book_pages else "not_found_in_transcript"
-    if not explicit and re.search(pattern, episode_title, re.I):
-        chapter_rx = re.compile(r"\bchapter\s+" + re.escape(chapter) + r"\b", re.I)
-        chapter_pages = [i + 1 for i, text in enumerate(pages) if chapter_rx.search(text)]
-        if chapter_pages:
-            explicit = chapter_pages
-            status = "chapter_mentioned_in_transcript"
-    return {"status": status, "explicit_pages": explicit, "book_pages": book_pages}
+    chapter_pages: list[int] = []
+    verse_pages: list[int] = []
+    if parsed.start_chapter is not None:
+        ch = parsed.start_chapter
+        ch_rx = re.compile(r"(?<![A-Za-z0-9])" + book_pattern + r"\.?\s+" + str(ch) + r"(?!\d)", re.I)
+        spelled_ch_rx = re.compile(r"\bchapter\s+" + str(ch) + r"\b", re.I)
+        chapter_pages = [i + 1 for i, text in enumerate(pages)
+                         if ch_rx.search(text) or (book_rx.search(text) and spelled_ch_rx.search(text))]
+        if parsed.start_verse is not None:
+            end_chapter = parsed.end_chapter or ch
+            end_verse = parsed.end_verse or parsed.start_verse
+            verse_rx = re.compile(r"(?<![A-Za-z0-9])" + book_pattern + r"\.?\s+(\d+)\s*:\s*(\d+)(?:\s*[-–—]\s*(?:(\d+)\s*:\s*)?(\d+))?", re.I)
+            for i, text in enumerate(pages):
+                matched = False
+                for item in verse_rx.finditer(text):
+                    start_c, start_v = int(item.group(1)), int(item.group(2))
+                    finish_c = int(item.group(3) or start_c)
+                    finish_v = int(item.group(4) or start_v)
+                    if start_c != finish_c and start_c == end_chapter and finish_c == ch:
+                        start_c, start_v, finish_c, finish_v = finish_c, finish_v, start_c, start_v
+                    if start_c == finish_c == ch and max(start_v, parsed.start_verse) <= min(finish_v, end_verse):
+                        matched = True
+                        break
+                if matched:
+                    verse_pages.append(i + 1)
+    if verse_pages:
+        level, status, explicit = "explicit_verse_or_overlapping_range", "explicit_verse_in_transcript", verse_pages
+    elif chapter_pages:
+        level, status, explicit = "explicit_chapter_discussion", "chapter_mentioned_in_transcript", chapter_pages
+    elif book_pages:
+        level, status, explicit = "book_mention_only", "book_mentioned_only", []
+    else:
+        level, status, explicit = "unsupported_or_unresolved", "not_found_in_transcript", []
+    return {"status": status, "support_level": level, "explicit_pages": explicit,
+            "chapter_pages": chapter_pages, "book_pages": book_pages, "verse_pages": verse_pages}
 
 
 def window_score(page_words: list[set[str]], keywords: set[str], start: int, end: int) -> tuple[int, float]:
@@ -262,13 +292,17 @@ def check_speaker(observation: dict, episode: dict, pages: list[str]) -> dict:
     surnames = [name for name in raw_surnames if re.sub(r"[^A-Za-z]", "", name)]
     header = pages[0] if pages else ""
     dialogue_labels = " ".join(re.findall(r"(?m)^\s*[A-Z]{1,4}:", "\n".join(pages)))
-    full = " ".join(pages)
+    # A name in a later discussion is not evidence that the person is a speaker.
+    # Require a transcript header or an explicit Teacher/Guest/Host label.
+    labels = re.findall(r"(?i)\b(?:teacher|guest|host|speaker|interviewer)\s*:\s*([^.;]{2,100})", header)
     matched = {}
     for name in surnames:
         pieces = [re.sub(r"[^A-Za-z]", "", piece) for piece in re.split(r"[-\s]+", name)]
         pieces = [piece for piece in pieces if piece]
         pattern = r"[- ]?".join(re.escape(piece) for piece in pieces)
-        matched[name] = bool(pattern and re.search(pattern, header + " " + full, re.I))
+        name_rx = r"(?<![A-Za-z])" + pattern + r"(?![A-Za-z])"
+        matched[name] = bool(pattern and (re.search(name_rx, header, re.I) or
+                                           any(re.search(name_rx, label, re.I) for label in labels)))
     if matched and all(matched.values()):
         status = "consistent_with_transcript"
     elif matched:
@@ -297,8 +331,10 @@ def classify(observation: dict, episode: dict, pages: list[str] | None,
                   if check["status"] == "not_found_in_transcript"
                   and check.get("relationship_type") == "primary_passage"]
     ungrounded_supporting = [check["reference"] for check in relationship_checks
-                             if check["status"] == "not_found_in_transcript"
-                             and check.get("relationship_type") != "primary_passage"]
+                             if check.get("relationship_type") != "primary_passage"
+                             and check.get("support_level") not in {"explicit_verse_or_overlapping_range",
+                                                                      "explicit_chapter_discussion",
+                                                                      "contextually_established_passage_discussion"}]
     book_only = [check["reference"] for check in relationship_checks
                  if check["status"] == "book_mentioned_only"]
     if ungrounded_supporting:
@@ -315,7 +351,9 @@ def classify(observation: dict, episode: dict, pages: list[str] | None,
         notes.append("Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.")
     weak_primary = [check["reference"] for check in relationship_checks
                     if check.get("relationship_type") == "primary_passage"
-                    and check["status"] not in {"explicit_in_transcript", "chapter_mentioned_in_transcript"}]
+                    and check.get("support_level") not in {"explicit_verse_or_overlapping_range",
+                                                             "explicit_chapter_discussion",
+                                                             "contextually_established_passage_discussion"}]
     if weak_primary:
         notes.append("Primary passage not explicitly anchored by book/chapter on the cited pages: " + ", ".join(weak_primary) + ".")
     if coverage < 0.15 and matched < 3 and not any(check["explicit_pages"] for check in relationship_checks):
@@ -336,6 +374,7 @@ def verify_observation(observation: dict, episode: dict, text_dir: Path) -> dict
             "status": STATUS_INVESTIGATE,
             "checked_at": VERIFICATION_DATE,
             "method": "automated transcript page inspection",
+            "engine_version": VERIFICATION_ENGINE_VERSION,
             "locator_changed": False,
             "claim_term_coverage": 0.0,
             "matched_claim_terms": 0,
@@ -408,7 +447,8 @@ def verify_observation(observation: dict, episode: dict, text_dir: Path) -> dict
         reference = relationship.get("reference", "")
         found = relationship_pages(pages, reference, episode.get("title", ""))
         explicit = found["explicit_pages"]
-        anchor = [p for p in explicit if (p in support_pages or relationship.get("relationship_type") == "primary_passage")]
+        # Anchors are assigned after all relationship pages have had a chance to
+        # extend the final supporting locator.
         if explicit and not any(p in support_pages for p in explicit):
             # Add the first contiguous discussion block when it carries claim terms too.
             block = ranges_from_pages(explicit)[0]
@@ -422,15 +462,23 @@ def verify_observation(observation: dict, episode: dict, text_dir: Path) -> dict
             "reference": reference,
             "relationship_type": relationship.get("relationship_type"),
             "status": found["status"],
+            "support_level": found["support_level"],
             "explicit_pages": explicit,
+            "chapter_pages": found["chapter_pages"],
             "book_pages": found["book_pages"],
-            "anchor_pages": anchor,
+            "anchor_pages": [],
         })
     if resolved and additions:
         merged = sorted(set(support_pages) | set(additions))
         if merged != sorted(set(support_pages)):
             support_pages = merged
             locator_changed = True
+
+    # Anchor pages must be computed against the final support set, after every
+    # valid relationship page range has been added.
+    final_support = set(support_pages)
+    for check in relationship_checks:
+        check["anchor_pages"] = [page for page in check["explicit_pages"] if page in final_support]
 
     # Recompute coverage on final support pages; keep the best-window overlap
     # as evidence when no precise locator could be established.
@@ -448,6 +496,7 @@ def verify_observation(observation: dict, episode: dict, text_dir: Path) -> dict
 
     result = {
         "status": status,
+        "engine_version": VERIFICATION_ENGINE_VERSION,
         "checked_at": VERIFICATION_DATE,
         "method": "automated transcript page inspection",
         "locator_resolved": resolved,
@@ -457,7 +506,8 @@ def verify_observation(observation: dict, episode: dict, text_dir: Path) -> dict
         "claim_term_count": len(keywords),
         "supporting_pages": ranges_from_pages(support_pages) if support_pages else [],
         "relationship_checks": [
-            {key: check[key] for key in ("reference", "relationship_type", "status", "explicit_pages", "anchor_pages")}
+            {key: check[key] for key in ("reference", "relationship_type", "status", "support_level",
+                                         "explicit_pages", "chapter_pages", "anchor_pages")}
             for check in relationship_checks
         ],
         "speaker_check": {"status": speaker_check["status"], "surnames": speaker_check["surnames"]},
@@ -469,7 +519,7 @@ def verify_observation(observation: dict, episode: dict, text_dir: Path) -> dict
     return result
 
 
-def apply_batch(manifest: dict, text_dir: Path, batch_size: int) -> dict:
+def apply_batch(manifest: dict, text_dir: Path, batch_size: int, *, reverify: bool = False) -> dict:
     observations = manifest.setdefault("observations", [])
     episodes = {episode["id"]: episode for episode in manifest.get("episodes", [])}
     verification_meta = manifest.setdefault("research_grounding_verification", {
@@ -482,7 +532,9 @@ def apply_batch(manifest: dict, text_dir: Path, batch_size: int) -> dict:
         "human_reviewed": 0,
         "publication_eligible": 0,
     })
-    pending = [record for record in observations if "automated_grounding" not in record]
+    pending = [record for record in observations
+               if ("automated_grounding" not in record or
+                   (reverify and record.get("automated_grounding", {}).get("engine_version") != VERIFICATION_ENGINE_VERSION))]
     checkpoint: dict = {"batch": len(verification_meta["batch_checkpoints"]) + 1}
     processed = 0
     for record in pending[:max(0, batch_size)]:
@@ -496,11 +548,18 @@ def apply_batch(manifest: dict, text_dir: Path, batch_size: int) -> dict:
         elif record["id"] == "nbp423-draft-01":
             record["speaker_review_note"] = "Transcript identifies Dr. Peter Goeman as guest and Dr. Michael S. Heiser as teacher; the claim is attributed to Goeman."
         result = verify_observation(record, episode, text_dir)
+        # Keep the previous automated result for auditability while allowing a
+        # deterministic, resumable re-run after verifier changes.
+        if "automated_grounding" in record:
+            record.setdefault("automated_grounding_history", []).append(record["automated_grounding"])
         record["automated_grounding"] = result
-        if result.get("locator_changed") and result.get("new_source_locator"):
+        may_replace_locator = record.get("refinement_status") in {
+            None, "unresolved_locator", "locator_resolved_automated"
+        }
+        if result.get("locator_changed") and result.get("new_source_locator") and may_replace_locator:
             record["source_locator_before_grounding"] = record.get("source_locator")
             record["source_locator"] = result["new_source_locator"]
-            if record.get("refinement_status") in {"unresolved_locator", None}:
+            if record.get("refinement_status") in {"unresolved_locator", "locator_resolved_automated", None}:
                 record["refinement_status"] = "locator_resolved_automated"
                 record["refinement_notes"] = "Page-less locator resolved to supporting transcript pages by automated page inspection."
         elif record.get("refinement_status") == "unresolved_locator" and result.get("locator_resolved"):
@@ -685,6 +744,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--text-dir", type=Path, default=TEXT_DIR_DEFAULT)
     run.add_argument("--batch-size", type=int, default=51)
     run.add_argument("--max-batches", type=int, default=1)
+    run.add_argument("--reverify", action="store_true", help="reprocess records with prior automated_grounding; preserve prior results")
     cov = sub.add_parser("coverage", help="regenerate draft coverage CSVs")
     cov.add_argument("--manifest", type=Path, default=nb.DEFAULT_MANIFEST)
     cov.add_argument("--output-dir", type=Path, default=COVERAGE_DIR_DEFAULT)
@@ -695,7 +755,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(summary, indent=2))
         return 0
     for _ in range(max(0, args.max_batches)):
-        checkpoint = apply_batch(payload, args.text_dir, args.batch_size)
+        checkpoint = apply_batch(payload, args.text_dir, args.batch_size, reverify=args.reverify)
         errors = nb.validate(payload)
         if errors:
             print("VALIDATION FAILED: " + "; ".join(errors), file=sys.stderr)
