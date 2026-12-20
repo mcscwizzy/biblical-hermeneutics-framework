@@ -65,7 +65,7 @@ def _proposal(rid: str, *, page: int = 1, note: str | None = None) -> dict:
         "evidence_classification": "secondary_source_interpretation",
         "research_domain": "biblical interpretation and ancient context",
         "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Acts 14:8-20"}],
-        "substantive_inspection_note": note or f"Inspected p. {page}: verified Heiser's specific reading of the crowd's reaction and the apostles' response in the dialogue.",
+        "substantive_inspection_note": note or f"Inspected p. {page}: verified Heiser's specific reading of Acts 14:8-20, the crowd's reaction, and the apostles' response in the dialogue.",
     }
 
 
@@ -99,6 +99,11 @@ def test_worker_result_requires_exact_assigned_ids_and_observation_specific_page
         runner.validate_worker_result(
             {"results": [proposal], "new_observations": []}, manifest, assigned, text_dir,
         )
+
+
+def test_note_page_parser_ignores_scripture_chapter_and_verse_numbers():
+    note = "Inspected pp. 2–3: verified the Acts 14:8–20 discussion and Paul's response."
+    assert runner._inspection_note_pages(note) == {2, 3}
 
 
 def test_consolidation_preserves_ids_review_state_rights_and_public_projection(tmp_path):

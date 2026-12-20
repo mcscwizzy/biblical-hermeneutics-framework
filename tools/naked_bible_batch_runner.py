@@ -278,6 +278,12 @@ def _page_numbers(text: str) -> set[int]:
     return set(verification.cited_page_numbers(text))
 
 
+def _inspection_note_pages(note: str) -> set[int]:
+    """Read only the opening page citation, excluding Bible refs in the note."""
+    match = re.match(r"^\s*Inspected\s+([^:]+):", note, re.IGNORECASE)
+    return _page_numbers(match.group(1)) if match else set()
+
+
 def validate_worker_result(
     payload: Any,
     manifest: dict[str, Any],
@@ -327,7 +333,7 @@ def validate_worker_result(
         if not row["source_locator"].casefold().startswith("official transcript,"):
             raise BatchError(f"observation {row['id']} locator must identify the official transcript")
         pages = _page_numbers(row["source_locator"])
-        noted_pages = _page_numbers(row["substantive_inspection_note"])
+        noted_pages = _inspection_note_pages(row["substantive_inspection_note"])
         if not pages or not noted_pages or not noted_pages.issubset(pages):
             raise BatchError(f"observation {row['id']} needs matching precise page citations in its locator and note")
         if len(row["substantive_inspection_note"].strip()) < 45:
@@ -575,6 +581,12 @@ def git_checkpoint(message: str, coverage_dir: Path, log: RunLog) -> str:
     return commit
 
 
+def require_clean_index() -> None:
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+    if staged.returncode != 0:
+        raise BatchError("refusing to start while unrelated changes are already staged")
+
+
 def _read_result(path: Path) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -600,7 +612,13 @@ def _worker_result_with_retries(
         result_path = job_dir / f"worker-result-attempt-{attempt}.json"
         log.write(f"worker attempt={attempt} assigned={len(assigned)}")
         try:
-            invoke_worker(codex_command, prompt, schema_path, result_path, timeout=timeout)
+            attempt_prompt = prompt
+            if last_error is not None:
+                attempt_prompt += (
+                    "\n\nThe previous attempt failed orchestration validation. Correct this issue "
+                    "before returning the complete JSON result: " + str(last_error) + "\n"
+                )
+            invoke_worker(codex_command, attempt_prompt, schema_path, result_path, timeout=timeout)
             parsed = _read_result(result_path)
             return validate_worker_result(parsed, manifest, assigned, text_dir)
         except KeyboardInterrupt:
@@ -627,6 +645,8 @@ def run_batches(args: argparse.Namespace) -> int:
     try:
         with exclusive_lock(lock_path):
             log.write(f"run started archive={archive_path} batch_size={args.batch_size} max_batches={args.max_batches or 'unlimited'}")
+            if not args.dry_run:
+                require_clean_index()
             processed_batches = 0
             if not args.dry_run:
                 if not text_dir.is_dir():
