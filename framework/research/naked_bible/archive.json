@@ -10614,9 +10614,9 @@
       "metadata_verification_status": "partially_verified",
       "transcript_availability": "linked_unchecked",
       "transcript_redistribution_rights": "unknown",
-      "research_processing_status": "unprocessed",
-      "observation_review_status": "none",
-      "publication_eligibility": "ineligible",
+      "research_processing_status": "in_review",
+      "observation_review_status": "drafts_present",
+      "publication_eligibility": "pending_review",
       "verified_at": "2026-12-19",
       "verification_sources": [
         "https://nakedbiblepodcast.com/podcast/naked-bible-366-revelation-4-part-1/"
@@ -13936,6 +13936,36 @@
           "reference": "Exodus 22:6-8"
         }
       ]
+    },
+    {
+      "id": "nb366-revelation-daniel-council",
+      "episode_id": "nbp-cd2f3065e3a3",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-366-revelation-4-part-1/",
+      "source_locator": "Official transcript, pp. 11–13 and 15–17 (approximately 35:00–50:00); https://nakedbiblepodcast.com/wp-content/uploads/2021/03/NB-366-Transcript.pdf",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "biblical interpretation and New Testament",
+      "interpretive_qualifications": [
+        "Heiser presents a scholarly interpretation of literary relationships, not a claim that the passages are identical.",
+        "He attributes the identification of the scroll as the Lamb's book of life specifically to R. Dean Davis; that identification is distinct from the broader courtroom comparison."
+      ],
+      "original_explanation": "Heiser reads Revelation 4–5 against Daniel 7's heavenly court, where thrones and heavenly attendants accompany divine judgment. Drawing on scholarship he discusses in the episode, he argues that the parallels help readers recognize a divine council and courtroom setting in Revelation. He distinguishes Davis's particular interpretation of the scroll from the wider case for the courtroom setting.",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 4"
+        },
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 5"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Daniel 7:9-13"
+        }
+      ],
+      "scripture_relationship_count": 3
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
