@@ -21706,111 +21706,31 @@
       "episode_id": "nbp-72148fb4454b",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-50-acts-14/",
-      "source_locator": "Official transcript, pp. 1–3 and 9–10",
+      "source_locator": "Official transcript, pp. 9–13",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation and Greco-Roman context",
+      "research_domain": "Pauline chronology and visionary experience",
       "interpretive_qualifications": [
-        "The episode rejects one proposed chronological identification; it does not identify with certainty the event behind Paul’s account in 2 Corinthians 12."
+        "The chronology is Heiser’s argument against identifying the experience with Lystra; he proposes the Jerusalem vision as a better candidate rather than claiming that 2 Corinthians names the event."
       ],
-      "original_explanation": "Heiser discusses Acts 14 through ancient ideas about the gods and Paul’s response to the events at Lystra. He also considers whether Paul’s experience in 2 Corinthians 12 can be situated at Lystra, and rejects that proposed identification because the chronology does not align in his reading.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Heiser considers whether Paul’s stoning at Lystra in Acts 14 was the event behind the heavenly experience described in 2 Corinthians 12. He rejects that identification because, in his chronology, the fourteen-year interval places Paul’s experience before the Lystra episode. He points instead toward Paul’s earlier Jerusalem trance vision, which he develops in a later episode.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Acts 14:8-20"
+          "reference": "Acts 14:19-20"
         },
         {
           "relationship_type": "supporting_scripture",
           "reference": "2 Corinthians 12:1-10"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Acts 22:17-21"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.65,
-        "matched_claim_terms": 11,
-        "claim_term_count": 17,
-        "supporting_pages": [
-          [
-            1,
-            3
-          ],
-          [
-            9,
-            10
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Acts 14:8-20",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              2,
-              3,
-              5,
-              6,
-              8,
-              13
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              5,
-              6,
-              8,
-              13
-            ],
-            "anchor_pages": [
-              1,
-              2,
-              3
-            ]
-          },
-          {
-            "reference": "2 Corinthians 12:1-10",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              9,
-              10
-            ],
-            "chapter_pages": [
-              2,
-              9,
-              10,
-              11,
-              12,
-              13
-            ],
-            "anchor_pages": [
-              9,
-              10
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–13: verified that Heiser compares the Lystra stoning with the fourteen-year reference in 2 Corinthians, rejects the near-death identification on chronological grounds, and previews the Jerusalem trance as a possible alternative.",
       "source_locator_before_grounding": "Official transcript, pp. 9–10",
       "automated_grounding_history": [
         {
@@ -21970,78 +21890,133 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.65,
+          "matched_claim_terms": 11,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              1,
+              3
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 14:8-20",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                8,
+                13
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                8,
+                13
+              ],
+              "anchor_pages": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "reference": "2 Corinthians 12:1-10",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9,
+                10
+              ],
+              "chapter_pages": [
+                2,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                9,
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–13: verified that Heiser compares the Lystra stoning with the fourteen-year reference in 2 Corinthians, rejects the near-death identification on chronological grounds, and previews the Jerusalem trance as a possible alternative.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp051-draft-01",
-      "episode_id": "nbp-4f38f6ca3a59",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-51-acts-15/",
-      "source_locator": "Official transcript, pp. 5–7 and 12–13",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical theology",
-      "interpretive_qualifications": [
-        "This reports Heiser’s reading of the council’s decision and the role of its stipulations; their relation to Torah observance remains debated."
-      ],
-      "original_explanation": "Heiser presents the Jerusalem council in Acts 15 as a decision that Gentiles need not become Jews through circumcision and full Torah observance in order to be accepted. He emphasizes James’ use of Scripture in support of Gentile inclusion and distinguishes the council’s practical stipulations from requirements for salvation.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 15:1-21"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Amos 9:11-12"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
+        "locator_changed": false,
         "claim_term_coverage": 0.65,
         "matched_claim_terms": 17,
         "claim_term_count": 26,
         "supporting_pages": [
           [
-            2,
-            2
-          ],
-          [
-            5,
-            7
-          ],
-          [
-            12,
+            9,
             13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 15:1-21",
+            "reference": "Acts 14:19-20",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              2
+              1,
+              2,
+              3,
+              5,
+              6,
+              8,
+              13
             ],
             "chapter_pages": [
               1,
@@ -22049,35 +22024,53 @@
               3,
               5,
               6,
-              10,
-              11,
-              12,
-              14
+              8,
+              13
             ],
             "anchor_pages": [
-              2
+              13
             ]
           },
           {
-            "reference": "Amos 9:11-12",
+            "reference": "2 Corinthians 12:1-10",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4,
-              5,
-              11
+              9,
+              10
             ],
             "chapter_pages": [
               2,
-              4,
-              5,
-              6,
-              8,
-              11
+              9,
+              10,
+              11,
+              12,
+              13
             ],
             "anchor_pages": [
-              5
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Acts 22:17-21",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10,
+              11
+            ],
+            "chapter_pages": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "anchor_pages": [
+              10,
+              11
             ]
           }
         ],
@@ -22088,12 +22081,41 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2, 5–7, and 12–13"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp051-draft-01",
+      "episode_id": "nbp-4f38f6ca3a59",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-51-acts-15/",
+      "source_locator": "Official transcript, pp. 5–7 and 12–14",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Acts, prophecy, and Gentile inclusion",
+      "interpretive_qualifications": [
+        "Heiser’s account of James’s adaptation and of the stipulations’ relation to resident aliens is an interpretation of the council’s reasoning, not an uncontested explanation."
+      ],
+      "original_explanation": "Heiser presents Acts 15 as resolving whether Gentiles must become Jews to enter the Jesus movement. He argues that James adapts the Septuagint wording of Amos 9 to read David’s restored “tent” as the Davidic line fulfilled in Jesus and to frame Gentile inclusion as part of that restoration. He also explains the council’s stipulations through Leviticus 17–18: in his account, they echo rules for resident aliens living among Israel and support community life rather than establish conditions for salvation.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 15:1-21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Amos 9:11-12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 17:8-18:30"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–7 and 12–14: verified Heiser’s comparison of the Masoretic, Septuagint, and Acts wording of Amos, his Davidic interpretation of the tent, and his explanation of the four stipulations through Leviticus 17–18.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -22256,54 +22278,103 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2, 5–7, and 12–13"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.65,
+          "matched_claim_terms": 17,
+          "claim_term_count": 26,
+          "supporting_pages": [
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 15:1-21",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                10,
+                11,
+                12,
+                14
+              ],
+              "anchor_pages": [
+                2
+              ]
+            },
+            {
+              "reference": "Amos 9:11-12",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                11
+              ],
+              "chapter_pages": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                11
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2, 5–7, and 12–13"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–7 and 12–14: verified Heiser’s comparison of the Masoretic, Septuagint, and Acts wording of Amos, his Davidic interpretation of the tent, and his explanation of the four stipulations through Leviticus 17–18.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp052-draft-01",
-      "episode_id": "nbp-1d99c5c7da72",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-52-acts-16-17/",
-      "source_locator": "Official transcript, pp. 2–3 and 9",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and ancient context",
-      "interpretive_qualifications": [
-        "The episode’s Deuteronomy 32 connection is an interpretive proposal; Paul’s engagement with pagan writers does not make their works equivalent to Scripture."
-      ],
-      "original_explanation": "Heiser discusses Acts 16–17 through episodes involving the Spirit’s direction, the ‘python spirit,’ prison deliverance, and Paul’s engagement with pagan literature. He highlights the use of that literature to articulate biblical theology within a Gentile setting and connects Paul’s argument with the Deuteronomy 32 worldview.",
-      "scripture_relationship_count": 4,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 16:6-10"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 16:16-34"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 17:16-34"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 32:8-9"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -22311,110 +22382,83 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": true,
-        "claim_term_coverage": 0.61,
-        "matched_claim_terms": 14,
-        "claim_term_count": 23,
+        "claim_term_coverage": 0.58,
+        "matched_claim_terms": 25,
+        "claim_term_count": 43,
         "supporting_pages": [
           [
             2,
-            3
+            2
           ],
           [
-            6,
+            5,
             7
           ],
           [
-            9,
-            9
+            12,
+            14
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 16:6-10",
+            "reference": "Acts 15:1-21",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              2,
-              3,
-              5,
-              7,
-              9,
-              11
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              5,
-              7,
-              9,
-              11
-            ],
-            "anchor_pages": [
-              2,
-              3,
-              7,
-              9
-            ]
-          },
-          {
-            "reference": "Acts 16:16-34",
-            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              7
+              2
             ],
             "chapter_pages": [
               1,
               2,
               3,
               5,
-              7,
-              9,
-              11
-            ],
-            "anchor_pages": [
-              7
-            ]
-          },
-          {
-            "reference": "Acts 17:16-34",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              9,
-              13,
-              14
-            ],
-            "chapter_pages": [
-              9,
-              13,
-              14
-            ],
-            "anchor_pages": [
-              9
-            ]
-          },
-          {
-            "reference": "Deuteronomy 32:8-9",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              2,
               6,
+              10,
               11,
+              12,
+              14
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "Amos 9:11-12",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              5,
+              11
+            ],
+            "chapter_pages": [
+              2,
+              4,
+              5,
+              6,
+              8,
+              11
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Leviticus 17:8-18:30",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
               12
             ],
+            "chapter_pages": [
+              12,
+              13
+            ],
             "anchor_pages": [
-              6
+              12
             ]
           }
         ],
@@ -22429,8 +22473,39 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2–3, 6–7, and 9"
-      },
+        "new_source_locator": "Official transcript, pp. 2, 5–7, and 12–14"
+      }
+    },
+    {
+      "id": "nbp052-draft-01",
+      "episode_id": "nbp-1d99c5c7da72",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-52-acts-16-17/",
+      "source_locator": "Official transcript, pp. 6–7 and 10–13",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Acts and Greco-Roman context",
+      "interpretive_qualifications": [
+        "The Deuteronomy 32 framework is Heiser’s theological reading of Acts; the use of a pagan poet does not, in his argument, make that poet’s work canonical."
+      ],
+      "original_explanation": "Heiser connects the “Most High God” language in Acts 16 with the Deuteronomy 32 account of the nations and their divine allotment. In his reading of Paul’s Areopagus speech, God’s ordering of nations and their boundaries leaves them able to seek him; Paul’s use of Greek poetry helps him make that argument to a Gentile audience. He treats the cited pagan poetry as a cultural resource for expressing biblical theology, not as Scripture.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 17:22-31"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 16:16-18"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Deuteronomy 32:8-9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–7 and 10–13: verified Heiser’s link between “Most High” and Deuteronomy 32, his reading of the nations’ allotted boundaries in Acts 17, and his distinction between using Aratus and treating his poem as Scripture.",
       "source_locator_before_grounding": "Official transcript, pp. 6–7",
       "automated_grounding_history": [
         {
@@ -22659,144 +22734,223 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2–3, 6–7, and 9"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.61,
+          "matched_claim_terms": 14,
+          "claim_term_count": 23,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 16:6-10",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                9,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                9,
+                11
+              ],
+              "anchor_pages": [
+                2,
+                3,
+                7,
+                9
+              ]
+            },
+            {
+              "reference": "Acts 16:16-34",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                9,
+                11
+              ],
+              "anchor_pages": [
+                7
+              ]
+            },
+            {
+              "reference": "Acts 17:16-34",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                9,
+                13,
+                14
+              ],
+              "chapter_pages": [
+                9,
+                13,
+                14
+              ],
+              "anchor_pages": [
+                9
+              ]
+            },
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                2,
+                6,
+                11,
+                12
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–3, 6–7, and 9"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–7 and 10–13: verified Heiser’s link between “Most High” and Deuteronomy 32, his reading of the nations’ allotted boundaries in Acts 17, and his distinction between using Aratus and treating his poem as Scripture.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp054-draft-01",
-      "episode_id": "nbp-5f7d23b0e6e0",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-54-acts-18-19/",
-      "source_locator": "Official transcript, pp. 2–3 and 6–7",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation",
-      "interpretive_qualifications": [
-        "This records the episode’s proposed narrative parallels and does not imply that every manifestation of the Spirit is identical across the accounts."
-      ],
-      "original_explanation": "Heiser examines Acts 18–19, including the authentication of ministry outside the apostles’ immediate circle and the accounts of the sons of Sceva and the Ephesian riot. He relates the language and manifestations surrounding new believers to Luke’s earlier Pentecost narrative.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 18:24-28"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 19:1-20"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 2:1-4"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 15,
-        "claim_term_count": 22,
+        "locator_changed": false,
+        "claim_term_coverage": 0.67,
+        "matched_claim_terms": 22,
+        "claim_term_count": 33,
         "supporting_pages": [
-          [
-            2,
-            3
-          ],
           [
             6,
             7
           ],
           [
-            15,
-            15
+            10,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 18:24-28",
+            "reference": "Acts 17:22-31",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              15
+              9,
+              13,
+              14
             ],
             "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              15
+              9,
+              13,
+              14
             ],
             "anchor_pages": [
-              2,
-              3,
-              6,
-              7,
-              15
+              13
             ]
           },
           {
-            "reference": "Acts 19:1-20",
+            "reference": "Acts 16:16-18",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              15
+              7
             ],
             "chapter_pages": [
+              1,
+              2,
+              3,
               5,
-              6,
+              7,
               9,
-              10,
-              11,
-              13,
-              15
+              11
             ],
             "anchor_pages": [
-              15
+              7
             ]
           },
           {
-            "reference": "Acts 2:1-4",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              7
+              6
             ],
             "chapter_pages": [
-              7
+              2,
+              6,
+              11,
+              12
             ],
             "anchor_pages": [
-              7
+              6
             ]
           }
         ],
@@ -22807,12 +22961,41 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2–3, 6–7, and 15"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp054-draft-01",
+      "episode_id": "nbp-5f7d23b0e6e0",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-54-acts-18-19/",
+      "source_locator": "Official transcript, pp. 3–7",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Acts and apostolic authority",
+      "interpretive_qualifications": [
+        "Heiser acknowledges that Acts does not state this as Luke’s explicit explanation; the proposed function is inferred from the narrative parallels."
+      ],
+      "original_explanation": "Heiser compares Apollos, whose incomplete instruction is left unspecified in Acts 18, with the Ephesian disciples who know only John’s baptism in Acts 19. He reads Paul’s baptism and laying on of hands, followed by manifestations of the Spirit, as validating those disciples’ testimony and linking Paul’s ministry to the Pentecost pattern associated with Peter. He suggests that this narrative pattern also supports Paul’s apostolic standing.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 19:1-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 18:24-28"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Acts 2:1-4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–7: verified that Heiser leaves Apollos’s knowledge gaps unspecified, contrasts his case with the Ephesian disciples, and presents the Pentecost and apostolic-validation pattern as an inference from Acts.",
       "source_locator_before_grounding": "Official transcript, pp. 6–7",
       "automated_grounding_history": [
         {
@@ -23006,54 +23189,129 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2–3, 6–7, and 15"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 15,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 18:24-28",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                15
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                15
+              ],
+              "anchor_pages": [
+                2,
+                3,
+                6,
+                7,
+                15
+              ]
+            },
+            {
+              "reference": "Acts 19:1-20",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                15
+              ],
+              "chapter_pages": [
+                5,
+                6,
+                9,
+                10,
+                11,
+                13,
+                15
+              ],
+              "anchor_pages": [
+                15
+              ]
+            },
+            {
+              "reference": "Acts 2:1-4",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                7
+              ],
+              "chapter_pages": [
+                7
+              ],
+              "anchor_pages": [
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–3, 6–7, and 15"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–7: verified that Heiser leaves Apollos’s knowledge gaps unspecified, contrasts his case with the Ephesian disciples, and presents the Pentecost and apostolic-validation pattern as an inference from Acts.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp056-draft-01",
-      "episode_id": "nbp-34b663410965",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-56-acts-20-21/",
-      "source_locator": "Official transcript, pp. 2–4 and 10–11",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical theology",
-      "interpretive_qualifications": [
-        "These thematic and credential-related links are Heiser’s interpretation of Luke’s narrative, not explicit explanations attached to each episode."
-      ],
-      "original_explanation": "Heiser reads Acts 20–21 as part of Paul’s movement toward Jerusalem and Rome and connects Paul’s ministry with Luke’s theme of reclaiming the nations. He treats Eutychus’ episode as contributing to the narrative presentation of Paul’s prophetic and apostolic credentials.",
-      "scripture_relationship_count": 4,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 20:7-12"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 20:17-38"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 21:1-14"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 32:8-9"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -23061,50 +23319,46 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.75,
-        "matched_claim_terms": 15,
-        "claim_term_count": 20,
+        "claim_term_coverage": 0.5,
+        "matched_claim_terms": 16,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            2,
-            4
-          ],
-          [
-            10,
-            11
+            3,
+            7
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 20:7-12",
+            "reference": "Acts 19:1-7",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              1,
-              2,
-              3,
               5,
               6,
-              7,
-              9
+              9,
+              10,
+              11,
+              13,
+              15
             ],
             "chapter_pages": [
-              1,
-              2,
-              3,
               5,
               6,
-              7,
-              9
+              9,
+              10,
+              11,
+              13,
+              15
             ],
             "anchor_pages": [
-              2,
-              3
+              5,
+              6
             ]
           },
           {
-            "reference": "Acts 20:17-38",
+            "reference": "Acts 18:24-28",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
@@ -23112,59 +23366,45 @@
               1,
               2,
               3,
+              4,
               5,
               6,
               7,
-              9
+              8,
+              15
             ],
             "chapter_pages": [
               1,
               2,
               3,
+              4,
               5,
               6,
               7,
-              9
+              8,
+              15
             ],
             "anchor_pages": [
-              2,
-              3
+              3,
+              4,
+              5,
+              6,
+              7
             ]
           },
           {
-            "reference": "Acts 21:1-14",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "reference": "Acts 2:1-4",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              10,
-              11
+              7
             ],
             "chapter_pages": [
-              10,
-              11,
-              12
+              7
             ],
             "anchor_pages": [
-              10,
-              11
-            ]
-          },
-          {
-            "reference": "Deuteronomy 32:8-9",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              2,
-              8
-            ],
-            "chapter_pages": [
-              2,
-              8
-            ],
-            "anchor_pages": [
-              2
+              7
             ]
           }
         ],
@@ -23178,7 +23418,54 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp056-draft-01",
+      "episode_id": "nbp-34b663410965",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-56-acts-20-21/",
+      "source_locator": "Official transcript, pp. 3–9 and 10–11",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Acts, narrative parallels, and Gentile mission",
+      "interpretive_qualifications": [
+        "The parallels and the Table of Nations reading are Heiser’s interpretation of Luke’s narrative. Paul’s stated plan to go to Spain does not by itself establish that he completed the journey."
+      ],
+      "original_explanation": "Heiser reads the Eutychus episode as more than comic relief: its upper-room setting and resurrection details recall Peter’s raising of Tabitha and the stories of Elijah and Elisha, thereby presenting Paul as a prophet and placing him on a level with Peter. He also interprets Paul’s Jerusalem–Rome–Spain itinerary as a westward Gentile mission shaped by the Table of Nations and the Deuteronomy 32 worldview.",
+      "scripture_relationship_count": 7,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 20:7-12"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Acts 9:36-42"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "1 Kings 17:17-24"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "2 Kings 4:32-37"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 15:19-24"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 10:1-32"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Deuteronomy 32:8-9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–9 and 10–11: verified Heiser’s upper-room and resurrection parallels for Eutychus, his argument that these elevate Paul’s status, and his reading of the Spain itinerary through the Table of Nations and Deuteronomy 32.",
       "source_locator_before_grounding": "Official transcript, pp. 7–8",
       "automated_grounding_history": [
         {
@@ -23402,109 +23689,286 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.75,
+          "matched_claim_terms": 15,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              2,
+              4
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 20:7-12",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                9
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                9
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            },
+            {
+              "reference": "Acts 20:17-38",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                9
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                9
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            },
+            {
+              "reference": "Acts 21:1-14",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                10,
+                11
+              ],
+              "chapter_pages": [
+                10,
+                11,
+                12
+              ],
+              "anchor_pages": [
+                10,
+                11
+              ]
+            },
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                8
+              ],
+              "chapter_pages": [
+                2,
+                8
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–9 and 10–11: verified Heiser’s upper-room and resurrection parallels for Eutychus, his argument that these elevate Paul’s status, and his reading of the Spain itinerary through the Table of Nations and Deuteronomy 32.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp057-draft-01",
-      "episode_id": "nbp-efa5f06f94c9",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-57-acts-22/",
-      "source_locator": "Official transcript, pp. 2–4",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation",
-      "interpretive_qualifications": [
-        "The episode proposes a relationship between two passages; neither passage explicitly identifies the other as the same event."
-      ],
-      "original_explanation": "Heiser distinguishes Paul’s trance vision in Acts 22:17–21 from the Damascus-road encounter and considers its possible relation to the experience described in 2 Corinthians 12. He argues that this proposed correlation fits the chronology better than the earlier suggestion connecting Paul’s account to the stoning at Lystra.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 22:17-21"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "2 Corinthians 12:1-10"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.64,
-        "matched_claim_terms": 14,
-        "claim_term_count": 22,
+        "locator_changed": false,
+        "claim_term_coverage": 0.86,
+        "matched_claim_terms": 30,
+        "claim_term_count": 35,
         "supporting_pages": [
           [
-            2,
-            5
+            3,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 22:17-21",
+            "reference": "Acts 20:7-12",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
+              1,
               2,
+              3,
+              5,
+              6,
               7,
-              12
+              9
             ],
             "chapter_pages": [
               1,
               2,
               3,
-              4,
               5,
+              6,
               7,
-              12,
-              13
+              9
             ],
             "anchor_pages": [
-              2
+              3,
+              5,
+              6,
+              7,
+              9
             ]
           },
           {
-            "reference": "2 Corinthians 12:1-10",
+            "reference": "Acts 9:36-42",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              6
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "1 Kings 17:17-24",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "2 Kings 4:32-37",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Romans 15:19-24",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5,
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Genesis 10:1-32",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              9,
               10
             ],
             "chapter_pages": [
-              2,
-              5,
-              6,
-              7,
-              8,
               9,
-              10,
-              12,
-              13
+              10
             ],
             "anchor_pages": [
-              5
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2,
+              8
+            ],
+            "chapter_pages": [
+              2,
+              8
+            ],
+            "anchor_pages": [
+              8
             ]
           }
         ],
@@ -23515,12 +23979,45 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2–5"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp057-draft-01",
+      "episode_id": "nbp-efa5f06f94c9",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-57-acts-22/",
+      "source_locator": "Official transcript, pp. 4–8",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pauline vision and Jewish visionary traditions",
+      "interpretive_qualifications": [
+        "Acts 22 does not explicitly identify the trance with 2 Corinthians 12; Heiser presents the correlation as a proposal supported by chronology and thematic parallels."
+      ],
+      "original_explanation": "Heiser proposes that Paul’s trance in Jerusalem in Acts 22 may be the visionary experience described in 2 Corinthians 12. He considers the chronology compatible and reads the account through Jewish heavenly-ascent and throne-room traditions, including prophetic call narratives. In this interpretation, the experience functions as a divine encounter that supports Paul’s commission to the Gentiles.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 22:17-21"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "2 Corinthians 12:1-10"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Ezekiel 1:1-28"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Daniel 7:9-14"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–8: verified Heiser’s proposed identification of the Jerusalem trance with Paul’s account in 2 Corinthians, his chronological argument, and the links he draws to Merkavah and throne-room traditions.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -23675,50 +24172,98 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2–5"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.64,
+          "matched_claim_terms": 14,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              2,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 22:17-21",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                7,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                2
+              ]
+            },
+            {
+              "reference": "2 Corinthians 12:1-10",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                10
+              ],
+              "chapter_pages": [
+                2,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–5"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–8: verified Heiser’s proposed identification of the Jerusalem trance with Paul’s account in 2 Corinthians, his chronological argument, and the links he draws to Merkavah and throne-room traditions.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp058-draft-01",
-      "episode_id": "nbp-d7db89667c86",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-58-acts-23-26/",
-      "source_locator": "Official transcript, pp. 4–7 and 11–13",
-      "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "New Testament interpretation and ancient Judaism",
-      "interpretive_qualifications": [
-        "This is Heiser’s historical and lexical framing; Luke’s narrative does not supply a full account of every group’s beliefs or terminology."
-      ],
-      "original_explanation": "Heiser draws attention to theological claims embedded in the trial narrative of Acts 23–26, including the Sadducees’ denial concerning angels and the classification of the early Jesus movement. The episode cautions against applying the modern sense of ‘heresy’ uncritically to Luke’s first-century setting.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 23:6-10"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 24:5-21"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 26:4-8"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -23726,28 +24271,25 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.31,
-        "matched_claim_terms": 8,
+        "claim_term_coverage": 0.62,
+        "matched_claim_terms": 16,
         "claim_term_count": 26,
         "supporting_pages": [
           [
             4,
-            7
-          ],
-          [
-            11,
-            13
+            8
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 23:6-10",
+            "reference": "Acts 22:17-21",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5,
-              6
+              2,
+              7,
+              12
             ],
             "chapter_pages": [
               1,
@@ -23755,51 +24297,69 @@
               3,
               4,
               5,
-              6
-            ],
-            "anchor_pages": [
-              5,
-              6
-            ]
-          },
-          {
-            "reference": "Acts 24:5-21",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
               7,
-              9
-            ],
-            "chapter_pages": [
-              6,
-              7,
-              9,
-              10
+              12,
+              13
             ],
             "anchor_pages": [
               7
             ]
           },
           {
-            "reference": "Acts 26:4-8",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "reference": "2 Corinthians 12:1-10",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              11,
-              12,
-              13
+              5,
+              10
             ],
             "chapter_pages": [
-              11,
+              2,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
               12,
               13
             ],
             "anchor_pages": [
-              11,
-              12,
-              13
+              5
+            ]
+          },
+          {
+            "reference": "Ezekiel 1:1-28",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Daniel 7:9-14",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7,
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7,
+              8
             ]
           }
         ],
@@ -23810,11 +24370,33 @@
           ]
         },
         "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp058-draft-01",
+      "episode_id": "nbp-d7db89667c86",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-58-acts-23-26/",
+      "source_locator": "Official transcript, pp. 4–6",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Second Temple Judaism and Acts",
+      "interpretive_qualifications": [
+        "Heiser presents this as his preferred explanation among several debated readings of Acts 23:8, not as a settled account of Sadducean belief."
+      ],
+      "original_explanation": "Heiser treats Acts 23:8 as ambiguous and rejects the broad conclusion that the Sadducees denied the existence of angels in every sense, since they accepted the Pentateuch. Of the options he reviews, he favors the view that they denied a form of postmortem glorification in which the righteous dead returned as angels or spirits.",
+      "scripture_relationship_count": 1,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 23:6-10"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–6: verified that Heiser reviews six explanations of the Sadducean statement, distinguishes denial of all angels from denial of an angel-like resurrection, and marks his preferred reading as an interpretation.",
       "source_locator_before_grounding": "Official transcript, pp. 4–5",
       "automated_grounding_history": [
         {
@@ -23990,50 +24572,115 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Acts 23:6-10."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.31,
+          "matched_claim_terms": 8,
+          "claim_term_count": 26,
+          "supporting_pages": [
+            [
+              4,
+              7
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 23:6-10",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                6
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            },
+            {
+              "reference": "Acts 24:5-21",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                9
+              ],
+              "chapter_pages": [
+                6,
+                7,
+                9,
+                10
+              ],
+              "anchor_pages": [
+                7
+              ]
+            },
+            {
+              "reference": "Acts 26:4-8",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                11,
+                12,
+                13
+              ],
+              "chapter_pages": [
+                11,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                11,
+                12,
+                13
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–6: verified that Heiser reviews six explanations of the Sadducean statement, distinguishes denial of all angels from denial of an angel-like resurrection, and marks his preferred reading as an interpretation.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-      }
-    },
-    {
-      "id": "nbp060-draft-01",
-      "episode_id": "nbp-68fd5e05d43c",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-60-acts-27-28/",
-      "source_locator": "Official transcript, pp. 2–3 and 9–10",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical theology",
-      "interpretive_qualifications": [
-        "The proposed motifs are an interpretive reading of Luke’s closing chapters and should not be treated as explicit citations of Deuteronomy 32."
-      ],
-      "original_explanation": "Heiser reads Acts 27–28 as more than a travel narrative, drawing attention to references to promised land and to Paul’s role in the reclamation of nations. He relates these motifs to the Deuteronomy 32 worldview as Luke brings the Acts narrative to Rome.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 27:1-44"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 28:1-31"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 32:8-9"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -24041,78 +24688,36 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.83,
-        "matched_claim_terms": 15,
-        "claim_term_count": 18,
+        "claim_term_coverage": 0.61,
+        "matched_claim_terms": 14,
+        "claim_term_count": 23,
         "supporting_pages": [
           [
-            2,
-            3
-          ],
-          [
-            9,
-            10
+            4,
+            6
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 27:1-44",
+            "reference": "Acts 23:6-10",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
+              5,
+              6
+            ],
+            "chapter_pages": [
               1,
               2,
               3,
+              4,
               5,
-              9
+              6
             ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
+            "anchor_pages": [
               5,
-              9
-            ],
-            "anchor_pages": [
-              2,
-              3,
-              9
-            ]
-          },
-          {
-            "reference": "Acts 28:1-31",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              9,
-              10,
-              12
-            ],
-            "chapter_pages": [
-              9,
-              10,
-              12
-            ],
-            "anchor_pages": [
-              9,
-              10
-            ]
-          },
-          {
-            "reference": "Deuteronomy 32:8-9",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              2
-            ],
-            "chapter_pages": [
-              2
-            ],
-            "anchor_pages": [
-              2
+              6
             ]
           }
         ],
@@ -24126,7 +24731,50 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp060-draft-01",
+      "episode_id": "nbp-68fd5e05d43c",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-60-acts-27-28/",
+      "source_locator": "Official transcript, pp. 4–5 and 13",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Acts and biblical geography",
+      "interpretive_qualifications": [
+        "The geographic and theological pattern is Heiser’s interpretation of Luke’s narrative. Paul’s planned journey to Spain does not establish that he reached it."
+      ],
+      "original_explanation": "Heiser interprets Luke’s mention of Paul’s friends in Sidon as indicating that the gospel had reached a city he associates with Israel’s promised territory. He relates that geographic detail to Paul’s intended movement from Jerusalem through Rome toward Spain and to a mission among the nations in the Deuteronomy 32 framework. The reading treats Luke’s route and place names as signs of the gospel’s expanding reach among Gentiles.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 27:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 49:13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 10:19"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 15:19-24"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Deuteronomy 32:8-9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 28:23-31"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–5 and 13: verified Heiser’s reading of Sidon through Genesis 49 and Genesis 10, and his connection of Paul’s intended Spain journey with the book’s closing account of salvation going to the Gentiles.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -24296,67 +24944,248 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.83,
+          "matched_claim_terms": 15,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 27:1-44",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                5,
+                9
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                9
+              ],
+              "anchor_pages": [
+                2,
+                3,
+                9
+              ]
+            },
+            {
+              "reference": "Acts 28:1-31",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                9,
+                10,
+                12
+              ],
+              "chapter_pages": [
+                9,
+                10,
+                12
+              ],
+              "anchor_pages": [
+                9,
+                10
+              ]
+            },
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                2
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–5 and 13: verified Heiser’s reading of Sidon through Genesis 49 and Genesis 10, and his connection of Paul’s intended Spain journey with the book’s closing account of salvation going to the Gentiles.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp063-draft-01",
-      "episode_id": "nbp-5e663e7c4db7",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-63-introducing-leviticus/",
-      "source_locator": "Official transcript, pp. 5–7",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "This is an introductory framework; the distinction between ritual and moral impurity requires attention to individual passages and should not be imposed uniformly."
-      ],
-      "original_explanation": "Heiser introduces Leviticus through its structure and recurring concepts of sacred space, holiness, and ritual versus moral impurity. The episode frames these categories as necessary for reading the book on its own terms rather than treating its ritual instructions as an undifferentiated set of rules.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 1:1-7:38"
-        }
-      ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 15,
-        "claim_term_count": 22,
+        "locator_changed": true,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 22,
+        "claim_term_count": 35,
         "supporting_pages": [
           [
-            5,
-            7
+            2,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            13,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 1:1-7:38",
+            "reference": "Acts 27:1-6",
             "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              5,
+              9
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              9
+            ],
+            "anchor_pages": [
+              2,
+              5,
+              9
+            ]
+          },
+          {
+            "reference": "Genesis 49:13",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Genesis 10:19",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              9
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Romans 15:19-24",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "Acts 28:23-31",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              9,
+              10,
+              12
+            ],
+            "chapter_pages": [
+              9,
+              10,
+              12
+            ],
+            "anchor_pages": [
+              9,
+              10
+            ]
           }
         ],
         "speaker_check": {
@@ -24366,11 +25195,35 @@
           ]
         },
         "notes": [
-          "Book mentioned without a clear chapter-level discussion of: Leviticus 1:1-7:38.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Leviticus 1:1-7:38."
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 2, 4–5, 9–10, and 13"
+      }
+    },
+    {
+      "id": "nbp063-draft-01",
+      "episode_id": "nbp-5e663e7c4db7",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-63-introducing-leviticus/",
+      "source_locator": "Official transcript, pp. 3–7",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Leviticus and Israelite ritual",
+      "interpretive_qualifications": [
+        "Heiser presents an introductory framework; he says the ritual and moral categories need to be distinguished passage by passage."
+      ],
+      "original_explanation": "Heiser introduces Leviticus by outlining its movement from offerings, priestly rites, and purity rules to the Holiness Code and later material on calendar, land, and covenant consequences. He emphasizes that sacred space and ritual fitness are not identical to moral purity, and that the book’s offerings should be read according to their different functions rather than collapsed into a single account of sin and forgiveness.",
+      "scripture_relationship_count": 1,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 1:1-27:34"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–7: verified the outline of Leviticus and Heiser’s distinction between ritual fitness for sacred space and moral impurity, including his caution against treating every offering as a sin-removal rite.",
       "source_locator_before_grounding": "Official transcript, pp. 1–15 (episode discussion)",
       "automated_grounding_history": [
         {
@@ -24449,88 +25302,83 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Leviticus 1:1-7:38."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 15,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              5,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 1:1-7:38",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Book mentioned without a clear chapter-level discussion of: Leviticus 1:1-7:38.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Leviticus 1:1-7:38."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–7: verified the outline of Leviticus and Heiser’s distinction between ritual fitness for sacred space and moral impurity, including his caution against treating every offering as a sin-removal rite.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Book mentioned without a clear chapter-level discussion of: Leviticus 1:1-7:38."
-      }
-    },
-    {
-      "id": "nbp064-draft-01",
-      "episode_id": "nbp-d8df5ab1a4ea",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-64-leviticus-1/",
-      "source_locator": "Official transcript, p. 2",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "This reports Heiser’s interpretation of the burnt offering and does not claim that forgiveness or atonement language is absent from all contexts involving offerings."
-      ],
-      "original_explanation": "Heiser argues that the burnt offering in Leviticus 1 should be read from an Israelite ritual perspective and not assumed to function primarily as a mechanism for forgiveness of sin. In his account, the offering initiates contact with God, a contact treated as consequential and potentially dangerous.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 1:1-17"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 9,
-        "claim_term_count": 18,
+        "locator_changed": false,
+        "claim_term_coverage": 0.62,
+        "matched_claim_terms": 20,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            2,
-            2
-          ],
-          [
-            7,
-            9
+            3,
+            7
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 1:1-17",
+            "reference": "Leviticus 1:1-27:34",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              7,
-              8,
-              9
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              5,
-              7,
-              8,
-              9,
-              10,
-              12
-            ],
-            "anchor_pages": [
-              7,
-              8,
-              9
-            ]
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -24540,12 +25388,38 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Book mentioned without a clear chapter-level discussion of: Leviticus 1:1-27:34.",
+          "Primary passage not explicitly anchored by book/chapter on the cited pages: Leviticus 1:1-27:34."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2 and 7–9"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp064-draft-01",
+      "episode_id": "nbp-d8df5ab1a4ea",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-64-leviticus-1/",
+      "source_locator": "Official transcript, pp. 6–8",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Levitical sacrifice and ritual",
+      "interpretive_qualifications": [
+        "Heiser’s argument concerns the burnt offering in Leviticus 1; he acknowledges that other offerings can address different needs and that “atonement” need not mean forgiveness in every context."
+      ],
+      "original_explanation": "Heiser reads the burnt offering of Leviticus 1 as a gift through which a worshiper seeks acceptance and fellowship in God’s presence, rather than as an offering for a specified sin. He argues from the chapter’s lack of a stated offense and from its “accepted before the Lord” language, and compares the atonement term with the ransom language of Exodus 30:12. For him, the offering initiates access to sacred space, where the worshiper’s mortality makes acceptance consequential.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 1:1-17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 30:12"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–8: verified Heiser’s reading of acceptance before the Lord as the burnt offering’s purpose, his distinction between atonement and forgiveness here, and his comparison with the ransom wording in Exodus 30:12.",
       "source_locator_before_grounding": "Official transcript, pp. 9–10",
       "automated_grounding_history": [
         {
@@ -24663,18 +25537,150 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2 and 7–9"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 9,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              2,
+              2
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 1:1-17",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                8,
+                9
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                5,
+                7,
+                8,
+                9,
+                10,
+                12
+              ],
+              "anchor_pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2 and 7–9"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–8: verified Heiser’s reading of acceptance before the Lord as the burnt offering’s purpose, his distinction between atonement and forgiveness here, and his comparison with the ransom wording in Exodus 30:12.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 19,
+        "claim_term_count": 30,
+        "supporting_pages": [
+          [
+            6,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Leviticus 1:1-17",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              8,
+              9
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              5,
+              7,
+              8,
+              9,
+              10,
+              12
+            ],
+            "anchor_pages": [
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Exodus 30:12",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              9
+            ],
+            "chapter_pages": [
+              8,
+              9
+            ],
+            "anchor_pages": [
+              8
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -101672,70 +102678,35 @@
       "episode_id": "nbp-dfe75927528a",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-53-qa-3/",
-      "source_locator": "Official transcript, pp. 5–6",
+      "source_locator": "Official transcript, pp. 4–6",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
+      "evidence_classification": "theological_interpretation",
       "research_domain": "Romans and political authority",
       "interpretive_qualifications": [
-        "This is a draft synopsis of the episode discussion; the transcript’s argument and cited sources require scholarly review before publication."
+        "Heiser offers a contextual ethical synthesis and does not prescribe one response for every threatening situation."
       ],
-      "original_explanation": "The Q&A discusses how Romans 13’s teaching about governing authorities should be applied when rulers act unjustly. Heiser emphasizes the passage’s context and limits, rather than using the verses as a blanket endorsement of every government action.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Discussing Romans 13 and self-defense, Heiser argues that protective force may be permissible when defending oneself or another person from serious bodily harm, while aggression and violence over lesser grievances are excluded. He reads Romans 13 as describing governing authority’s role in restraining wrongdoing, not as endorsing every action a government takes. He also says resistance is warranted when authorities require disobedience to God, while allowing that a person may choose non-resistance in a particular case.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Romans 13:1-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 5:29"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Luke 22:36"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 5:39"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.29,
-        "matched_claim_terms": 5,
-        "claim_term_count": 17,
-        "supporting_pages": [
-          [
-            5,
-            6
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Romans 13:1-7",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              5,
-              6
-            ],
-            "chapter_pages": [
-              5,
-              6
-            ],
-            "anchor_pages": [
-              5,
-              6
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–6: verified Heiser’s distinction between defense and aggression, his qualification that Romans 13 presumes authorities doing good, and his examples of disobeying commands that conflict with God’s authority.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -101824,77 +102795,127 @@
             "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.29,
+          "matched_claim_terms": 5,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 13:1-7",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                5,
+                6
+              ],
+              "chapter_pages": [
+                5,
+                6
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–6: verified Heiser’s distinction between defense and aggression, his qualification that Romans 13 presumes authorities doing good, and his examples of disobeying commands that conflict with God’s authority.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-      }
-    },
-    {
-      "id": "nbp059-draft-01",
-      "episode_id": "nbp-0bad20d952fb",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-59-qa-4/",
-      "source_locator": "Official transcript, pp. 2–3",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Abrahamic promise and Pauline interpretation",
-      "interpretive_qualifications": [
-        "This is a draft synopsis of the episode discussion; the transcript’s argument and cited sources require scholarly review before publication."
-      ],
-      "original_explanation": "The episode discusses the promise that all families of the earth will be blessed through Abraham and Paul’s reading of Abraham’s seed in Galatians 3:16. Heiser presents the singular ‘offspring’ language as central to the Christian identification of the promise’s focal descendant.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Genesis 12:3"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.32,
-        "matched_claim_terms": 6,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.47,
+        "matched_claim_terms": 18,
+        "claim_term_count": 38,
         "supporting_pages": [
           [
-            2,
-            3
+            4,
+            6
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Genesis 12:3",
+            "reference": "Romans 13:1-7",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              2,
-              3
+              5,
+              6
             ],
             "chapter_pages": [
-              2,
-              3,
-              4
+              5,
+              6
             ],
             "anchor_pages": [
-              2,
-              3
+              5,
+              6
             ]
+          },
+          {
+            "reference": "Acts 5:29",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Luke 22:36",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Matthew 5:39",
+            "relationship_type": "supporting_scripture",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -101904,11 +102925,42 @@
           ]
         },
         "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Acts 5:29, Luke 22:36, Matthew 5:39.",
+          "Book mentioned without a clear chapter-level discussion of: Acts 5:29, Luke 22:36."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp059-draft-01",
+      "episode_id": "nbp-0bad20d952fb",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-59-qa-4/",
+      "source_locator": "Official transcript, pp. 2–3",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Abrahamic promise and Pauline interpretation",
+      "interpretive_qualifications": [
+        "This is Heiser’s reading of Paul and of Israel’s role; he does not conclude that ethnic Israel has no future significance."
+      ],
+      "original_explanation": "Heiser argues that Paul applies the promise to Abraham’s singular “offspring” to Christ in Galatians 3:16, including the promise that the nations will be blessed through Abraham in Genesis 12:3. On that reading, Israel has fulfilled its role as the conduit of blessing through the Messiah, so the future of ethnic Israel is not a prerequisite for Gentile inclusion. He explicitly leaves open whether ethnic Israel has other future purposes.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Genesis 12:3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Galatians 3:16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 9:11"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–3: verified that Heiser connects Genesis 12:3 with Paul’s singular-seed argument in Galatians 3:16, while distinguishing fulfillment through Christ from the unresolved question of Israel’s future role.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -102002,52 +103054,78 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 12:3."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.32,
+          "matched_claim_terms": 6,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 12:3",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                3
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–3: verified that Heiser connects Genesis 12:3 with Paul’s singular-seed argument in Galatians 3:16, while distinguishing fulfillment through Christ from the unresolved question of Israel’s future role.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-      }
-    },
-    {
-      "id": "nbp062-draft-01",
-      "episode_id": "nbp-9121990eb676",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-62-qa-5/",
-      "source_locator": "Official transcript, pp. 2–3",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Gospel interpretation and Christian ethics",
-      "interpretive_qualifications": [
-        "This is a draft synopsis of the episode discussion; the transcript’s argument and cited sources require scholarly review before publication."
-      ],
-      "original_explanation": "The Q&A examines Jesus’ instruction to buy a sword in Luke 22:36. Heiser reads the line in its immediate narrative setting and discusses it as compatible with a defensive purpose, while distinguishing that proposal from a general command to violence.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Luke 22:36"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.27,
-        "matched_claim_terms": 4,
-        "claim_term_count": 15,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 20,
+        "claim_term_count": 29,
         "supporting_pages": [
           [
             2,
@@ -102056,15 +103134,55 @@
         ],
         "relationship_checks": [
           {
-            "reference": "Luke 22:36",
+            "reference": "Genesis 12:3",
             "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2,
+              3
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4
+            ],
+            "anchor_pages": [
+              2,
+              3
+            ]
+          },
+          {
+            "reference": "Galatians 3:16",
+            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               3
             ],
             "chapter_pages": [
+              3,
+              4,
+              5
+            ],
+            "anchor_pages": [
               3
+            ]
+          },
+          {
+            "reference": "Romans 9:11",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              4,
+              5
+            ],
+            "chapter_pages": [
+              3,
+              4,
+              5
             ],
             "anchor_pages": [
               3
@@ -102078,10 +103196,37 @@
           ]
         },
         "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp062-draft-01",
+      "episode_id": "nbp-9121990eb676",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-62-qa-5/",
+      "source_locator": "Official transcript, pp. 2–3",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Gospel interpretation and Christian ethics",
+      "interpretive_qualifications": [
+        "Heiser allows that a person may choose non-resistance; his reading does not make defensive force obligatory in every case."
+      ],
+      "original_explanation": "In response to a question about deadly force in self-defense, Heiser says Scripture does not prescribe one response for every threatening situation. He interprets Jesus’ instruction to buy a sword in Luke 22:36 as permitting self-defense and argues that defensive protection can be acceptable, while offensive aggression and violence for material or political grievances are ruled out.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Luke 22:36"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 26:52"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–3: verified that Heiser rejects a single prescribed response, reads Luke 22:36 as supporting self-defense, and distinguishes defense of life from aggression or violence for other aims.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -102166,18 +103311,121 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Luke 22:36."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.27,
+          "matched_claim_terms": 4,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Luke 22:36",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–3: verified that Heiser rejects a single prescribed response, reads Luke 22:36 as supporting self-defense, and distinguishes defense of life from aggression or violence for other aims.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.64,
+        "matched_claim_terms": 16,
+        "claim_term_count": 25,
+        "supporting_pages": [
+          [
+            2,
+            3
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Luke 22:36",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Matthew 26:52",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3
+            ],
+            "anchor_pages": [
+              3
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -113239,76 +114487,35 @@
       "episode_id": "nbp-e1f8a85e2958",
       "speaker": "Dr. Ronn Johnson",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-55-dr-ronn-johnson/",
-      "source_locator": "Official transcript, pp. 2–4 and 12–13",
+      "source_locator": "Official transcript, pp. 4–5",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Divine council and biblical theology",
+      "research_domain": "Pauline interpretation of Abraham",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "Johnson presents this as his research proposal and reports parallels in Second Temple literature; the dialogue does not establish that Paul directly depended on any particular source."
       ],
-      "original_explanation": "Johnson discusses the Deuteronomy 32 worldview and how it changes the reading of biblical accounts from Genesis onward. The episode treats the nations’ divine allotment as a framework for connecting passages about the gods and Yahweh.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Johnson explains that Romans 4:13 prompted his research into Paul’s description of Abraham and his seed as heirs of the cosmos. He relates that claim to Genesis 15, where Abraham’s seed is compared with the stars, and proposes that the image can signify qualitative likeness to the heavenly host as well as numerous descendants. Johnson says that readings in Second Temple sources, alongside the allotment language of Deuteronomy 4 and 32, helped him develop this interpretation.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
+          "reference": "Romans 4:13"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 15:5-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 4:19"
+        },
+        {
+          "relationship_type": "supporting_scripture",
           "reference": "Deuteronomy 32:8-9"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.65,
-        "matched_claim_terms": 11,
-        "claim_term_count": 17,
-        "supporting_pages": [
-          [
-            2,
-            4
-          ],
-          [
-            12,
-            13
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Deuteronomy 32:8-9",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              2,
-              7,
-              13
-            ],
-            "chapter_pages": [
-              2,
-              7,
-              13
-            ],
-            "anchor_pages": [
-              2,
-              13
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Johnson"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–5: verified that Johnson, rather than Heiser, describes Romans 4:13 as the starting point for his proposal connecting Abraham’s star-like seed with the heavenly host and Deuteronomy’s allotment language.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -113412,18 +114619,164 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.65,
+          "matched_claim_terms": 11,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              2,
+              4
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                7,
+                13
+              ],
+              "chapter_pages": [
+                2,
+                7,
+                13
+              ],
+              "anchor_pages": [
+                2,
+                13
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Johnson"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–5: verified that Johnson, rather than Heiser, describes Romans 4:13 as the starting point for his proposal connecting Abraham’s star-like seed with the heavenly host and Deuteronomy’s allotment language.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.47,
+        "matched_claim_terms": 17,
+        "claim_term_count": 36,
+        "supporting_pages": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 4:13",
+            "relationship_type": "primary_passage",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Genesis 15:5-6",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Deuteronomy 4:19",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              7,
+              13
+            ],
+            "chapter_pages": [
+              2,
+              7,
+              13
+            ],
+            "anchor_pages": [
+              2
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Johnson"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 4:19.",
+          "Book mentioned without a clear chapter-level discussion of: Romans 4:13, Deuteronomy 4:19.",
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 4:13."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 2, 4–5, and 15"
       }
     },
     {
@@ -113431,69 +114784,27 @@
       "episode_id": "nbp-abc815144869",
       "speaker": "David Burnett",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-61-david-burnett/",
-      "source_locator": "Official transcript, pp. 3–4",
+      "source_locator": "Official transcript, pp. 4–5",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Pauline interpretation of Abraham",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "Burnett describes a research proposal and parallels he found in Second Temple sources; the dialogue does not establish direct dependence by Paul on a specific source."
       ],
-      "original_explanation": "Burnett describes how reading Romans 4 led him to trace Paul’s connections with the Abraham narratives, especially Genesis 15. The interview presents the intertextual links as a research path for understanding Paul’s argument.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Burnett explains that Romans 4:13 prompted him to trace Paul’s reading of the Abrahamic promise back to Genesis 15. He proposes that the comparison of Abraham’s seed with the stars could imply qualitative likeness to the celestial host, not only a large number of descendants. He says that related readings in Second Temple literature, including Philo and the Apocalypse of Abraham, helped him develop the proposal.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Romans 4:1-25"
+          "reference": "Romans 4:13"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 15:5-6"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.71,
-        "matched_claim_terms": 12,
-        "claim_term_count": 17,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Romans 4:1-25",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              4,
-              8
-            ],
-            "chapter_pages": [
-              4,
-              8
-            ],
-            "anchor_pages": [
-              4
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Burnett"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–5: verified Burnett’s account of moving from Romans 4:13 to Genesis 15 and his proposal that the star comparison can describe the character, as well as the number, of Abraham’s seed.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -113581,18 +114892,137 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.71,
+          "matched_claim_terms": 12,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 4:1-25",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                8
+              ],
+              "chapter_pages": [
+                4,
+                8
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Burnett"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–5: verified Burnett’s account of moving from Romans 4:13 to Genesis 15 and his proposal that the star comparison can describe the character, as well as the number, of Abraham’s seed.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 22,
+        "claim_term_count": 32,
+        "supporting_pages": [
+          [
+            4,
+            5
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 4:13",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              4,
+              8
+            ],
+            "chapter_pages": [
+              4,
+              8
+            ],
+            "anchor_pages": [
+              4,
+              8
+            ]
+          },
+          {
+            "reference": "Genesis 15:5-6",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              12
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              7,
+              8,
+              12
+            ],
+            "anchor_pages": [
+              8
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Burnett"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 4–5 and 8"
       }
     },
     {
@@ -124120,6 +125550,439 @@
         "status": "retained_draft_pending_human_editorial_approval",
         "reason": "New draft created during AI-assisted dialogue inspection; human approval remains pending."
       }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 7–8",
+      "original_explanation": "Heiser identifies the phrase translated “spirit of divination” in Acts 16:16 with the Greek expression pneuma pythona and explains its association with the divinity Python and the oracle at Delphi. He acknowledges ancient associations with ventriloquism but argues that Luke’s account presents possession: Paul addresses the spirit directly, and it leaves the girl at his command.",
+      "interpretive_qualifications": [
+        "Heiser notes an alternative scholarly association with ventriloquism, but argues that the narrative’s exorcism language favors possession in this episode."
+      ],
+      "evidence_classification": "language_observation",
+      "research_domain": "Greek terminology and Greco-Roman religion",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 16:16-18"
+        }
+      ],
+      "id": "nbp052-python-spirit-01",
+      "episode_id": "nbp-1d99c5c7da72",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-52-acts-16-17/",
+      "scripture_relationship_count": 1,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–8: verified Heiser’s explanation of pneuma pythona, the Delphi association, and his use of Paul’s direct command to distinguish the narrative from a mere performance."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–8: verified Heiser’s explanation of pneuma pythona, the Delphi association, and his use of Paul’s direct command to distinguish the narrative from a mere performance.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 20,
+        "claim_term_count": 27,
+        "supporting_pages": [
+          [
+            7,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Acts 16:16-18",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              9,
+              11
+            ],
+            "anchor_pages": [
+              7
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 7–10",
+      "original_explanation": "Heiser explains that hairesis in Acts 24:5 can mean a school, party, or sect; opponents use the term pejoratively for the Way, but he says it does not carry the later English sense of “heresy” by itself. He argues that religious groups were already classified and disputed before Constantine. He also rejects the claim that Nazōraios identifies Jesus with a pre-Christian sect, following Schaeder’s explanation that Nazōraios and Nazarenos both refer to origin from Nazareth.",
+      "interpretive_qualifications": [
+        "Heiser’s account of the name follows Schaeder’s technical argument as summarized in the dialogue; the episode does not reproduce the full philological case."
+      ],
+      "evidence_classification": "language_observation",
+      "research_domain": "Koine Greek and early Christian identity",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 24:5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 5:17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 15:5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 28:22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 2:22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Luke 4:34"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Luke 24:19"
+        }
+      ],
+      "id": "nbp058-sect-and-nazoraioi-01",
+      "episode_id": "nbp-d7db89667c86",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-58-acts-23-26/",
+      "scripture_relationship_count": 7,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–10: verified Heiser’s explanation of hairesis as a context-dependent group label, his distinction between opponents’ usage and Paul’s own position, and his rejection of the proposed Mandaean identification based on Schaeder’s treatment of the two Greek forms."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–10: verified Heiser’s explanation of hairesis as a context-dependent group label, his distinction between opponents’ usage and Paul’s own position, and his rejection of the proposed Mandaean identification based on Schaeder’s treatment of the two Greek forms.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.76,
+        "matched_claim_terms": 25,
+        "claim_term_count": 33,
+        "supporting_pages": [
+          [
+            7,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Acts 24:5",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              9
+            ],
+            "chapter_pages": [
+              6,
+              7,
+              9,
+              10
+            ],
+            "anchor_pages": [
+              7,
+              9
+            ]
+          },
+          {
+            "reference": "Acts 5:17",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Acts 15:5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Acts 28:22",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Acts 2:22",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Luke 4:34",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Luke 24:19",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 8–9 and 12–13",
+      "original_explanation": "Heiser suggests that Luke’s count of 276 people aboard the ship may carry a gematria allusion to “Yahweh our righteousness,” a phrase associated with the righteous Davidic Branch in Jeremiah. He connects the proposal to the book’s ending and Paul’s Gentile mission, while allowing that 276 may simply be the literal number of people on board.",
+      "interpretive_qualifications": [
+        "Heiser explicitly labels the gematria reading speculative, notes a textual variant of 76, and accepts that the count may be literal."
+      ],
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Acts and biblical numerology",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 27:37"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Jeremiah 23:5-6"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Jeremiah 33:15-16"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Acts 28:23-28"
+        }
+      ],
+      "id": "nbp060-276-gematria-01",
+      "episode_id": "nbp-68fd5e05d43c",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-60-acts-27-28/",
+      "scripture_relationship_count": 4,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–9 and 12–13: verified that Heiser first allows a literal ship count and a textual variant, then frames the Jeremiah/gematria reading and its connection to the Acts ending as speculation."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–9 and 12–13: verified that Heiser first allows a literal ship count and a textual variant, then frames the Jeremiah/gematria reading and its connection to the Acts ending as speculation.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.54,
+        "matched_claim_terms": 15,
+        "claim_term_count": 28,
+        "supporting_pages": [
+          [
+            8,
+            9
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Acts 27:37",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              5,
+              9
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Jeremiah 23:5-6",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Jeremiah 33:15-16",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Acts 28:23-28",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              9,
+              10,
+              12
+            ],
+            "chapter_pages": [
+              9,
+              10,
+              12
+            ],
+            "anchor_pages": [
+              9,
+              12
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -124490,14 +126353,15 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 337,
+      "Source support confirmed by automated inspection": 340,
       "Requires editorial clarification": 113,
       "Catalogue-level material": 5,
-      "Duplicate or overlapping observation": 1
+      "Duplicate or overlapping observation": 1,
+      "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 456,
+    "processed_observations": 460,
     "remaining_observations": 0,
     "updated_at": "2026-12-20",
     "completed_at": "2026-12-20",
@@ -124669,10 +126533,40 @@
         ],
         "created_ids": [],
         "updated_at": "2026-12-20"
+      },
+      {
+        "batch": 6,
+        "label": "Autonomous dialogue inspection batch 6",
+        "inspected_ids": [
+          "nbp050-draft-01",
+          "nbp051-draft-01",
+          "nbp052-draft-01",
+          "nbp053-draft-01",
+          "nbp054-draft-01",
+          "nbp055-draft-01",
+          "nbp056-draft-01",
+          "nbp057-draft-01",
+          "nbp058-draft-01",
+          "nbp059-draft-01",
+          "nbp060-draft-01",
+          "nbp061-draft-01",
+          "nbp062-draft-01",
+          "nbp063-draft-01",
+          "nbp064-draft-01",
+          "nbp052-python-spirit-01",
+          "nbp058-sect-and-nazoraioi-01",
+          "nbp060-276-gematria-01"
+        ],
+        "created_ids": [
+          "nbp052-python-spirit-01",
+          "nbp058-sect-and-nazoraioi-01",
+          "nbp060-276-gematria-01"
+        ],
+        "updated_at": "2026-12-20"
       }
     ],
-    "completed_count": 49,
-    "remaining_pending_count": 408,
+    "completed_count": 67,
+    "remaining_pending_count": 393,
     "updated_at": "2026-12-20"
   }
 }
