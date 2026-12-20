@@ -36,9 +36,17 @@ function loadCompanion(options = {}) {
   const discoveryList = node();
   const discoveryStatus = node();
   const discoveryScopeNote = node();
-  discovery.querySelector = (selector) => selector === "ul" ? discoveryList
-    : selector === "[data-companion-discovery-scope-note]" ? discoveryScopeNote
-      : discoveryStatus;
+  const discoveryGuidance = node();
+  const discoveryActions = node();
+  const discoveryRetry = node();
+  discovery.querySelector = (selector) => ({
+    "ul": discoveryList,
+    "[role='status']": discoveryStatus,
+    "[data-companion-discovery-scope-note]": discoveryScopeNote,
+    "[data-companion-discovery-guidance]": discoveryGuidance,
+    "[data-companion-discovery-empty-actions]": discoveryActions,
+    "[data-companion-discovery-retry]": discoveryRetry,
+  })[selector] || null;
   panel.addEventListener = (type, callback) => panelListeners.set(type, callback);
   panel.querySelector = (selector) => ({
     ".study-companion": shell,
@@ -156,6 +164,10 @@ function loadCompanion(options = {}) {
     discoveryList,
     discoveryStatus,
     discoveryScopeNote,
+    discoveryGuidance,
+    discoveryActions,
+    discoveryRetry,
+    window,
     select(next) { selectionListener(next); },
     routerCalls,
     historyCalls,
@@ -585,7 +597,7 @@ test("passage discovery clears prior cards through loading, sparse results, and 
   assert.equal(fixture.discoveryList.children.length, 0);
   assert.match(fixture.discoveryStatus.textContent, /Looking/);
   fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
-  assert.match(fixture.discoveryStatus.textContent, /no discoveries/i);
+  assert.match(fixture.discoveryStatus.textContent, /No reviewed research is linked/);
   fixture.contextOptions.onReady({passage_discovery: {status: "partial", records: []}});
   assert.match(fixture.discoveryStatus.textContent, /Some research sources/);
   fixture.contextOptions.onError("Network error");
@@ -593,6 +605,84 @@ test("passage discovery clears prior cards through loading, sparse results, and 
   fixture.contextOptions.onReady({resources: {}});
   assert.match(fixture.discoveryStatus.textContent, /unavailable/);
 });
+
+test("discovery rows use an observation title, plain relationship label, and derived dispute uncertainty", () => {
+  const selection = {book: "Isaiah", chapter: 6, reference: "Isaiah 6:1"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: [{
+    id: "connection:isaiah-temple-vision",
+    domain: "ckl",
+    record_kind: "curated_relationship",
+    summary: "The vision describes a throne and temple setting. Further detail follows.",
+    evidence_category: "historical_context",
+    dispute_status: "major_scholarly_disagreement",
+    confidence: "medium",
+    curation: {
+      curation_status: "curated_for_explorer",
+      textual_observation: "The vision places a throne in a temple setting.",
+      uncertainty: "The setting is debated.",
+      supporting_ckl_sources: [{object_id: "isaiah", source_id: "isaiah-text"}],
+    },
+    supporting_ckl_sources: [{id: "isaiah-text", title: "Isaiah", author: "A. Scholar", year: 2001}],
+    applicable_passage_anchors: [{reference: "Isaiah 6:1", relationship: "direct", relationship_scope: "verse_specific"}],
+    navigation: {kind: "canonical_object", target_id: "isaiah"},
+  }]}});
+  const [button] = fixture.discoveryList.children[0].children;
+  assert.equal(button.children[0].children[0].textContent, "The vision describes a throne and temple setting.");
+  assert.match(button.children[0].children[1].textContent, /Historical context · Direct link · Verse-specific relationship · Isaiah 6:1/);
+  assert.match(button.children[0].children[3].textContent, /Limit: The setting is debated\. Scholars disagree on major points about this evidence\./);
+  assert.equal(JSON.parse(button.dataset.companionDiscoveryRelationship).relationshipLabel, "Direct link");
+});
+
+
+test("sparse, offline, failure, and loading discovery states stay distinct and offer general collections", () => {
+  const selection = {book: "Isaiah", chapter: 53, reference: "Isaiah 53"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  const row = {
+    id: "archaeology:servant-seal",
+    domain: "archaeology",
+    record_kind: "archaeology_item",
+    title: "Servant seal",
+    summary: "A seal with a related inscription.",
+    evidence_category: "inscription",
+    caution: "The connection remains uncertain.",
+    applicable_passage_anchors: [{reference: "Isaiah 53", relationship: "possible_association", relationship_scope: "full_chapter"}],
+    navigation: {kind: "archaeology_item", target_id: "servant-seal"},
+  };
+
+  fixture.contextOptions.onLoading();
+  assert.match(fixture.discoveryStatus.textContent, /Looking for reviewed research/);
+  assert.equal(fixture.discoveryGuidance.hidden, true);
+  assert.equal(fixture.discoveryActions.hidden, true);
+
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
+  assert.equal(fixture.discoveryStatus.textContent, "No reviewed research is linked to Isaiah 53 yet.");
+  assert.equal(fixture.discoveryGuidance.hidden, false);
+  assert.match(fixture.discoveryGuidance.textContent, /general; they are not linked to Isaiah 53/);
+  assert.equal(fixture.discoveryActions.hidden, false);
+  assert.equal(fixture.discoveryRetry.hidden, true);
+
+  fixture.contextOptions.onReady({passage_discovery: {status: "partial", records: []}});
+  assert.match(fixture.discoveryStatus.textContent, /Some research sources are unavailable.*Results may be incomplete/);
+  assert.equal(fixture.discoveryActions.hidden, false);
+
+  fixture.window.navigator = {onLine: false};
+  fixture.contextOptions.onError("offline");
+  assert.equal(fixture.discoveryStatus.textContent, "Research is unavailable offline for Isaiah 53.");
+  assert.equal(fixture.discoveryRetry.hidden, false);
+  assert.equal(fixture.discoveryActions.hidden, false);
+
+  fixture.window.navigator = {onLine: true};
+  fixture.contextOptions.onError("HTTP 503");
+  assert.match(fixture.discoveryStatus.textContent, /unavailable right now because it could not be loaded/);
+
+  fixture.contextOptions.onReady({offline: true, passage_discovery: {status: "complete", records: [row]}});
+  assert.equal(fixture.discoveryStatus.textContent, "Showing research saved from your last online visit.");
+  assert.equal(fixture.discoveryActions.hidden, true);
+});
+
 
 test("Isaiah discovery presents the curated temple link with its interpretive limits", async () => {
   const selection = {book: "Isaiah", chapter: 6, reference: "Isaiah 6:1-8"};

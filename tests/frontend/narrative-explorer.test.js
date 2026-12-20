@@ -371,6 +371,9 @@ test("reader overview features only eligible discoveries and keeps inaccessible 
   assert.equal(cards.length, 1);
   assert.doesNotMatch(cards[0].textContent, /Draft evidence|CKL ID|Source ID|Review state|Content state|Human review required/);
   assert.equal(presentationPolicy.tierFor(withheld), "withheld_from_reader_promotion");
+  assert.match(discovery.textContent, /Literary observation or parallel/);
+  assert.match(discovery.textContent, /Direct link/);
+  assert.match(discovery.textContent, /Nahum 3:8–9/);
 });
 
 test("overview omits the discovery card when no discovery qualifies", () => {
@@ -379,6 +382,53 @@ test("overview omits the discovery card when no discovery qualifies", () => {
   assert.equal(descendants(root).some((element) => element.className === "narrative-explorer-featured-guidance"), false);
   assert.equal(descendants(root).filter((element) => element.className === "narrative-explorer-category-card").length, 6);
 });
+
+test("complete empty overview states that no reviewed research is linked and offers general collections", () => {
+  const opened = [];
+  const data = projection({
+    passage: {reference: "Isaiah 53", book: "Isaiah", chapter: 53, verse_start: null, verse_end: null, scope: "chapter"},
+    coverage: [
+      {domain: "ckl", source_domain: "canonical_knowledge_library", state: "not_represented", query_status: "complete", query_returned_count: 0, projected_item_count: 0, reason_code: "no_eligible_records", missing_subdomains: [], description: "The completed lookup found no passage-eligible CKL records."},
+      {domain: "maps", source_domain: "passage_maps", state: "not_represented", query_status: "complete", query_returned_count: 0, projected_item_count: 0, reason_code: "no_eligible_records", missing_subdomains: [], description: "The completed map lookup returned no eligible records."},
+      {domain: "archaeology", source_domain: "archaeology_passage_resolver", state: "not_represented", query_status: "complete", query_returned_count: 0, projected_item_count: 0, reason_code: "no_eligible_records", missing_subdomains: [], description: "The completed archaeology lookup returned no eligible records."},
+    ],
+    sections: [
+      section("biblical_narrative"),
+      section("archaeology_ancient_history"),
+      section("biblical_geography"),
+      section("divine_council_cosmic_geography"),
+      section("themes_biblical_connections"),
+      section("people_events_relationships"),
+    ],
+    items: [],
+    connections: [],
+    related_passages: {state: "not_represented", query_status: "complete", authored_relationships: [], evidence_backed_bridges: []},
+  });
+  const root = explorer.renderOverview(data, {
+    document: fakeDocument(),
+    onOpenResearchSources: (trigger) => opened.push(trigger),
+  });
+  const note = descendants(root).find((element) => element.dataset.narrativeEmptyPassage === "true");
+  const browse = descendants(root).find((element) => element.className.includes("narrative-explorer-browse-collections"));
+
+  assert.ok(note);
+  assert.match(note.textContent, /No reviewed research is linked to Isaiah 53 yet/);
+  assert.match(note.textContent, /general research collections are separate and are not filtered to this passage/);
+  assert.ok(browse);
+  browse.click();
+  assert.deepEqual(opened, [browse]);
+
+  const partial = explorer.renderOverview(projection({
+    coverage: projection().coverage.map((entry) => entry.domain === "ckl"
+      ? {...entry, state: "partial", query_status: "partial", projected_item_count: 0}
+      : entry),
+    items: [],
+    sections: projection().sections.map((entry) => ({...entry, item_ids: []})),
+  }), {document: fakeDocument()});
+  assert.equal(descendants(partial).some((element) => element.dataset.narrativeEmptyPassage === "true"), false);
+  assert.match(partial.textContent, /Some source coverage may be incomplete/);
+});
+
 
 test("overview keeps incomplete-coverage information discreet without an empty discovery card", () => {
   const data = projection({

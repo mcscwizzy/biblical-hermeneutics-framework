@@ -588,6 +588,14 @@
       inscription: "Inscription",
       manuscript: "Manuscript evidence",
       literary: "Literary observation",
+      thematic_relationship: "Shared theme",
+      shared_literary_motif: "Shared literary pattern",
+      narrative_parallel: "Parallel narrative",
+      explicit_textual_reference: "Explicit reference to another passage",
+      direct_quotation: "Direct quotation",
+      later_canonical_reception: "Later use of Scripture",
+      proposed_intertextual_echo: "Proposed echo of another passage",
+      uncategorized: "Descriptive association",
     };
     if (item?.domain === "archaeology") {
       const relationship = String(anchor?.relationship || item?.relationship || "");
@@ -610,10 +618,83 @@
 
   function discoveryRelationshipQualifier(anchor) {
     return ({
+      comparative: "Comparative context is not evidence for the passage.",
       comparative_context: "Comparative context is not evidence for the passage.",
       possible_association: "The identification is uncertain.",
       disputed_association: "The association is disputed.",
     })[String(anchor?.relationship || "")] || "";
+  }
+
+  function discoveryRelationshipLabel(anchor) {
+    const relationship = String(anchor?.relationship || "").trim().toLowerCase().replace(/-/g, "_");
+    const labels = {
+      direct: "Direct link",
+      direct_textual_relationship: "Direct textual link",
+      textual: "Textual link",
+      textual_observation: "Textual observation",
+      textual_witness: "Textual witness",
+      historical_context: "Historical context",
+      historical_setting: "Historical setting",
+      cultural_context: "Cultural context",
+      comparative: "Comparative context",
+      comparative_context: "Comparative context",
+      possible_association: "Possible association",
+      disputed_association: "Disputed association",
+      interpretive_association: "Interpretive connection",
+      thematic_relationship: "Shared theme",
+      literary_parallel: "Literary parallel",
+      later_canonical_reception: "Later use of Scripture",
+      context: "Context",
+      related_context: "Related context",
+    };
+    return labels[relationship] || (relationship ? titleCase(relationship) : "Linked to this passage");
+  }
+
+  function discoveryDisputeNote(item) {
+    const dispute = String(item?.dispute_status || "").toLowerCase().replace(/-/g, "_");
+    if (dispute === "textual_variant") {
+      return "Different ancient witnesses preserve different wording; scholars disagree about how to explain the difference.";
+    }
+    if (dispute === "identification_uncertainty") return "Identification remains uncertain.";
+    if (dispute === "major_scholarly_disagreement") return "Scholars disagree on major points about this evidence.";
+    if (dispute === "minor_scholarly_disagreement") return "Scholars differ on some details.";
+    if (["interpretive_uncertainty", "disputed", "uncertain"].includes(dispute)) {
+      return "Scholars disagree about this interpretation.";
+    }
+    if (!dispute && String(item?.certainty || "").toLowerCase() === "disputed") {
+      return "The evidence for this point remains disputed.";
+    }
+    return "";
+  }
+
+  function discoveryUncertaintyNotes(item, anchor, caution = "") {
+    const notes = [];
+    const add = (value) => {
+      const text = String(value || "").trim();
+      if (!text) return;
+      const normalized = text.toLowerCase();
+      if (notes.some((existing) => existing.toLowerCase() === normalized)) return;
+      notes.push(text);
+    };
+    add(discoveryRelationshipQualifier(anchor));
+    add(caution);
+    add(item?.curation?.uncertainty);
+    add(discoveryDisputeNote(item));
+    return notes.join(" ");
+  }
+
+  function discoveryTitle(item, anchor, summary) {
+    const recorded = typeof item?.title === "string" ? item.title.trim() : "";
+    if (recorded) return recorded;
+    const observation = typeof summary === "string" ? summary.trim() : "";
+    if (observation) {
+      const firstSentence = observation.split(/(?<=[.!?])\s/)[0].trim();
+      const limit = 90;
+      return firstSentence.length > limit
+        ? `${firstSentence.slice(0, limit - 1).trimEnd()}…`
+        : firstSentence;
+    }
+    return String(anchor?.reference || "Research observation");
   }
 
   function titleCase(value) {
@@ -630,8 +711,11 @@
   return Object.freeze({
     dispatchAction,
     discoveryEvidenceLabel,
+    discoveryRelationshipLabel,
     discoveryRelationshipQualifier,
     discoveryScopeLabel,
+    discoveryTitle,
+    discoveryUncertaintyNotes,
     filterPassageDiscoveryRecords,
     findVerifiedConnections,
     rankPassageDiscoveries,

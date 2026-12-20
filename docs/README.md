@@ -35,6 +35,8 @@ the authoritative reviewed research source.
   packaging boundaries.
 - [Narrative Explorer](narrative-explorer/README.md) — passage routes,
   evidence navigation, and curation inputs.
+- [PLAISIO Phase 5A research discovery](narrative-explorer/plaisio-phase5a.md) —
+  passage discovery usability findings, improvements, coverage gaps, and tests.
 - [Canonical Knowledge Library](canonical_knowledge_library.md) — CKL source,
   authoring, retrieval, and governance.
 - [ED-1A Evidence Depth audit](evidence-depth/ed1a/01-current-inventory.md) —
