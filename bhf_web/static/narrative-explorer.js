@@ -980,6 +980,8 @@
         );
         coverageNote.setAttribute("role", "status");
       }
+      const emptyPassage = renderEmptyPassageState(document, projection, itemsById, options);
+      if (emptyPassage) rootElement.append(emptyPassage);
 
       const choices = element(document, "section", "narrative-explorer-topic-choices");
       choices.setAttribute("aria-labelledby", "narrative-explorer-topics-title");
@@ -1072,6 +1074,13 @@
     discoveries.slice(0, 3).forEach(({item, wording}) => {
       const card = element(document, "article", "narrative-explorer-featured-card");
       appendTextElement(document, card, "h5", readerText(item.title) || readerText(item.claim_text) || "Passage discovery");
+      const anchor = (Array.isArray(item?.applicable_passage_anchors) ? item.applicable_passage_anchors : [])[0] || null;
+      const metaParts = [...new Set([
+        readerEvidenceLabel(item),
+        scriptureAnchorLabel(anchor),
+        readerText(anchor?.reference),
+      ].filter(Boolean))];
+      if (metaParts.length) appendTextElement(document, card, "p", metaParts.join(" · "), "narrative-explorer-item-kind");
       appendTextElement(document, card, "p", wording.notice, "narrative-explorer-featured-observation");
       appendTextElement(document, card, "p", wording.relevance, "narrative-explorer-featured-relevance");
       appendTextElement(document, card, "p", wording.uncertainty, "narrative-explorer-featured-uncertainty");
@@ -1089,6 +1098,53 @@
       section.append(card);
     });
     return section;
+  }
+
+  function renderEmptyPassageState(document, projection, itemsById, options) {
+    const hasReaderItem = [...itemsById.values()].some((item) => (
+      presentationTier(item) !== "withheld_from_reader_promotion" && hasReaderObservation(item)
+    ));
+    if (hasReaderItem) return null;
+    const coverage = Array.isArray(projection?.coverage) ? projection.coverage : [];
+    if (!coverage.length) return null;
+    const allSourcesCompleteAndEmpty = coverage.every((entry) => (
+      normalizeState(entry?.state) === "not_represented"
+      && readerText(entry?.query_status) === "complete"
+      && Number(entry?.projected_item_count || 0) === 0
+    ));
+    if (!allSourcesCompleteAndEmpty) return null;
+    const related = projection?.related_passages;
+    const routeCount = (Array.isArray(related?.authored_relationships) ? related.authored_relationships.length : 0)
+      + (Array.isArray(related?.evidence_backed_bridges) ? related.evidence_backed_bridges.length : 0);
+    if (routeCount > 0) return null;
+    const passage = readerText(projection?.passage?.reference);
+    const note = element(document, "p", "narrative-explorer-coverage-note");
+    note.dataset.narrativeEmptyPassage = "true";
+    note.textContent = `No reviewed research is linked to ${passage || "this passage"} yet. The general research collections are separate and are not filtered to this passage.`;
+    if (typeof options.onOpenResearchSources !== "function") return note;
+    const wrapper = element(document, "div", "narrative-explorer-empty-passage");
+    const browse = element(document, "button", "secondary narrative-explorer-browse-collections");
+    browse.type = "button";
+    browse.textContent = "Browse research collections";
+    browse.addEventListener("click", (event) => options.onOpenResearchSources(event.currentTarget || browse));
+    wrapper.append(note, browse);
+    return wrapper;
+  }
+
+  function scriptureAnchorLabel(anchor) {
+    const relationship = readerText(anchor?.relationship).toLowerCase().replace(/-/g, "_");
+    return ({
+      direct: "Direct link",
+      textual: "Textual link",
+      comparative: "Comparative context",
+      possible_association: "Possible association",
+      disputed_association: "Disputed association",
+      interpretive_association: "Interpretive connection",
+      historical_context: "Historical context",
+      cultural_context: "Cultural context",
+      context: "Context",
+      related_context: "Related context",
+    })[relationship] || "";
   }
 
   function renderTermGuide(document) {

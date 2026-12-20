@@ -1331,13 +1331,12 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('<optgroup label="New Testament">', response["body"])
         self.assertIn("@import url(\"./styles/reader.css?v=20261219brand1\");", Path("bhf_web/static/style.css").read_text(encoding="utf-8"))
         self.assertIn("@import url(\"./styles/workspace.css?v=20261219brand1\");", Path("bhf_web/static/style.css").read_text(encoding="utf-8"))
-        for asset in (
-            "companion-context.js", "companion-discoveries.js",
-        ):
-            self.assertIn(f'src="/static/{asset}?v=20261218discoveryfix1"', response["body"])
+        self.assertIn('src="/static/companion-context.js?v=20261218discoveryfix1"', response["body"])
+        self.assertIn('src="/static/companion-context-controller.js?v=20261219research2"', response["body"])
+        self.assertIn('src="/static/companion-discoveries.js?v=20261219research2"', response["body"])
         self.assertIn('src="/static/resource-router.js?v=20261219historyrestore1"', response["body"])
         self.assertIn('src="/static/companion-history.js?v=20261218historystatus1"', response["body"])
-        self.assertIn('src="/static/study-companion.js?v=20261219brand1"', response["body"])
+        self.assertIn('src="/static/study-companion.js?v=20261219research2"', response["body"])
         self.assertIn('href="/static/vendor/leaflet/leaflet.css"', response["body"])
         self.assertNotIn("http://bhf.thewalkerclan.synology.me/static/", response["body"])
 

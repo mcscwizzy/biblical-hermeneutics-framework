@@ -71,6 +71,9 @@
     panel.querySelectorAll("[data-companion-action]").forEach((button) => {
       button.addEventListener("click", () => performPersonalAction(button.dataset.companionAction));
     });
+    panel.querySelector("[data-companion-discovery-retry]")?.addEventListener("click", () => {
+      contextController?.invalidate?.(undefined, {load: true, refresh: true});
+    });
     panel.addEventListener("click", handleCompanionClick);
     actionStrip?.addEventListener("click", handlePassageAction);
     document.querySelector("[data-app-dock]")?.addEventListener("click", handlePrimaryNavigation);
@@ -343,6 +346,9 @@
     const list = section.querySelector("ul");
     const status = section.querySelector("[role='status']");
     const scopeNote = section.querySelector("[data-companion-discovery-scope-note]");
+    const guidance = section.querySelector("[data-companion-discovery-guidance]");
+    const emptyActions = section.querySelector("[data-companion-discovery-empty-actions]");
+    const retryButton = section.querySelector("[data-companion-discovery-retry]");
     const discovery = record.context?.passage_discovery;
     const policy = window.BHFReaderPresentationPolicy;
     const records = Array.isArray(discovery?.records) ? discovery.records : [];
@@ -381,11 +387,12 @@
       const evidenceLabel = resource === "archaeology"
         ? discoveryEvidenceTypeLabel(item)
         : overviewLabel;
-      const relationshipQualifier = resource === "archaeology"
-        ? window.BHFCompanionDiscoveries?.discoveryRelationshipQualifier?.(anchor) || ""
-        : "";
-      const interpretiveLimit = [relationshipQualifier, caution || curation.uncertainty]
-        .filter(Boolean).join(" ");
+      const relationshipLabel = window.BHFCompanionDiscoveries?.discoveryRelationshipLabel?.(anchor)
+        || "Linked to this passage";
+      const interpretiveLimit = window.BHFCompanionDiscoveries?.discoveryUncertaintyNotes
+        ? window.BHFCompanionDiscoveries.discoveryUncertaintyNotes(item, anchor, caution || curation.uncertainty)
+        : [window.BHFCompanionDiscoveries?.discoveryRelationshipQualifier?.(anchor), caution || curation.uncertainty]
+          .filter(Boolean).join(" ");
       button.dataset.companionDiscoveryRelationship = JSON.stringify({
         passageReference: selection?.reference || record.context?.reference || "",
         anchorReference: anchor.reference,
@@ -394,6 +401,7 @@
         summary,
         evidenceCategory: item.evidence_category || item.claim_type || "",
         evidenceLabel,
+        relationshipLabel,
         textualObservation: curation.textual_observation || "",
         confidence: item.confidence || "",
         certainty: item.certainty || "",
@@ -406,12 +414,15 @@
           : [...new Set(sources)].slice(0, 8),
         sourceResolutionStatus,
       });
+      const titleText = window.BHFCompanionDiscoveries?.discoveryTitle?.(item, anchor, summary)
+        || item.title || anchor.reference;
       const title = document.createElement("strong");
-      title.textContent = item.title || anchor.reference;
+      title.textContent = titleText;
       const meta = document.createElement("p");
       meta.className = "companion-summary-meta";
       const scopeLabel = window.BHFCompanionDiscoveries?.discoveryScopeLabel?.(anchor) || "Scripture relationship";
-      meta.textContent = `${overviewLabel} · ${scopeLabel} · ${anchor.reference}`;
+      const metaParts = [...new Set([evidenceLabel, relationshipLabel, scopeLabel].filter(Boolean))];
+      meta.textContent = `${metaParts.join(" · ")} · ${anchor.reference}`;
       const text = document.createElement("p");
       text.textContent = summary;
       const copy = document.createElement("span");
@@ -428,20 +439,59 @@
       chevron.setAttribute("aria-hidden", "true");
       chevron.textContent = "→";
       button.append(copy, chevron);
-      button.setAttribute("aria-label", `Open ${item.title || anchor.reference}: ${overviewLabel}, ${scopeLabel}`);
+      button.setAttribute("aria-label", `Open ${titleText}: ${evidenceLabel}, ${scopeLabel}`);
       row.append(button);
       return row;
     });
     list.replaceChildren(...rows);
-    if (record.status === "loading" || record.status === "idle") {
-      status.textContent = "Looking for research linked to this passage…";
-    } else if (record.status === "error" || !discovery || discovery.status === "unavailable") {
-      status.textContent = "Passage discoveries are unavailable right now.";
-    } else if (discovery.status === "partial") {
-      status.textContent = "Some research sources are unavailable for this passage.";
+    const reference = selection?.reference || record.context?.reference || "this passage";
+    const offline = record.context?.offline === true || window.navigator?.onLine === false;
+    const loading = record.status === "loading" || record.status === "idle";
+    const failed = record.status === "error";
+    const unavailable = !failed && (!discovery || discovery.status === "unavailable");
+    const partial = !failed && !unavailable && discovery?.status === "partial";
+    const hasLinkedRecords = records.length > 0;
+    const additionalResearchNote = window.BHFRuntimeConfig?.narrativeExplorerEnabled === true
+      ? "Additional research may be available in Explore the Narrative."
+      : "Additional research may be available in the research collections.";
+    if (loading) {
+      status.textContent = "Looking for reviewed research linked to this passage…";
+    } else if (failed) {
+      status.textContent = offline
+        ? `Research is not available on this device for ${reference}. Connect to load reviewed research.`
+        : "Research is unavailable right now because it could not be loaded.";
+    } else if (unavailable) {
+      status.textContent = offline
+        ? `Reviewed research for ${reference} is not available on this device right now.`
+        : `Reviewed research for ${reference} is unavailable right now.`;
+    } else if (partial) {
+      status.textContent = offline
+        ? "Research available on this device has partial coverage for this passage. Results may be incomplete."
+        : "Some research sources are unavailable for this passage. Results may be incomplete.";
+    } else if (!rows.length) {
+      if (hasLinkedRecords) {
+        status.textContent = offline
+          ? `No featured discoveries are available for this selection in the research available on this device. ${additionalResearchNote}`
+          : `No featured discoveries are available for this selection. ${additionalResearchNote}`;
+      } else {
+        status.textContent = offline
+          ? `No reviewed research for ${reference} is available on this device yet.`
+          : `No reviewed research is linked to ${reference} yet.`;
+      }
+    } else if (offline) {
+      status.textContent = "Showing research available on this device.";
     } else {
-      status.textContent = rows.length ? "" : "No discoveries for this selection.";
+      status.textContent = "";
     }
+    const showCollections = !loading && (failed || unavailable || !rows.length);
+    if (guidance) {
+      guidance.textContent = showCollections
+        ? `The research collections are general; they are not filtered to ${reference}.`
+        : "";
+      guidance.hidden = !showCollections;
+    }
+    if (emptyActions) emptyActions.hidden = !showCollections;
+    if (retryButton) retryButton.hidden = !(failed || unavailable);
   }
 
   function discoverySourceLabel(source) {
