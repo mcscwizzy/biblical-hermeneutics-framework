@@ -3,13 +3,10 @@
 ## Status
 
 This checkpoint implements the development-time inventory and review control
-path. It does **not** claim a completed archive inventory or completed research
-integration. The official archive page currently presents episode 479 as its
-newest numbered episode. A source-authoritative snapshot has not yet been
-captured in this workspace, so the archive must be reconciled before a total,
-transcript count, or completeness claim can be reported. The host could not be
-reached from the shell (DNS/network unavailable), and no browser surface was
-available. The canonical source is <https://nakedbiblepodcast.com/episodes/>.
+path. The supplied official HTML snapshot has been reconciled, but the archive
+has not been fully researched and no research integration is complete. The
+snapshot reports episode 479 as its newest numbered entry. The canonical source
+is <https://nakedbiblepodcast.com/episodes/>.
 
 No episode transcripts or audio were downloaded or copied. The archive exposes
 transcript download links for many entries, but a public link does not establish
@@ -70,31 +67,52 @@ episode URL, audio URL, and transcript URL. Publication dates, contributor
 names, and episode-specific Scripture passages still require episode-page
 review and must remain null/empty until verified.
 
+## Archive reconciliation status (2026-12-19)
+
+The supplied official archive HTML snapshot was parsed and reconciled into
+`framework/research/naked_bible/archive.json`. The snapshot contains 479 unique
+episode URLs, all with numbered titles from 1 through 479; 471 entries have a
+transcript link and 8 do not. Every entry has a duration. There are no duplicate
+episode numbers, unnumbered entries, or missing numbers in the observed range.
+The preliminary independent counts of 479 episode rows and 471 transcript
+labels match this parser's results. These counts describe this snapshot, not a
+claim that all 479 episodes have been individually researched.
+
+All 479 records are `awaiting_permission`. Transcript reuse permission is
+unverified, and no episode page, transcript, or audio has been individually
+reviewed in this workflow. Speaker/contributor/date fields remain empty, and no
+Scripture relationships or observations have been inferred from episode titles.
+The 8 entries without transcript links remain in the inventory for further
+source review. Research processing can resume after rights and source access
+are resolved.
+
 ## Completion report for this checkpoint
 
 | Measure | Current result |
 | --- | ---: |
-| Episodes in a captured local inventory | 0 |
-| Unique episodes reconciled | 0 |
-| Transcript-linked episodes | 0 known locally |
+| Episodes in a captured local inventory | 479 |
+| Unique episodes reconciled | 479 |
+| Transcript-linked episodes | 471 |
+| Episodes without transcript links | 8 |
 | Episodes processed | 0 |
-| Episodes awaiting source/permission/review | Archive-wide, not yet counted |
+| Episodes awaiting permission | 479 |
 | Approved observations | 0 |
 | Scripture relationships created | 0 |
 | Coverage by book/chapter | Not available |
-| Duplicate records prevented | No source snapshot yet |
+| Duplicate episode numbers / missing numbers | 0 / 0 |
 | Unverified citations | No observations authored |
-| Processing failures | 0; archive fetch unavailable in this environment |
-| Human review queue | Archive inventory and all potential observations |
+| Processing failures | 0; episode content processing remains pending |
+| Human review queue | 479 episode source/permission reviews |
 
-These zeros mean “not captured or authored in this checkpoint,” not “the
-archive contains none.” Do not use the episode number 479 as an archive total:
-number gaps, duplicate numbers, multipart records, and unnumbered special
-episodes must be reconciled against the page itself.
+The counts above were reconciled against the supplied rendered archive snapshot.
+The transcript links do not establish reuse permission, and archive metadata
+does not establish speakers, contributors, publication dates, or episode
+arguments. Those fields and research relationships remain pending source review.
 
 ## Next session
 
-1. Capture the official archive page HTML and run `inventory --html`.
+1. Obtain documented rights clearance for the source material that will be
+   reviewed and establish permitted source access for each episode.
 2. Inspect and follow each official episode URL to record publication date,
    speakers/contributors, precise episode URL, duration, and official linked
    audio/transcript URLs. Hash each normalized source record and report source

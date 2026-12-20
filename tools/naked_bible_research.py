@@ -13,8 +13,10 @@ from datetime import date
 from html.parser import HTMLParser
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
 import sys
 from typing import Any
 from urllib.parse import urljoin, urlparse
@@ -26,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "framework/research/naked_bible/archive.json"
 SCHEMA_VERSION = "1.0"
 EPISODE_RE = re.compile(r"\bNaked Bible\s+(\d+)\s*:\s*(.+)$", re.I)
+UNNUMBERED_RE = re.compile(r"\bNaked Bible\s*:\s*(.+)$", re.I)
 ALLOWED_EPISODE_HOSTS = {"nakedbiblepodcast.com", "www.nakedbiblepodcast.com"}
 REVIEW_STATES = {"unprocessed", "awaiting_source_material", "awaiting_permission", "in_review", "reviewed", "excluded_non_research"}
 RELATIONSHIPS = {
@@ -55,24 +58,36 @@ class ArchiveParser(HTMLParser):
         self.source_url = source_url
         self.entries: list[dict[str, Any]] = []
         self.current: dict[str, Any] | None = None
-        self.capture = ""
-        self.capture_text = ""
-        self.in_heading = False
-        self.duration = ""
-        self.pending_url: str | None = None
+        self.card_depth = 0
+        self.heading_depth = 0
+        self.heading_text = ""
+        self.heading_url: str | None = None
+        self.capture_duration = False
+        self.duration_text = ""
         self.link_href: str | None = None
-        self._text_parts: list[str] = []
+        self.capture_link = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_map = dict(attrs)
         classes = set((attrs_map.get("class") or "").split())
-        if tag in {"h2", "h3", "h4"}:
-            self.in_heading = True
-            self.capture = "heading"
-            self.capture_text = ""
-            self.pending_url = None
-        if tag == "a" and self.in_heading and attrs_map.get("href"):
-            self.pending_url = urljoin(self.source_url, attrs_map["href"] or "")
+        if tag == "div" and "podcast" in classes and self.current is None:
+            self.current = {"episode_url": None, "audio_url": None, "transcript_url": None}
+            self.card_depth = 1
+        elif self.current is not None and tag == "div" and self.card_depth:
+            self.card_depth += 1
+        if tag in {"h2", "h3", "h4", "h5", "h6"}:
+            if self.current is None:
+                self.current = {"episode_url": None, "audio_url": None, "transcript_url": None}
+            elif not self.card_depth and self.current.get("title"):
+                self.entries.append(finish_entry(self.current))
+                self.current = {"episode_url": None, "audio_url": None, "transcript_url": None}
+            self.heading_depth = 1
+            self.heading_text = ""
+            self.heading_url = None
+        elif self.heading_depth:
+            self.heading_depth += 1
+        if tag == "a" and self.heading_depth and attrs_map.get("href"):
+            self.heading_url = urljoin(self.source_url, attrs_map["href"] or "")
         if tag == "a" and self.current is not None and attrs_map.get("href"):
             label = (attrs_map.get("aria-label") or "").lower()
             href = urljoin(self.source_url, attrs_map["href"] or "")
@@ -80,66 +95,79 @@ class ArchiveParser(HTMLParser):
                 self.current["transcript_url"] = href
             elif "download file" in label:
                 self.current["audio_url"] = href
-            self.capture = "link"
-            self.capture_text = ""
             self.link_href = href
+            self.capture_link = True
         if tag == "audio" and self.current is not None:
             src = attrs_map.get("src")
             if src:
                 self.current["audio_url"] = urljoin(self.source_url, src)
         if tag == "span" and "duration" in classes:
-            self.capture = "duration"
-            self.capture_text = ""
+            self.capture_duration = True
+            self.duration_text = ""
 
     def handle_data(self, data: str) -> None:
         value = data.strip()
         if not value:
             return
-        if self.in_heading:
-            self.capture_text += (" " if self.capture_text else "") + value
-        if self.current is not None and self.capture == "link":
+        if self.heading_depth:
+            self.heading_text += (" " if self.heading_text else "") + value
+        if self.current is not None and self.capture_link:
             label = value.lower()
             if "transcript" in label:
                 self.current["transcript_url"] = self.link_href
             elif "download file" in label:
                 self.current["audio_url"] = self.link_href
-        if self.capture == "duration":
-            self.capture_text += value
-            self.duration = self.capture_text
-            if self.current is not None:
-                self.current["duration"] = self.capture_text
+        if self.capture_duration:
+            self.duration_text += (" " if self.duration_text else "") + value
+            duration_match = re.search(r"(?:Duration\s*:\s*)?(\d{1,2}:\d{2}(?::\d{2})?)", self.duration_text, re.I)
+            if duration_match and self.current is not None:
+                self.current["duration"] = duration_match.group(1)
         elif self.current is not None:
             duration_match = re.search(r"\bDuration\s*:\s*(\d{1,2}:\d{2}(?::\d{2})?)", value, re.I)
             if duration_match:
                 self.current["duration"] = duration_match.group(1)
-        self._text_parts.append(value)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in {"h2", "h3", "h4"} and self.in_heading:
-            match = EPISODE_RE.search(self.capture_text.strip())
-            if match:
-                title = self.capture_text.strip()
-                entry = {"episode_url": self.pending_url or self.source_url, "audio_url": None, "transcript_url": None}
-                entry.update({"episode_number": int(match.group(1)), "title": title, "duration": self.duration or None})
-                entry["id"] = stable_id(self.pending_url or "", title)
-                entry["transcript_status"] = "available" if entry.get("transcript_url") else "not_linked"
-                entry["processing_status"] = "unprocessed"
-                entry["rights_status"] = "unknown_review_required"
-                entry["speakers"] = []
-                entry["publication_date"] = None
-                entry["scripture_references"] = []
-                entry["contributors"] = []
-                entry["source_record_sha256"] = source_fingerprint(entry)
-                self.entries.append(entry)
-                self.current = entry
-            self.in_heading = False
-            self.capture = ""
-            self.duration = ""
-        elif tag == "a" and self.capture == "link":
-            self.capture = ""
+        if tag in {"h2", "h3", "h4", "h5", "h6"} and self.heading_depth:
+            title = re.sub(r"\s+", " ", self.heading_text).strip()
+            match = EPISODE_RE.search(title)
+            unnumbered = UNNUMBERED_RE.search(title)
+            if match or unnumbered:
+                self.current["title"] = title
+                self.current["episode_url"] = self.heading_url
+                if match:
+                    self.current["episode_number"] = int(match.group(1))
+                self.current["duration"] = self.current.get("duration")
+            self.heading_depth = 0
+        elif tag == "a" and self.capture_link:
+            self.capture_link = False
             self.link_href = None
-        elif tag == "span" and self.capture == "duration":
-            self.capture = ""
+        elif tag == "span" and self.capture_duration:
+            self.capture_duration = False
+        if tag == "div" and self.current is not None and self.card_depth:
+            self.card_depth -= 1
+            if self.card_depth == 0:
+                if self.current.get("title"):
+                    self.entries.append(finish_entry(self.current))
+                self.current = None
+
+    def close(self) -> None:
+        super().close()
+        if self.current is not None and self.current.get("title") and not self.card_depth:
+            self.entries.append(finish_entry(self.current))
+            self.current = None
+
+
+def finish_entry(entry: dict[str, Any]) -> dict[str, Any]:
+    title = entry["title"]
+    entry["episode_url"] = entry.get("episode_url")
+    entry["id"] = stable_id(entry["episode_url"] or "", title)
+    entry.setdefault("duration", None)
+    entry["transcript_status"] = "available" if entry.get("transcript_url") else "not_linked"
+    entry.update({"processing_status": "unprocessed", "rights_status": "unknown_review_required", "speakers": [],
+                  "publication_date": None, "scripture_references": [], "contributors": [], "investigation_status": "present_in_archive"})
+    entry["source_record_sha256"] = source_fingerprint(entry)
+    return entry
 
 
 def fetch(url: str) -> str:
@@ -151,10 +179,11 @@ def fetch(url: str) -> str:
 def inventory(html: str, source_url: str = ARCHIVE_URL) -> list[dict[str, Any]]:
     parser = ArchiveParser(source_url)
     parser.feed(html)
+    parser.close()
     # WordPress page may repeat cards in navigation or related-content areas.
     unique: dict[str, dict[str, Any]] = {}
     for entry in parser.entries:
-        key = entry["episode_url"].rstrip("/") if entry["episode_url"].rstrip("/") != source_url.rstrip("/") else entry["id"]
+        key = entry["episode_url"].rstrip("/") if entry.get("episode_url") else entry["id"]
         if key not in unique:
             unique[key] = entry
         else:
@@ -164,7 +193,8 @@ def inventory(html: str, source_url: str = ARCHIVE_URL) -> list[dict[str, Any]]:
     for entry in unique.values():
         entry["transcript_status"] = "available" if entry.get("transcript_url") else "not_linked"
         entry["source_record_sha256"] = source_fingerprint(entry)
-    return sorted(unique.values(), key=lambda item: (item["episode_number"], item["id"]))
+    return sorted(unique.values(), key=lambda item: (item.get("episode_number") is None,
+                                                     item.get("episode_number") or 0, item["id"]))
 
 
 def new_manifest(entries: list[dict[str, Any]], archive_url: str = ARCHIVE_URL) -> dict[str, Any]:
@@ -197,15 +227,21 @@ def validate(manifest: dict[str, Any]) -> list[str]:
         elif eid in ids:
             errors.append(f"duplicate episode id: {eid}")
         ids.add(eid)
-        url = episode.get("episode_url", "")
-        host = urlparse(url).hostname
-        if host not in ALLOWED_EPISODE_HOSTS:
-            errors.append(f"episode {eid} has non-official episode URL")
-        if url in urls:
-            errors.append(f"duplicate episode URL: {url}")
-        urls.add(url)
-        if not isinstance(episode.get("episode_number"), int):
-            errors.append(f"episode {eid} requires numeric episode_number")
+        url = episode.get("episode_url")
+        if url:
+            host = urlparse(url).hostname
+            if host not in ALLOWED_EPISODE_HOSTS:
+                errors.append(f"episode {eid} has non-official episode URL")
+            if url in urls:
+                errors.append(f"duplicate episode URL: {url}")
+            urls.add(url)
+        elif not episode.get("title"):
+            errors.append(f"episode {eid} without URL requires title for stable identity")
+        number = episode.get("episode_number")
+        if number is not None and (not isinstance(number, int) or isinstance(number, bool) or number < 0):
+            errors.append(f"episode {eid} has invalid episode_number")
+        if not episode.get("title"):
+            errors.append(f"episode {eid} requires title")
         if episode.get("processing_status") not in REVIEW_STATES:
             errors.append(f"episode {eid} has invalid processing_status")
         if episode.get("review_status", "unreviewed") == "reviewed" and episode.get("processing_status") != "reviewed":
@@ -232,21 +268,44 @@ def validate(manifest: dict[str, Any]) -> list[str]:
             for relation in record["scripture_relationships"]:
                 if relation.get("relationship_type") not in RELATIONSHIPS:
                     errors.append(f"observation {rid} has invalid Scripture relationship")
+                if not valid_reference(relation.get("reference")):
+                    errors.append(f"observation {rid} has invalid or non-normalized Scripture reference")
+            if record.get("scripture_relationship_count") != len(record["scripture_relationships"]):
+                errors.append(f"observation {rid} scripture_relationship_count does not match relationships")
         if record.get("review_status") == "reviewed" and not record.get("source_locator"):
             errors.append(f"reviewed observation {rid} requires verifiable source_locator")
     return errors
 
 
+BOOKS = "Genesis;Exodus;Leviticus;Numbers;Deuteronomy;Joshua;Judges;Ruth;1 Samuel;2 Samuel;1 Kings;2 Kings;1 Chronicles;2 Chronicles;Ezra;Nehemiah;Esther;Job;Psalms;Proverbs;Ecclesiastes;Song of Solomon;Isaiah;Jeremiah;Lamentations;Ezekiel;Daniel;Hosea;Joel;Amos;Obadiah;Jonah;Micah;Nahum;Habakkuk;Zephaniah;Haggai;Zechariah;Malachi;Matthew;Mark;Luke;John;Acts;Romans;1 Corinthians;2 Corinthians;Galatians;Ephesians;Philippians;Colossians;1 Thessalonians;2 Thessalonians;1 Timothy;2 Timothy;Titus;Philemon;Hebrews;James;1 Peter;2 Peter;1 John;2 John;3 John;Jude;Revelation".split(";")
+BOOK_NAMES = tuple(sorted(BOOKS, key=len, reverse=True))
+REFERENCE_RE = re.compile(r"^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+)(?::(\d+))?)?)?$")
+
+
+def valid_reference(value: Any) -> bool:
+    if not isinstance(value, str) or value != value.strip() or "  " in value:
+        return False
+    match = REFERENCE_RE.fullmatch(value)
+    if not match or match.group(1) not in BOOK_NAMES:
+        return False
+    chapter = int(match.group(2))
+    verse_start = int(match.group(3)) if match.group(3) else None
+    verse_end = int(match.group(4)) if match.group(4) else None
+    return chapter > 0 and (verse_start is None or verse_start > 0) and (verse_end is None or verse_end >= verse_start)
+
+
 def report(manifest: dict[str, Any]) -> dict[str, Any]:
     episodes = manifest.get("episodes", [])
     observations = manifest.get("observations", [])
+    reviewed_records = [item for item in observations if item.get("review_status") == "reviewed"]
+    draft_records = [item for item in observations if item.get("review_status") != "reviewed"]
     refs = Counter(
         str(relationship.get("reference"))
-        for observation in observations
+        for observation in reviewed_records
         for relationship in observation.get("scripture_relationships", [])
         if relationship.get("reference")
     )
-    books = Counter(reference.rsplit(" ", 1)[0] for reference in refs)
+    books = Counter((REFERENCE_RE.fullmatch(reference).group(1) if REFERENCE_RE.fullmatch(reference) else "Unnormalized") for reference in refs)
     chapters = Counter()
     for reference in refs:
         match = re.match(r"^(.*?)\s+(\d+)(?::|$)", reference)
@@ -254,16 +313,22 @@ def report(manifest: dict[str, Any]) -> dict[str, Any]:
             chapters[f"{match.group(1)} {match.group(2)}"] += refs[reference]
     classifications = Counter(item.get("evidence_classification", "unspecified") for item in observations)
     publications = [publication for item in observations for publication in item.get("supporting_publications", [])]
+    numbered = [item["episode_number"] for item in episodes if item.get("episode_number") is not None]
+    missing_numbers = sorted(set(range(min(numbered), max(numbered) + 1)) - set(numbered)) if numbered else []
     return {
         "discovered_episode_rows": len(episodes),
         "unique_episode_ids": len({item.get("id") for item in episodes}),
         "duplicate_episode_numbers": {str(n): count for n, count in Counter(item.get("episode_number") for item in episodes).items() if count > 1},
+        "unnumbered_episodes": sum(item.get("episode_number") is None for item in episodes),
+        "missing_episode_numbers_within_observed_range": missing_numbers,
+        "episodes_missing_duration": sum(not item.get("duration") for item in episodes),
         "duplicate_records_prevented_by_url_deduplication": 0,
         "episodes_with_transcript_links": sum(bool(item.get("transcript_url")) for item in episodes),
         "episodes_without_transcript_links": sum(not item.get("transcript_url") for item in episodes),
         "processing_status": dict(Counter(item.get("processing_status", "unprocessed") for item in episodes)),
         "episodes_awaiting_source_permission_or_review": sum(item.get("processing_status") in {"unprocessed", "awaiting_source_material", "awaiting_permission", "in_review"} for item in episodes),
         "observations": len(observations),
+        "draft_or_pending_scripture_relationships": sum(len(item.get("scripture_relationships", [])) for item in draft_records),
         "observations_by_review_status": dict(Counter(item.get("review_status", "draft") for item in observations)),
         "approved_research_observations": sum(item.get("review_status") == "reviewed" for item in observations),
         "scripture_relationships": sum(len(item.get("scripture_relationships", [])) for item in observations),
@@ -273,7 +338,7 @@ def report(manifest: dict[str, Any]) -> dict[str, Any]:
         "research_classification_distribution": dict(sorted(classifications.items())),
         "unverified_or_missing_publication_citations": sum(not item.get("verification_status") == "verified" for item in publications),
         "processing_failures": sum(bool(item.get("last_error")) for item in episodes),
-        "episodes_needing_human_review": sum(item.get("processing_status") in {"in_review", "unprocessed"} for item in episodes),
+        "episodes_needing_human_review": sum(item.get("processing_status") in {"in_review", "unprocessed", "awaiting_permission", "awaiting_source_material"} for item in episodes),
         "rights_reuse_status": manifest.get("rights_reuse_status", "unknown"),
         "source_change_detection": "source_record_sha256 is compared during reconciliation",
     }
@@ -285,7 +350,38 @@ def load(path: Path) -> dict[str, Any]:
 
 def save(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    content = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if path.exists():
+            backup = path.with_suffix(path.suffix + ".bak")
+            if not backup.exists():
+                backup_fd, backup_tmp = tempfile.mkstemp(prefix=f".{backup.name}.", suffix=".tmp", dir=path.parent)
+                try:
+                    with os.fdopen(backup_fd, "wb") as stream:
+                        stream.write(path.read_bytes())
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    try:
+                        os.link(backup_tmp, backup)
+                    except FileExistsError:
+                        pass
+                finally:
+                    if os.path.exists(backup_tmp):
+                        os.unlink(backup_tmp)
+        os.replace(temporary, path)
+        directory_fd = os.open(path.parent, os.O_DIRECTORY)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
 
 
 def merge(old: dict[str, Any], discovered: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, int]]:
@@ -297,7 +393,11 @@ def merge(old: dict[str, Any], discovered: list[dict[str, Any]]) -> tuple[dict[s
         current = prior.get(item["id"])
         if current:
             counts["matched"] += 1
-            preserved = {key: value for key, value in current.items() if key not in item}
+            preserved = {key: value for key, value in current.items() if key not in item or key in {
+                "speakers", "contributors", "publication_date", "scripture_references", "rights_status",
+                "processing_status", "review_status", "reviewed_by", "reviewed_at", "processing_notes",
+                "research_observations", "observations", "attempt_count", "last_error", "last_attempt_at",
+                "investigation_status", "investigation_notes"}}
             updated = dict(item)
             updated.update(preserved)
             if current.get("source_record_sha256") != item.get("source_record_sha256"):
@@ -310,10 +410,15 @@ def merge(old: dict[str, Any], discovered: list[dict[str, Any]]) -> tuple[dict[s
             counts["added"] += 1
             merged.append(item)
     current_ids = {item["id"] for item in discovered}
-    counts["missing_from_archive"] = sum(item["id"] not in current_ids for item in old.get("episodes", []))
+    missing = [item for item in old.get("episodes", []) if item["id"] not in current_ids]
+    counts["missing_from_archive"] = len(missing)
+    for item in missing:
+        retained = dict(item)
+        retained["investigation_status"] = "missing_from_current_snapshot"
+        retained["investigation_notes"] = "Retained from prior checkpoint; investigate archive omission before disposition."
+        merged.append(retained)
     result = dict(old)
-    result.update(new_manifest(merged, old.get("archive_url", ARCHIVE_URL)))
-    result["observations"] = old.get("observations", [])
+    result.update({"inventory_checked_at": date.today().isoformat(), "episodes": merged})
     result["reconciliation_status"] = "reconciled_with_snapshot" if not counts["missing_from_archive"] else "archive_changes_require_review"
     return result, dict(counts)
 
@@ -325,6 +430,7 @@ def main(argv: list[str] | None = None) -> int:
     inv.add_argument("--html", type=Path, help="use a saved official HTML snapshot instead of the network")
     inv.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     inv.add_argument("--reconcile", action="store_true", help="merge into an existing checkpoint without losing review fields")
+    inv.add_argument("--overwrite", action="store_true", help="explicitly replace an existing checkpoint without reconciliation")
     val = sub.add_parser("validate", help="validate archive and observation provenance")
     val.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     rep = sub.add_parser("report", help="print archive processing counts")
@@ -334,11 +440,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "inventory":
             text = args.html.read_text(encoding="utf-8") if args.html else fetch(ARCHIVE_URL)
             entries = inventory(text)
+            if args.manifest.exists() and not args.reconcile and not args.overwrite:
+                raise ValueError(f"checkpoint exists; use --reconcile or explicitly authorize replacement with --overwrite: {args.manifest}")
             if args.reconcile and args.manifest.exists():
                 payload, counts = merge(load(args.manifest), entries)
                 print(json.dumps({"reconciliation": counts}, indent=2))
             else:
                 payload = new_manifest(entries)
+            if args.html:
+                payload["source_snapshot_sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
             save(args.manifest, payload)
             print(json.dumps(report(payload), indent=2))
             return 0

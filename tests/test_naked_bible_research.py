@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
+import json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,12 +46,23 @@ def test_reconciliation_preserves_observations_and_review_state():
     existing = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Old title</a></h4>'))
     episode = existing["episodes"][0]
     episode["processing_status"] = "in_review"
+    episode["speakers"] = ["Verified Speaker"]
+    episode["contributors"] = ["Verified Contributor"]
+    episode["publication_date"] = "2020-03-04"
+    episode["scripture_references"] = ["Genesis 1:1"]
+    episode["rights_status"] = "permission_verified"
+    episode["research_observations"] = ["Human-authored research note"]
+    episode["reviewed_by"] = "Reviewer"
+    episode["reviewed_at"] = "2025-01-01"
     existing["observations"] = [{"id": "obs-1", "review_status": "draft"}]
     changed = nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: New title</a></h4>')
     merged, counts = nb.merge(existing, changed)
     assert counts["matched"] == 1
     assert counts["changed"] == 1
     assert merged["episodes"][0]["processing_status"] == "in_review"
+    for key in ("speakers", "contributors", "publication_date", "scripture_references", "rights_status",
+                "research_observations", "reviewed_by", "reviewed_at"):
+        assert merged["episodes"][0][key] == episode[key]
     assert merged["observations"] == existing["observations"]
 
 
@@ -60,3 +72,89 @@ def test_report_does_not_count_unreviewed_records_as_approved():
     assert result["observations"] == 0
     assert result["observations_by_review_status"] == {}
     assert result["episodes_needing_human_review"] == 1
+
+
+def test_reconciliation_retains_missing_episode_and_flags_investigation():
+    old = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
+    merged, counts = nb.merge(old, [])
+    assert counts["missing_from_archive"] == 1
+    assert len(merged["episodes"]) == 1
+    assert merged["episodes"][0]["investigation_status"] == "missing_from_current_snapshot"
+
+
+def test_checkpoint_save_is_atomic_and_keeps_recovery_copy(tmp_path):
+    path = tmp_path / "archive.json"
+    path.write_text('{"original": true}\n')
+    nb.save(path, {"updated": True})
+    assert json.loads(path.read_text()) == {"updated": True}
+    assert json.loads(path.with_suffix(".json.bak").read_text()) == {"original": True}
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_inventory_refuses_existing_checkpoint_without_reconcile_or_overwrite(tmp_path, capsys):
+    html = tmp_path / "archive.html"
+    manifest = tmp_path / "archive.json"
+    html.write_text('<div class="podcast"><h4>Naked Bible 1: Study</h4></div>')
+    manifest.write_text('{"preserve": true}')
+    assert nb.main(["inventory", "--html", str(html), "--manifest", str(manifest)]) == 2
+    assert json.loads(manifest.read_text()) == {"preserve": True}
+    assert "checkpoint exists" in capsys.readouterr().err
+
+
+def test_unnumbered_and_duplicate_number_episodes_are_supported():
+    html = '''<div class="podcast"><h4><a href="https://nakedbiblepodcast.com/a/">Naked Bible 12: First</a></h4></div>
+    <div class="podcast"><h4><a href="https://nakedbiblepodcast.com/b/">Naked Bible 12: Second</a></h4></div>
+    <div class="podcast"><h4><a href="https://nakedbiblepodcast.com/special/">Naked Bible: Special episode</a></h4></div>'''
+    rows = nb.inventory(html)
+    assert len(rows) == 3
+    assert sum(item.get("episode_number") == 12 for item in rows) == 2
+    assert sum(item.get("episode_number") is None for item in rows) == 1
+    assert nb.validate(nb.new_manifest(rows)) == []
+
+
+def test_nested_heading_without_episode_link_is_retained_with_title_identity():
+    rows = nb.inventory('<div class="podcast"><h4 class="podcast-title"><span>Naked Bible 3: </span><em>Nested title</em></h4></div>')
+    assert len(rows) == 1
+    assert rows[0]["episode_number"] == 3
+    assert rows[0]["title"] == "Naked Bible 3: Nested title"
+    assert rows[0]["episode_url"] is None
+    assert nb.validate(nb.new_manifest(rows)) == []
+
+
+def test_scripture_reference_normalization_and_relationship_count_validation():
+    payload = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
+    payload["observations"] = [{"id": "o1", "episode_id": payload["episodes"][0]["id"], "speaker": "S",
+        "official_source_url": "https://nakedbiblepodcast.com/ep/", "review_status": "draft",
+        "evidence_classification": "textual_observation", "scripture_relationship_count": 1,
+        "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Genesis 1:1"}]}]
+    assert nb.validate(payload) == []
+    payload["observations"][0]["scripture_relationships"][0]["reference"] = "genesis 1:1"
+    payload["observations"][0]["scripture_relationship_count"] = 2
+    errors = nb.validate(payload)
+    assert any("non-normalized Scripture reference" in error for error in errors)
+    assert any("count does not match" in error for error in errors)
+
+
+def test_report_separates_reviewed_coverage_from_drafts():
+    payload = nb.new_manifest(nb.inventory('<h4><a href="https://nakedbiblepodcast.com/ep/">Naked Bible 5: Study</a></h4>'))
+    base = {"episode_id": payload["episodes"][0]["id"], "speaker": "S", "official_source_url": "https://nakedbiblepodcast.com/ep/",
+        "evidence_classification": "textual_observation", "scripture_relationship_count": 1,
+        "scripture_relationships": [{"relationship_type": "primary_passage", "reference": "Genesis 1:1"}]}
+    payload["observations"] = [{**base, "id": "draft", "review_status": "draft"},
+                               {**base, "id": "reviewed", "review_status": "reviewed", "reviewed_by": "R", "source_locator": "p. 1"}]
+    summary = nb.report(payload)
+    assert summary["scripture_coverage_by_reference"] == {"Genesis 1:1": 1}
+    assert summary["draft_or_pending_scripture_relationships"] == 1
+
+
+def test_parser_against_supplied_official_archive_snapshot():
+    snapshot = Path("/tmp/naked-bible-archive.html")
+    if not snapshot.exists():
+        import pytest
+        pytest.skip("official archive snapshot was not supplied")
+    rows = nb.inventory(snapshot.read_text(encoding="utf-8"))
+    assert len(rows) == 479
+    assert sum(bool(item["transcript_url"]) for item in rows) == 471
+    assert all(item["episode_url"].startswith("https://nakedbiblepodcast.com/") for item in rows)
+    assert all(item["duration"] for item in rows)
+    assert any(not item["transcript_url"] for item in rows)
