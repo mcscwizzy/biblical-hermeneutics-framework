@@ -37567,79 +37567,43 @@
       "episode_id": "nbp-931bb12bf9be",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-113-ezekiel-2-3/",
-      "source_locator": "Official transcript, pp. 2–4 and 8–9",
+      "source_locator": "Official transcript, pp. 3–6 and 9–11",
       "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Prophetic vocation and divine council",
       "interpretive_qualifications": [
-        "The episode’s divine-council framing is interpretive and should be distinguished from the explicit details of Ezekiel’s call."
+        "Heiser presents the divine-council pattern as an interpretive reading and leaves open whether Ezekiel’s encounter and eating of the scroll were visionary, literal, or something between those categories."
       ],
-      "original_explanation": "Heiser treats Ezekiel’s prophetic call as extending from chapter 1 into chapters 2–3 and highlights divine-council elements that receive less attention than the opening vision. He reads the prophet’s commission and the scroll episode as parts of one call narrative.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser treats Ezekiel’s encounter with the divine figure in chapters 1–2 as the beginning of one prophetic commission that continues through chapter 3. He relates the commission to a divine-council pattern in which a prophet receives a direct encounter and authorization, and reads the eating of the scroll as God’s words being placed within Ezekiel for proclamation.",
+      "scripture_relationship_count": 6,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Ezekiel 2:1-3:15"
+          "reference": "Ezekiel 1"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Ezekiel 2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Ezekiel 3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Jeremiah 23:16-22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Job 15:7-8"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 3:8"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.67,
-        "matched_claim_terms": 12,
-        "claim_term_count": 18,
-        "supporting_pages": [
-          [
-            2,
-            4
-          ],
-          [
-            8,
-            9
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Ezekiel 2:1-3:15",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              2,
-              3,
-              8
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              8
-            ],
-            "anchor_pages": [
-              2,
-              3,
-              8
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–6 and 9–11: verified Heiser’s account of the call continuing across chapters 1–3, his appeal to Jeremiah’s test of a prophet and Job’s council language, and his qualification that the scroll scene’s physical or visionary status is unresolved.",
       "source_locator_before_grounding": "Official transcript, pp. 8–9",
       "automated_grounding_history": [
         {
@@ -37746,42 +37710,75 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.67,
+          "matched_claim_terms": 12,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              2,
+              4
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 2:1-3:15",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                8
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                8
+              ],
+              "anchor_pages": [
+                2,
+                3,
+                8
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–6 and 9–11: verified Heiser’s account of the call continuing across chapters 1–3, his appeal to Jeremiah’s test of a prophet and Job’s council language, and his qualification that the scroll scene’s physical or visionary status is unresolved.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp114-draft-01",
-      "episode_id": "nbp-75e49f29d1b7",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-114-ezekiel-4-5/",
-      "source_locator": "Official transcript, pp. 4–5",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and prophetic genre",
-      "interpretive_qualifications": [
-        "The sign acts are literary-prophetic performances in Ezekiel’s account; this summary does not resolve every historical question about their enactment."
-      ],
-      "original_explanation": "Heiser discusses Ezekiel 4–5 as a sequence of sign acts that dramatize the coming fate of Jerusalem under Babylonian attack. The episode addresses interpretive difficulties in treating these enacted signs as prophetic communication within the book’s narrative.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 4:1-5:17"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -37789,33 +37786,146 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.32,
-        "matched_claim_terms": 6,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 17,
+        "claim_term_count": 23,
         "supporting_pages": [
           [
-            4,
-            5
+            3,
+            6
+          ],
+          [
+            9,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 4:1-5:17",
+            "reference": "Ezekiel 1",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              4
+              2,
+              3,
+              4,
+              8,
+              9,
+              15,
+              16,
+              18
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4,
+              8,
+              9,
+              15,
+              16,
+              18
+            ],
+            "anchor_pages": [
+              3,
+              4,
+              9
+            ]
+          },
+          {
+            "reference": "Ezekiel 2",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              8
             ],
             "chapter_pages": [
               1,
               2,
-              4,
+              3,
+              8
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Ezekiel 3",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              9,
+              11,
+              14,
+              16,
+              18
+            ],
+            "chapter_pages": [
+              3,
+              9,
+              11,
+              14,
+              16,
+              18
+            ],
+            "anchor_pages": [
+              3,
+              9,
+              11
+            ]
+          },
+          {
+            "reference": "Jeremiah 23:16-22",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              7
+            ],
+            "chapter_pages": [
               5,
               7
             ],
             "anchor_pages": [
-              4
+              5
+            ]
+          },
+          {
+            "reference": "Job 15:7-8",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              10
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Genesis 3:8",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              6
+            ],
+            "anchor_pages": [
+              5
             ]
           }
         ],
@@ -37826,11 +37936,37 @@
           ]
         },
         "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp114-draft-01",
+      "episode_id": "nbp-75e49f29d1b7",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-114-ezekiel-4-5/",
+      "source_locator": "Official transcript, pp. 3–6",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Prophetic sign acts and rhetoric",
+      "interpretive_qualifications": [
+        "Heiser notes logistical and interpretive difficulties in the sign-act sequence and agrees that the order of the book need not be the order in which Ezekiel performed every act. The duration and enactment of some individual acts remain unclear."
+      ],
+      "original_explanation": "Heiser describes Ezekiel’s sign acts in chapters 4–5 as dramatic visual communication intended to shape how observers understand Jerusalem’s fate. In discussing Daniel Block’s account, he rejects sympathetic magic and the idea that an act has independent power to cause fulfillment; he says fulfillment depends on Yahweh, and that different acts may portray past, current, or future circumstances.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 4"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Ezekiel 5"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–6: verified Heiser’s distinction between visual prophetic communication and sympathetic magic, his account of sign acts as referring to different time frames, and his qualification that their literary order need not reflect performance chronology.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -37924,50 +38060,68 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Ezekiel 4:1-5:17."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.32,
+          "matched_claim_terms": 6,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 4:1-5:17",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                4,
+                5,
+                7
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–6: verified Heiser’s distinction between visual prophetic communication and sympathetic magic, his account of sign acts as referring to different time frames, and his qualification that their literary order need not reflect performance chronology.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-      }
-    },
-    {
-      "id": "nbp115-draft-01",
-      "episode_id": "nbp-e1f9638b3f81",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-115-ezekiel-6/",
-      "source_locator": "Official transcript, pp. 5–6",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and covenant",
-      "interpretive_qualifications": [
-        "This thematic connection is Heiser’s reading; it does not reduce Ezekiel’s exile theology to a mechanical rule or one cause."
-      ],
-      "original_explanation": "Heiser reads Ezekiel 6’s indictment of idolatry in relation to Judah’s exile and to Leviticus 26’s connection between life in the land and loyalty to Yahweh. The episode draws attention to Ezekiel’s vocabulary for idolatry and apostasy as part of the covenantal logic of the judgment oracle.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 6:1-14"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 26:1-13"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 26:27-39"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -37975,87 +38129,63 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 11,
-        "claim_term_count": 22,
+        "claim_term_coverage": 0.58,
+        "matched_claim_terms": 19,
+        "claim_term_count": 33,
         "supporting_pages": [
           [
-            5,
+            3,
             6
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 6:1-14",
+            "reference": "Ezekiel 4",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              5
+              1,
+              2,
+              4,
+              5,
+              7
             ],
             "chapter_pages": [
               1,
               2,
-              3,
+              4,
               5,
-              6,
-              9
+              7
             ],
             "anchor_pages": [
+              4,
               5
             ]
           },
           {
-            "reference": "Leviticus 26:1-13",
+            "reference": "Ezekiel 5",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              2,
-              4,
               5,
-              6,
-              12,
-              14,
-              17
+              7,
+              15,
+              16,
+              18,
+              19
             ],
             "chapter_pages": [
-              2,
-              4,
               5,
-              6,
-              12,
-              14,
-              17
+              7,
+              15,
+              16,
+              18,
+              19
             ],
             "anchor_pages": [
-              5,
-              6
-            ]
-          },
-          {
-            "reference": "Leviticus 26:27-39",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              4,
-              5,
-              6,
-              12
-            ],
-            "chapter_pages": [
-              2,
-              4,
-              5,
-              6,
-              12,
-              14,
-              17
-            ],
-            "anchor_pages": [
-              5,
-              6
+              5
             ]
           }
         ],
@@ -38069,7 +38199,34 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp115-draft-01",
+      "episode_id": "nbp-e1f9638b3f81",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-115-ezekiel-6/",
+      "source_locator": "Official transcript, pp. 5–6",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrew Bible interpretation and covenant",
+      "interpretive_qualifications": [
+        "Heiser’s account of covenant promises as both purposeful and conditional is his theological synthesis; he does not present exile as a mechanical result of a single isolated act."
+      ],
+      "original_explanation": "Heiser reads Ezekiel 6’s indictment of idolatry and expulsion from the land against the covenant warnings in Leviticus 26. He draws attention to shared terms for high places, incense altars, idols, and corpses, including Ezekiel 6’s overlap with Leviticus 26:30, and distinguishes God’s continuing covenant purpose from an individual’s conditional participation in its benefits.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 26:27-39"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–6: verified the covenant and exile argument and the specific comparison between Ezekiel 6’s idolatry vocabulary and Leviticus 26:30; Heiser distinguishes covenant purpose from participation in its benefits.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -38257,82 +38414,187 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Ezekiel 6:1-14."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 11,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 6:1-14",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                9
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Leviticus 26:1-13",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                4,
+                5,
+                6,
+                12,
+                14,
+                17
+              ],
+              "chapter_pages": [
+                2,
+                4,
+                5,
+                6,
+                12,
+                14,
+                17
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            },
+            {
+              "reference": "Leviticus 26:27-39",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                6,
+                12
+              ],
+              "chapter_pages": [
+                2,
+                4,
+                5,
+                6,
+                12,
+                14,
+                17
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–6: verified the covenant and exile argument and the specific comparison between Ezekiel 6’s idolatry vocabulary and Leviticus 26:30; Heiser distinguishes covenant purpose from participation in its benefits.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp116-draft-01",
-      "episode_id": "nbp-a3334c616398",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-116-ezekiel-7/",
-      "source_locator": "Official transcript, pp. 4–5",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and prophetic rhetoric",
-      "interpretive_qualifications": [
-        "This summarizes the episode’s rhetorical reading and does not imply that all exiles held the same view of Jerusalem’s security."
-      ],
-      "original_explanation": "Heiser reads Ezekiel 7’s repeated announcements of doom as an attempt to dislodge the exiles’ confidence that Zion and its temple were inviolable. The chapter’s repetition is treated as rhetorical force aimed at hearers who expected Jerusalem to remain secure.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 7:1-27"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.32,
-        "matched_claim_terms": 7,
-        "claim_term_count": 22,
+        "locator_changed": false,
+        "claim_term_coverage": 0.54,
+        "matched_claim_terms": 15,
+        "claim_term_count": 28,
         "supporting_pages": [
           [
-            4,
-            5
-          ],
-          [
-            10,
-            10
+            5,
+            6
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 7:1-27",
+            "reference": "Ezekiel 6",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              10
+              1,
+              2,
+              3,
+              5,
+              6,
+              9
             ],
             "chapter_pages": [
               1,
               2,
               3,
-              4,
-              8,
-              10,
-              15
+              5,
+              6,
+              9
             ],
             "anchor_pages": [
-              10
+              5,
+              6
+            ]
+          },
+          {
+            "reference": "Leviticus 26:27-39",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              5,
+              6,
+              12
+            ],
+            "chapter_pages": [
+              2,
+              4,
+              5,
+              6,
+              12,
+              14,
+              17
+            ],
+            "anchor_pages": [
+              5,
+              6
             ]
           }
         ],
@@ -38343,12 +38605,45 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 4–5 and 10"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp116-draft-01",
+      "episode_id": "nbp-a3334c616398",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-116-ezekiel-7/",
+      "source_locator": "Official transcript, pp. 4–8",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Hebrew Bible interpretation and prophetic rhetoric",
+      "interpretive_qualifications": [
+        "Heiser calls the expectation of Zion’s inviolability a myth, while acknowledging its historical and textual background. He does not claim that every Judean held the same view."
+      ],
+      "original_explanation": "Heiser observes that Ezekiel 7 clusters repeated announcements of the end and coming judgment, especially in verses 1–13. He interprets the repetition as rhetoric against an expectation that Jerusalem and its temple were secure because of the Davidic promise and God’s presence in Zion, and points to the history of Jerusalem’s deliverance under Hezekiah as one reason people might have held that expectation.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 7"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Psalms 46"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Psalms 48"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 7:1-17"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–8: verified the repeated judgment formulas in Ezekiel 7, Heiser’s link to perceived security from the temple and Davidic promise, and his qualification that this belief had a historical basis without necessarily being universal.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -38457,124 +38752,167 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 4–5 and 10"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.32,
+          "matched_claim_terms": 7,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 7:1-27",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                15
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 4–5 and 10"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–8: verified the repeated judgment formulas in Ezekiel 7, Heiser’s link to perceived security from the temple and Davidic promise, and his qualification that this belief had a historical basis without necessarily being universal.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp117-draft-01",
-      "episode_id": "nbp-885b296857e1",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-117-ezekiel-8-9/",
-      "source_locator": "Official transcript, pp. 23–25",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ancient religion",
-      "interpretive_qualifications": [
-        "The links between Ezekiel’s vision, Passover, and heavenly records are interpretive parallels; the episodes are not identical events."
-      ],
-      "original_explanation": "Heiser connects the idolatry in Ezekiel 8 with the departure of divine glory and reads Ezekiel 9’s mark on the faithful alongside biblical traditions of heavenly records and the Passover judgment. The episode presents these as related motifs within Ezekiel’s vision sequence.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 8:1-18"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Ezekiel 9:1-11"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 12:21-23"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.58,
-        "matched_claim_terms": 11,
-        "claim_term_count": 19,
+        "locator_changed": false,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 17,
+        "claim_term_count": 29,
         "supporting_pages": [
           [
-            3,
-            3
-          ],
-          [
-            23,
-            25
+            4,
+            8
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 8:1-18",
+            "reference": "Ezekiel 7",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              3,
-              11,
-              12,
-              18
-            ],
-            "chapter_pages": [
+              1,
               2,
               3,
-              6,
-              9,
-              11,
-              12,
-              15,
-              17,
-              18,
-              20,
-              23
+              4,
+              8,
+              10,
+              15
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              8,
+              10,
+              15
             ],
             "anchor_pages": [
-              3
+              4,
+              8
             ]
           },
           {
-            "reference": "Ezekiel 9:1-11",
+            "reference": "Psalms 46",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6,
+              7
+            ],
+            "chapter_pages": [
+              6,
+              7
+            ],
+            "anchor_pages": [
+              6,
+              7
+            ]
+          },
+          {
+            "reference": "Psalms 48",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Isaiah 7:1-17",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              3,
-              21
+              8
             ],
             "chapter_pages": [
-              3,
-              21
+              8
             ],
             "anchor_pages": [
-              3
+              8
             ]
-          },
-          {
-            "reference": "Exodus 12:21-23",
-            "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -38584,12 +38922,45 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 12:21-23.",
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 3 and 23–25"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp117-draft-01",
+      "episode_id": "nbp-885b296857e1",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-117-ezekiel-8-9/",
+      "source_locator": "Official transcript, pp. 22–26",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Ezekiel, Passover imagery, and typology",
+      "interpretive_qualifications": [
+        "Heiser treats the Passover connection as an interpretive and typological analogy. He says it is difficult to determine how directly the vision corresponds to who was historically spared during Nebuchadnezzar’s invasion, though he considers such a connection plausible."
+      ],
+      "original_explanation": "Heiser reads the mark in Ezekiel 9 as distinguishing people who grieve over Jerusalem’s abominations before the executioners begin their work. He connects the mark called taw and the term for the destroyer with the Passover marking and protection, proposing a typological analogy between the two scenes.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 9:1-11"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Ezekiel 8:1-18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Job 31:35"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Exodus 12"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 22–26: verified that the mark is assigned to those grieving Jerusalem’s abominations, that Heiser links taw and the destroyer language with Passover, and that he qualifies the proposed historical correspondence as uncertain.",
       "source_locator_before_grounding": "Official transcript, pp. 2–3",
       "automated_grounding_history": [
         {
@@ -38760,157 +39131,197 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 3 and 23–25"
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.58,
+          "matched_claim_terms": 11,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              3,
+              3
+            ],
+            [
+              23,
+              25
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 8:1-18",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                11,
+                12,
+                18
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                6,
+                9,
+                11,
+                12,
+                15,
+                17,
+                18,
+                20,
+                23
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Ezekiel 9:1-11",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                21
+              ],
+              "chapter_pages": [
+                3,
+                21
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Exodus 12:21-23",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 12:21-23.",
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 3 and 23–25"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 22–26: verified that the mark is assigned to those grieving Jerusalem’s abominations, that Heiser links taw and the destroyer language with Passover, and that he qualifies the proposed historical correspondence as uncertain.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 12:21-23."
-      }
-    },
-    {
-      "id": "nbp119-draft-01",
-      "episode_id": "nbp-3c8816fcf7e6",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-119-ezekiel-10-11/",
-      "source_locator": "Official transcript, pp. 2–3 and 18",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation",
-      "interpretive_qualifications": [
-        "The episode’s account of divine identity and glory is interpretive and should not flatten the vision’s distinct figures and imagery."
-      ],
-      "original_explanation": "Heiser reads Ezekiel 10–11 as the continuation and conclusion of the vision begun in chapter 8, emphasizing both the departure of the glory from the temple and the book’s ‘Godhead’ language. He treats the vision’s sequence as important for understanding the judgment on Jerusalem.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 10:1-22"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Ezekiel 11:1-25"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Ezekiel 8:1-4"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.58,
-        "matched_claim_terms": 11,
-        "claim_term_count": 19,
+        "locator_changed": true,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 13,
+        "claim_term_count": 20,
         "supporting_pages": [
           [
-            2,
+            3,
             3
           ],
           [
-            18,
-            18
+            22,
+            26
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 10:1-22",
+            "reference": "Ezekiel 9:1-11",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              2,
               3,
-              4,
-              7,
-              9,
-              10
+              21
             ],
             "chapter_pages": [
-              2,
               3,
-              4,
-              7,
-              9,
-              10
+              21
             ],
             "anchor_pages": [
-              2,
               3
             ]
           },
           {
-            "reference": "Ezekiel 11:1-25",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "reference": "Ezekiel 8:1-18",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              2,
               3,
-              9,
-              10,
-              17,
-              18,
-              20,
-              23
-            ],
-            "chapter_pages": [
-              2,
-              3,
-              9,
-              10,
-              17,
-              18,
-              20,
-              23
-            ],
-            "anchor_pages": [
-              2,
-              3,
+              11,
+              12,
               18
-            ]
-          },
-          {
-            "reference": "Ezekiel 8:1-4",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              2,
-              3,
-              4,
-              5,
-              8,
-              9,
-              10,
-              17
             ],
             "chapter_pages": [
               2,
               3,
-              4,
-              5,
-              8,
+              6,
               9,
-              10,
-              17
+              11,
+              12,
+              15,
+              17,
+              18,
+              20,
+              23
             ],
             "anchor_pages": [
-              2,
               3
             ]
+          },
+          {
+            "reference": "Job 31:35",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              23
+            ],
+            "chapter_pages": [
+              23
+            ],
+            "anchor_pages": [
+              23
+            ]
+          },
+          {
+            "reference": "Exodus 12",
+            "relationship_type": "interpretive_association",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -38920,10 +39331,43 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 12.",
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3 and 22–26"
+      }
+    },
+    {
+      "id": "nbp119-draft-01",
+      "episode_id": "nbp-3c8816fcf7e6",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-119-ezekiel-10-11/",
+      "source_locator": "Official transcript, pp. 2–5",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Ezekiel’s vision and divine plurality",
+      "interpretive_qualifications": [
+        "Heiser notes that the narrative does not clearly distinguish the figures associated with Ezekiel’s transport and the glory; his divine-plurality framing is an interpretation, not an explicit resolution by the text."
+      ],
+      "original_explanation": "Heiser reads Ezekiel 10–11 as part of the same vision that began in chapter 8. He treats chapter 10’s throne and cherubim scene as a reprise of chapter 1 and the glory’s movement from the cherubim to the temple threshold as the beginning of its departure. He also describes the scene’s overlapping references to the divine figure, the Spirit, and the glory as “Two Powers” material.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Ezekiel 11"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Ezekiel 8:1-4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–5: verified that Heiser places chapters 10–11 in the vision begun in chapter 8, identifies the threshold movement as the start of the glory’s departure, and leaves the divine figures’ precise identities unresolved.",
       "source_locator_before_grounding": "Official transcript, pp. 2–3",
       "automated_grounding_history": [
         {
@@ -39121,111 +39565,243 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.58,
+          "matched_claim_terms": 11,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              18,
+              18
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 10:1-22",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                3,
+                4,
+                7,
+                9,
+                10
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4,
+                7,
+                9,
+                10
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            },
+            {
+              "reference": "Ezekiel 11:1-25",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                3,
+                9,
+                10,
+                17,
+                18,
+                20,
+                23
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                9,
+                10,
+                17,
+                18,
+                20,
+                23
+              ],
+              "anchor_pages": [
+                2,
+                3,
+                18
+              ]
+            },
+            {
+              "reference": "Ezekiel 8:1-4",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                3,
+                4,
+                5,
+                8,
+                9,
+                10,
+                17
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4,
+                5,
+                8,
+                9,
+                10,
+                17
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–5: verified that Heiser places chapters 10–11 in the vision begun in chapter 8, identifies the threshold movement as the start of the glory’s departure, and leaves the divine figures’ precise identities unresolved.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp121-draft-01",
-      "episode_id": "nbp-005e5f851867",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-121-ezekiel-12-13/",
-      "source_locator": "Official transcript, pp. 1–2 and 13",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and prophetic genre",
-      "interpretive_qualifications": [
-        "The episode summarizes the book’s rhetoric; it does not establish that all exiles shared the objection addressed by Ezekiel."
-      ],
-      "original_explanation": "Heiser discusses Ezekiel 12–13 as a continuation of sign acts and oracles that answer exiles who dismiss prior warnings because judgment has not yet occurred. The episode highlights the prophetic response to the claim that repeated doom announcements will never come to pass.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 12:1-28"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Ezekiel 13:1-23"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.41,
-        "matched_claim_terms": 9,
-        "claim_term_count": 22,
+        "locator_changed": false,
+        "claim_term_coverage": 0.71,
+        "matched_claim_terms": 17,
+        "claim_term_count": 24,
         "supporting_pages": [
           [
-            1,
-            2
-          ],
-          [
-            6,
-            6
-          ],
-          [
-            13,
-            13
-          ],
-          [
-            17,
-            17
+            2,
+            5
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 12:1-28",
+            "reference": "Ezekiel 10",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              1,
               2,
-              6,
+              3,
+              4,
               7,
               9,
-              16
+              10
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4,
+              7,
+              9,
+              10
             ],
             "anchor_pages": [
-              6
+              2,
+              3,
+              4
             ]
           },
           {
-            "reference": "Ezekiel 13:1-23",
+            "reference": "Ezekiel 11",
             "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
+              2,
+              3,
+              9,
+              10,
+              17,
+              18,
+              20,
+              23
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              9,
+              10,
+              17,
+              18,
+              20,
+              23
+            ],
+            "anchor_pages": [
+              2,
+              3
+            ]
+          },
+          {
+            "reference": "Ezekiel 8:1-4",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
               17
             ],
             "chapter_pages": [
-              11,
-              13,
-              14,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
               17
             ],
             "anchor_pages": [
-              17
+              2,
+              3,
+              4,
+              5
             ]
           }
         ],
@@ -39236,12 +39812,37 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1–2, 6, 13, and 17"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp121-draft-01",
+      "episode_id": "nbp-005e5f851867",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-121-ezekiel-12-13/",
+      "source_locator": "Official transcript, pp. 2–6 and 13–14",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Prophetic sign acts and false prophecy",
+      "interpretive_qualifications": [
+        "Heiser presents the sign act and the false-prophet oracle as related responses to distinct objections; the episode does not imply that all exiles voiced the same objection or followed the same prophets."
+      ],
+      "original_explanation": "Heiser frames Ezekiel 12–13 as responding to objections that Jerusalem’s threatened judgment had not occurred and to prophets who promised peace and safety. Ezekiel’s exile-baggage sign act dramatizes the coming captivity, while the denunciation of false prophets challenges assurances that encourage people to remain unrepentant.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Ezekiel 13"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–6 and 13–14: verified the stated objection that earlier warnings seemed unfulfilled, the baggage sign’s application to the prince in Jerusalem, and the denunciation of false assurances in chapter 13.",
       "source_locator_before_grounding": "Official transcript, pp. 1–2",
       "automated_grounding_history": [
         {
@@ -39385,50 +39986,100 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1–2, 6, 13, and 17"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.41,
+          "matched_claim_terms": 9,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              17,
+              17
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 12:1-28",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                6,
+                7,
+                9,
+                16
+              ],
+              "anchor_pages": [
+                6
+              ]
+            },
+            {
+              "reference": "Ezekiel 13:1-23",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                17
+              ],
+              "chapter_pages": [
+                11,
+                13,
+                14,
+                17
+              ],
+              "anchor_pages": [
+                17
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1–2, 6, 13, and 17"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–6 and 13–14: verified the stated objection that earlier warnings seemed unfulfilled, the baggage sign’s application to the prince in Jerusalem, and the denunciation of false assurances in chapter 13.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp122-draft-01",
-      "episode_id": "nbp-a39802060ef8",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-122-ezekiel-14-15/",
-      "source_locator": "Official transcript, pp. 3–4 and 16",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and covenant",
-      "interpretive_qualifications": [
-        "The relationship to Leviticus 26 is a textual and thematic reading; this does not resolve every difficult detail in Ezekiel 14."
-      ],
-      "original_explanation": "Heiser reads Ezekiel 14–15 against Leviticus 26’s warnings about apostasy and expulsion from the land. He focuses on Ezekiel’s language to elders in Babylon and on an interpretive difficulty in chapter 14 as part of the prophet’s case that Jerusalem’s judgment is certain.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 14:1-23"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Ezekiel 15:1-8"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 26:27-39"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -39437,85 +40088,65 @@
         "locator_resolved": true,
         "locator_changed": false,
         "claim_term_coverage": 0.5,
-        "matched_claim_terms": 10,
-        "claim_term_count": 20,
+        "matched_claim_terms": 13,
+        "claim_term_count": 26,
         "supporting_pages": [
           [
-            3,
-            4
+            2,
+            6
           ],
           [
-            16,
-            16
+            13,
+            14
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 14:1-23",
+            "reference": "Ezekiel 12",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              3,
-              8
-            ],
-            "chapter_pages": [
+              1,
               2,
-              3,
-              4,
-              5,
+              6,
               7,
-              8,
-              10,
-              11,
-              15,
-              18,
-              19
-            ],
-            "anchor_pages": [
-              3
-            ]
-          },
-          {
-            "reference": "Ezekiel 15:1-8",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              16,
-              17,
-              18,
-              19
-            ],
-            "chapter_pages": [
-              16,
-              17,
-              18,
-              19
-            ],
-            "anchor_pages": [
+              9,
               16
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              6,
+              7,
+              9,
+              16
+            ],
+            "anchor_pages": [
+              2,
+              6
             ]
           },
           {
-            "reference": "Leviticus 26:27-39",
+            "reference": "Ezekiel 13",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              3,
-              8,
-              9,
-              18
+              11,
+              13,
+              14,
+              17
             ],
             "chapter_pages": [
-              3,
-              8,
-              9,
-              18
+              11,
+              13,
+              14,
+              17
             ],
             "anchor_pages": [
-              3
+              13,
+              14
             ]
           }
         ],
@@ -39529,7 +40160,42 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp122-draft-01",
+      "episode_id": "nbp-a39802060ef8",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-122-ezekiel-14-15/",
+      "source_locator": "Official transcript, pp. 3–7 and 16–18",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrew Bible interpretation and covenant judgment",
+      "interpretive_qualifications": [
+        "Heiser distinguishes the promise of a remnant from automatic protection: he says those who repent may return, while people who persist in idolatry remain subject to judgment."
+      ],
+      "original_explanation": "Heiser reads the elders’ consultation in Ezekiel 14 against their continuing idolatry, emphasizing that exile had not ended their divided allegiance. He connects the indictment to Leviticus 26 and treats Ezekiel 15’s burned vine wood as a warning that Jerusalem’s earlier survival did not guarantee safety from further judgment; repentance, rather than presumed covenant status, marks those who may return as a remnant.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 14"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Ezekiel 15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 26:12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 26:40"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–7 and 16–18: verified the elders’ idolatry despite exile, the vine metaphor’s warning against assuming Jerusalem was secure, and Heiser’s link between repentance, the remnant, and Leviticus 26.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -39715,83 +40381,242 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Ezekiel 14:1-23."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 10,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 14:1-23",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                8
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4,
+                5,
+                7,
+                8,
+                10,
+                11,
+                15,
+                18,
+                19
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Ezekiel 15:1-8",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                16,
+                17,
+                18,
+                19
+              ],
+              "chapter_pages": [
+                16,
+                17,
+                18,
+                19
+              ],
+              "anchor_pages": [
+                16
+              ]
+            },
+            {
+              "reference": "Leviticus 26:27-39",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                8,
+                9,
+                18
+              ],
+              "chapter_pages": [
+                3,
+                8,
+                9,
+                18
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–7 and 16–18: verified the elders’ idolatry despite exile, the vine metaphor’s warning against assuming Jerusalem was secure, and Heiser’s link between repentance, the remnant, and Leviticus 26.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp123-draft-01",
-      "episode_id": "nbp-1aec2dda9e3e",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-123-ezekiel-16/",
-      "source_locator": "Official transcript, pp. 7–8",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and prophetic metaphor",
-      "interpretive_qualifications": [
-        "The sexualized metaphor is disturbing and rhetorically shaped; this summary does not endorse its imagery or erase questions about its impact."
-      ],
-      "original_explanation": "Heiser discusses Ezekiel 16’s sexually explicit metaphor of Jerusalem as an unfaithful woman as a prophetic portrayal of apostasy and judgment. The episode also attends to the chapter’s surprising movement toward divine forgiveness after its severe indictment.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 16:1-63"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.35,
-        "matched_claim_terms": 7,
-        "claim_term_count": 20,
+        "locator_changed": false,
+        "claim_term_coverage": 0.48,
+        "matched_claim_terms": 15,
+        "claim_term_count": 31,
         "supporting_pages": [
           [
-            5,
-            8
+            3,
+            7
+          ],
+          [
+            16,
+            18
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 16:1-63",
+            "reference": "Ezekiel 14",
             "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              10,
+              11,
+              15,
+              18,
+              19
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              10,
+              11,
+              15,
+              18,
+              19
+            ],
+            "anchor_pages": [
+              3,
+              4,
+              5,
+              7,
+              18
+            ]
+          },
+          {
+            "reference": "Ezekiel 15",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              16,
+              17,
+              18,
+              19
+            ],
+            "chapter_pages": [
+              16,
+              17,
+              18,
+              19
+            ],
+            "anchor_pages": [
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "reference": "Leviticus 26:12",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              8,
+              9,
+              18
+            ],
+            "chapter_pages": [
+              3,
+              8,
+              9,
+              18
+            ],
+            "anchor_pages": [
+              3,
+              18
+            ]
+          },
+          {
+            "reference": "Leviticus 26:40",
+            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5,
-              6,
-              21
+              9,
+              18
             ],
             "chapter_pages": [
-              1,
-              2,
               3,
-              5,
-              6,
-              7,
-              10,
-              21,
-              23
+              8,
+              9,
+              18
             ],
             "anchor_pages": [
-              5,
-              6
+              18
             ]
           }
         ],
@@ -39802,12 +40627,45 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 5–8"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp123-draft-01",
+      "episode_id": "nbp-1aec2dda9e3e",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-123-ezekiel-16/",
+      "source_locator": "Official transcript, pp. 6–10 and 21–23",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Hebrew Bible interpretation and prophetic metaphor",
+      "interpretive_qualifications": [
+        "Heiser says scholars differ over whether the male images in the passage are phallic objects; he considers that reading likely from the surrounding language. The sexual imagery is presented as prophetic rhetoric about apostasy, not endorsed or flattened into a literal description of every detail."
+      ],
+      "original_explanation": "Heiser reads Ezekiel 16’s account of Jerusalem as an abandoned child taken into covenant as a metaphor that turns into graphic language for idolatry and covenant unfaithfulness. He notes the chapter’s accusations of sacrifice to other gods and its closing promise that God will remember the covenant and establish an everlasting one, interpreting that ending as a striking movement from judgment to mercy.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 16"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Ezekiel 23:17"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Isaiah 57:7-8"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "James 4:1-8"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–10 and 21–23: verified the shift from covenant care to sexualized idolatry imagery, the debated phallic reading, and Heiser’s emphasis on the final covenant and atonement promise.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -39918,42 +40776,76 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 5–8"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.35,
+          "matched_claim_terms": 7,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              5,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 16:1-63",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                6,
+                21
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                10,
+                21,
+                23
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 5–8"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–10 and 21–23: verified the shift from covenant care to sexualized idolatry imagery, the debated phallic reading, and Heiser’s emphasis on the final covenant and atonement promise.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp124-draft-01",
-      "episode_id": "nbp-ec238262fdaa",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-124-ezekiel-17/",
-      "source_locator": "Official transcript, pp. 3–4 and 8–10",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ancient cosmology",
-      "interpretive_qualifications": [
-        "The messianic and ancient-cosmological connections are interpretive; the riddle’s immediate reference to Judah’s political situation remains central."
-      ],
-      "original_explanation": "Heiser reads Ezekiel 17 as a riddle about the eagles and the treachery of Zedekiah, then follows the chapter’s branch imagery into messianic interpretation. He situates the imagery alongside ancient ‘navel of the earth’ motifs while keeping the immediate political allegory in view.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 17:1-24"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -39961,22 +40853,22 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 15,
-        "claim_term_count": 22,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 16,
+        "claim_term_count": 28,
         "supporting_pages": [
           [
-            3,
-            4
+            6,
+            10
           ],
           [
-            8,
-            10
+            21,
+            23
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 17:1-24",
+            "reference": "Ezekiel 16",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
@@ -39984,19 +40876,83 @@
               1,
               2,
               3,
-              9,
-              17
+              5,
+              6,
+              7,
+              10,
+              21,
+              23
             ],
             "chapter_pages": [
               1,
               2,
               3,
-              9,
-              17
+              5,
+              6,
+              7,
+              10,
+              21,
+              23
             ],
             "anchor_pages": [
-              3,
-              9
+              6,
+              7,
+              10,
+              21,
+              23
+            ]
+          },
+          {
+            "reference": "Ezekiel 23:17",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8,
+              11,
+              13
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Isaiah 57:7-8",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              10
+            ],
+            "chapter_pages": [
+              8,
+              10
+            ],
+            "anchor_pages": [
+              8,
+              10
+            ]
+          },
+          {
+            "reference": "James 4:1-8",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              22,
+              23
+            ],
+            "chapter_pages": [
+              22,
+              23
+            ],
+            "anchor_pages": [
+              22,
+              23
             ]
           }
         ],
@@ -40010,7 +40966,58 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp124-draft-01",
+      "episode_id": "nbp-ec238262fdaa",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-124-ezekiel-17/",
+      "source_locator": "Official transcript, pp. 3–4 and 7–17",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Ezekiel, Davidic messianism, and ancient cosmology",
+      "interpretive_qualifications": [
+        "The chapter’s immediate allegory concerns Judah’s political crisis. Heiser’s cosmic-tree reading is an interpretive extension of the branch imagery; he notes that the text does not directly identify the sprig as the Tree of Life."
+      ],
+      "original_explanation": "Heiser reads Ezekiel 17’s riddle as a political allegory: Babylon removes Jehoiachin, installs Zedekiah, and Zedekiah turns toward Egypt in violation of his agreement with Nebuchadnezzar. He distinguishes that political treaty from a biblical covenant, while explaining that Zedekiah’s oath by Yahweh makes its breach an offense against God. He then interprets the sprig planted on Zion as a future Davidic messianic figure and extends the tree imagery through a cosmic-tree and Eden–Zion framework.",
+      "scripture_relationship_count": 8,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Chronicles 36:11-13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Samuel 7:12-16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 11:1-10"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 2:10-14"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Psalms 48:1-2"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Ezekiel 38:12"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Ezekiel 47:1-12"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4 and 7–17: verified the eagle-and-vine allegory, the distinction between Zedekiah’s treaty and divine covenant, and Heiser’s qualified extension from the Davidic sprig to cosmic-tree and Zion imagery.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -40118,50 +41125,76 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 15,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 17:1-24",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                9,
+                17
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                9,
+                17
+              ],
+              "anchor_pages": [
+                3,
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4 and 7–17: verified the eagle-and-vine allegory, the distinction between Zedekiah’s treaty and divine covenant, and Heiser’s qualified extension from the Davidic sprig to cosmic-tree and Zion imagery.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp126-draft-01",
-      "episode_id": "nbp-0e74a75e846f",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-126-ezekiel-18/",
-      "source_locator": "Official transcript, pp. 9–10 and 14–16",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ethics",
-      "interpretive_qualifications": [
-        "The episode distinguishes kinds of responsibility; it does not erase the tension between individual agency and inherited communal consequences."
-      ],
-      "original_explanation": "Heiser reads Ezekiel 18’s insistence on individual accountability alongside Torah traditions that describe consequences extending across generations. He argues that individual responsibility and the corporate effects of sin need not contradict one another in the book’s message to the exiles.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Ezekiel 18:1-32"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 20:5-6"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 24:16"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -40169,89 +41202,154 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.7,
-        "matched_claim_terms": 14,
-        "claim_term_count": 20,
+        "claim_term_coverage": 0.77,
+        "matched_claim_terms": 30,
+        "claim_term_count": 39,
         "supporting_pages": [
           [
-            9,
-            10
+            3,
+            4
           ],
           [
-            14,
-            16
+            7,
+            17
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Ezekiel 18:1-32",
+            "reference": "Ezekiel 17",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              10
+              1,
+              2,
+              3,
+              9,
+              17
             ],
             "chapter_pages": [
               1,
+              2,
               3,
-              6,
-              8,
+              9,
+              17
+            ],
+            "anchor_pages": [
+              3,
+              9,
+              17
+            ]
+          },
+          {
+            "reference": "2 Chronicles 36:11-13",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "2 Samuel 7:12-16",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Isaiah 11:1-10",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
               10,
-              11,
-              13,
+              11
+            ],
+            "chapter_pages": [
+              10,
+              11
+            ],
+            "anchor_pages": [
+              10,
+              11
+            ]
+          },
+          {
+            "reference": "Genesis 2:10-14",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "Psalms 48:1-2",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Ezekiel 38:12",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
               14,
-              15,
-              16
+              15
+            ],
+            "chapter_pages": [
+              14,
+              15
             ],
             "anchor_pages": [
-              10
+              14,
+              15
             ]
           },
           {
-            "reference": "Exodus 20:5-6",
-            "relationship_type": "supporting_scripture",
+            "reference": "Ezekiel 47:1-12",
+            "relationship_type": "comparative_context",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              6,
-              7,
-              8,
-              9,
-              10,
-              12
+              16
             ],
             "chapter_pages": [
-              6,
-              7,
-              8,
-              9,
-              10,
-              12,
               16
             ],
             "anchor_pages": [
-              9,
-              10
-            ]
-          },
-          {
-            "reference": "Deuteronomy 24:16",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              8,
-              10,
-              14
-            ],
-            "chapter_pages": [
-              8,
-              10,
-              14
-            ],
-            "anchor_pages": [
-              10,
-              14
+              16
             ]
           }
         ],
@@ -40265,7 +41363,50 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp126-draft-01",
+      "episode_id": "nbp-0e74a75e846f",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-126-ezekiel-18/",
+      "source_locator": "Official transcript, pp. 9–11 and 14–16",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Ezekiel, individual accountability, and corporate responsibility",
+      "interpretive_qualifications": [
+        "Heiser presents the distinction between inherited guilt and inherited consequences as an interpretive proposal. He also treats Ezekiel’s shift from human judicial punishment to divine providence as a possible development, not a certainty."
+      ],
+      "original_explanation": "Heiser distinguishes Deuteronomy 24:16’s restriction on human authorities punishing children for a parent’s crime from Exodus 20:5’s language about consequences extending across generations. He proposes that the latter can describe descendants suffering the effects of earlier sin without being declared guilty for it, and reads Ezekiel 18 as placing individual judgment with God while retaining corporate responsibility and corporate mercy.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 20:5-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 24:16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Kings 14:5-6"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Joshua 7"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Genesis 18:16-33"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–11 and 14–16: verified Heiser’s distinction between guilt and consequences, his tentative reading of Ezekiel’s adaptation of Deuteronomy 24:16, and his insistence that corporate mercy remains part of the argument.",
       "source_locator_before_grounding": "Official transcript, pp. 9–10",
       "automated_grounding_history": [
         {
@@ -40463,18 +41604,291 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Ezekiel 18:1-32."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.7,
+          "matched_claim_terms": 14,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              9,
+              10
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ezekiel 18:1-32",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                6,
+                8,
+                10,
+                11,
+                13,
+                14,
+                15,
+                16
+              ],
+              "anchor_pages": [
+                10
+              ]
+            },
+            {
+              "reference": "Exodus 20:5-6",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+              ],
+              "chapter_pages": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                16
+              ],
+              "anchor_pages": [
+                9,
+                10
+              ]
+            },
+            {
+              "reference": "Deuteronomy 24:16",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8,
+                10,
+                14
+              ],
+              "chapter_pages": [
+                8,
+                10,
+                14
+              ],
+              "anchor_pages": [
+                10,
+                14
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–11 and 14–16: verified Heiser’s distinction between guilt and consequences, his tentative reading of Ezekiel’s adaptation of Deuteronomy 24:16, and his insistence that corporate mercy remains part of the argument.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.77,
+        "matched_claim_terms": 23,
+        "claim_term_count": 30,
+        "supporting_pages": [
+          [
+            9,
+            11
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Ezekiel 18",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              3,
+              6,
+              8,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              6,
+              8,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16
+            ],
+            "anchor_pages": [
+              10,
+              11,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "reference": "Exodus 20:5-6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              12
+            ],
+            "chapter_pages": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              12,
+              16
+            ],
+            "anchor_pages": [
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Deuteronomy 24:16",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              10,
+              14
+            ],
+            "chapter_pages": [
+              8,
+              10,
+              14
+            ],
+            "anchor_pages": [
+              10,
+              14
+            ]
+          },
+          {
+            "reference": "2 Kings 14:5-6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Joshua 7",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              11,
+              12,
+              13,
+              16
+            ],
+            "chapter_pages": [
+              11,
+              12,
+              13,
+              16
+            ],
+            "anchor_pages": [
+              11,
+              16
+            ]
+          },
+          {
+            "reference": "Genesis 18:16-33",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -110058,76 +111472,31 @@
       "episode_id": "nbp-59763bf9d63d",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-118-qa-16/",
-      "source_locator": "Official transcript, pp. 5–6",
+      "source_locator": "Official transcript, pp. 5–8",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
+      "evidence_classification": "theological_interpretation",
       "research_domain": "Pauline theology and mortality",
       "interpretive_qualifications": [
-        "This is a draft synopsis of the episode discussion; the transcript’s argument and cited sources require scholarly review before publication."
+        "This is Heiser’s contested reading of Romans 5:12, which he advances against a longstanding interpretation that associates the passage with inherited guilt. The transcript records his argument, not a settled consensus."
       ],
-      "original_explanation": "The Q&A reviews competing readings of Romans 5:12 and the claim that Adam’s sin transmits guilt to all people. Heiser emphasizes the verse’s language about death spreading to humanity and distinguishes inherited mortality from later theological formulations about inherited guilt.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser argues that Romans 5:12 describes death spreading to humanity through Adam rather than Adam’s guilt being transferred to every person. He applies that reading to infants, the unborn, and people unable to willfully sin, arguing that they are not guilty before God and, in his view, receive eternal life through Christ’s resurrection rather than through personal merit.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Romans 5:12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 1:3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 51:5"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.48,
-        "matched_claim_terms": 10,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            5,
-            6
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Romans 5:12",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              4,
-              5,
-              6,
-              7,
-              8
-            ],
-            "chapter_pages": [
-              4,
-              5,
-              6,
-              7,
-              8
-            ],
-            "anchor_pages": [
-              5,
-              6
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–8: verified that Heiser contrasts mortality with inherited guilt, grounds moral guilt in a person’s own sin, and applies that distinction to the unborn and others unable to willfully sin.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -110228,18 +111597,156 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 5:12."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.48,
+          "matched_claim_terms": 10,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 5:12",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–8: verified that Heiser contrasts mortality with inherited guilt, grounds moral guilt in a person’s own sin, and applies that distinction to the unborn and others unable to willfully sin.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 17,
+        "claim_term_count": 27,
+        "supporting_pages": [
+          [
+            5,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 5:12",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "anchor_pages": [
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Romans 1:3",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Psalms 51:5",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8
+            ],
+            "anchor_pages": [
+              8
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -110252,64 +111759,26 @@
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Pauline interpretation and Genesis traditions",
       "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
+        "Heiser explicitly suspends judgment: he considers the Romans–Genesis association possible but says he is not persuaded and is awaiting the paper."
       ],
-      "original_explanation": "The Q&A addresses Romans 1:26 in connection with the Genesis 6 tradition and questions about how Paul’s language relates to earlier scriptural narratives. Heiser discusses the proposed connection as an interpretive question rather than an explicit citation.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser evaluates a proposal, relayed from an unnamed scholar through David Burnett, that Romans 1:26 may allude to the Genesis 6 account of the sons of God and human women. He points to 2 Peter 2:4–6 as an example of a New Testament sequence linking the sinning angels, the Flood, and Sodom, but says he has not yet seen a persuasive case that Paul makes the proposed connection.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Romans 1:26"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 6:1-4"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Peter 2:4-6"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.31,
-        "matched_claim_terms": 5,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Romans 1:26",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              3
-            ],
-            "chapter_pages": [
-              3,
-              4
-            ],
-            "anchor_pages": [
-              3
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4: verified that Heiser is reporting and assessing another scholar’s proposal, cites 2 Peter’s sequence as a comparison, and expressly remains unconvinced pending review of the paper.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -110398,18 +111867,140 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 1:26."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.31,
+          "matched_claim_terms": 5,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 1:26",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3,
+                4
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4: verified that Heiser is reporting and assessing another scholar’s proposal, cites 2 Peter’s sequence as a comparison, and expressly remains unconvinced pending review of the paper.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.7,
+        "matched_claim_terms": 19,
+        "claim_term_count": 27,
+        "supporting_pages": [
+          [
+            3,
+            4
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 1:26",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3,
+              4
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Genesis 6:1-4",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3,
+              4
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "2 Peter 2:4-6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -120658,16 +122249,16 @@
     {
       "id": "nbp128-draft-01",
       "episode_id": "nbp-52cf783ed2df",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Thomas Hudgens (guest)",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-128-conference-interviews-part-1/",
       "source_locator": "Official transcript, pp. 8–9",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament language and teaching",
+      "evidence_classification": "language_observation",
+      "research_domain": "Greek pedagogy and exegesis",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "The exchange describes an experimental teaching approach and a proposed assessment exercise; it does not report controlled evidence that this model outperforms traditional courses."
       ],
-      "original_explanation": "The conference interviews include a discussion of reading Mark 1:1–3 in Greek as a teaching exercise and of how language study supports interpretation. The transcript presents this as a practical example rather than a complete exegesis of Mark’s opening.",
+      "original_explanation": "Hudgens describes having students record themselves reading Mark 1:1–3 in Greek during the first week as an exercise in recognizing letters and diphthongs. He presents this as part of a task-focused language course that brings reading and exegesis forward instead of postponing practical work until students have completed several semesters of paradigms.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -120675,52 +122266,8 @@
           "reference": "Mark 1:1-3"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.42,
-        "matched_claim_terms": 8,
-        "claim_term_count": 19,
-        "supporting_pages": [
-          [
-            8,
-            9
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Mark 1:1-3",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              9
-            ],
-            "chapter_pages": [
-              9
-            ],
-            "anchor_pages": [
-              9
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–9: verified that Thomas Hudgens, not Heiser, gives the Mark reading exercise and frames it as an early practical assessment within a task-focused Greek course.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -120804,18 +122351,107 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Mark 1:1-3."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.42,
+          "matched_claim_terms": 8,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Mark 1:1-3",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9
+              ],
+              "chapter_pages": [
+                9
+              ],
+              "anchor_pages": [
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–9: verified that Thomas Hudgens, not Heiser, gives the Mark reading exercise and frames it as an early practical assessment within a task-focused Greek course.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 16,
+        "claim_term_count": 28,
+        "supporting_pages": [
+          [
+            8,
+            9
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Mark 1:1-3",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "(guest)"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -128827,72 +130463,29 @@
     {
       "id": "nbp125-draft-01",
       "episode_id": "nbp-d1a947ee86ff",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Johnny Cisneros (guest), with Michael S. Heiser’s brief follow-up",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-125-bible-study-tools/",
       "source_locator": "Official transcript, pp. 7–8",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Bible study and literary context",
+      "evidence_classification": "language_observation",
+      "research_domain": "Greek semantics and contextual exegesis",
       "interpretive_qualifications": [
-        "Draft transcript-based synopsis that records the episode’s discussion; it requires human review before publication."
+        "Cisneros presents the episode as a personal learning example and a contextual reading, not as a complete lexical study of κόσμος."
       ],
-      "original_explanation": "In a discussion of Bible study tools, the guest models reading John 3:16 in its surrounding context and asks what ‘world’ refers to. The example distinguishes the verse’s local argument from assumptions made by isolating a familiar phrase.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Cisneros uses his initial attempt to substitute a Strong’s gloss for κόσμος in John 3:16 as an example of why a word’s sense must be judged from context. He concludes that “world” refers to people in John 3:16, while in 1 John 2:15 it refers to an order opposed to God; the same word can carry different senses in different contexts.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "John 3:16"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "1 John 2:15"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.35,
-        "matched_claim_terms": 7,
-        "claim_term_count": 20,
-        "supporting_pages": [
-          [
-            7,
-            8
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "John 3:16",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              7,
-              8
-            ],
-            "chapter_pages": [
-              7,
-              8
-            ],
-            "anchor_pages": [
-              7,
-              8
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–8: verified that guest Johnny Cisneros, rather than Heiser, presents the Strong’s gloss as his earlier mistake and resolves the apparent conflict by reading each occurrence in context.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -128981,18 +130574,131 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: John 3:16."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.35,
+          "matched_claim_terms": 7,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              7,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "John 3:16",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                8
+              ],
+              "chapter_pages": [
+                7,
+                8
+              ],
+              "anchor_pages": [
+                7,
+                8
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–8: verified that guest Johnny Cisneros, rather than Heiser, presents the Strong’s gloss as his earlier mistake and resolves the apparent conflict by reading each occurrence in context.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.33,
+        "matched_claim_terms": 8,
+        "claim_term_count": 24,
+        "supporting_pages": [
+          [
+            7,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "John 3:16",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "1 John 2:15",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              8
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "(guest)",
+            "follow-up"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue.",
+          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -132001,6 +133707,200 @@
         ],
         "human_reviewed": false
       }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 17–20",
+      "original_explanation": "Heiser connects Ezekiel 11’s promise of a new heart and spirit with Ezekiel 36:26–28 and New Testament language about the Spirit and a renewed people of God. He notes Paul’s use of related covenant language from Leviticus 26:12 in addressing the Gentile Corinthians, and reads the New Testament use as evidence that the promise is already active in the Church while leaving open whether it also has a future or physical fulfillment.",
+      "interpretive_qualifications": [
+        "Heiser says the New Testament application does not settle whether the prophecy has further fulfillment; he cautions against claiming a complete formula for how prophetic language is fulfilled."
+      ],
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "New covenant and prophetic fulfillment",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 11:14-21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Ezekiel 36:26-28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 26:12"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Acts 2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Corinthians 3:3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Corinthians 6:14-18"
+        }
+      ],
+      "id": "nbp119-new-heart-pentecost-draft-01",
+      "episode_id": "nbp-3c8816fcf7e6",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-119-ezekiel-10-11/",
+      "scripture_relationship_count": 6,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 17–20: verified Heiser’s links from Ezekiel 11’s new-heart promise to Ezekiel 36, Pentecost, and Paul’s use of Leviticus 26:12, as well as his stated uncertainty about further fulfillment."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 17–20: verified Heiser’s links from Ezekiel 11’s new-heart promise to Ezekiel 36, Pentecost, and Paul’s use of Leviticus 26:12, as well as his stated uncertainty about further fulfillment.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.56,
+        "matched_claim_terms": 14,
+        "claim_term_count": 25,
+        "supporting_pages": [
+          [
+            17,
+            20
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Ezekiel 11:14-21",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              3,
+              9,
+              10,
+              17,
+              18,
+              20,
+              23
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              9,
+              10,
+              17,
+              18,
+              20,
+              23
+            ],
+            "anchor_pages": [
+              17,
+              18,
+              20
+            ]
+          },
+          {
+            "reference": "Ezekiel 36:26-28",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              17,
+              18,
+              19
+            ],
+            "anchor_pages": [
+              19
+            ]
+          },
+          {
+            "reference": "Leviticus 26:12",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19,
+              20
+            ],
+            "chapter_pages": [
+              19,
+              20
+            ],
+            "anchor_pages": [
+              19,
+              20
+            ]
+          },
+          {
+            "reference": "Acts 2",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              18
+            ],
+            "chapter_pages": [
+              18
+            ],
+            "anchor_pages": [
+              18
+            ]
+          },
+          {
+            "reference": "2 Corinthians 3:3",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              18
+            ],
+            "chapter_pages": [
+              18
+            ],
+            "anchor_pages": [
+              18
+            ]
+          },
+          {
+            "reference": "2 Corinthians 6:14-18",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19
+            ],
+            "anchor_pages": [
+              19
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -132372,14 +134272,14 @@
     ],
     "status_counts": {
       "Source support confirmed by automated inspection": 340,
-      "Requires editorial clarification": 118,
+      "Requires editorial clarification": 119,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 465,
+    "processed_observations": 466,
     "remaining_observations": 0,
     "updated_at": "2026-12-20",
     "completed_at": "2026-12-20",
@@ -132662,10 +134562,36 @@
           "nbp111-ezekiel-28-eden-reading"
         ],
         "updated_at": "2026-12-20"
+      },
+      {
+        "batch": 10,
+        "label": "Autonomous dialogue inspection batch 10",
+        "inspected_ids": [
+          "nbp113-draft-01",
+          "nbp114-draft-01",
+          "nbp115-draft-01",
+          "nbp116-draft-01",
+          "nbp117-draft-01",
+          "nbp118-draft-01",
+          "nbp119-draft-01",
+          "nbp121-draft-01",
+          "nbp122-draft-01",
+          "nbp123-draft-01",
+          "nbp124-draft-01",
+          "nbp125-draft-01",
+          "nbp126-draft-01",
+          "nbp127-draft-01",
+          "nbp128-draft-01",
+          "nbp119-new-heart-pentecost-draft-01"
+        ],
+        "created_ids": [
+          "nbp119-new-heart-pentecost-draft-01"
+        ],
+        "updated_at": "2026-12-20"
       }
     ],
-    "completed_count": 117,
-    "remaining_pending_count": 348,
+    "completed_count": 133,
+    "remaining_pending_count": 333,
     "updated_at": "2026-12-20"
   }
 }
