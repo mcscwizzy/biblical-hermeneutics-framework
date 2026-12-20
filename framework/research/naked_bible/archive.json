@@ -22103,7 +22103,7 @@
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Acts 15:1-21"
+          "reference": "Acts 15:1-29"
         },
         {
           "relationship_type": "supporting_scripture",
@@ -22115,7 +22115,7 @@
         }
       ],
       "refinement_status": "revised_source_grounded",
-      "refinement_notes": "Inspected pp. 5–7 and 12–14: verified Heiser’s comparison of the Masoretic, Septuagint, and Acts wording of Amos, his Davidic interpretation of the tent, and his explanation of the four stipulations through Leviticus 17–18.",
+      "refinement_notes": "Inspected pp. 5–7 and 12–14: verified Heiser’s comparison of the Masoretic, Septuagint, and Acts wording of Amos, his Davidic interpretation of the tent, and his explanation of the four stipulations through Leviticus 17–18. Expanded the primary Acts passage through vv. 28–29 because the explanation includes the council decree. Expanded the primary Acts passage through vv. 28–29 because the explanation includes the council decree.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -22362,6 +22362,201 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2, 5–7, and 12–13"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.58,
+          "matched_claim_terms": 25,
+          "claim_term_count": 43,
+          "supporting_pages": [
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 15:1-21",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                10,
+                11,
+                12,
+                14
+              ],
+              "anchor_pages": [
+                2
+              ]
+            },
+            {
+              "reference": "Amos 9:11-12",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                11
+              ],
+              "chapter_pages": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                11
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Leviticus 17:8-18:30",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                12
+              ],
+              "chapter_pages": [
+                12,
+                13
+              ],
+              "anchor_pages": [
+                12
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2, 5–7, and 12–14"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.56,
+          "matched_claim_terms": 24,
+          "claim_term_count": 43,
+          "supporting_pages": [
+            [
+              5,
+              7
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 15:1-29",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                10,
+                11,
+                12,
+                14
+              ],
+              "anchor_pages": [
+                12
+              ]
+            },
+            {
+              "reference": "Amos 9:11-12",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                11
+              ],
+              "chapter_pages": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                11
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Leviticus 17:8-18:30",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                12
+              ],
+              "chapter_pages": [
+                12,
+                13
+              ],
+              "anchor_pages": [
+                12
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
@@ -22381,15 +22576,11 @@
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.58,
-        "matched_claim_terms": 25,
+        "locator_changed": false,
+        "claim_term_coverage": 0.56,
+        "matched_claim_terms": 24,
         "claim_term_count": 43,
         "supporting_pages": [
-          [
-            2,
-            2
-          ],
           [
             5,
             7
@@ -22401,12 +22592,13 @@
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 15:1-21",
+            "reference": "Acts 15:1-29",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              2
+              2,
+              12
             ],
             "chapter_pages": [
               1,
@@ -22420,7 +22612,7 @@
               14
             ],
             "anchor_pages": [
-              2
+              12
             ]
           },
           {
@@ -22469,11 +22661,9 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2, 5–7, and 12–14"
+        "human_reviewed": false
       }
     },
     {
@@ -102956,11 +103146,11 @@
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Romans 9:11"
+          "reference": "Romans 11:25-27"
         }
       ],
       "refinement_status": "revised_source_grounded",
-      "refinement_notes": "Inspected pp. 2–3: verified that Heiser connects Genesis 12:3 with Paul’s singular-seed argument in Galatians 3:16, while distinguishing fulfillment through Christ from the unresolved question of Israel’s future role.",
+      "refinement_notes": "Inspected pp. 2–3: verified that Heiser connects Genesis 12:3 with Paul’s singular-seed argument in Galatians 3:16, while distinguishing fulfillment through Christ from the unresolved question of Israel’s future role. Corrected the transcript’s chapter-range reference to Romans 9–11 as Romans 11:25–27, the passage about the fullness of the Gentiles and Israel’s future.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -103103,6 +103293,174 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.69,
+          "matched_claim_terms": 20,
+          "claim_term_count": 29,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 12:3",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                3
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            },
+            {
+              "reference": "Galatians 3:16",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                5
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Romans 9:11",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                4,
+                5
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                5
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.69,
+          "matched_claim_terms": 20,
+          "claim_term_count": 29,
+          "supporting_pages": [
+            [
+              2,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 12:3",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                3
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            },
+            {
+              "reference": "Galatians 3:16",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                5
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Romans 11:25-27",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                2,
+                4,
+                5
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–4"
         }
       ],
       "editorial_review_state": {
@@ -103122,14 +103480,14 @@
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
+        "locator_changed": true,
         "claim_term_coverage": 0.69,
         "matched_claim_terms": 20,
         "claim_term_count": 29,
         "supporting_pages": [
           [
             2,
-            3
+            4
           ]
         ],
         "relationship_checks": [
@@ -103170,22 +103528,20 @@
             ]
           },
           {
-            "reference": "Romans 9:11",
+            "reference": "Romans 11:25-27",
             "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
-              5
+              4
             ],
             "chapter_pages": [
-              3,
+              2,
               4,
               5
             ],
             "anchor_pages": [
-              3
+              4
             ]
           }
         ],
@@ -103196,9 +103552,11 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 2–4"
       }
     },
     {
@@ -114487,35 +114845,43 @@
       "episode_id": "nbp-e1f8a85e2958",
       "speaker": "Dr. Ronn Johnson",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-55-dr-ronn-johnson/",
-      "source_locator": "Official transcript, pp. 4–5",
+      "source_locator": "Official transcript, pp. 12–13",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Pauline interpretation of Abraham",
+      "research_domain": "Pauline interpretation and divine council theology",
       "interpretive_qualifications": [
-        "Johnson presents this as his research proposal and reports parallels in Second Temple literature; the dialogue does not establish that Paul directly depended on any particular source."
+        "This is Johnson’s synthesis of Ephesians, the Abrahamic promise, and the nations tradition; Heiser voices agreement, while the episode does not offer a full exegesis of every passage."
       ],
-      "original_explanation": "Johnson explains that Romans 4:13 prompted his research into Paul’s description of Abraham and his seed as heirs of the cosmos. He relates that claim to Genesis 15, where Abraham’s seed is compared with the stars, and proposes that the image can signify qualitative likeness to the heavenly host as well as numerous descendants. Johnson says that readings in Second Temple sources, alongside the allotment language of Deuteronomy 4 and 32, helped him develop this interpretation.",
-      "scripture_relationship_count": 4,
+      "original_explanation": "Johnson frames his current research around the Jew–Gentile relationship in Ephesians. He reads Paul’s language of grace as describing how Gentiles enter the Abrahamic family through Christ without becoming Jews. He places that inclusion in the Deuteronomy 32 story of Israel and the nations and sees Acts narrating the nations’ return to God through the risen Messiah. Heiser explicitly agrees with Johnson’s connection.",
+      "scripture_relationship_count": 6,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Romans 4:13"
-        },
-        {
-          "relationship_type": "interpretive_association",
-          "reference": "Genesis 15:5-6"
+          "reference": "Ephesians 2:8-10"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 4:19"
+          "reference": "Genesis 12:3"
         },
         {
           "relationship_type": "supporting_scripture",
           "reference": "Deuteronomy 32:8-9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 10:44-48"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 11:15-18"
         }
       ],
       "refinement_status": "revised_source_grounded",
-      "refinement_notes": "Inspected pp. 4–5: verified that Johnson, rather than Heiser, describes Romans 4:13 as the starting point for his proposal connecting Abraham’s star-like seed with the heavenly host and Deuteronomy’s allotment language.",
+      "refinement_notes": "Inspected pp. 12–13: Johnson identifies Ephesians and Jew–Gentile inclusion as his current question, connects Gentile access through Christ to the Abrahamic promise and Deuteronomy 32’s nations framework, and traces that story through Acts 10–11; Heiser explicitly agrees. The Romans 4 / star-seed material belongs to Burnett’s separate interview in episode 61, not Johnson’s episode 55.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -114672,12 +115038,212 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.47,
+          "matched_claim_terms": 17,
+          "claim_term_count": 36,
+          "supporting_pages": [
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 4:13",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Genesis 15:5-6",
+              "relationship_type": "interpretive_association",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                15
+              ],
+              "chapter_pages": [
+                15
+              ],
+              "anchor_pages": [
+                15
+              ]
+            },
+            {
+              "reference": "Deuteronomy 4:19",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                7,
+                13
+              ],
+              "chapter_pages": [
+                2,
+                7,
+                13
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Johnson"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 4:19.",
+            "Book mentioned without a clear chapter-level discussion of: Romans 4:13, Deuteronomy 4:19.",
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 4:13."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2, 4–5, and 15"
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.4,
+          "matched_claim_terms": 14,
+          "claim_term_count": 35,
+          "supporting_pages": [
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ephesians 2:8-10",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Genesis 12:3",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                7,
+                13
+              ],
+              "chapter_pages": [
+                2,
+                7,
+                13
+              ],
+              "anchor_pages": [
+                13
+              ]
+            },
+            {
+              "reference": "Romans 15",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                12
+              ],
+              "chapter_pages": [
+                12
+              ],
+              "anchor_pages": [
+                12
+              ]
+            },
+            {
+              "reference": "Acts 10:44-48",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                13
+              ],
+              "chapter_pages": [
+                13
+              ],
+              "anchor_pages": [
+                13
+              ]
+            },
+            {
+              "reference": "Acts 11:15-18",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Johnson"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 12:3, Acts 11:15-18.",
+            "Book mentioned without a clear chapter-level discussion of: Ephesians 2:8-10, Genesis 12:3, Acts 11:15-18.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Ephesians 2:8-10."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
         "substantive_ai_assisted_source_inspection": "completed",
-        "substantive_inspection_note": "Inspected pp. 4–5: verified that Johnson, rather than Heiser, describes Romans 4:13 as the starting point for his proposal connecting Abraham’s star-like seed with the heavenly host and Deuteronomy’s allotment language.",
+        "substantive_inspection_note": "Inspected pp. 12–13: Johnson identifies Ephesians and Jew–Gentile inclusion as his current question, connects Gentile access through Christ to the Abrahamic promise and Deuteronomy 32’s nations framework, and traces that story through Acts 10–11; Heiser explicitly agrees. The Romans 4 / star-seed material belongs to Burnett’s separate interview in episode 61, not Johnson’s episode 55.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
@@ -114691,27 +115257,19 @@
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.47,
-        "matched_claim_terms": 17,
-        "claim_term_count": 36,
+        "locator_changed": false,
+        "claim_term_coverage": 0.4,
+        "matched_claim_terms": 14,
+        "claim_term_count": 35,
         "supporting_pages": [
           [
-            2,
-            2
-          ],
-          [
-            4,
-            5
-          ],
-          [
-            15,
-            15
+            12,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Romans 4:13",
+            "reference": "Ephesians 2:8-10",
             "relationship_type": "primary_passage",
             "status": "book_mentioned_only",
             "support_level": "book_mention_only",
@@ -114720,22 +115278,7 @@
             "anchor_pages": []
           },
           {
-            "reference": "Genesis 15:5-6",
-            "relationship_type": "interpretive_association",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              15
-            ],
-            "chapter_pages": [
-              15
-            ],
-            "anchor_pages": [
-              15
-            ]
-          },
-          {
-            "reference": "Deuteronomy 4:19",
+            "reference": "Genesis 12:3",
             "relationship_type": "supporting_scripture",
             "status": "book_mentioned_only",
             "support_level": "book_mention_only",
@@ -114759,8 +115302,47 @@
               13
             ],
             "anchor_pages": [
-              2
+              13
             ]
+          },
+          {
+            "reference": "Romans 15",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12
+            ],
+            "chapter_pages": [
+              12
+            ],
+            "anchor_pages": [
+              12
+            ]
+          },
+          {
+            "reference": "Acts 10:44-48",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              13
+            ],
+            "chapter_pages": [
+              13
+            ],
+            "anchor_pages": [
+              13
+            ]
+          },
+          {
+            "reference": "Acts 11:15-18",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -114770,13 +115352,11 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 4:19.",
-          "Book mentioned without a clear chapter-level discussion of: Romans 4:13, Deuteronomy 4:19.",
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 4:13."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 12:3, Acts 11:15-18.",
+          "Book mentioned without a clear chapter-level discussion of: Ephesians 2:8-10, Genesis 12:3, Acts 11:15-18.",
+          "Primary passage not explicitly anchored by book/chapter on the cited pages: Ephesians 2:8-10."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2, 4–5, and 15"
+        "human_reviewed": false
       }
     },
     {
@@ -114789,10 +115369,10 @@
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Pauline interpretation of Abraham",
       "interpretive_qualifications": [
-        "Burnett describes a research proposal and parallels he found in Second Temple sources; the dialogue does not establish direct dependence by Paul on a specific source."
+        "Burnett presents this as his interpretation of Paul and the Abrahamic promise; the parallels he finds in Second Temple literature do not by themselves prove direct Pauline dependence."
       ],
-      "original_explanation": "Burnett explains that Romans 4:13 prompted him to trace Paul’s reading of the Abrahamic promise back to Genesis 15. He proposes that the comparison of Abraham’s seed with the stars could imply qualitative likeness to the celestial host, not only a large number of descendants. He says that related readings in Second Temple literature, including Philo and the Apocalypse of Abraham, helped him develop the proposal.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Burnett traces Romans 4:13’s claim that Abraham’s seed will inherit the cosmos back to Genesis 15. He proposes that the comparison of Abraham’s seed with the stars describes not only numerous descendants but also qualitative likeness to the celestial host. He points to Deuteronomy 4’s reference to an allotted host of heaven and connects it with Deuteronomy 32’s account of the nations under divine beings. He reports related readings in Second Temple literature; these parallels inform his proposal but do not establish that Paul directly depended on a particular source.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -114800,11 +115380,19 @@
         },
         {
           "relationship_type": "interpretive_association",
-          "reference": "Genesis 15:5-6"
+          "reference": "Genesis 15:5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 4:19"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 32:8-9"
         }
       ],
       "refinement_status": "revised_source_grounded",
-      "refinement_notes": "Inspected pp. 4–5: verified Burnett’s account of moving from Romans 4:13 to Genesis 15 and his proposal that the star comparison can describe the character, as well as the number, of Abraham’s seed.",
+      "refinement_notes": "Inspected pp. 4–5: verified Burnett’s sequence from Romans 4:13 to the star promise in Genesis 15:5, checked his explicit connection to the allotted host of heaven in Deuteronomy 4 and the nations framework in Deuteronomy 32, and distinguished his proposed reading from the Second Temple parallels he reports.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -114938,12 +115526,194 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.69,
+          "matched_claim_terms": 22,
+          "claim_term_count": 32,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 4:13",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                8
+              ],
+              "chapter_pages": [
+                4,
+                8
+              ],
+              "anchor_pages": [
+                4,
+                8
+              ]
+            },
+            {
+              "reference": "Genesis 15:5-6",
+              "relationship_type": "interpretive_association",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8,
+                12
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                7,
+                8,
+                12
+              ],
+              "anchor_pages": [
+                8
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Burnett"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 4–5 and 8"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 24,
+          "claim_term_count": 39,
+          "supporting_pages": [
+            [
+              4,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 4:13",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                8
+              ],
+              "chapter_pages": [
+                4,
+                8
+              ],
+              "anchor_pages": [
+                4,
+                8
+              ]
+            },
+            {
+              "reference": "Genesis 15:5",
+              "relationship_type": "interpretive_association",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8,
+                12
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                7,
+                8,
+                12
+              ],
+              "anchor_pages": [
+                8
+              ]
+            },
+            {
+              "reference": "Deuteronomy 4:19-20",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                5
+              ],
+              "chapter_pages": [
+                4,
+                5
+              ],
+              "anchor_pages": [
+                4,
+                5
+              ]
+            },
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                5,
+                11,
+                14
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                11,
+                14
+              ],
+              "anchor_pages": [
+                4,
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Burnett"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 4–8"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
         "substantive_ai_assisted_source_inspection": "completed",
-        "substantive_inspection_note": "Inspected pp. 4–5: verified Burnett’s account of moving from Romans 4:13 to Genesis 15 and his proposal that the star comparison can describe the character, as well as the number, of Abraham’s seed.",
+        "substantive_inspection_note": "Inspected pp. 4–5: verified Burnett’s sequence from Romans 4:13 to the star promise in Genesis 15:5, checked his explicit connection to the allotted host of heaven in Deuteronomy 4 and the nations framework in Deuteronomy 32, and distinguished his proposed reading from the Second Temple parallels he reports.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
@@ -114958,16 +115728,12 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": true,
-        "claim_term_coverage": 0.69,
-        "matched_claim_terms": 22,
-        "claim_term_count": 32,
+        "claim_term_coverage": 0.64,
+        "matched_claim_terms": 27,
+        "claim_term_count": 42,
         "supporting_pages": [
           [
             4,
-            5
-          ],
-          [
-            8,
             8
           ]
         ],
@@ -114991,7 +115757,7 @@
             ]
           },
           {
-            "reference": "Genesis 15:5-6",
+            "reference": "Genesis 15:5",
             "relationship_type": "interpretive_association",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
@@ -115009,6 +115775,46 @@
             "anchor_pages": [
               8
             ]
+          },
+          {
+            "reference": "Deuteronomy 4:19",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              4,
+              5
+            ],
+            "chapter_pages": [
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4,
+              5
+            ]
+          },
+          {
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              4,
+              5,
+              11,
+              14
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              11,
+              14
+            ],
+            "anchor_pages": [
+              4,
+              5
+            ]
           }
         ],
         "speaker_check": {
@@ -115022,7 +115828,7 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 4–5 and 8"
+        "new_source_locator": "Official transcript, pp. 4–8"
       }
     },
     {
