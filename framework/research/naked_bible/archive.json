@@ -25878,15 +25878,16 @@
       "episode_id": "nbp-a3acffc555cd",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-65-leviticus-2-3/",
-      "source_locator": "Official transcript, pp. 3–4",
+      "source_locator": "Official transcript, pp. 4–9",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
+      "research_domain": "Hebrew Bible ritual and sacrifice",
       "interpretive_qualifications": [
-        "The symbolic significance of the ritual details is Heiser’s interpretation and should be distinguished from what the text states directly."
+        "The symbolic explanations for leaven and debash are Heiser’s proposals; he presents multiple possibilities and acknowledges that the ancient rationale is difficult to reconstruct.",
+        "The text prescribes salt and calls it covenant salt; its function as a reminder of enduring covenant obligation is Heiser’s interpretation."
       ],
-      "original_explanation": "Heiser interprets the grain and peace offerings in Leviticus 2–3 by attending to ritual details such as the prohibitions on leaven and honey and the requirement of salt. The episode treats these instructions as carrying theological meaning within Israel’s ritual system rather than as arbitrary technicalities.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Heiser interprets the grain offering’s salt and memorial portion in Leviticus 2 as reminders of Israel’s enduring covenant with Yahweh, drawing comparisons to other biblical references to a “covenant of salt.” He offers several possible rationales for excluding leaven and debash, including their associations with fermentation, impurity, and neighboring cults, without treating the ancient logic as fully certain. He then reads Leviticus 3’s sacrifice of well-being as thanksgiving for an existing relationship with God, rather than an attempt to make peace with God.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -25895,96 +25896,18 @@
         {
           "relationship_type": "supporting_scripture",
           "reference": "Leviticus 3:1-17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Numbers 18:19"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Chronicles 13:5"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.41,
-        "matched_claim_terms": 9,
-        "claim_term_count": 22,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Leviticus 2:1-16",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              2,
-              3,
-              4,
-              6,
-              10,
-              12
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              6,
-              10,
-              12
-            ],
-            "anchor_pages": [
-              3,
-              4
-            ]
-          },
-          {
-            "reference": "Leviticus 3:1-17",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              2,
-              3,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13
-            ],
-            "chapter_pages": [
-              2,
-              3,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13
-            ],
-            "anchor_pages": [
-              3
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–9: verified Heiser’s tentative explanations for the leaven and debash exclusions, his covenant reading of salt and the memorial portion, and his distinction between the grain offering and Leviticus 3’s sacrifice of well-being.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -26136,42 +26059,105 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.41,
+          "matched_claim_terms": 9,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 2:1-16",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                10,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                10,
+                12
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "reference": "Leviticus 3:1-17",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                3,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–9: verified Heiser’s tentative explanations for the leaven and debash exclusions, his covenant reading of salt and the memorial portion, and his distinction between the grain offering and Leviticus 3’s sacrifice of well-being.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp066-draft-01",
-      "episode_id": "nbp-526ca6ff7e4a",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-66-leviticus-4/",
-      "source_locator": "Official transcript, pp. 6–7",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "This reports Heiser’s interpretation of the offering and does not deny that sin and atonement language matters elsewhere in Leviticus."
-      ],
-      "original_explanation": "Heiser questions whether the label ‘sin offering’ adequately describes the ritual in Leviticus 4, warning against reading Israelite sacrifice solely through later Christian atonement categories. He asks what the rite does within Leviticus’ own system of ritual purity and sanctuary maintenance.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 4:1-35"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -26179,30 +26165,98 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.43,
-        "matched_claim_terms": 10,
-        "claim_term_count": 23,
+        "claim_term_coverage": 0.68,
+        "matched_claim_terms": 27,
+        "claim_term_count": 40,
         "supporting_pages": [
           [
-            6,
-            7
+            4,
+            9
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 4:1-35",
+            "reference": "Leviticus 2:1-16",
             "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              10,
+              12
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              10,
+              12
+            ],
+            "anchor_pages": [
+              4,
+              6
+            ]
+          },
+          {
+            "reference": "Leviticus 3:1-17",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              3,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "anchor_pages": [
+              8,
+              9
+            ]
+          },
+          {
+            "reference": "Numbers 18:19",
+            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               7
             ],
             "chapter_pages": [
-              1,
-              2,
-              3,
-              5,
-              6,
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "2 Chronicles 13:5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
               7
             ],
             "anchor_pages": [
@@ -26220,7 +26274,43 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp066-draft-01",
+      "episode_id": "nbp-526ca6ff7e4a",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-66-leviticus-4/",
+      "source_locator": "Official transcript, pp. 5–10",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Hebrew Bible sacrifice and purity",
+      "interpretive_qualifications": [
+        "The lexical argument and preferred translation are Heiser’s interpretation and should not be presented as an uncontested translation of chatat.",
+        "He distinguishes ritual impurity from moral wrongdoing in these cases; he does not claim that sin or atonement language has no moral use elsewhere in Leviticus."
+      ],
+      "original_explanation": "Heiser argues that the Leviticus 4 chatat is better understood as a purification or “decontamination” offering than as an offering whose main purpose is to address moral guilt. He emphasizes that, in the priest and congregation cases, the blood is applied to sanctuary space and sacred objects, which he reads as protecting them from contamination caused by inadvertent violations. He also points to cases involving contact with a corpse and childbirth to show that the offering can be required without a moral offense. He grounds his preferred translation in his reading of the Hebrew noun’s formation from the Piel stem of chata.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 4:1-35"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 5:1-13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 12:1-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Luke 2:22-24"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–10: verified Heiser’s account of sanctuary-directed blood application, his Piel-based reading of chatat, and his Leviticus 12 and Luke 2 examples of offerings following childbirth.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -26319,46 +26409,68 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Leviticus 4:1-35."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.43,
+          "matched_claim_terms": 10,
+          "claim_term_count": 23,
+          "supporting_pages": [
+            [
+              6,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 4:1-35",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              "anchor_pages": [
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–10: verified Heiser’s account of sanctuary-directed blood application, his Piel-based reading of chatat, and his Leviticus 12 and Luke 2 examples of offerings following childbirth.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp067-draft-01",
-      "episode_id": "nbp-d13ede1a4125",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-67-leviticus-5/",
-      "source_locator": "Official transcript, pp. 3–4",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "This is an interpretation of the ritual’s function, not a claim that the passage has no theological relation to forgiveness or restitution."
-      ],
-      "original_explanation": "Heiser similarly examines the ‘guilt offering’ in Leviticus 5 and questions whether its English label maps neatly onto modern ideas of guilt or onto the cross. The episode distinguishes the offering’s function in Israel’s sacrificial system from later theological uses of sacrificial terminology.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 5:14-19"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 5:1-13"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -26366,63 +26478,82 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.35,
-        "matched_claim_terms": 8,
-        "claim_term_count": 23,
+        "claim_term_coverage": 0.77,
+        "matched_claim_terms": 34,
+        "claim_term_count": 44,
         "supporting_pages": [
           [
-            3,
-            4
+            5,
+            10
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 5:14-19",
+            "reference": "Leviticus 4:1-35",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              9,
-              10
+              7
             ],
             "chapter_pages": [
               1,
               2,
               3,
-              4,
               5,
-              9,
-              10
+              6,
+              7
             ],
             "anchor_pages": [
-              3,
-              4
+              7
             ]
           },
           {
             "reference": "Leviticus 5:1-13",
             "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              5,
+              9
+            ],
+            "chapter_pages": [
+              5,
+              9
+            ],
+            "anchor_pages": [
+              5,
+              9
+            ]
+          },
+          {
+            "reference": "Leviticus 12:1-8",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Luke 2:22-24",
+            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4
+              9
             ],
             "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              9,
-              10
+              9
             ],
             "anchor_pages": [
-              4
+              9
             ]
           }
         ],
@@ -26433,11 +26564,42 @@
           ]
         },
         "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp067-draft-01",
+      "episode_id": "nbp-d13ede1a4125",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-67-leviticus-5/",
+      "source_locator": "Official transcript, pp. 3–5 and 8–11",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Hebrew Bible sacrificial law",
+      "interpretive_qualifications": [
+        "Heiser gives possible explanations for the breach of faith in verses 14–16, such as accidental misuse, damage, or removal of sanctuary property; the passage does not identify one specific scenario.",
+        "His reading of verses 17–19 as an exception involving a partly intentional act is presented as an interpretation of the differing cases, not as a claim that every intentional offense could be repaired by sacrifice."
+      ],
+      "original_explanation": "Heiser prefers “reparation” or “restitution offering” for the asham, arguing that the term “guilt offering” can invite readers to import broader Christian ideas of sin and atonement into Leviticus 5. He reads verses 14–16 as requiring compensation, including an added fifth, for an inadvertent breach involving holy property, while acknowledging that the precise act is uncertain. He treats verses 17–19 as a more complicated case: a person may have acted despite uncertainty, later recognize the mistake, and still be allowed to make restitution if repentant. He distinguishes this from defiant rejection of the law and notes that the asham can overlap with other offerings in the chapter.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 5:14-19"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 5:1-13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Joshua 7:1-26"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–5 and 8–11: verified the overlap among offerings in verses 1–13, the restitution procedure for holy property, and Heiser’s distinction between uncertain or repentant action and defiant sin.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -26581,71 +26743,131 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.35,
+          "matched_claim_terms": 8,
+          "claim_term_count": 23,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 5:14-19",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                9,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                9,
+                10
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "reference": "Leviticus 5:1-13",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                9,
+                10
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–5 and 8–11: verified the overlap among offerings in verses 1–13, the restitution procedure for holy property, and Heiser’s distinction between uncertain or repentant action and defiant sin.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-      }
-    },
-    {
-      "id": "nbp069-draft-01",
-      "episode_id": "nbp-758fc52103dd",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-69-leviticus-6-7/",
-      "source_locator": "Official transcript, pp. 2–4",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible and New Testament interpretation",
-      "interpretive_qualifications": [
-        "The New Testament analogies are theological comparisons and do not make Israelite offerings identical to Christian communion."
-      ],
-      "original_explanation": "Heiser distinguishes the earlier chapters’ descriptions of offerings from Leviticus 6–7’s focus on priestly duties and participation in sacrificial meals. He notes analogies to the Lord’s Supper and the priesthood of believers while keeping the Israelite ritual setting in view.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 6:1-7:38"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "1 Corinthians 10:14-22"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.77,
-        "matched_claim_terms": 17,
-        "claim_term_count": 22,
+        "locator_changed": false,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 30,
+        "claim_term_count": 46,
         "supporting_pages": [
           [
-            2,
-            6
+            3,
+            5
+          ],
+          [
+            8,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 6:1-7:38",
+            "reference": "Leviticus 5:14-19",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
+              1,
+              2,
+              3,
+              4,
               5,
-              6,
+              9,
               10
             ],
             "chapter_pages": [
@@ -26654,27 +26876,52 @@
               3,
               4,
               5,
-              6,
-              7,
-              10,
-              12,
-              13,
-              14,
-              15
+              9,
+              10
             ],
             "anchor_pages": [
+              3,
+              4,
               5,
-              6
+              9,
+              10
             ]
           },
           {
-            "reference": "1 Corinthians 10:14-22",
+            "reference": "Leviticus 5:1-13",
             "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              9,
+              10
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Joshua 7:1-26",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
           }
         ],
         "speaker_check": {
@@ -26684,12 +26931,42 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Corinthians 10:14-22.",
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2–6"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp069-draft-01",
+      "episode_id": "nbp-758fc52103dd",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-69-leviticus-6-7/",
+      "source_locator": "Official transcript, pp. 3–5",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Sacrifice and Christian communal meal",
+      "interpretive_qualifications": [
+        "Heiser presents the Lord’s Supper and priesthood analogy as a theological comparison; he does not equate Christian communion with Israel’s sacrificial meals.",
+        "His claim about Paul’s refusal to insist on support is an argument from the episode, not a claim that New Testament communities had no provision for ministers."
+      ],
+      "original_explanation": "Heiser distinguishes Leviticus 6–7’s instructions about priestly duties and the distribution of sacrificial portions from the earlier chapters’ focus on offering procedures. He uses the priests’ participation in sacred meals to draw an analogy with the Lord’s Supper and the New Testament description of believers as a priestly community. In his account, the wider participation of believers marks a change from Israel’s restricted priestly meals; he also connects mutual support in the early church with the shared resources described in Acts 2.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 6-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Peter 2:5-9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–5: verified Heiser’s contrast between priestly portions and broader Christian participation, his qualified Lord’s Supper analogy, and his connection to mutual support in Acts 2.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -26827,73 +27104,107 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2–6"
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.77,
+          "matched_claim_terms": 17,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              2,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 6:1-7:38",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                6,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                10,
+                12,
+                13,
+                14,
+                15
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            },
+            {
+              "reference": "1 Corinthians 10:14-22",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Corinthians 10:14-22.",
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–6"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–5: verified Heiser’s contrast between priestly portions and broader Christian participation, his qualified Lord’s Supper analogy, and his connection to mutual support in Acts 2.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Corinthians 10:14-22."
-      }
-    },
-    {
-      "id": "nbp072-draft-01",
-      "episode_id": "nbp-c1e1b0070340",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-72-leviticus-8-9/",
-      "source_locator": "Official transcript, pp. 4–6 and 14",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "The identification and function of the Urim and Thummim remain uncertain; this draft records the episode’s discussion without presenting a settled reconstruction."
-      ],
-      "original_explanation": "Heiser discusses the ordination of Aaron and his sons and focuses on priestly objects, especially the ephod, gold plate, and Urim and Thummim. The episode treats the objects as part of the consecration and mediation system described in Leviticus rather than as isolated curiosities.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 8:1-36"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 9:1-24"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 28:6-30"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.76,
-        "matched_claim_terms": 16,
-        "claim_term_count": 21,
+        "claim_term_coverage": 0.54,
+        "matched_claim_terms": 22,
+        "claim_term_count": 41,
         "supporting_pages": [
           [
-            4,
-            6
-          ],
-          [
-            14,
-            14
+            3,
+            5
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 8:1-36",
+            "reference": "Leviticus 6-7",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
@@ -26902,7 +27213,12 @@
               2,
               3,
               4,
+              5,
+              6,
+              7,
+              10,
               12,
+              13,
               14,
               15
             ],
@@ -26911,51 +27227,44 @@
               2,
               3,
               4,
+              5,
+              6,
+              7,
+              10,
               12,
+              13,
               14,
               15
             ],
             "anchor_pages": [
+              3,
               4,
-              14
+              5
             ]
           },
           {
-            "reference": "Leviticus 9:1-24",
+            "reference": "Acts 2",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              3,
-              4,
-              12,
-              14
+              5
             ],
             "chapter_pages": [
-              3,
-              4,
-              12,
-              14
+              5
             ],
             "anchor_pages": [
-              4,
-              14
+              5
             ]
           },
           {
-            "reference": "Exodus 28:6-30",
+            "reference": "1 Peter 2:5-9",
             "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              6
-            ],
-            "anchor_pages": [
-              6
-            ]
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -26965,10 +27274,50 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Peter 2:5-9."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp072-draft-01",
+      "episode_id": "nbp-c1e1b0070340",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-72-leviticus-8-9/",
+      "source_locator": "Official transcript, pp. 5–9",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Priestly ritual and divination",
+      "interpretive_qualifications": [
+        "Heiser explicitly treats the ephod and Urim and Thummim reconstructions as possibilities rather than settled identifications.",
+        "The transcript refers to Gideon’s ephod as Judges 8:7; the ephod account is Judges 8:27, which is the normalized relationship reference here. The bells-and-rope explanation is also presented as later speculation without an attested ancient instance."
+      ],
+      "original_explanation": "Heiser reads the washing and clothing of Aaron and his sons as preparation for service in sacred space, then focuses on the ephod and Urim and Thummim as objects associated with priestly access to divine knowledge. He surveys possible explanations for the ephod’s use in other narratives and for the Urim and Thummim as lot-like stones that might yield binary answers. He notes textual and conceptual problems with the lot theory, including the Septuagint’s version of 1 Samuel 14, and leaves the objects’ form and operation uncertain. He also mentions later speculation that bells on the priestly robe signaled that the high priest was alive, while noting the lack of historical confirmation.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 8:1-9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 28:6-30"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 39:26"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Judges 8:27"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 14:41-42"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–9: verified Heiser’s uncertain ephod and Urim and Thummim reconstructions, the Septuagint-based lot theory and its problems, and the correction from Judges 8:7 to 8:27.",
       "source_locator_before_grounding": "Official transcript, pp. 13–14",
       "automated_grounding_history": [
         {
@@ -27145,61 +27494,136 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.76,
+          "matched_claim_terms": 16,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              4,
+              6
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 8:1-36",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                4,
+                12,
+                14,
+                15
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                12,
+                14,
+                15
+              ],
+              "anchor_pages": [
+                4,
+                14
+              ]
+            },
+            {
+              "reference": "Leviticus 9:1-24",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                4,
+                12,
+                14
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                12,
+                14
+              ],
+              "anchor_pages": [
+                4,
+                14
+              ]
+            },
+            {
+              "reference": "Exodus 28:6-30",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                6
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–9: verified Heiser’s uncertain ephod and Urim and Thummim reconstructions, the Septuagint-based lot theory and its problems, and the correction from Judges 8:7 to 8:27.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp073-draft-01",
-      "episode_id": "nbp-76d6ca6a07a9",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-73-leviticus-10/",
-      "source_locator": "Official transcript, pp. 3–5",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "The exact nature of the transgression is debated; the summary records the episode’s question rather than claiming a definitive identification."
-      ],
-      "original_explanation": "Heiser considers the offense of Nadab and Abihu in Leviticus 10 and the meaning of their ‘strange fire.’ He reads the episode alongside the surrounding instructions to priests to ask how unauthorized ritual action and priestly responsibility relate to holiness.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 10:1-20"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.71,
-        "matched_claim_terms": 12,
-        "claim_term_count": 17,
+        "locator_changed": true,
+        "claim_term_coverage": 0.55,
+        "matched_claim_terms": 29,
+        "claim_term_count": 53,
         "supporting_pages": [
           [
-            3,
-            5
+            1,
+            9
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 10:1-20",
+            "reference": "Leviticus 8:1-9",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
@@ -27207,26 +27631,90 @@
               1,
               2,
               3,
-              6,
-              7,
-              9,
-              10,
-              11,
-              12
+              4,
+              12,
+              14,
+              15
             ],
             "chapter_pages": [
               1,
               2,
               3,
-              6,
-              7,
-              9,
-              10,
-              11,
-              12
+              4,
+              12,
+              14,
+              15
             ],
             "anchor_pages": [
-              3
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "reference": "Exodus 28:6-30",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Exodus 39:26",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Judges 8:27",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "1 Samuel 14:41-42",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              8,
+              9,
+              11
+            ],
+            "chapter_pages": [
+              8,
+              9,
+              11
+            ],
+            "anchor_pages": [
+              8,
+              9
             ]
           }
         ],
@@ -27237,10 +27725,48 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 1–9"
+      }
+    },
+    {
+      "id": "nbp073-draft-01",
+      "episode_id": "nbp-76d6ca6a07a9",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-73-leviticus-10/",
+      "source_locator": "Official transcript, pp. 3–7",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Priestly ritual and sacred space",
+      "interpretive_qualifications": [
+        "The text calls the offering unauthorized but does not spell out the precise violation; Heiser’s explanation is a reconstruction from related ritual instructions.",
+        "Heiser presents the incorrect source of the coals as a further possibility, while emphasizing unauthorized access and procedure as the stronger proposal."
+      ],
+      "original_explanation": "Heiser notes that Leviticus 10 does not specify exactly what made Nadab and Abihu’s fire unauthorized. Reading the episode alongside Leviticus 16 and Exodus 30, he proposes that they entered too far into restricted sanctuary space and undertook an incense procedure reserved for the high priest at a prescribed time. He also raises the possibility that they used coals from the wrong source. He treats the excessive entry and usurpation of the high priest’s role as his strongest reconstruction, not as details stated directly in Leviticus 10.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 10:1-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 9:23-24"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 16:1-13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 30:1-10"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–7: verified the transition from Leviticus 9’s accepted offering to the deaths in chapter 10, and Heiser’s tentative reconstruction from Leviticus 16 and Exodus 30.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -27359,79 +27885,178 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.71,
+          "matched_claim_terms": 12,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              3,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 10:1-20",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–7: verified the transition from Leviticus 9’s accepted offering to the deaths in chapter 10, and Heiser’s tentative reconstruction from Leviticus 16 and Exodus 30.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp074-draft-01",
-      "episode_id": "nbp-cfae6c60f942",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-74-leviticus-11/",
-      "source_locator": "Official transcript, pp. 11–12",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "The episode reviews competing scholarly explanations; this draft does not adjudicate them or claim that the text supplies one explicit rationale."
-      ],
-      "original_explanation": "Heiser surveys explanations for Leviticus 11’s clean and unclean animals and notes that no single proposal neatly accounts for all the food laws. His treatment presents the rationale as a live interpretive problem rather than offering an easy symbolic key.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 11:1-47"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.55,
-        "matched_claim_terms": 11,
-        "claim_term_count": 20,
+        "locator_changed": false,
+        "claim_term_coverage": 0.56,
+        "matched_claim_terms": 20,
+        "claim_term_count": 36,
         "supporting_pages": [
           [
-            10,
-            12
+            3,
+            7
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 11:1-47",
+            "reference": "Leviticus 10:1-7",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              10
+              1,
+              2,
+              3,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12
             ],
             "chapter_pages": [
               1,
               2,
               3,
-              5,
               6,
+              7,
+              9,
               10,
               11,
               12
             ],
             "anchor_pages": [
-              10
+              3,
+              6,
+              7
+            ]
+          },
+          {
+            "reference": "Leviticus 9:23-24",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              12
+            ],
+            "chapter_pages": [
+              3,
+              12
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Leviticus 16:1-13",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              6,
+              7,
+              9
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Exodus 30:1-10",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6,
+              7
+            ],
+            "anchor_pages": [
+              6
             ]
           }
         ],
@@ -27442,12 +28067,38 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 10–12"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp074-draft-01",
+      "episode_id": "nbp-cfae6c60f942",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-74-leviticus-11/",
+      "source_locator": "Official transcript, pp. 6–12",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Biblical food laws",
+      "interpretive_qualifications": [
+        "Heiser’s composite explanation is his interpretation; he does not claim that Leviticus gives a single rationale for every animal classification.",
+        "He notes that the bird list lacks the criteria supplied for other animals and that some species cannot be identified with certainty in modern terms."
+      ],
+      "original_explanation": "Heiser notes that Leviticus 11 explicitly grounds the food distinctions in Israel’s holiness and separation, while treating the deeper rationale for particular animals as unresolved. He reviews hygienic, cultic, classification or anomaly, and table-analogy explanations. He rejects any single account as sufficient: the cultic explanation may help with pigs but not the full list, and the analogy has counterexamples. His own conclusion combines culturally conditioned aversions with the laws’ role in distinguishing Israel and its ritual life from surrounding peoples.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 11:1-47"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 14:3-21"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–12: verified the text’s stated holiness rationale, Heiser’s review of competing explanations, the limits he identifies for each, and his final mixed cultural and ritual account.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -27554,50 +28205,72 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 10–12"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.55,
+          "matched_claim_terms": 11,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              10,
+              12
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 11:1-47",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                10,
+                11,
+                12
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 10–12"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–12: verified the text’s stated holiness rationale, Heiser’s review of competing explanations, the limits he identifies for each, and his final mixed cultural and ritual account.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp075-draft-01",
-      "episode_id": "nbp-f7b3ac37fea3",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-75-leviticus-12-14/",
-      "source_locator": "Official transcript, pp. 14–15",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "The episode’s ritual-purity framing should not be generalized into a medical diagnosis or a moral evaluation of the persons described."
-      ],
-      "original_explanation": "Heiser frames the laws in Leviticus 12–14 around bodily conditions and ritual impurity, asking how the procedures restore people to ritual purity and community participation. The episode distinguishes ritual status from a simple moral judgment about childbirth or skin disease.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 12:1-8"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 13:1-59"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 14:1-57"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -27606,85 +28279,56 @@
         "locator_resolved": true,
         "locator_changed": true,
         "claim_term_coverage": 0.57,
-        "matched_claim_terms": 13,
-        "claim_term_count": 23,
+        "matched_claim_terms": 25,
+        "claim_term_count": 44,
         "supporting_pages": [
           [
-            11,
-            11
+            4,
+            4
           ],
           [
-            13,
-            15
+            6,
+            12
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 12:1-8",
+            "reference": "Leviticus 11:1-47",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              8,
-              14,
-              15,
-              16
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              8,
-              14,
-              15,
-              16
-            ],
-            "anchor_pages": [
-              14,
-              15
-            ]
-          },
-          {
-            "reference": "Leviticus 13:1-59",
-            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              11
+              10
             ],
             "chapter_pages": [
-              9,
+              1,
+              2,
+              3,
+              5,
+              6,
+              10,
               11,
-              12,
-              14
+              12
             ],
             "anchor_pages": [
-              11
+              10
             ]
           },
           {
-            "reference": "Leviticus 14:1-57",
+            "reference": "Deuteronomy 14:3-21",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              13
+              4
             ],
             "chapter_pages": [
-              9,
-              12,
-              13,
-              14
+              3,
+              4,
+              6
             ],
             "anchor_pages": [
-              13
+              4
             ]
           }
         ],
@@ -27699,8 +28343,48 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 11 and 13–15"
-      },
+        "new_source_locator": "Official transcript, pp. 4 and 6–12"
+      }
+    },
+    {
+      "id": "nbp075-draft-01",
+      "episode_id": "nbp-f7b3ac37fea3",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-75-leviticus-12-14/",
+      "source_locator": "Official transcript, pp. 13–15",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Ritual purity and sacred space",
+      "interpretive_qualifications": [
+        "Heiser’s account of bodily incompleteness and sacred space is a theological interpretation, not a moral judgment about people with illness or bodily conditions.",
+        "The episode discusses ritual status; it does not establish a modern medical diagnosis for tsaraath."
+      ],
+      "original_explanation": "Heiser reads the Leviticus 14 rites for a person with tsaraath as staged ritual reintegration: the initial ceremony permits return to the camp, and later offerings make the person fit to approach sacred space. He stresses that the rites are not medical treatment and that the condition is not presented as moral sin. He extends this purity framework to childbirth, discharges, and contact with the dead, interpreting these bodily conditions as markers of incompleteness in contrast with the wholeness associated with God’s sacred presence.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 14:1-20"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 12:1-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Numbers 5:2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 16:14-19"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 13–15: verified the two-stage reintegration reading of Leviticus 14, its ritual rather than medical function, and Heiser’s comparison with childbirth, discharges, and Numbers 5:2.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -27886,93 +28570,247 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 11 and 13–15"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.57,
+          "matched_claim_terms": 13,
+          "claim_term_count": 23,
+          "supporting_pages": [
+            [
+              11,
+              11
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 12:1-8",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                8,
+                14,
+                15,
+                16
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                8,
+                14,
+                15,
+                16
+              ],
+              "anchor_pages": [
+                14,
+                15
+              ]
+            },
+            {
+              "reference": "Leviticus 13:1-59",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                11
+              ],
+              "chapter_pages": [
+                9,
+                11,
+                12,
+                14
+              ],
+              "anchor_pages": [
+                11
+              ]
+            },
+            {
+              "reference": "Leviticus 14:1-57",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                13
+              ],
+              "chapter_pages": [
+                9,
+                12,
+                13,
+                14
+              ],
+              "anchor_pages": [
+                13
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 11 and 13–15"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 13–15: verified the two-stage reintegration reading of Leviticus 14, its ritual rather than medical function, and Heiser’s comparison with childbirth, discharges, and Numbers 5:2.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp076-draft-01",
-      "episode_id": "nbp-375231932c55",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-76-leviticus-16/",
-      "source_locator": "Official transcript, pp. 4–5",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "The meaning of Azazel and the scope of atonement language are debated; this records Heiser’s proposed ritual-purity emphasis."
-      ],
-      "original_explanation": "Heiser interprets the Day of Atonement rites in Leviticus 16 primarily as a resetting or purification of sanctuary, priesthood, and people to a holy state. He also discusses the goat associated with Azazel and the mercy seat as parts of that ritual system.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 16:1-34"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.75,
-        "matched_claim_terms": 15,
-        "claim_term_count": 20,
+        "locator_changed": false,
+        "claim_term_coverage": 0.54,
+        "matched_claim_terms": 21,
+        "claim_term_count": 39,
         "supporting_pages": [
           [
-            4,
-            5
-          ],
-          [
-            8,
-            9
+            13,
+            15
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 16:1-34",
+            "reference": "Leviticus 14:1-20",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              8,
+              13
+            ],
+            "chapter_pages": [
               9,
-              11,
-              12
+              12,
+              13,
+              14
+            ],
+            "anchor_pages": [
+              13
+            ]
+          },
+          {
+            "reference": "Leviticus 12:1-8",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              8,
+              14,
+              15,
+              16
             ],
             "chapter_pages": [
               1,
               2,
+              3,
+              4,
+              5,
+              8,
+              14,
+              15,
+              16
+            ],
+            "anchor_pages": [
+              14,
+              15
+            ]
+          },
+          {
+            "reference": "Leviticus 15",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
               4,
               5,
               6,
               7,
               8,
-              9,
-              10,
-              11,
-              12,
-              13,
+              14,
+              15,
+              16
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              14,
               15,
               16
             ],
             "anchor_pages": [
-              8,
-              9
+              14,
+              15
+            ]
+          },
+          {
+            "reference": "Numbers 5:2",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Leviticus 16:14-19",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
             ]
           }
         ],
@@ -27983,12 +28821,38 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 4–5 and 8–9"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp076-draft-01",
+      "episode_id": "nbp-375231932c55",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-76-leviticus-16/",
+      "source_locator": "Official transcript, pp. 4–6",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Day of Atonement ritual",
+      "interpretive_qualifications": [
+        "Heiser emphasizes purification of sanctuary space but acknowledges that the people are included in the chapter’s reset; this is not a claim that the chapter contains no atonement language.",
+        "The distinction from later Jewish emphasis is presented through Heiser’s discussion of a scholar’s account of the change in focus after the temple’s loss."
+      ],
+      "original_explanation": "Heiser describes Leviticus 16 as an annual reset of the sanctuary system, restoring the sanctuary, its vessels, priesthood, and people to a consecrated state. He emphasizes that the sacrificial blood is applied to sanctuary space rather than directly to people, while the goat sent to the wilderness enacts the removal of impurity from the community. He compares the restored state with the original consecration in Leviticus 8 and distinguishes this ritual emphasis from later interpretations that foreground forgiveness of the people’s sins.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 16:1-34"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 8:1-36"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–6: verified Heiser’s reset metaphor, his distinction between sanctuary-directed blood application and the goat’s removal of impurity, and his comparison with Leviticus 8.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -28121,18 +28985,175 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 4–5 and 8–9"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.75,
+          "matched_claim_terms": 15,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 16:1-34",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8,
+                9,
+                11,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                15,
+                16
+              ],
+              "anchor_pages": [
+                8,
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 4–5 and 8–9"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–6: verified Heiser’s reset metaphor, his distinction between sanctuary-directed blood application and the goat’s removal of impurity, and his comparison with Leviticus 8.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.73,
+        "matched_claim_terms": 27,
+        "claim_term_count": 37,
+        "supporting_pages": [
+          [
+            4,
+            6
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Leviticus 16:1-34",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              9,
+              11,
+              12
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15,
+              16
+            ],
+            "anchor_pages": [
+              8,
+              9
+            ]
+          },
+          {
+            "reference": "Leviticus 8:1-36",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              4,
+              7,
+              10,
+              15
+            ],
+            "chapter_pages": [
+              2,
+              4,
+              7,
+              10,
+              15
+            ],
+            "anchor_pages": [
+              4
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 4–6 and 8–9"
       }
     },
     {
@@ -28142,12 +29163,13 @@
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-79-leviticus-17-18/",
       "source_locator": "Official transcript, pp. 3–4 and 6–7",
       "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and legal genre",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Holiness Code and Israelite law",
       "interpretive_qualifications": [
-        "This summarizes the episode’s theological framing and does not provide a complete account of the laws’ ancient social setting or modern application."
+        "Heiser acknowledges that the meaning of “cut off” varies or remains uncertain across the laws; he presents exclusion as a plausible reading rather than a fixed definition.",
+        "The connection between sexual prohibitions, land pollution, and an offense against Yahweh is Heiser’s proposed rationale for the grouping."
       ],
-      "original_explanation": "Heiser reads Leviticus 17–18 within the Holiness Code’s demand that Israel reflect Yahweh’s holiness. He connects chapter 17’s worship violations and ‘cutting off’ penalty with chapter 18’s restrictions on sexual unions, asking how the laws mark Israel’s distinct communal life.",
+      "original_explanation": "Heiser situates Leviticus 17–18 within the Holiness Code’s corporate call for Israel to be holy. He reads chapter 17 as restricting sacrifice to the authorized sanctuary and discusses the “cut off” penalty as potentially involving exclusion and divine judgment rather than automatically meaning an immediate death sentence. For chapter 18, he proposes that the prohibited sexual acts are grouped with offenses against Yahweh because they are said to pollute land that belongs to God.",
       "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
@@ -28163,115 +29185,8 @@
           "reference": "Leviticus 19:2"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.46,
-        "matched_claim_terms": 11,
-        "claim_term_count": 24,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ],
-          [
-            6,
-            7
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Leviticus 17:1-16",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              2,
-              6
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              5,
-              6,
-              8,
-              9,
-              18,
-              19
-            ],
-            "anchor_pages": [
-              6
-            ]
-          },
-          {
-            "reference": "Leviticus 18:1-30",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              3,
-              6,
-              7,
-              12,
-              13,
-              14,
-              15,
-              17,
-              18
-            ],
-            "chapter_pages": [
-              3,
-              6,
-              7,
-              12,
-              13,
-              14,
-              15,
-              17,
-              18
-            ],
-            "anchor_pages": [
-              3,
-              6,
-              7
-            ]
-          },
-          {
-            "reference": "Leviticus 19:2",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              2,
-              3
-            ],
-            "chapter_pages": [
-              2,
-              3
-            ],
-            "anchor_pages": [
-              3
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4 and 6–7: verified the corporate holiness framing, the authorized-sacrifice issue, Heiser’s qualified reading of karath, and his proposed land-pollution rationale for chapter 18.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -28466,123 +29381,219 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Leviticus 17:1-16."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.46,
+          "matched_claim_terms": 11,
+          "claim_term_count": 24,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 17:1-16",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                6
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                8,
+                9,
+                18,
+                19
+              ],
+              "anchor_pages": [
+                6
+              ]
+            },
+            {
+              "reference": "Leviticus 18:1-30",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                6,
+                7,
+                12,
+                13,
+                14,
+                15,
+                17,
+                18
+              ],
+              "chapter_pages": [
+                3,
+                6,
+                7,
+                12,
+                13,
+                14,
+                15,
+                17,
+                18
+              ],
+              "anchor_pages": [
+                3,
+                6,
+                7
+              ]
+            },
+            {
+              "reference": "Leviticus 19:2",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                3
+              ],
+              "chapter_pages": [
+                2,
+                3
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4 and 6–7: verified the corporate holiness framing, the authorized-sacrifice issue, Heiser’s qualified reading of karath, and his proposed land-pollution rationale for chapter 18.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp080-draft-01",
-      "episode_id": "nbp-1cff593e9102",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-80-leviticus-19-20/",
-      "source_locator": "Official transcript, pp. 2–4 and 12–13",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and legal genre",
-      "interpretive_qualifications": [
-        "The proposed connection between mixture prohibitions and supernatural worldview is interpretive; the chapters contain diverse laws that should not all be reduced to one rationale."
-      ],
-      "original_explanation": "Heiser describes Leviticus 19 as a compact presentation of representative Torah commands and reads chapter 20 alongside chapter 18’s sexual prohibitions. He focuses on the prohibition of mixtures and relates it to the Old Testament’s supernatural worldview and holiness distinctions.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 19:1-37"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 20:1-27"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.67,
-        "matched_claim_terms": 12,
-        "claim_term_count": 18,
+        "locator_changed": false,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 22,
+        "claim_term_count": 35,
         "supporting_pages": [
           [
-            2,
+            3,
             4
           ],
           [
-            8,
-            8
-          ],
-          [
-            12,
-            13
+            6,
+            7
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 19:1-37",
+            "reference": "Leviticus 17:1-16",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              8
+              2,
+              6
             ],
             "chapter_pages": [
               1,
               2,
               3,
-              4,
               5,
               6,
-              7,
               8,
-              11,
-              12,
-              13
+              9,
+              18,
+              19
             ],
             "anchor_pages": [
-              8
+              6
             ]
           },
           {
-            "reference": "Leviticus 20:1-27",
+            "reference": "Leviticus 18:1-30",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              2,
               3,
-              4,
-              5,
+              6,
+              7,
               12,
-              13
+              13,
+              14,
+              15,
+              17,
+              18
+            ],
+            "chapter_pages": [
+              3,
+              6,
+              7,
+              12,
+              13,
+              14,
+              15,
+              17,
+              18
+            ],
+            "anchor_pages": [
+              3,
+              6,
+              7
+            ]
+          },
+          {
+            "reference": "Leviticus 19:2",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2,
+              3
             ],
             "chapter_pages": [
               2,
-              3,
-              4,
-              5,
-              12,
-              13
+              3
             ],
             "anchor_pages": [
-              2,
-              3,
-              4,
-              12,
-              13
+              3
             ]
           }
         ],
@@ -28593,12 +29604,54 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2–4, 8, and 12–13"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp080-draft-01",
+      "episode_id": "nbp-1cff593e9102",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-80-leviticus-19-20/",
+      "source_locator": "Official transcript, pp. 3–5 and 10–12",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Holiness Code and sacred space",
+      "interpretive_qualifications": [
+        "Heiser presents the sacred-space explanation as an interpretive proposal, not as a rationale stated explicitly in Leviticus 19.",
+        "The Genesis 6 connection comes through Milgrom’s quoted discussion of ancient mixture imagery; it should be labeled an interpretive association, not a direct textual cross-reference."
+      ],
+      "original_explanation": "Heiser calls Leviticus 19 a “mini Torah” and notes that Leviticus 20 restates many prohibitions from chapter 18 with specific penalties. For the mixture rules in Leviticus 19, he discusses Milgrom’s proposal that mixtures characterize the sanctuary and its priestly attendants, and says the proposal has explanatory force. He generalizes that the bans on mixed breeding, seed, and fabric serve as everyday reminders of the boundary between sacred and common space. The connection to ancient supernatural imagery, including Genesis 6, appears in the discussion of Milgrom’s proposal rather than as an explicit link made by Leviticus 19.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 19:19"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 18:1-30"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 20:1-27"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 26:1-37"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 28:6-30"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 6:1-4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–5 and 10–12: verified Heiser’s mini-Torah framing, chapter 20 comparison, and his qualified use of Milgrom’s mixture proposal to explain sacred-space distinctions.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -28764,76 +29817,144 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2–4, 8, and 12–13"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.67,
+          "matched_claim_terms": 12,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              2,
+              4
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 19:1-37",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                11,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                8
+              ]
+            },
+            {
+              "reference": "Leviticus 20:1-27",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                3,
+                4,
+                5,
+                12,
+                13
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4,
+                5,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                2,
+                3,
+                4,
+                12,
+                13
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–4, 8, and 12–13"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–5 and 10–12: verified Heiser’s mini-Torah framing, chapter 20 comparison, and his qualified use of Milgrom’s mixture proposal to explain sacred-space distinctions.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp081-draft-01",
-      "episode_id": "nbp-7da22cd38ce2",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-81-leviticus-21-22/",
-      "source_locator": "Official transcript, pp. 1–5 and 9–11",
-      "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "Hebrew Bible interpretation and ancient religion",
-      "interpretive_qualifications": [
-        "This challenges a direct modern application but does not settle every theological or ethical question about tattooing."
-      ],
-      "original_explanation": "Heiser discusses mourning practices in Leviticus 21–22 and Israel’s separation from surrounding religious practices. He gives special attention to Leviticus 21:5 and its parallel in 19:28, challenging the use of these verses as a direct, context-free prohibition of modern tattooing.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 21:1-6"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 19:26-28"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.72,
-        "matched_claim_terms": 13,
-        "claim_term_count": 18,
+        "locator_changed": true,
+        "claim_term_coverage": 0.7,
+        "matched_claim_terms": 30,
+        "claim_term_count": 43,
         "supporting_pages": [
           [
-            1,
+            3,
             5
           ],
           [
-            9,
-            11
+            8,
+            8
+          ],
+          [
+            10,
+            12
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 21:1-6",
+            "reference": "Leviticus 19:19",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              2,
-              5,
-              7
+              8
             ],
             "chapter_pages": [
               1,
@@ -28843,34 +29964,107 @@
               5,
               6,
               7,
+              8,
+              11,
+              12,
               13
             ],
             "anchor_pages": [
-              2,
-              5
+              8
             ]
           },
           {
-            "reference": "Leviticus 19:26-28",
+            "reference": "Leviticus 18:1-30",
             "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
               2,
-              5,
-              11
+              3,
+              4,
+              14
             ],
             "chapter_pages": [
               2,
               3,
+              4,
+              14
+            ],
+            "anchor_pages": [
+              3,
+              4
+            ]
+          },
+          {
+            "reference": "Leviticus 20:1-27",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              3,
+              4,
               5,
-              6,
-              7,
+              12,
+              13
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4,
+              5,
+              12,
+              13
+            ],
+            "anchor_pages": [
+              3,
+              4,
+              5,
+              12
+            ]
+          },
+          {
+            "reference": "Exodus 26:1-37",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Exodus 28:6-30",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Genesis 6:1-4",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
               11
             ],
             "anchor_pages": [
-              2,
-              5,
               11
             ]
           }
@@ -28882,10 +30076,52 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3–5, 8, and 10–12"
+      }
+    },
+    {
+      "id": "nbp081-draft-01",
+      "episode_id": "nbp-7da22cd38ce2",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-81-leviticus-21-22/",
+      "source_locator": "Official transcript, pp. 4–6 and 9–11",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Priestly law and religious identity",
+      "interpretive_qualifications": [
+        "Heiser’s contextual reading challenges a direct blanket application but does not settle every contemporary ethical or wisdom question about tattooing.",
+        "His discussion allows that a modern practice could overlap with the ancient prohibition if it were tied to idolatrous ritual; he does not treat all possible motives as equivalent."
+      ],
+      "original_explanation": "Heiser reads Leviticus 21:5 in its priestly context and compares its bans on bodily cuts and hair practices with the grouped rules in Leviticus 19:26–29. He argues that these practices are framed by prohibitions on divination and other religious rites and mark Israel’s loyalty to Yahweh against the worship of other gods; he cites the cutting associated with Baal worship in 1 Kings 18 as a parallel. He also discusses bodily marking as a form of slavery in some ancient settings. Because modern tattooing does not automatically match either context, he rejects using these verses as a blanket, context-free prohibition, while leaving room to consider a tattoo’s intent and religious meaning.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 21:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 19:26-28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Kings 18:28-29"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 21:5-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 15"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–6 and 9–11: verified the priestly context, the Leviticus 19 cluster, Heiser’s Baal-worship and slavery parallels, and his refusal to apply the passages as a blanket ban on modern tattooing.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -29044,18 +30280,227 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Leviticus 21:1-6."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.72,
+          "matched_claim_terms": 13,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              1,
+              5
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 21:1-6",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                5,
+                7
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                13
+              ],
+              "anchor_pages": [
+                2,
+                5
+              ]
+            },
+            {
+              "reference": "Leviticus 19:26-28",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                5,
+                11
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                5,
+                6,
+                7,
+                11
+              ],
+              "anchor_pages": [
+                2,
+                5,
+                11
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–6 and 9–11: verified the priestly context, the Leviticus 19 cluster, Heiser’s Baal-worship and slavery parallels, and his refusal to apply the passages as a blanket ban on modern tattooing.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 30,
+        "claim_term_count": 46,
+        "supporting_pages": [
+          [
+            4,
+            6
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Leviticus 21:1-6",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2,
+              5,
+              7
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              13
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Leviticus 19:26-28",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2,
+              5,
+              11
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              5,
+              6,
+              7,
+              11
+            ],
+            "anchor_pages": [
+              5,
+              11
+            ]
+          },
+          {
+            "reference": "1 Kings 18:28-29",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              9
+            ],
+            "chapter_pages": [
+              8,
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Exodus 21:5-6",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Deuteronomy 15",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -103791,67 +105236,52 @@
       "episode_id": "nbp-c5be3f8ed026",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-70-qa-6/",
-      "source_locator": "Official transcript, pp. 2–3",
+      "source_locator": "Official transcript, pp. 2–4",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrews and heavenly witnesses",
+      "research_domain": "Hebrews and heavenly intercession",
       "interpretive_qualifications": [
-        "This is a draft synopsis of the episode discussion; the transcript’s argument and cited sources require scholarly review before publication."
+        "Heiser’s identification of the cloud as including glorified believers is an interpretation of Hebrews 12:1 through Hebrews 11; he says intercession is not stated in Hebrews 12 itself.",
+        "The Psalm 89 readings are attributed to Mullen and Veijola, not presented as Heiser’s original proposal; Heiser distinguishes their differing identifications of the witness."
       ],
-      "original_explanation": "The episode asks whether the ‘cloud of witnesses’ in Hebrews 12:1 refers to people observing believers from heaven. Heiser connects the image to the exemplars catalogued in Hebrews 11 and cautions that the verse itself does not directly describe them watching earthly events.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser reads the cloud of witnesses in Hebrews 12:1 in light of the human exemplars in Hebrews 11 and thinks it refers to glorified believers, at least in part. He explicitly observes that Hebrews 12 does not say the witnesses intercede. He discusses possible heavenly intercession through Revelation 5:8, Revelation 8, Matthew 18:10, and Job 16:19–21, then relates these ideas to the divine council. In discussing Psalm 89, he reports scholars Mullen and Veijola as reading the cloud witness as a council member, while noting Veijola’s view that the witness is Yahweh. He sees a connection to the idea of glorified believers in the council but rejects the Catholic account of saintly intercession as a transfer of merit.",
+      "scripture_relationship_count": 8,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Hebrews 12:1"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 5:8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 18:10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Job 16:19-21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 89"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 2"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.38,
-        "matched_claim_terms": 8,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            2,
-            3
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Hebrews 12:1",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              2
-            ],
-            "chapter_pages": [
-              2
-            ],
-            "anchor_pages": [
-              2
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–4: verified Heiser’s link from Hebrews 12 to Hebrews 11, his explicit limit on intercession claims from Hebrews 12, and his attribution of competing Psalm 89 readings to Mullen and Veijola.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -103935,42 +105365,63 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 12:1."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.38,
+          "matched_claim_terms": 8,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 12:1",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                2
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–4: verified Heiser’s link from Hebrews 12 to Hebrews 11, his explicit limit on intercession claims from Hebrews 12, and his attribution of competing Psalm 89 readings to Mullen and Veijola.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp071-draft-01",
-      "episode_id": "nbp-daeae7bf3ab9",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-71-qa-7/",
-      "source_locator": "Official transcript, pp. 4 and 6–8",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Pentateuchal law and legal context",
-      "interpretive_qualifications": [
-        "This is a draft synopsis of the episode discussion; the transcript’s argument and cited sources require scholarly review before publication."
-      ],
-      "original_explanation": "The Q&A compares the case law in Deuteronomy 22:23–27 with the related seduction law in Exodus 22:16–17. Heiser draws attention to the legal distinctions and parallel wording when explaining the scenarios addressed by the laws.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Deuteronomy 22:23-27"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -103978,25 +105429,129 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.62,
-        "matched_claim_terms": 10,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.7,
+        "matched_claim_terms": 31,
+        "claim_term_count": 44,
         "supporting_pages": [
           [
-            4,
+            2,
             4
-          ],
-          [
-            6,
-            8
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Deuteronomy 22:23-27",
+            "reference": "Hebrews 12:1",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "Hebrews 11",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "Revelation 5:8",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              3
+            ],
+            "chapter_pages": [
+              2,
+              3
+            ],
+            "anchor_pages": [
+              2,
+              3
+            ]
+          },
+          {
+            "reference": "Revelation 8",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "Matthew 18:10",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "Job 16:19-21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Psalms 89",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Hebrews 2",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
               4
             ],
@@ -104018,7 +105573,35 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp071-draft-01",
+      "episode_id": "nbp-daeae7bf3ab9",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-71-qa-7/",
+      "source_locator": "Official transcript, pp. 4–8",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pentateuchal case law",
+      "interpretive_qualifications": [
+        "Heiser does not claim that Deuteronomy 22:28–29 conclusively describes either rape or consensual sex; he expressly preserves both readings.",
+        "His reading of the case alongside Exodus 22:16–17 is an interpretive proposal about the legal parallel, not a claim that the passages are identical in wording or outcome."
+      ],
+      "original_explanation": "Heiser distinguishes the cases in Deuteronomy 22 involving a betrothed woman from the case of an unbetrothed virgin. He reads the countryside case involving a betrothed woman as rape, with the man alone liable, and treats the city case differently because the woman is described as not crying out. For verses 28–29, he says the wording can be read as rape or as consensual premarital sex. He interprets this case alongside Exodus 22:16–17, where seduction is explicit and the father may refuse the marriage, and argues that the parallel helps explain the compensation and marriage provisions without removing all ambiguity.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Deuteronomy 22:23-29"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 22:16-17"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–8: verified the distinctions among the betrothed and unbetrothed cases, Heiser’s comparison with Exodus 22, and his stated uncertainty about verses 28–29.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -104113,18 +105696,126 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Deuteronomy 22:23-27."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 10,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              4,
+              4
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Deuteronomy 22:23-27",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–8: verified the distinctions among the betrothed and unbetrothed cases, Heiser’s comparison with Exodus 22, and his stated uncertainty about verses 28–29.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.71,
+        "matched_claim_terms": 24,
+        "claim_term_count": 34,
+        "supporting_pages": [
+          [
+            4,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Deuteronomy 22:23-29",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Exodus 22:16-17",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6,
+              8
+            ],
+            "anchor_pages": [
+              6
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -115836,69 +117527,32 @@
       "episode_id": "nbp-6af31f6748a3",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-68-interview-with-fern-and-audrey/",
-      "source_locator": "Official transcript, pp. 9–10",
+      "source_locator": "Official transcript, pp. 7–10",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Genesis and narrative theology",
+      "research_domain": "Biblical theology and intertextuality",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "The connections to Genesis 3 and Genesis 6 are Heiser’s theological reading; the interview does not establish them as explicit textual citations in Matthew’s genealogy.",
+        "The guests’ ministry testimony and Heiser’s explanation of the reversal motif are distinct contributions in the dialogue."
       ],
-      "original_explanation": "The interview reflects on how a story can reverse themes associated with Genesis 3 and Genesis 6:1–4. Heiser connects the discussion to the biblical portrayal of rebellion and restoration.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser frames the interviewees’ ministry testimony through his idea of biblical “reversals”: he describes the crucifixion as reversing evil associated with Genesis 3 and Genesis 6:1–4, then explains how the novel The Portent uses Jesus’ genealogy as a reversal motif. He points to the women in the genealogy as figures whose stories, in his reading, connect with the Genesis 6 episode and the evil that Jesus ultimately undoes. Fern and Audrey describe their experience of recognizing these themes in the novel; the reversal interpretation itself is Heiser’s.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
-          "relationship_type": "primary_passage",
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 3"
+        },
+        {
+          "relationship_type": "interpretive_association",
           "reference": "Genesis 6:1-4"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Matthew 1:1-17"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 6,
-        "claim_term_count": 12,
-        "supporting_pages": [
-          [
-            9,
-            10
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Genesis 6:1-4",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              7,
-              10
-            ],
-            "chapter_pages": [
-              7,
-              10
-            ],
-            "anchor_pages": [
-              10
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–10: verified that Heiser, not the guests, defines the reversal motif, links the crucifixion with Genesis 3 and 6, and uses the women in Jesus’ genealogy as his Genesis 6 example.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -115986,18 +117640,135 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 6:1-4."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 6,
+          "claim_term_count": 12,
+          "supporting_pages": [
+            [
+              9,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 6:1-4",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                10
+              ],
+              "chapter_pages": [
+                7,
+                10
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–10: verified that Heiser, not the guests, defines the reversal motif, links the crucifixion with Genesis 3 and 6, and uses the women in Jesus’ genealogy as his Genesis 6 example.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.54,
+        "matched_claim_terms": 19,
+        "claim_term_count": 35,
+        "supporting_pages": [
+          [
+            7,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Genesis 3",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Genesis 6:1-4",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              10
+            ],
+            "chapter_pages": [
+              7,
+              10
+            ],
+            "anchor_pages": [
+              7,
+              10
+            ]
+          },
+          {
+            "reference": "Matthew 1:1-17",
+            "relationship_type": "literary_theological_connection",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 1:1-17."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -127159,8 +128930,8 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 340,
-      "Requires editorial clarification": 113,
+      "Source support confirmed by automated inspection": 339,
+      "Requires editorial clarification": 114,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
@@ -127369,10 +129140,33 @@
           "nbp060-276-gematria-01"
         ],
         "updated_at": "2026-12-20"
+      },
+      {
+        "batch": 7,
+        "label": "Autonomous dialogue inspection batch 7",
+        "inspected_ids": [
+          "nbp065-draft-01",
+          "nbp066-draft-01",
+          "nbp067-draft-01",
+          "nbp068-draft-01",
+          "nbp069-draft-01",
+          "nbp070-draft-01",
+          "nbp071-draft-01",
+          "nbp072-draft-01",
+          "nbp073-draft-01",
+          "nbp074-draft-01",
+          "nbp075-draft-01",
+          "nbp076-draft-01",
+          "nbp079-draft-01",
+          "nbp080-draft-01",
+          "nbp081-draft-01"
+        ],
+        "created_ids": [],
+        "updated_at": "2026-12-20"
       }
     ],
-    "completed_count": 67,
-    "remaining_pending_count": 393,
+    "completed_count": 82,
+    "remaining_pending_count": 378,
     "updated_at": "2026-12-20"
   }
 }
