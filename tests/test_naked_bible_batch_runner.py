@@ -94,6 +94,336 @@ def test_worker_result_requires_exact_assigned_ids_and_observation_specific_page
         runner.validate_worker_result(
             {"results": [], "new_observations": []}, manifest, assigned, text_dir,
         )
+
+
+def test_reference_normalization_canonicalizes_alias_spacing_and_unicode_dashes():
+    assert runner.normalize_scripture_reference(" Gen.  6 : 1 – 4 ") == "Genesis 6:1-4"
+    assert runner.normalize_scripture_reference("1 Cor  13: 4—7") == "1 Corinthians 13:4-7"
+
+
+def test_reference_normalization_rejects_ambiguous_missing_verse_boundaries():
+    assert runner.normalize_scripture_reference("Genesis 6 1-4") is None
+    assert runner.normalize_scripture_reference("Genesis 6:1-4") == "Genesis 6:1-4"
+
+
+def test_worker_validation_normalizes_unambiguous_reference_before_validation(tmp_path):
+    manifest = _manifest()
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    assigned = runner.select_batch(manifest, 1)
+    proposal = _proposal(assigned[0]["id"])
+    proposal["scripture_relationships"][0]["reference"] = " Gen. 6 : 1 – 4 "
+
+    accepted, created, failures = runner.validate_worker_result_partial(
+        {"results": [proposal], "new_observations": []}, manifest, assigned, text_dir,
+    )
+
+    assert accepted[assigned[0]["id"]]["scripture_relationships"] == [
+        {"relationship_type": "primary_passage", "reference": "Genesis 6:1-4"}
+    ]
+    assert created == []
+    assert failures == {}
+
+
+def test_partial_validation_keeps_fourteen_of_fifteen_valid_assignments(tmp_path):
+    episodes = [_episode(number, f"Episode {number}") for number in range(50, 65)]
+    manifest = {
+        "schema_version": "2.0",
+        "episodes": episodes,
+        "observations": [_record(episode, f"nbp{number:03d}-draft-01") for number, episode in zip(range(50, 65), episodes)],
+    }
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    assigned = runner.select_batch(manifest, 15)
+    results = [
+        _proposal(row["id"], page=1, note=f"Inspected p. 1: verified dialogue for {row['id']} in the local transcript.")
+        for row in assigned
+    ]
+    malformed_id = assigned[7]["id"]
+    results[7]["scripture_relationships"][0]["reference"] = "Genesis 6 1-4"
+
+    accepted, created, failures = runner.validate_worker_result_partial(
+        {"results": results, "new_observations": []}, manifest, assigned, text_dir,
+    )
+
+    assert len(accepted) == 14
+    assert created == []
+    assert set(failures) == {malformed_id}
+    assert failures[malformed_id].reference == "Genesis 6 1-4"
+    assert failures[malformed_id].relationship_type == "primary_passage"
+
+
+def test_worker_retries_only_invalid_observation_and_preserves_valid_results(tmp_path, monkeypatch):
+    manifest = _manifest()
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    assigned = runner.select_batch(manifest, 2)
+    failed_id = assigned[0]["id"]
+    calls = []
+
+    def invoke(_command, prompt, _schema, result_path, *, timeout):
+        ids = [line.strip().strip("- `") for line in prompt.splitlines() if line.startswith("- `")]
+        calls.append(ids)
+        results = [
+            _proposal(rid, page=1, note=f"Inspected p. 1: verified dialogue for {rid} in the local transcript.")
+            for rid in ids
+        ]
+        if len(calls) == 1:
+            results[0]["scripture_relationships"][0]["reference"] = "Genesis 6 1-4"
+        result_path.write_text(json.dumps({"results": results, "new_observations": []}), encoding="utf-8")
+
+    monkeypatch.setattr(runner, "invoke_worker", invoke)
+    log = runner.RunLog(tmp_path / "state")
+    accepted, created, failures, terminal_error = runner._worker_result_with_retries(
+        codex_command="codex",
+        prompt="Assigned:\n" + "\n".join(f"- `{row['id']}`" for row in assigned),
+        schema_path=tmp_path / "schema.json",
+        job_dir=tmp_path,
+        manifest=manifest,
+        assigned=assigned,
+        text_dir=text_dir,
+        retries=2,
+        timeout=10,
+        log=log,
+    )
+
+    assert calls == [[row["id"] for row in assigned], [failed_id]]
+    assert set(accepted) == {row["id"] for row in assigned}
+    assert created == []
+    assert failures == {}
+    assert terminal_error is None
+    log_text = log.path.read_text(encoding="utf-8")
+    assert f"id={failed_id}" in log_text
+    assert "relationship_type='primary_passage'" in log_text
+    assert "reference='Genesis 6 1-4'" in log_text
+    assert "reference is invalid or ambiguous" in log_text
+
+
+def test_bounded_invalid_observation_is_returned_after_exact_retry_limit(tmp_path, monkeypatch):
+    manifest = _manifest()
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    assigned = runner.select_batch(manifest, 1)
+    calls = []
+
+    def invoke(_command, prompt, _schema, result_path, *, timeout):
+        rid = next(row["id"] for row in assigned if f"- `{row['id']}`" in prompt)
+        calls.append(rid)
+        proposal = _proposal(rid)
+        proposal["scripture_relationships"][0]["reference"] = "Genesis 6 1-4"
+        result_path.write_text(json.dumps({"results": [proposal], "new_observations": []}), encoding="utf-8")
+
+    monkeypatch.setattr(runner, "invoke_worker", invoke)
+    accepted, created, failures, terminal_error = runner._worker_result_with_retries(
+        codex_command="codex",
+        prompt=f"Assigned:\n- `{assigned[0]['id']}`",
+        schema_path=tmp_path / "schema.json",
+        job_dir=tmp_path,
+        manifest=manifest,
+        assigned=assigned,
+        text_dir=text_dir,
+        retries=2,
+        timeout=10,
+        log=runner.RunLog(tmp_path / "state"),
+    )
+
+    assert calls == [assigned[0]["id"]] * 3
+    assert accepted == {}
+    assert created == []
+    assert failures[assigned[0]["id"]].reference == "Genesis 6 1-4"
+    assert terminal_error is None
+
+
+def test_infrastructure_failure_during_isolated_retry_keeps_prior_valid_results(tmp_path, monkeypatch):
+    manifest = _manifest()
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    assigned = runner.select_batch(manifest, 2)
+    calls = []
+
+    def invoke(_command, prompt, _schema, result_path, *, timeout):
+        ids = [line.strip().strip("- `") for line in prompt.splitlines() if line.startswith("- `")]
+        calls.append(ids)
+        if len(calls) == 2:
+            raise runner.WorkerError("worker could not start")
+        results = [
+            _proposal(rid, note=f"Inspected p. 1: verified unique dialogue for {rid} in transcript.")
+            for rid in ids
+        ]
+        results[0]["scripture_relationships"][0]["reference"] = "Genesis 6 1-4"
+        result_path.write_text(json.dumps({"results": results, "new_observations": []}), encoding="utf-8")
+
+    monkeypatch.setattr(runner, "invoke_worker", invoke)
+    accepted, _created, failures, terminal_error = runner._worker_result_with_retries(
+        codex_command="codex",
+        prompt="Assigned:\n" + "\n".join(f"- `{row['id']}`" for row in assigned),
+        schema_path=tmp_path / "schema.json",
+        job_dir=tmp_path,
+        manifest=manifest,
+        assigned=assigned,
+        text_dir=text_dir,
+        retries=2,
+        timeout=10,
+        log=runner.RunLog(tmp_path / "state"),
+    )
+
+    assert calls == [[row["id"] for row in assigned], [assigned[0]["id"]]]
+    assert set(accepted) == {assigned[1]["id"]}
+    assert set(failures) == {assigned[0]["id"]}
+    assert str(terminal_error) == "worker could not start"
+
+
+def test_exception_queue_persists_pending_observation_and_explicit_retry_selection(tmp_path):
+    manifest = _manifest()
+    failed_id = "nbp050-draft-01"
+    runner.save_exceptions(tmp_path, {
+        failed_id: {
+            "observation_id": failed_id,
+            "episode_id": manifest["observations"][1]["episode_id"],
+            "failure_reason": "reference 'Genesis 6 1-4' is ambiguous",
+            "relationship_type": "primary_passage",
+            "reference": "Genesis 6 1-4",
+            "attempts": 3,
+        },
+    })
+
+    queue = runner.load_exceptions(tmp_path)
+    assert failed_id in queue
+    assert [row["id"] for row in runner.select_batch(manifest, 10, excluded_ids=set(queue))] == ["nbp051-draft-01"]
+    assert [row["id"] for row in runner.select_batch(manifest, 10, only_ids={failed_id})] == [failed_id]
+    assert runner.is_pending(next(row for row in manifest["observations"] if row["id"] == failed_id))
+
+
+def test_explicit_retry_command_recovers_quarantined_observation(tmp_path, monkeypatch):
+    manifest = _manifest()
+    archive_path = tmp_path / "archive.json"
+    archive_path.write_text(json.dumps(manifest), encoding="utf-8")
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    state_dir = tmp_path / "state"
+    failed_id = "nbp050-draft-01"
+    failed_row = next(row for row in manifest["observations"] if row["id"] == failed_id)
+    runner.save_exceptions(state_dir, {
+        failed_id: {
+            "observation_id": failed_id,
+            "episode_id": failed_row["episode_id"],
+            "failure_reason": "previous content validation failure",
+            "attempts": 3,
+        },
+    })
+
+    def invoke(_command, prompt, _schema, result_path, *, timeout):
+        assert f"- `{failed_id}`" in prompt
+        proposal = _proposal(failed_id)
+        result_path.write_text(json.dumps({"results": [proposal], "new_observations": []}), encoding="utf-8")
+
+    monkeypatch.setattr(runner, "invoke_worker", invoke)
+    monkeypatch.setattr(runner, "require_checkpoint_only_index", lambda _coverage: None)
+    monkeypatch.setattr(runner.verification, "regenerate_coverage", lambda _manifest, _coverage: None)
+    monkeypatch.setattr(runner, "git_checkpoint", lambda _message, _coverage, _log: "test-checkpoint")
+
+    status = runner.main([
+        "retry", "--id", failed_id, "--manifest", str(archive_path), "--text-dir", str(text_dir),
+        "--state-dir", str(state_dir), "--coverage-dir", str(tmp_path / "coverage"),
+        "--max-retries", "0",
+    ])
+
+    written = json.loads(archive_path.read_text(encoding="utf-8"))
+    written_row = next(row for row in written["observations"] if row["id"] == failed_id)
+    assert status == 0
+    assert runner.load_exceptions(state_dir) == {}
+    assert not runner.is_pending(written_row)
+    assert written["observations"][2]["editorial_review_state"]["substantive_ai_assisted_source_inspection"] == "completed"
+    assert nb.public_projection(written) == nb.public_projection(manifest)
+
+
+def test_runner_checkpoints_valid_rows_and_queues_only_exhausted_invalid_row(tmp_path, monkeypatch):
+    manifest = _manifest()
+    archive_path = tmp_path / "archive.json"
+    archive_path.write_text(json.dumps(manifest), encoding="utf-8")
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    state_dir = tmp_path / "state"
+    before_public = nb.public_projection(manifest)
+    assigned = runner.select_batch(manifest, 2)
+    failed_id = assigned[0]["id"]
+    original_failed_row = json.loads(json.dumps(assigned[0]))
+    worker_calls = []
+
+    def invoke(_command, prompt, _schema, result_path, *, timeout):
+        ids = [line.strip().strip("- `") for line in prompt.splitlines() if line.startswith("- `")]
+        worker_calls.append(ids)
+        results = [
+            _proposal(rid, note=f"Inspected p. 1: verified distinct dialogue for {rid} in the local transcript.")
+            for rid in ids
+        ]
+        results[0]["scripture_relationships"][0]["reference"] = "Genesis 6 1-4"
+        result_path.write_text(json.dumps({"results": results, "new_observations": []}), encoding="utf-8")
+
+    monkeypatch.setattr(runner, "invoke_worker", invoke)
+    monkeypatch.setattr(runner, "require_checkpoint_only_index", lambda _coverage: None)
+    monkeypatch.setattr(runner.verification, "regenerate_coverage", lambda _manifest, _coverage: None)
+    monkeypatch.setattr(runner, "git_checkpoint", lambda _message, _coverage, _log: "test-checkpoint")
+
+    status = runner.main([
+        "run", "--manifest", str(archive_path), "--text-dir", str(text_dir),
+        "--state-dir", str(state_dir), "--coverage-dir", str(tmp_path / "coverage"),
+        "--batch-size", "2", "--max-batches", "1", "--max-retries", "0",
+    ])
+
+    written = json.loads(archive_path.read_text(encoding="utf-8"))
+    rows = {row["id"]: row for row in written["observations"]}
+    assert status == 0
+    assert worker_calls == [[row["id"] for row in assigned]]
+    assert runner.is_pending(rows[failed_id])
+    assert rows[failed_id] == original_failed_row
+    assert not runner.is_pending(rows[assigned[1]["id"]])
+    exceptions = runner.load_exceptions(state_dir)
+    assert set(exceptions) == {failed_id}
+    assert exceptions[failed_id]["attempts"] == 1
+    assert exceptions[failed_id]["reference"] == "Genesis 6 1-4"
+    assert "reference is invalid or ambiguous" in exceptions[failed_id]["failure_reason"]
+    assert nb.public_projection(written) == before_public
+
+
+def test_runner_exits_cleanly_when_only_quarantined_observations_remain(tmp_path, monkeypatch, capsys):
+    manifest = _manifest()
+    archive_path = tmp_path / "archive.json"
+    archive_path.write_text(json.dumps(manifest), encoding="utf-8")
+    runner.save_exceptions(tmp_path / "state", {
+        row["id"]: {
+            "observation_id": row["id"],
+            "episode_id": row["episode_id"],
+            "failure_reason": "isolated test failure",
+            "attempts": 3,
+        }
+        for row in manifest["observations"] if runner.is_pending(row)
+    })
+    monkeypatch.setattr(runner, "require_checkpoint_only_index", lambda _coverage: None)
+
+    status = runner.main([
+        "run", "--manifest", str(archive_path), "--state-dir", str(tmp_path / "state"),
+        "--text-dir", str(tmp_path / "missing-text"), "--coverage-dir", str(tmp_path / "coverage"),
+    ])
+
+    assert status == 0
+    assert "only quarantined observations remain" in capsys.readouterr().out
+
+
+def test_partial_application_preserves_completed_records_and_public_projection(tmp_path):
+    manifest = _manifest()
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    assigned = runner.select_batch(manifest, 1)
+    before_public = nb.public_projection(manifest)
+    completed_before = json.loads(json.dumps(manifest["observations"][2]))
+    proposals = {row["id"]: _proposal(row["id"]) for row in assigned[:1]}
+
+    runner.apply_worker_result(manifest, assigned[:1], proposals, [])
+
+    assert manifest["observations"][2] == completed_before
+    assert nb.public_projection(manifest) == before_public
+    assert runner.is_pending(manifest["observations"][0])
     proposal = _proposal(assigned[0]["id"], page=3)
     with pytest.raises(runner.BatchError, match="beyond the local transcript"):
         runner.validate_worker_result(
@@ -130,6 +460,9 @@ def test_consolidation_preserves_ids_review_state_rights_and_public_projection(t
     assert changed["automated_grounding"] == {"status": "old automated result"}
     new = next(row for row in manifest["observations"] if row["id"] == created["id"])
     assert new["review_status"] == "draft"
+    assert new["episode_id"] == assigned[0]["episode_id"]
+    episode = runner.episode_index(manifest)[assigned[0]["episode_id"]]
+    assert new["official_source_url"] == episode["episode_url"]
     runner.refresh_grounding(manifest, stale, text_dir)
     assert new["automated_grounding"]["method"] == "automated transcript page inspection"
     assert new["automated_grounding"]["human_reviewed"] is False
