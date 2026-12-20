@@ -160,6 +160,13 @@ def test_atomic_archive_write_keeps_recovery_copy(tmp_path):
     assert not list(tmp_path.glob("*.tmp"))
 
 
+def test_git_checkpoint_recovery_allows_only_its_staged_archive_paths():
+    allowed = {"framework/research/naked_bible/archive.json", "docs/naked-bible/coverage.csv"}
+    runner.validate_staged_paths(["framework/research/naked_bible/archive.json"], allowed)
+    with pytest.raises(runner.BatchError, match="unrelated staged paths"):
+        runner.validate_staged_paths(["README.md"], allowed)
+
+
 def test_dry_run_reports_next_batch_without_editing_archive(tmp_path, capsys):
     manifest = _manifest()
     archive_path = tmp_path / "archive.json"

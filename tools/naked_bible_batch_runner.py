@@ -547,21 +547,29 @@ def atomic_archive_write(path: Path, payload: dict[str, Any], state_dir: Path, b
     return recovery
 
 
-def git_checkpoint(message: str, coverage_dir: Path, log: RunLog) -> str:
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode != 0:
-        raise BatchError("refusing to checkpoint while unrelated changes are already staged")
+def checkpoint_targets(coverage_dir: Path) -> list[str]:
     targets = [
         "framework/research/naked_bible/archive.json",
         *[str(path.relative_to(ROOT)) for path in sorted(coverage_dir.glob("draft-coverage-*.csv"))],
         str((coverage_dir / "coverage-status.csv").relative_to(ROOT)),
     ]
+    return targets
+
+
+def validate_staged_paths(staged: list[str], allowed: set[str]) -> None:
+    unrelated = set(staged) - allowed
+    if unrelated:
+        raise BatchError("refusing to checkpoint unrelated staged paths: " + ", ".join(sorted(unrelated)))
+
+
+def git_checkpoint(message: str, coverage_dir: Path, log: RunLog) -> str:
+    targets = checkpoint_targets(coverage_dir)
     subprocess.run(["git", "add", "--", *targets], cwd=ROOT, check=True, capture_output=True, text=True)
     staged = subprocess.run(
         ["git", "diff", "--cached", "--name-only"], cwd=ROOT, check=True,
         capture_output=True, text=True,
     ).stdout.splitlines()
-    if set(staged) - set(targets):
-        raise BatchError("refusing to include unrelated paths in the research checkpoint")
+    validate_staged_paths(staged, set(targets))
     diff_check = subprocess.run(["git", "diff", "--cached", "--check"], cwd=ROOT, capture_output=True, text=True)
     if diff_check.returncode:
         raise BatchError("Git checkpoint contains whitespace errors")
@@ -581,10 +589,12 @@ def git_checkpoint(message: str, coverage_dir: Path, log: RunLog) -> str:
     return commit
 
 
-def require_clean_index() -> None:
-    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
-    if staged.returncode != 0:
-        raise BatchError("refusing to start while unrelated changes are already staged")
+def require_checkpoint_only_index(coverage_dir: Path) -> None:
+    staged = subprocess.run(
+        ["git", "diff", "--cached", "--name-only"], cwd=ROOT,
+        check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    validate_staged_paths(staged, set(checkpoint_targets(coverage_dir)))
 
 
 def _read_result(path: Path) -> Any:
@@ -646,7 +656,7 @@ def run_batches(args: argparse.Namespace) -> int:
         with exclusive_lock(lock_path):
             log.write(f"run started archive={archive_path} batch_size={args.batch_size} max_batches={args.max_batches or 'unlimited'}")
             if not args.dry_run:
-                require_clean_index()
+                require_checkpoint_only_index(coverage_dir)
             processed_batches = 0
             if not args.dry_run:
                 if not text_dir.is_dir():
