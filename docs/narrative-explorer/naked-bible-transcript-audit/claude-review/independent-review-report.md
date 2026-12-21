@@ -6,11 +6,11 @@ Status: **in progress**. Source-based review of the archive's 514 observations, 
 
 | Measure | Count |
 |---|---|
-| Independently inspected observations | 127 |
-| Remaining | 387 |
-| Of inspected, previously flagged | 127 |
-| supported_as_written | 81 |
-| minor_revision | 33 |
+| Independently inspected observations | 142 |
+| Remaining | 372 |
+| Of inspected, previously flagged | 142 |
+| supported_as_written | 90 |
+| minor_revision | 39 |
 | substantive_revision | 2 |
 | attribution_correction (principal) | 0 |
 | scripture_relationship_correction (principal) | 11 |
@@ -18,10 +18,10 @@ Status: **in progress**. Source-based review of the archive's 514 observations, 
 | requires_human_judgment (principal) | 0 |
 | potential_duplicate | 0 |
 | Findings with human-decision flag | 1 |
-| Unsupported-association relationship actions | 15 |
+| Unsupported-association relationship actions | 16 |
 | Proposed additional observations | 1 |
 | Opus escalation items | 1 |
-| Agreement with existing observation | 81% agree, 19% partial, 0% disagree |
+| Agreement with existing observation | 79% agree, 21% partial, 0% disagree |
 
 Secondary issue counts: unsupported_association 9, missing_ancient_literature 8, source_attribution 4, locator_extend 3, scripture_anchor_unresolved 2, primary_passage_mismatch 2, source_name_error 1, anchor_unresolved 1, primary_unanchored 1, overstated_agreement 1, range_boundary 1, certainty_misstated 1, reference_parsing 1, source_genre 1, lexical_nuance 1, central_example_misidentified 1, omitted_explicit_references 1, locator_too_broad 1, omitted_step 1.
 
