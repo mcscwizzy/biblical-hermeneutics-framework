@@ -94678,99 +94678,39 @@
       "episode_id": "nbp-8fde628b4901",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-350-loving-loyalty-and-believing-loyalty/",
-      "source_locator": "Official transcript, pp. 6–8 and 15",
+      "source_locator": "Official transcript, pp. 6–9 and 14–16",
       "review_status": "draft",
       "evidence_classification": "language_observation",
       "research_domain": "Hebrew language and covenant theology",
       "interpretive_qualifications": [
-        "No single English phrase captures every use of hesed; ‘believing loyalty’ is Heiser’s proposed gloss and should be assessed contextually."
+        "Heiser calls this a thought experiment and proposed gloss, not a settled one-to-one translation. He distinguishes ḥesed from grace and love while describing it as covenant loyalty motivated by love."
       ],
-      "original_explanation": "Heiser examines the Hebrew term hesed and argues that common translations such as ‘steadfast love’ may not fully convey its covenantal basis and the expected response of believers. He proposes ‘believing loyalty’ as a way to express the term’s relation to God and human faithfulness.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Heiser presents “believing loyalty” as his own proposed way to bring out the covenantal dimension of ḥesed. Drawing on a lexicon’s discussion of its pairing with ʾemet and its association with covenant language, he argues that loyalty follows belief and does not earn God’s favor. He illustrates the proposal through Abraham’s obedience, the calls for ḥesed in Hosea and Micah, and the expectation that people remain loyal to God.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Exodus 34:6-7"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Psalms 136:1-26"
-        },
-        {
-          "relationship_type": "supporting_scripture",
           "reference": "Micah 6:8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hosea 6:4-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 17:1-14"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 22:1-18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Zechariah 7:9"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.67,
-        "matched_claim_terms": 14,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            6,
-            8
-          ],
-          [
-            15,
-            15
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Exodus 34:6-7",
-            "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Psalms 136:1-26",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Micah 6:8",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              15
-            ],
-            "chapter_pages": [
-              15
-            ],
-            "anchor_pages": [
-              15
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 136:1-26.",
-          "Book mentioned without a clear chapter-level discussion of: Exodus 34:6-7, Psalms 136:1-26.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 34:6-7."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–9 and 14–16: verified Heiser’s distinction between belief-driven covenant loyalty and meritorious works, his attribution of the lexicon’s observations, and his use of Abraham, Hosea 6:6, Micah 6:8, and Zechariah 7:9.",
       "source_locator_before_grounding": "Official transcript, pp. 10–11",
       "automated_grounding_history": [
         {
@@ -94898,105 +94838,190 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 34:6-7."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.67,
+          "matched_claim_terms": 14,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              6,
+              8
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 34:6-7",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Psalms 136:1-26",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Micah 6:8",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                15
+              ],
+              "chapter_pages": [
+                15
+              ],
+              "anchor_pages": [
+                15
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 136:1-26.",
+            "Book mentioned without a clear chapter-level discussion of: Exodus 34:6-7, Psalms 136:1-26.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 34:6-7."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–9 and 14–16: verified Heiser’s distinction between belief-driven covenant loyalty and meritorious works, his attribution of the lexicon’s observations, and his use of Abraham, Hosea 6:6, Micah 6:8, and Zechariah 7:9.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 136:1-26."
-      }
-    },
-    {
-      "id": "nbp352-draft-01",
-      "episode_id": "nbp-d51a3b02dcb8",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-352-introducing-the-old-testament-in-the-book-of-revelation/",
-      "source_locator": "Official transcript, pp. 10–11",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical intertextuality",
-      "interpretive_qualifications": [
-        "The episode’s method does not settle every interpretive question in Revelation or rule out theological readings of its future-oriented language."
-      ],
-      "original_explanation": "Heiser introduces the series on Revelation’s use of the Old Testament, focusing on how the author repurposes earlier texts rather than developing end-times systems. The episode frames intertextual analysis as a way to understand Revelation’s message.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 1:1-3"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Daniel 7:1-14"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Ezekiel 1:1-28"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.35,
-        "matched_claim_terms": 6,
-        "claim_term_count": 17,
+        "claim_term_coverage": 0.78,
+        "matched_claim_terms": 21,
+        "claim_term_count": 27,
         "supporting_pages": [
           [
-            10,
-            11
+            6,
+            9
+          ],
+          [
+            14,
+            16
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 1:1-3",
+            "reference": "Micah 6:8",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              11,
-              13,
-              17,
-              18
+              15
             ],
             "chapter_pages": [
-              11,
-              13,
-              17,
-              18
+              15
             ],
             "anchor_pages": [
-              11
+              15
             ]
           },
           {
-            "reference": "Daniel 7:1-14",
+            "reference": "Hosea 6:4-6",
             "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14,
+              15
+            ],
+            "chapter_pages": [
+              5,
+              14,
+              15,
+              16
+            ],
+            "anchor_pages": [
+              14,
+              15
+            ]
           },
           {
-            "reference": "Ezekiel 1:1-28",
+            "reference": "Genesis 17:1-14",
             "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7,
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Genesis 22:1-18",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Zechariah 7:9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
           }
         ],
         "speaker_check": {
@@ -95006,11 +95031,61 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Daniel 7:1-14, Ezekiel 1:1-28.",
-          "Book mentioned without a clear chapter-level discussion of: Daniel 7:1-14, Ezekiel 1:1-28."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp352-draft-01",
+      "episode_id": "nbp-d51a3b02dcb8",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-352-introducing-the-old-testament-in-the-book-of-revelation/",
+      "source_locator": "Official transcript, pp. 9–12",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Revelation and Old Testament reuse",
+      "interpretive_qualifications": [
+        "The categories are a framework Heiser adopts from Beale, and the proposed links vary in how directly the passages correspond."
+      ],
+      "original_explanation": "Heiser introduces a series on Revelation’s reuse of the Old Testament and argues that John often adapts earlier material without quoting it fully or verbatim. Following categories summarized from G. K. Beale, he describes uses such as literary prototypes, themes, analogy, and fulfillment. His examples include Daniel’s influence on Revelation’s beast imagery, Zechariah 12:10 behind Revelation 1:7, and Isaiah 22:22 behind Revelation 3:7.",
+      "scripture_relationship_count": 8,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 1:7"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Zechariah 12:10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Daniel 2:31-45"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Daniel 7:1-28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 13:1-18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 17:1-18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 22:22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 3:7"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–12: verified Heiser’s methodological introduction, his use of Beale’s categories, and the specific examples involving Daniel, Zechariah 12:10, and Isaiah 22:22.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -95140,120 +95215,224 @@
             "Book mentioned without a clear chapter-level discussion of: Daniel 7:1-14, Ezekiel 1:1-28."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.35,
+          "matched_claim_terms": 6,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 1:1-3",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                11,
+                13,
+                17,
+                18
+              ],
+              "chapter_pages": [
+                11,
+                13,
+                17,
+                18
+              ],
+              "anchor_pages": [
+                11
+              ]
+            },
+            {
+              "reference": "Daniel 7:1-14",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Ezekiel 1:1-28",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Daniel 7:1-14, Ezekiel 1:1-28.",
+            "Book mentioned without a clear chapter-level discussion of: Daniel 7:1-14, Ezekiel 1:1-28."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–12: verified Heiser’s methodological introduction, his use of Beale’s categories, and the specific examples involving Daniel, Zechariah 12:10, and Isaiah 22:22.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Daniel 7:1-14, Ezekiel 1:1-28."
-      }
-    },
-    {
-      "id": "nbp353-draft-01",
-      "episode_id": "nbp-45e05d4c4c9b",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-353-revelation-14/",
-      "source_locator": "Official transcript, pp. 4–6",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical intertextuality",
-      "interpretive_qualifications": [
-        "The proposed sources and synthesis are interpretive; Revelation’s wording may evoke more than one scriptural tradition."
-      ],
-      "original_explanation": "Heiser examines Revelation 1:4–8’s description of God as the one ‘who is and who was and who is to come,’ noting that Exodus 3:14 accounts for only part of the phrase. He asks what additional Old Testament language John draws on and why.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 1:4-8"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 3:13-15"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.71,
-        "matched_claim_terms": 10,
-        "claim_term_count": 14,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 19,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            4,
-            6
+            9,
+            12
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 1:4-8",
+            "reference": "Revelation 1:7",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              9,
-              12
+              11
             ],
             "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              9,
-              12
+              11,
+              13,
+              17,
+              18
             ],
             "anchor_pages": [
-              4,
-              5
+              11
             ]
           },
           {
-            "reference": "Exodus 3:13-15",
+            "reference": "Zechariah 12:10",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Daniel 2:31-45",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Daniel 7:1-28",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Revelation 13:1-18",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Revelation 17:1-18",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Isaiah 22:22",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
-              5,
-              6,
-              7,
-              9,
-              11,
-              13
+              12
             ],
             "chapter_pages": [
-              3,
-              4,
-              5,
-              6,
-              7,
-              9,
-              11,
+              12,
               13
             ],
             "anchor_pages": [
-              4,
-              5,
-              6
+              12
+            ]
+          },
+          {
+            "reference": "Revelation 3:7",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              12,
+              13
+            ],
+            "chapter_pages": [
+              12,
+              13,
+              15
+            ],
+            "anchor_pages": [
+              12
             ]
           }
         ],
@@ -95264,10 +95443,38 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Daniel 7:1-28.",
+          "Book mentioned without a clear chapter-level discussion of: Daniel 7:1-28."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp353-draft-01",
+      "episode_id": "nbp-45e05d4c4c9b",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-353-revelation-14/",
+      "source_locator": "Official transcript, pp. 3–7",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Revelation and scriptural allusion",
+      "interpretive_qualifications": [
+        "Heiser presents the connection with Exodus 3:14 as broadly recognized among commentators. The proposed polemic against Zeus is a further interpretive argument, not wording found in Exodus itself."
+      ],
+      "original_explanation": "Heiser argues that Revelation 1:4 deliberately recalls the Septuagint wording of Exodus 3:14: John retains the nominative form of ὁ ὤν in a grammatically unexpected construction, which Heiser treats as a signal to notice the Exodus wording. He then discusses a further proposal, associated with McDonough, that Revelation’s expanded “was” and “is to come” language also contests a Greek claim about Zeus as the supreme deity.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 1:4"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Exodus 3:13-15"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–7: verified Heiser’s explanation of the grammatical signal linking Revelation 1:4 with Exodus 3:14 and his separate, qualified account of McDonough’s Zeus comparison.",
       "source_locator_before_grounding": "Official transcript, pp. 1–2",
       "automated_grounding_history": [
         {
@@ -95430,50 +95637,107 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Revelation 1:4-8."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.71,
+          "matched_claim_terms": 10,
+          "claim_term_count": 14,
+          "supporting_pages": [
+            [
+              4,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 1:4-8",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                9,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                9,
+                12
+              ],
+              "anchor_pages": [
+                4,
+                5
+              ]
+            },
+            {
+              "reference": "Exodus 3:13-15",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                11,
+                13
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                11,
+                13
+              ],
+              "anchor_pages": [
+                4,
+                5,
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–7: verified Heiser’s explanation of the grammatical signal linking Revelation 1:4 with Exodus 3:14 and his separate, qualified account of McDonough’s Zeus comparison.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp354-draft-01",
-      "episode_id": "nbp-b8d825f4dac7",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-354-revelation-14-6/",
-      "source_locator": "Official transcript, pp. 3–4, 6–9, and 19",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical intertextuality",
-      "interpretive_qualifications": [
-        "The identity of the seven spirits and specific allusions is debated; the proposed links should be assessed individually."
-      ],
-      "original_explanation": "Heiser reads Revelation 1:4–6 alongside the seven spirits, churches, lampstands, and stars, asking which Old Testament texts John repurposes. The episode treats the imagery as a network of scriptural allusions that shapes the opening vision.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 1:4-6"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Zechariah 4:1-14"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 19:5-6"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -95481,26 +95745,18 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 13,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 17,
+        "claim_term_count": 27,
         "supporting_pages": [
           [
             3,
-            4
-          ],
-          [
-            6,
-            9
-          ],
-          [
-            19,
-            19
+            7
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 1:4-6",
+            "reference": "Revelation 1:4",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
@@ -95508,7 +95764,10 @@
               1,
               2,
               3,
-              19
+              4,
+              5,
+              9,
+              12
             ],
             "chapter_pages": [
               1,
@@ -95516,55 +95775,46 @@
               3,
               4,
               5,
-              6,
-              7,
-              8,
               9,
-              13,
-              19
+              12
             ],
             "anchor_pages": [
               3,
-              19
+              4,
+              5
             ]
           },
           {
-            "reference": "Zechariah 4:1-14",
-            "relationship_type": "supporting_scripture",
+            "reference": "Exodus 3:13-15",
+            "relationship_type": "literary_theological_connection",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              7,
-              9,
-              11
-            ],
-            "chapter_pages": [
+              3,
+              4,
+              5,
               6,
               7,
-              8,
               9,
               11,
-              16,
-              17
-            ],
-            "anchor_pages": [
-              7,
-              9
-            ]
-          },
-          {
-            "reference": "Exodus 19:5-6",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              19
+              13
             ],
             "chapter_pages": [
-              19
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              11,
+              13
             ],
             "anchor_pages": [
-              19
+              3,
+              4,
+              5,
+              6,
+              7
             ]
           }
         ],
@@ -95578,7 +95828,46 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp354-draft-01",
+      "episode_id": "nbp-b8d825f4dac7",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-354-revelation-14-6/",
+      "source_locator": "Official transcript, pp. 3–4, 6–9, and 19",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Revelation and biblical intertextuality",
+      "interpretive_qualifications": [
+        "The identifications are Heiser’s intertextual synthesis. He distinguishes the initial wording of Revelation 1:4 from links he infers through later verses and Zechariah 4."
+      ],
+      "original_explanation": "Heiser says Revelation 1:4 does not itself identify the seven spirits with the seven churches. He builds that connection from the later references to stars, angels, lampstands, and churches in Revelation 1 and 3, then reads the lampstand imagery through Zechariah 4, where the seven lamps are called the Lord’s eyes ranging through the earth. He also connects Revelation’s description of believers as a kingdom of priests with Exodus 19:4–6.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 1:4-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 1:12-20"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 3:1"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Zechariah 4:1-10"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Exodus 19:4-6"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4, 6–9, and 19: verified Heiser’s stated gap in Revelation 1:4, the links he derives from Revelation 1:12–20 and 3:1, his reading of Zechariah 4, and the Exodus 19 connection.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -95775,54 +96064,124 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Revelation 1:4-6."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 13,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              19,
+              19
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 1:4-6",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                19
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                13,
+                19
+              ],
+              "anchor_pages": [
+                3,
+                19
+              ]
+            },
+            {
+              "reference": "Zechariah 4:1-14",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                9,
+                11
+              ],
+              "chapter_pages": [
+                6,
+                7,
+                8,
+                9,
+                11,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                7,
+                9
+              ]
+            },
+            {
+              "reference": "Exodus 19:5-6",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                19
+              ],
+              "chapter_pages": [
+                19
+              ],
+              "anchor_pages": [
+                19
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4, 6–9, and 19: verified Heiser’s stated gap in Revelation 1:4, the links he derives from Revelation 1:12–20 and 3:1, his reading of Zechariah 4, and the Exodus 19 connection.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp355-draft-01",
-      "episode_id": "nbp-957a66ebf21b",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-355-revelation-17-20/",
-      "source_locator": "Official transcript, pp. 5–9, 12, and 17–19",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical intertextuality",
-      "interpretive_qualifications": [
-        "The episode’s intertextual synthesis is interpretive; Revelation reuses imagery without making its source passages identical to its own vision."
-      ],
-      "original_explanation": "Heiser reads Revelation 1:7–20 through Daniel 7 and other prophetic texts, arguing that John portrays Jesus as a risen divine warrior. The episode traces how images of the Ancient of Days, Son of Man, and prophetic figures are repurposed in the opening vision.",
-      "scripture_relationship_count": 4,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 1:7-20"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Daniel 7:9-14"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Isaiah 11:1-10"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Zechariah 4:1-14"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -95830,117 +96189,135 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.74,
-        "matched_claim_terms": 14,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.79,
+        "matched_claim_terms": 22,
+        "claim_term_count": 28,
         "supporting_pages": [
           [
-            5,
+            3,
+            4
+          ],
+          [
+            6,
             9
           ],
           [
-            12,
-            12
-          ],
-          [
-            17,
+            19,
             19
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 1:7-20",
+            "reference": "Revelation 1:4-6",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               1,
-              4,
-              5,
-              8,
-              12,
-              17,
+              2,
+              3,
               19
             ],
             "chapter_pages": [
               1,
+              2,
               3,
               4,
-              5,
-              8,
-              10,
-              12,
-              15,
-              16,
-              17,
-              18,
-              19,
-              22
-            ],
-            "anchor_pages": [
-              5,
-              8,
-              12,
-              17,
-              19
-            ]
-          },
-          {
-            "reference": "Daniel 7:9-14",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
               5,
               6,
               7,
               8,
               9,
-              10,
-              12,
-              16
+              13,
+              19
             ],
             "anchor_pages": [
-              6
+              3,
+              19
             ]
           },
           {
-            "reference": "Isaiah 11:1-10",
+            "reference": "Revelation 1:12-20",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              17,
-              18
+              3,
+              4,
+              5,
+              7
             ],
             "chapter_pages": [
-              17,
-              18
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              13,
+              19
             ],
             "anchor_pages": [
-              17,
-              18
+              3,
+              4,
+              7
             ]
           },
           {
-            "reference": "Zechariah 4:1-14",
+            "reference": "Revelation 3:1",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              12
+              3
             ],
             "chapter_pages": [
-              12,
-              14,
-              15,
-              16
+              3
             ],
             "anchor_pages": [
-              12
+              3
+            ]
+          },
+          {
+            "reference": "Zechariah 4:1-10",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              9,
+              11
+            ],
+            "chapter_pages": [
+              6,
+              7,
+              8,
+              9,
+              11,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              7,
+              9
+            ]
+          },
+          {
+            "reference": "Exodus 19:4-6",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19
+            ],
+            "anchor_pages": [
+              19
             ]
           }
         ],
@@ -95954,7 +96331,46 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp355-draft-01",
+      "episode_id": "nbp-957a66ebf21b",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-355-revelation-17-20/",
+      "source_locator": "Official transcript, pp. 5–9, 12, and 17–19",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Revelation and Old Testament imagery",
+      "interpretive_qualifications": [
+        "The proposed source links are Heiser’s reading of Revelation’s layered imagery. In particular, identifying the Daniel 10 figure as the Angel of the Lord is his interpretation, not an explicit identification in those verses."
+      ],
+      "original_explanation": "Heiser argues that John combines several Old Testament descriptions in Revelation 1:7–20: the cloud-coming Son of Man and Ancient of Days imagery from Daniel 7, the linen-clad figure of Daniel 10, and sword-from-the-mouth language associated with Isaiah 11 and 49. He reads this combination as identifying Jesus with divine imagery, rather than as a straightforward quotation from a single source.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 1:7-20"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Daniel 7:9-14"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Daniel 10:5-16"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Isaiah 11:1-4"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Isaiah 49:2"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–9, 12, and 17–19: verified Heiser’s Daniel 7 and Daniel 10 comparisons, his qualification of the Daniel 10 figure, and the Isaiah 11 and 49 connections to Revelation’s sword imagery.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -96199,46 +96615,151 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Revelation 1:7-20."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.74,
+          "matched_claim_terms": 14,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              5,
+              9
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              17,
+              19
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 1:7-20",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                4,
+                5,
+                8,
+                12,
+                17,
+                19
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                5,
+                8,
+                10,
+                12,
+                15,
+                16,
+                17,
+                18,
+                19,
+                22
+              ],
+              "anchor_pages": [
+                5,
+                8,
+                12,
+                17,
+                19
+              ]
+            },
+            {
+              "reference": "Daniel 7:9-14",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                16
+              ],
+              "anchor_pages": [
+                6
+              ]
+            },
+            {
+              "reference": "Isaiah 11:1-10",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                17,
+                18
+              ],
+              "chapter_pages": [
+                17,
+                18
+              ],
+              "anchor_pages": [
+                17,
+                18
+              ]
+            },
+            {
+              "reference": "Zechariah 4:1-14",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                12
+              ],
+              "chapter_pages": [
+                12,
+                14,
+                15,
+                16
+              ],
+              "anchor_pages": [
+                12
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–9, 12, and 17–19: verified Heiser’s Daniel 7 and Daniel 10 comparisons, his qualification of the Daniel 10 figure, and the Isaiah 11 and 49 connections to Revelation’s sword imagery.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp360-draft-01",
-      "episode_id": "nbp-56c81b1360be",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-360-revelation-21-7/",
-      "source_locator": "Official transcript, pp. 5–7",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation and divine-council imagery",
-      "interpretive_qualifications": [
-        "The identity of the angels and Nicolaitans is disputed; this draft reports Heiser’s proposed Old Testament background."
-      ],
-      "original_explanation": "Heiser reads Revelation 2:1–7’s address to the angel of Ephesus in light of the supernatural lampstand imagery developed in the Old Testament. He also discusses the Nicolaitans and how the background of the churches’ ‘angels’ may shape the letters.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 2:1-7"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Zechariah 4:1-14"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -96246,63 +96767,139 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.56,
-        "matched_claim_terms": 9,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.81,
+        "matched_claim_terms": 21,
+        "claim_term_count": 26,
         "supporting_pages": [
           [
             5,
-            7
+            9
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            17,
+            19
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 2:1-7",
+            "reference": "Revelation 1:7-20",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               1,
-              6,
-              7,
+              4,
+              5,
+              8,
               12,
-              14,
-              15,
-              17
+              17,
+              19
             ],
             "chapter_pages": [
               1,
               3,
+              4,
               5,
-              6,
-              7,
-              9,
+              8,
               10,
               12,
-              14,
               15,
+              16,
               17,
-              18
+              18,
+              19,
+              22
             ],
             "anchor_pages": [
-              6,
-              7
+              5,
+              8,
+              12,
+              17,
+              19
             ]
           },
           {
-            "reference": "Zechariah 4:1-14",
+            "reference": "Daniel 7:9-14",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5
+              6
             ],
             "chapter_pages": [
               5,
-              8
+              6,
+              7,
+              8,
+              9,
+              10,
+              12,
+              16
             ],
             "anchor_pages": [
-              5
+              6
+            ]
+          },
+          {
+            "reference": "Daniel 10:5-16",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9,
+              10
+            ],
+            "chapter_pages": [
+              9,
+              10,
+              11,
+              12,
+              16,
+              17,
+              20
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Isaiah 11:1-4",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17,
+              18
+            ],
+            "chapter_pages": [
+              17,
+              18
+            ],
+            "anchor_pages": [
+              17,
+              18
+            ]
+          },
+          {
+            "reference": "Isaiah 49:2",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              18,
+              19
+            ],
+            "chapter_pages": [
+              18,
+              19
+            ],
+            "anchor_pages": [
+              18,
+              19
             ]
           }
         ],
@@ -96316,7 +96913,42 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp360-draft-01",
+      "episode_id": "nbp-56c81b1360be",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-360-revelation-21-7/",
+      "source_locator": "Official transcript, pp. 4–8",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Revelation and divine-council imagery",
+      "interpretive_qualifications": [
+        "Heiser presents the Deuteronomy 32 connection as a possibility. His case for a supernatural addressee is an interpretation of Revelation’s linked imagery and grammar."
+      ],
+      "original_explanation": "Heiser argues that the “angel” addressed in Revelation 2:1 is more likely a supernatural agent associated with the Ephesian church than its human leader. He bases this on the angels’ links with the stars and lampstands in Revelation 1, the “eyes of the Lord” imagery of Zechariah 4, and the wider biblical pattern of supernatural guardianship. He presents a New Testament adaptation of the Deuteronomy 32 worldview as a possible framework and allows that “write to the angel” can mean writing concerning that agent and the community it oversees.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 2:1-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 1:12-20"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Zechariah 4:1-10"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Deuteronomy 32:8-9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–8: verified Heiser’s distinction between the angel and the human church, his appeal to Revelation’s lampstand and star imagery, and his qualified proposal that the angel’s role adapts the Deuteronomy 32 worldview.",
       "source_locator_before_grounding": "Official transcript, pp. 6–7",
       "automated_grounding_history": [
         {
@@ -96469,50 +97101,97 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Revelation 2:1-7."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.56,
+          "matched_claim_terms": 9,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              5,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 2:1-7",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                6,
+                7,
+                12,
+                14,
+                15,
+                17
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                5,
+                6,
+                7,
+                9,
+                10,
+                12,
+                14,
+                15,
+                17,
+                18
+              ],
+              "anchor_pages": [
+                6,
+                7
+              ]
+            },
+            {
+              "reference": "Zechariah 4:1-14",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5,
+                8
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–8: verified Heiser’s distinction between the angel and the human church, his appeal to Revelation’s lampstand and star imagery, and his qualified proposal that the angel’s role adapts the Deuteronomy 32 worldview.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp361-draft-01",
-      "episode_id": "nbp-f27c0f78b496",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-361-revelation-28-29/",
-      "source_locator": "Official transcript, pp. 5–7 and 14–15",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical intertextuality",
-      "interpretive_qualifications": [
-        "The proposed background for each image is interpretive and should be considered phrase by phrase."
-      ],
-      "original_explanation": "Heiser discusses the letters to Smyrna, Pergamum, and Thyatira, focusing on Old Testament background to the synagogue of Satan, hidden manna, white stone, and new name. The episode treats these phrases as scriptural allusions that shape the promises to the churches.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 2:8-29"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 16:1-36"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Isaiah 62:1-5"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -96520,82 +97199,108 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.65,
-        "matched_claim_terms": 13,
-        "claim_term_count": 20,
+        "claim_term_coverage": 0.76,
+        "matched_claim_terms": 28,
+        "claim_term_count": 37,
         "supporting_pages": [
           [
-            5,
-            7
-          ],
-          [
-            14,
-            15
+            4,
+            8
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 2:8-29",
+            "reference": "Revelation 2:1-7",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               1,
-              4,
-              5,
-              11,
+              6,
+              7,
+              12,
+              14,
               15,
-              16,
               17
             ],
             "chapter_pages": [
               1,
               3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              12,
+              14,
+              15,
+              17,
+              18
+            ],
+            "anchor_pages": [
+              6,
+              7
+            ]
+          },
+          {
+            "reference": "Revelation 1:12-20",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              3,
               4,
               5,
-              10,
-              11,
-              15,
-              16,
-              17,
-              20
+              7
             ],
             "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Zechariah 4:1-10",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
               5,
-              15
+              8
+            ],
+            "anchor_pages": [
+              5
             ]
           },
           {
-            "reference": "Exodus 16:1-36",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              12,
+              6,
+              7,
+              8,
+              9,
+              10,
               14
             ],
             "chapter_pages": [
-              11,
-              12,
+              6,
+              7,
+              8,
+              9,
+              10,
               14
             ],
             "anchor_pages": [
-              14
-            ]
-          },
-          {
-            "reference": "Isaiah 62:1-5",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              14
-            ],
-            "chapter_pages": [
-              14
-            ],
-            "anchor_pages": [
-              14
+              6,
+              7,
+              8
             ]
           }
         ],
@@ -96609,7 +97314,38 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp361-draft-01",
+      "episode_id": "nbp-f27c0f78b496",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-361-revelation-28-29/",
+      "source_locator": "Official transcript, pp. 5–10",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Revelation, Jewish-Christian relations, and imperial power",
+      "interpretive_qualifications": [
+        "The interpretation of the opponents and the local referent of Satan’s throne is Heiser’s reading. He says the throne has no clear Old Testament referent and does not claim certainty about its location or meaning."
+      ],
+      "original_explanation": "Heiser reads “synagogue of Satan” in Revelation 2 as a polemical label for particular opponents whom he says are persecuting fellow Jews who follow Jesus, not as a statement about Jews as a whole. He connects the “throne of Satan” in Pergamum with hostile imperial authority and reviews several possible local referents, tentatively favoring the Great Altar of Zeus while acknowledging uncertainty.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 2:8-13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 3:9-11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 13:2"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–10: verified Heiser’s contextual reading of the “synagogue of Satan,” his distinction between the Jewish opponents and Pergamum’s pagan authority, and his explicitly uncertain list of possible referents for Satan’s throne.",
       "source_locator_before_grounding": "Official transcript, pp. 14–15",
       "automated_grounding_history": [
         {
@@ -96793,139 +97529,190 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Revelation 2:8-29."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.65,
+          "matched_claim_terms": 13,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              5,
+              7
+            ],
+            [
+              14,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 2:8-29",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                4,
+                5,
+                11,
+                15,
+                16,
+                17
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                5,
+                10,
+                11,
+                15,
+                16,
+                17,
+                20
+              ],
+              "anchor_pages": [
+                5,
+                15
+              ]
+            },
+            {
+              "reference": "Exodus 16:1-36",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                12,
+                14
+              ],
+              "chapter_pages": [
+                11,
+                12,
+                14
+              ],
+              "anchor_pages": [
+                14
+              ]
+            },
+            {
+              "reference": "Isaiah 62:1-5",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                14
+              ],
+              "chapter_pages": [
+                14
+              ],
+              "anchor_pages": [
+                14
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–10: verified Heiser’s contextual reading of the “synagogue of Satan,” his distinction between the Jewish opponents and Pergamum’s pagan authority, and his explicitly uncertain list of possible referents for Satan’s throne.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp362-draft-01",
-      "episode_id": "nbp-2c56655ccc7a",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-362-revelation-3-part-1/",
-      "source_locator": "Official transcript, pp. 6–8 and 10",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical intertextuality",
-      "interpretive_qualifications": [
-        "Specific allusions and the meaning of the hour of trial are debated; this draft does not resolve eschatological timing."
-      ],
-      "original_explanation": "Heiser examines Old Testament background for Revelation 3’s imagery of white garments, walking in white, the Book of Life, and the hour of trial. The episode reads the letters to Sardis, Philadelphia, and Laodicea through a network of earlier scriptural motifs.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 3:1-13"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Daniel 7:9-14"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 32:31-33"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.63,
-        "matched_claim_terms": 12,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.66,
+        "matched_claim_terms": 21,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            6,
-            8
-          ],
-          [
-            10,
+            5,
             10
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 3:1-13",
+            "reference": "Revelation 2:8-13",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              2,
+              1,
               5,
-              6,
-              8,
-              10,
-              11,
-              13,
-              16,
-              17,
-              19
+              15
             ],
             "chapter_pages": [
               1,
-              2,
               3,
+              4,
               5,
-              6,
-              8,
               10,
               11,
-              13,
+              15,
               16,
               17,
-              18,
-              19,
               20
             ],
             "anchor_pages": [
-              6,
-              8,
-              10
+              5
             ]
           },
           {
-            "reference": "Daniel 7:9-14",
+            "reference": "Revelation 3:9-11",
             "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              10
+              7,
+              15,
+              16,
+              17,
+              20
             ],
             "chapter_pages": [
-              10
+              7,
+              15,
+              16,
+              17,
+              20
             ],
             "anchor_pages": [
-              10
+              7
             ]
           },
           {
-            "reference": "Exodus 32:31-33",
+            "reference": "Revelation 13:2",
             "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              10
-            ],
-            "chapter_pages": [
-              10
-            ],
-            "anchor_pages": [
-              10
-            ]
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -96935,10 +97722,50 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Revelation 13:2.",
+          "Book mentioned without a clear chapter-level discussion of: Revelation 13:2."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp362-draft-01",
+      "episode_id": "nbp-2c56655ccc7a",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-362-revelation-3-part-1/",
+      "source_locator": "Official transcript, pp. 5–8",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Revelation, overcomer imagery, and divine-council theology",
+      "interpretive_qualifications": [
+        "This is Heiser’s synthesis of several images and promises. The Genesis “walked with God” connection is reported from Aune, and the broader divine-council reading is interpretive."
+      ],
+      "original_explanation": "Heiser reads the promises to Revelation’s overcomers together: walking in white, white garments, crowns, and thrones signify transformation and participation in God’s rule, rather than merely a prize for good performance. He connects “walking with” God to the language about Enoch and Noah and relates the believers’ promised status to Revelation’s later heavenly-council scene.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 3:4-5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 5:22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 6:9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 3:21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 4:4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–8: verified Heiser’s reading of white clothing, crowns, and thrones as signs of shared rule, and his discussion of Aune’s proposed Genesis connection for “walk with me in white.”",
       "source_locator_before_grounding": "Official transcript, pp. 10–11",
       "automated_grounding_history": [
         {
@@ -97129,18 +97956,252 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Revelation 3:1-13."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.63,
+          "matched_claim_terms": 12,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              6,
+              8
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 3:1-13",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                5,
+                6,
+                8,
+                10,
+                11,
+                13,
+                16,
+                17,
+                19
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                8,
+                10,
+                11,
+                13,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "anchor_pages": [
+                6,
+                8,
+                10
+              ]
+            },
+            {
+              "reference": "Daniel 7:9-14",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                10
+              ],
+              "anchor_pages": [
+                10
+              ]
+            },
+            {
+              "reference": "Exodus 32:31-33",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                10
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–8: verified Heiser’s reading of white clothing, crowns, and thrones as signs of shared rule, and his discussion of Aune’s proposed Genesis connection for “walk with me in white.”",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.79,
+        "matched_claim_terms": 23,
+        "claim_term_count": 29,
+        "supporting_pages": [
+          [
+            5,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Revelation 3:4-5",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              6,
+              8,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              8,
+              10,
+              11,
+              13,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "anchor_pages": [
+              5,
+              6,
+              8
+            ]
+          },
+          {
+            "reference": "Genesis 5:22",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Genesis 6:9",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Revelation 3:21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              8,
+              10,
+              11,
+              13,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Revelation 4:4",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              6,
+              8
+            ],
+            "anchor_pages": [
+              5
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 6:9.",
+          "Book mentioned without a clear chapter-level discussion of: Genesis 6:9."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -121460,100 +122521,29 @@
     {
       "id": "nbp356-draft-01",
       "episode_id": "nbp-6ab8760da756",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "S. Joshua Swamidass (claim; Michael S. Heiser adds a textual qualification)",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-356-the-genealogical-adam-and-eve-part-1/",
-      "source_locator": "Official transcript, pp. 16 and 19–20",
+      "source_locator": "Official transcript, pp. 15–16 and 19–20",
       "review_status": "draft",
       "evidence_classification": "secondary_source_report_of_evidence",
-      "research_domain": "Biblical interpretation and human origins",
+      "research_domain": "Human origins and biblical interpretation",
       "interpretive_qualifications": [
-        "This is Swamidass’ proposal; the scientific and theological claims require independent assessment and are not settled by the transcript."
+        "This records Swamidass’s proposed model and his account of its compatibility with genetic evidence; the transcript itself does not independently assess the scientific claim. Heiser explicitly leaves the Genesis 4 reading uncertain."
       ],
-      "original_explanation": "Guest researcher Joshua Swamidass discusses whether a historical Adam and Eve can be compatible with genetic science and universal human ancestry. The episode presents his genealogical model as an argument that historical ancestors could be shared by all humans without requiring a recent genetic bottleneck.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Guest S. Joshua Swamidass argues that genealogical ancestry can make Adam and Eve ancestors of everyone without requiring them to be the sole genetic ancestors of humanity. His proposed model combines specially created Adam and Eve in the Garden with people outside it, with whom their descendants intermarry. Heiser notes that Genesis 4 may allow such a reading but says the text does not explicitly establish it.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Genesis 2:4-25"
         },
         {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 3:1-24"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Romans 5:12-21"
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 4:1-17"
         }
       ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 10,
-        "claim_term_count": 20,
-        "supporting_pages": [
-          [
-            16,
-            16
-          ],
-          [
-            19,
-            20
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Genesis 2:4-25",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              16
-            ],
-            "chapter_pages": [
-              16
-            ],
-            "anchor_pages": [
-              16
-            ]
-          },
-          {
-            "reference": "Genesis 3:1-24",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Romans 5:12-21",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 3:1-24, Romans 5:12-21.",
-          "Book mentioned without a clear chapter-level discussion of: Genesis 3:1-24, Romans 5:12-21."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 15–16 and 19–20: verified that Swamidass states the genealogical-ancestry model, while Heiser distinguishes the guest’s scientific claim from his own limited observation that Genesis 4 may permit, but does not require, people outside the Garden.",
       "source_locator_before_grounding": "Official transcript, pp. 1–21 (episode discussion)",
       "automated_grounding_history": [
         {
@@ -121682,50 +122672,87 @@
             "Book mentioned without a clear chapter-level discussion of: Genesis 3:1-24, Romans 5:12-21."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 10,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              16,
+              16
+            ],
+            [
+              19,
+              20
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 2:4-25",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                16
+              ],
+              "chapter_pages": [
+                16
+              ],
+              "anchor_pages": [
+                16
+              ]
+            },
+            {
+              "reference": "Genesis 3:1-24",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Romans 5:12-21",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 3:1-24, Romans 5:12-21.",
+            "Book mentioned without a clear chapter-level discussion of: Genesis 3:1-24, Romans 5:12-21."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 15–16 and 19–20: verified that Swamidass states the genealogical-ancestry model, while Heiser distinguishes the guest’s scientific claim from his own limited observation that Genesis 4 may permit, but does not require, people outside the Garden.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 3:1-24, Romans 5:12-21."
-      }
-    },
-    {
-      "id": "nbp357-draft-01",
-      "episode_id": "nbp-d3defe7e313e",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-357-the-genealogical-adam-and-eve-part-2/",
-      "source_locator": "Official transcript, pp. 2–3 and 7–8",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_report_of_evidence",
-      "research_domain": "Biblical interpretation and human origins",
-      "interpretive_qualifications": [
-        "The model and its implications are debated; this draft reports the guest’s argument without independent scientific verification."
-      ],
-      "original_explanation": "Joshua Swamidass continues his argument that a historical Adam and Eve may be compatible with population genetics through genealogical ancestry. The episode distinguishes genealogical ancestry from genetic ancestry as a way to frame questions about Genesis and human origins.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Genesis 2:4-25"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 3:1-24"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "1 Corinthians 15:21-22"
-        }
-      ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
       "automated_grounding": {
         "status": "Requires editorial clarification",
         "engine_version": "3",
@@ -121733,61 +122760,89 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.88,
-        "matched_claim_terms": 15,
-        "claim_term_count": 17,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 17,
+        "claim_term_count": 26,
         "supporting_pages": [
           [
-            2,
-            3
+            15,
+            16
           ],
           [
-            7,
-            8
+            19,
+            20
           ]
         ],
         "relationship_checks": [
           {
             "reference": "Genesis 2:4-25",
             "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              16
+            ],
+            "chapter_pages": [
+              16
+            ],
+            "anchor_pages": [
+              16
+            ]
           },
           {
-            "reference": "Genesis 3:1-24",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "1 Corinthians 15:21-22",
-            "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "reference": "Genesis 4:1-17",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              20
+            ],
+            "chapter_pages": [
+              20
+            ],
+            "anchor_pages": [
+              20
+            ]
           }
         ],
         "speaker_check": {
-          "status": "consistent_with_transcript",
+          "status": "speaker_name_not_found",
           "surnames": [
-            "Heiser"
+            "qualification)"
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 3:1-24, 1 Corinthians 15:21-22.",
-          "Book mentioned without a clear chapter-level discussion of: Genesis 2:4-25, Genesis 3:1-24.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 2:4-25."
+          "Speaker name could not be matched to transcript header/dialogue."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp357-draft-01",
+      "episode_id": "nbp-d3defe7e313e",
+      "speaker": "S. Joshua Swamidass (with Michael S. Heiser discussing the textual example)",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-357-the-genealogical-adam-and-eve-part-2/",
+      "source_locator": "Official transcript, pp. 2–3 and 6–9",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_report_of_evidence",
+      "research_domain": "Genealogy, genetics, and Genesis",
+      "interpretive_qualifications": [
+        "This is the guest’s model and the speakers’ reading of biblical genealogies. The discussion does not establish that every biblical use of “earth” or ancestry has the same scope."
+      ],
+      "original_explanation": "Swamidass distinguishes genealogical ancestry, traced through parent-child descent, from genetic ancestry, which concerns inherited DNA. Heiser connects this distinction to his argument that Genesis 9:19–10’s “whole earth” is described through the descendants and nations listed there, rather than through a modern global map. They use the distinction to explain how the guest’s genealogical model frames questions about Adam and Eve.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Genesis 2:4-25"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 9:19-10:32"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–3 and 6–9: confirmed Swamidass as the speaker defining genealogical ancestry and verified Heiser’s Genesis 9–10 example and their distinction between genealogical descent and genetic contribution.",
       "source_locator_before_grounding": "Official transcript, pp. 1–30 (episode discussion)",
       "automated_grounding_history": [
         {
@@ -121908,18 +122963,140 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 2:4-25."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.88,
+          "matched_claim_terms": 15,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 2:4-25",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Genesis 3:1-24",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "1 Corinthians 15:21-22",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 3:1-24, 1 Corinthians 15:21-22.",
+            "Book mentioned without a clear chapter-level discussion of: Genesis 2:4-25, Genesis 3:1-24.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 2:4-25."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–3 and 6–9: confirmed Swamidass as the speaker defining genealogical ancestry and verified Heiser’s Genesis 9–10 example and their distinction between genealogical descent and genetic contribution.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 3:1-24, 1 Corinthians 15:21-22."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 16,
+        "claim_term_count": 28,
+        "supporting_pages": [
+          [
+            2,
+            3
+          ],
+          [
+            6,
+            9
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Genesis 2:4-25",
+            "relationship_type": "primary_passage",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Genesis 9:19-10:32",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "example)"
+          ]
+        },
+        "notes": [
+          "Book mentioned without a clear chapter-level discussion of: Genesis 2:4-25.",
+          "Speaker name could not be matched to transcript header/dialogue.",
+          "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 2:4-25."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -136645,66 +137822,39 @@
       "episode_id": "nbp-42ac8e8f2c38",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-349-qa-42/",
-      "source_locator": "Official transcript, pp. 9–11 and 13–15",
+      "source_locator": "Official transcript, pp. 4–5",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Psalms and Gospel interpretation",
+      "evidence_classification": "language_observation",
+      "research_domain": "Biblical terminology and canon",
       "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
+        "Heiser explains a broad use of “Law” in these settings; he does not claim the word always denotes the entire Hebrew Bible."
       ],
-      "original_explanation": "The episode asks why Jesus refers to Psalm 110 as being ‘in the book of Psalms’ when discussing the Messiah. Heiser considers the wording and the role of the psalm in Jesus’ argument about David’s son and lord.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Answering a question about Jesus’ phrase “your Law” in John 10:34, Heiser explains that “Law” can refer to the authoritative Scriptures broadly, not only the Pentateuch. He connects this usage to the idea of Torah as instruction and cites comparable New Testament uses of “Law” for material outside the Pentateuch.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Psalms 110:1"
+          "reference": "John 10:34-36"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 82:6"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "John 12:34"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "John 15:25"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "1 Corinthians 14:21"
         }
       ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.79,
-        "matched_claim_terms": 11,
-        "claim_term_count": 14,
-        "supporting_pages": [
-          [
-            9,
-            11
-          ],
-          [
-            13,
-            15
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Psalms 110:1",
-            "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Book mentioned without a clear chapter-level discussion of: Psalms 110:1.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Psalms 110:1."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–5: confirmed the episode’s first question concerns “Law” in John 10:34 and that Heiser explains the phrase by reference to Psalm 82 and broader scriptural usage. The archive’s Psalm 110 summary does not describe these pages.",
       "source_locator_before_grounding": "Official transcript, Q&A discussion",
       "automated_grounding_history": [
         {
@@ -136791,42 +137941,62 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Psalms 110:1."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.79,
+          "matched_claim_terms": 11,
+          "claim_term_count": 14,
+          "supporting_pages": [
+            [
+              9,
+              11
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Psalms 110:1",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Book mentioned without a clear chapter-level discussion of: Psalms 110:1.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Psalms 110:1."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–5: confirmed the episode’s first question concerns “Law” in John 10:34 and that Heiser explains the phrase by reference to Psalm 82 and broader scriptural usage. The archive’s Psalm 110 summary does not describe these pages.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Book mentioned without a clear chapter-level discussion of: Psalms 110:1."
-      }
-    },
-    {
-      "id": "nbp358-draft-01",
-      "episode_id": "nbp-05efb117356f",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-358-qa-43/",
-      "source_locator": "Official transcript, pp. 12–13",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Gospel parables and scriptural allusion",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The Q&A asks whether the parable of the tenants in Mark 12 draws on Psalm 80. Heiser discusses the proposed connection between the parable’s vineyard imagery and the psalm’s depiction of Israel as a vine.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Mark 12:1-12"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -136834,32 +138004,89 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.47,
-        "matched_claim_terms": 7,
-        "claim_term_count": 15,
+        "claim_term_coverage": 0.62,
+        "matched_claim_terms": 13,
+        "claim_term_count": 21,
         "supporting_pages": [
           [
-            12,
-            13
+            4,
+            5
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Mark 12:1-12",
+            "reference": "John 10:34-36",
             "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Psalms 82:6",
+            "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              12,
-              13
+              5
             ],
             "chapter_pages": [
-              12,
-              13
+              5
             ],
             "anchor_pages": [
-              12,
-              13
+              5
+            ]
+          },
+          {
+            "reference": "John 12:34",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "John 15:25",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "1 Corinthians 14:21",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
             ]
           }
         ],
@@ -136873,7 +138100,38 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp358-draft-01",
+      "episode_id": "nbp-05efb117356f",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-358-qa-43/",
+      "source_locator": "Official transcript, pp. 12–13",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Gospel parables and divine-ruler imagery",
+      "interpretive_qualifications": [
+        "Heiser’s analogy is limited to the theme of corrupt leadership; he explicitly denies that this establishes a textual, theological, or contextual relationship."
+      ],
+      "original_explanation": "A listener asks whether the tenants in Mark 12 represent the corrupt spiritual rulers of Psalm 82 and the Deuteronomy 32 worldview. Heiser rejects a direct textual or contextual link: the parable addresses Israel’s leadership, not rulers over Gentile nations, and lacks the proposed shared vocabulary. He allows a conceptual analogy because both passages concern judgment of corrupt leadership.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Mark 12:1-12"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Psalms 82:1-8"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Deuteronomy 32:8-9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 12–13: verified that the question proposes Psalm 82 and the Deuteronomy 32 worldview, and that Heiser rejects a direct link while allowing only a conceptual comparison about corrupt leadership. The archive’s Psalm 80 summary does not describe these pages.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -136962,18 +138220,148 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.47,
+          "matched_claim_terms": 7,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Mark 12:1-12",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                12,
+                13
+              ],
+              "chapter_pages": [
+                12,
+                13
+              ],
+              "anchor_pages": [
+                12,
+                13
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 12–13: verified that the question proposes Psalm 82 and the Deuteronomy 32 worldview, and that Heiser rejects a direct link while allowing only a conceptual comparison about corrupt leadership. The archive’s Psalm 80 summary does not describe these pages.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 19,
+        "claim_term_count": 32,
+        "supporting_pages": [
+          [
+            12,
+            13
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Mark 12:1-12",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12,
+              13
+            ],
+            "chapter_pages": [
+              12,
+              13
+            ],
+            "anchor_pages": [
+              12,
+              13
+            ]
+          },
+          {
+            "reference": "Psalms 82:1-8",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12,
+              13
+            ],
+            "chapter_pages": [
+              12,
+              13
+            ],
+            "anchor_pages": [
+              12,
+              13
+            ]
+          },
+          {
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12,
+              13
+            ],
+            "chapter_pages": [
+              12,
+              13
+            ],
+            "anchor_pages": [
+              12,
+              13
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -146777,16 +148165,16 @@
     {
       "id": "nbp348-draft-01",
       "episode_id": "nbp-e1557cfdf709",
-      "speaker": "Dr. John Hilber",
+      "speaker": "Dr. John Hilber (with Michael S. Heiser summarizing and confirming the example)",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-348-a-relevance-theory-approach/",
       "source_locator": "Official transcript, pp. 13–14",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Language and interpretive theory",
+      "research_domain": "Interpretive theory and Genesis",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "The divine-council reading is Hilber’s application of relevance theory, not a conclusion established by the theory itself."
       ],
-      "original_explanation": "The episode uses Genesis 1:26 to explain how relevance theory approaches interpretation, including the way readers draw implications from ‘Let us make humankind.’ The discussion presents the method as a tool for understanding communication in context.",
+      "original_explanation": "Hilber describes relevance theory as a model of communication rather than a method of interpretation. It asks readers to consider which assumptions were accessible and salient to the ancient writer and audience. He illustrates this with Genesis 1:26: a modern Christian may hear “us” as referring to the Trinity, while Hilber proposes that an ancient audience would more readily have understood it as the divine council.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -146794,53 +148182,8 @@
           "reference": "Genesis 1:26"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 8,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            13,
-            14
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Genesis 1:26",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              14
-            ],
-            "chapter_pages": [
-              14,
-              17
-            ],
-            "anchor_pages": [
-              14
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Hilber"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 13–14: verified Hilber’s distinction between a communication model and an interpretive method, and that he offers the divine-council reading of Genesis 1:26 as an example of ancient audience assumptions.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -146927,89 +148270,144 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 1:26."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 8,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              13,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 1:26",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                14
+              ],
+              "chapter_pages": [
+                14,
+                17
+              ],
+              "anchor_pages": [
+                14
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Hilber"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 13–14: verified Hilber’s distinction between a communication model and an interpretive method, and that he offers the divine-council reading of Genesis 1:26 as an example of ancient audience assumptions.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. John Hilber",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.85,
+        "matched_claim_terms": 23,
+        "claim_term_count": 27,
+        "supporting_pages": [
+          [
+            8,
+            10
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Genesis 1:26",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14,
+              17
+            ],
+            "anchor_pages": [
+              14
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "summarizing",
+            "example)"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue.",
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 8–10 and 13–14"
       }
     },
     {
       "id": "nbp359-draft-01",
       "episode_id": "nbp-6e027d1a11c1",
-      "speaker": "Dr. Louis Markos",
+      "speaker": "Dr. Louis Markos, with Michael S. Heiser adding examples",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-359-the-myth-made-fact/",
-      "source_locator": "Official transcript, pp. 8–9",
+      "source_locator": "Official transcript, pp. 7–10",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Genesis and literary theology",
+      "research_domain": "Classical myth and Christian literary interpretation",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "The speakers present these as Christian interpretive readings of classical material, not as claims that the pagan stories themselves teach Christian doctrine."
       ],
-      "original_explanation": "Markos discusses the biblical story and Genesis 1–11 as a foundational narrative for later biblical themes. The conversation reflects on how mythic or literary categories can be used while attending to the text’s theological claims.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Markos describes pagan myths and classical art as sometimes preserving human longings or partial insight that Christians can interpret in light of the Gospel, without treating pagan theology as equivalent to Christian teaching. He points to Michelangelo’s Genesis scenes alongside classical sibyls; Heiser connects this approach to Acts 17:28 and to Christian readings of Orpheus as a figure fulfilled by Christ.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Genesis 1:1-11:32"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Acts 17:28"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.31,
-        "matched_claim_terms": 5,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            8,
-            9
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Genesis 1:1-11:32",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              5,
-              9
-            ],
-            "chapter_pages": [
-              5,
-              9
-            ],
-            "anchor_pages": [
-              9
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Markos"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–10: verified Markos’s discussion of early Christian readings of pagan stories and Michelangelo’s Genesis imagery, and Heiser’s example connecting the approach with Acts 17:28.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -147099,18 +148497,132 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.31,
+          "matched_claim_terms": 5,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 1:1-11:32",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                5,
+                9
+              ],
+              "chapter_pages": [
+                5,
+                9
+              ],
+              "anchor_pages": [
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Markos"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–10: verified Markos’s discussion of early Christian readings of pagan stories and Michelangelo’s Genesis imagery, and Heiser’s example connecting the approach with Acts 17:28.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Louis Markos",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.62,
+        "matched_claim_terms": 20,
+        "claim_term_count": 32,
+        "supporting_pages": [
+          [
+            7,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Genesis 1:1-11:32",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              5,
+              9
+            ],
+            "chapter_pages": [
+              5,
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Acts 17:28",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              5,
+              9,
+              19
+            ],
+            "chapter_pages": [
+              5,
+              9,
+              19
+            ],
+            "anchor_pages": [
+              9
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "Markos",
+            "examples"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -151973,76 +153485,33 @@
     {
       "id": "nbp351-draft-01",
       "episode_id": "nbp-14f7fbc58910",
-      "speaker": "Professor Michael Jahosky",
+      "speaker": "Professor Michael Jahosky; Michael S. Heiser raises the John 4 comparison",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-351-the-good-news-of-the-return-of-the-king/",
-      "source_locator": "Official transcript, pp. 12–13 and 17–19",
+      "source_locator": "Official transcript, pp. 11–14 and 16–19",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Gospel and literary theology",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Parable, Tolkien, and Gospel themes",
       "interpretive_qualifications": [
-        "Drafted from the transcript text and recorded as an episode interpretation; source claims require scholarly review."
+        "The John 4 comparison is raised by Heiser as a tentative analogy, not asserted by Jahosky as the passage’s established meaning. Jahosky presents his Gospel readings of Tolkien as literary interpretation."
       ],
-      "original_explanation": "Jahosky discusses Tolkien’s story as a literary reflection on the Gospel and refers to the encounter between Jesus and the Samaritan woman in John 4. The interview considers how Christian literary readings draw on Gospel themes while respecting the distinct text and plot of John.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Jahosky describes Tolkien’s fairy story as working through suggestive, parabolic correspondences rather than direct one-to-one allegory. He connects Aragorn’s return with Gospel themes of the king’s arrival and an inaugurated kingdom whose completion is still awaited. Heiser uses a proposed typological reading of John 4 as an example of how such correspondences can invite interpretation while remaining uncertain; both speakers acknowledge similarities and differences.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
-          "relationship_type": "primary_passage",
+          "relationship_type": "interpretive_association",
           "reference": "John 4:1-42"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Thessalonians 4:15-17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 21:1-4"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.57,
-        "matched_claim_terms": 12,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            12,
-            13
-          ],
-          [
-            17,
-            19
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "John 4:1-42",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              12,
-              13
-            ],
-            "chapter_pages": [
-              12,
-              13
-            ],
-            "anchor_pages": [
-              12,
-              13
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Jahosky"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 11–14 and 16–19: verified Jahosky’s contrast between direct allegory and suggestive parable, Heiser’s tentative John 4 example, and Jahosky’s already/not-yet reading of Tolkien’s returning king.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -152142,18 +153611,151 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.57,
+          "matched_claim_terms": 12,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              12,
+              13
+            ],
+            [
+              17,
+              19
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "John 4:1-42",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                12,
+                13
+              ],
+              "chapter_pages": [
+                12,
+                13
+              ],
+              "anchor_pages": [
+                12,
+                13
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Jahosky"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 11–14 and 16–19: verified Jahosky’s contrast between direct allegory and suggestive parable, Heiser’s tentative John 4 example, and Jahosky’s already/not-yet reading of Tolkien’s returning king.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Professor Michael Jahosky",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 25,
+        "claim_term_count": 36,
+        "supporting_pages": [
+          [
+            11,
+            14
+          ],
+          [
+            16,
+            19
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "John 4:1-42",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12,
+              13
+            ],
+            "chapter_pages": [
+              12,
+              13
+            ],
+            "anchor_pages": [
+              12,
+              13
+            ]
+          },
+          {
+            "reference": "1 Thessalonians 4:15-17",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19
+            ],
+            "anchor_pages": [
+              19
+            ]
+          },
+          {
+            "reference": "Revelation 21:1-4",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "comparison"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -160836,6 +162438,371 @@
         ],
         "human_reviewed": false
       }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 11–15",
+      "original_explanation": "Heiser treats Revelation 2:17’s hidden manna, white stone, and new name as three images of promised life. He connects the manna with wilderness provision and the expected final meal with God, discusses the white stone as a possible favorable vote or acquittal, and considers Isaiah 62:2 and 65:15 as possible backgrounds for the new name. He does not settle the stone’s single source or whose name is written on it.",
+      "interpretive_qualifications": [
+        "Heiser reports multiple proposed backgrounds; he notes that no single source for the white stone may explain the image and that the Isaiah passages do not resolve the new name’s referent. Some cited manna traditions are later Jewish texts."
+      ],
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Revelation and promise imagery",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 2:17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 16:4-15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 78:25"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Isaiah 62:2"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Isaiah 65:15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 3:12"
+        }
+      ],
+      "id": "nbp361-hidden-manna-white-stone-draft-01",
+      "episode_id": "nbp-f27c0f78b496",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-361-revelation-28-29/",
+      "scripture_relationship_count": 6,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 11–15: verified Heiser’s three-part reading of Revelation 2:17, the manna and heavenly-meal discussion, the white-stone voting proposal, and the unresolved Isaiah connections for the new name."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 11–15: verified Heiser’s three-part reading of Revelation 2:17, the manna and heavenly-meal discussion, the white-stone voting proposal, and the unresolved Isaiah connections for the new name.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.77,
+        "matched_claim_terms": 20,
+        "claim_term_count": 26,
+        "supporting_pages": [
+          [
+            11,
+            15
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Revelation 2:17",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              1,
+              11,
+              15,
+              16,
+              17
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              4,
+              5,
+              10,
+              11,
+              15,
+              16,
+              17,
+              20
+            ],
+            "anchor_pages": [
+              11,
+              15
+            ]
+          },
+          {
+            "reference": "Exodus 16:4-15",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              12
+            ],
+            "chapter_pages": [
+              11,
+              12,
+              14
+            ],
+            "anchor_pages": [
+              12
+            ]
+          },
+          {
+            "reference": "Psalms 78:25",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Isaiah 62:2",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "Isaiah 65:15",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Revelation 3:12",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15,
+              16,
+              17
+            ],
+            "chapter_pages": [
+              7,
+              15,
+              16,
+              17,
+              20
+            ],
+            "anchor_pages": [
+              15
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 8–10",
+      "original_explanation": "Heiser reads the possibility of erasure from the Book of Life in Revelation 3:5 as evidence that inscription is tied to fidelity to God, not an irreversible predestinarian status. He situates the image within heavenly judgment and record-keeping traditions and cites the older biblical language of names being blotted out.",
+      "interpretive_qualifications": [
+        "This is Heiser’s theological interpretation of the Book of Life language and his use of Aune’s commentary; the discussion does not resolve wider debates about election and predestination."
+      ],
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Revelation and Book of Life imagery",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 3:5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Daniel 7:9-10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 32:32-33"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 69:27-28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 20:12-15"
+        }
+      ],
+      "id": "nbp362-book-of-life-fidelity-draft-01",
+      "episode_id": "nbp-2c56655ccc7a",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-362-revelation-3-part-1/",
+      "scripture_relationship_count": 5,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–10: verified the separate Book of Life argument, Heiser’s emphasis on fidelity rather than predestination, and the judgment-scene and blotting-out passages he cites."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–10: verified the separate Book of Life argument, Heiser’s emphasis on fidelity rather than predestination, and the judgment-scene and blotting-out passages he cites.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.62,
+        "matched_claim_terms": 15,
+        "claim_term_count": 24,
+        "supporting_pages": [
+          [
+            8,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Revelation 3:5",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              8,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              8,
+              10,
+              11,
+              13,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "anchor_pages": [
+              8,
+              10
+            ]
+          },
+          {
+            "reference": "Daniel 7:9-10",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Exodus 32:32-33",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Psalms 69:27-28",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Revelation 20:12-15",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -161206,15 +163173,15 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 348,
-      "Requires editorial clarification": 146,
+      "Source support confirmed by automated inspection": 347,
+      "Requires editorial clarification": 149,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 501,
+    "processed_observations": 503,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -161925,10 +163892,38 @@
         ],
         "created_ids": [],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 25,
+        "label": "Autonomous dialogue inspection batch 25",
+        "inspected_ids": [
+          "nbp348-draft-01",
+          "nbp349-draft-01",
+          "nbp350-draft-01",
+          "nbp351-draft-01",
+          "nbp352-draft-01",
+          "nbp353-draft-01",
+          "nbp354-draft-01",
+          "nbp355-draft-01",
+          "nbp356-draft-01",
+          "nbp357-draft-01",
+          "nbp358-draft-01",
+          "nbp359-draft-01",
+          "nbp360-draft-01",
+          "nbp361-draft-01",
+          "nbp362-draft-01",
+          "nbp361-hidden-manna-white-stone-draft-01",
+          "nbp362-book-of-life-fidelity-draft-01"
+        ],
+        "created_ids": [
+          "nbp361-hidden-manna-white-stone-draft-01",
+          "nbp362-book-of-life-fidelity-draft-01"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 376,
-    "remaining_pending_count": 125,
+    "completed_count": 393,
+    "remaining_pending_count": 110,
     "updated_at": "2026-12-21"
   }
 }
