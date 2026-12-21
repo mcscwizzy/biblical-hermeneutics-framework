@@ -110898,101 +110898,29 @@
       "episode_id": "nbp-bafdb01fbcd9",
       "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-412-pauls-use-of-the-old-testament-series-messiah/",
-      "source_locator": "Official transcript, pp. 2–4 and 10–11",
+      "source_locator": "Official transcript, pp. 4–7 and 10–11",
       "review_status": "draft",
       "evidence_classification": "language_observation",
-      "research_domain": "Hebrew Bible and New Testament interpretation",
+      "research_domain": "Hebrew Bible and messianic interpretation",
       "interpretive_qualifications": [
-        "The meaning of Messiah emerges through varied texts and motifs; this episode does not claim that word studies are irrelevant."
+        "They affirm that word studies are useful and contribute important data; their objection is to treating one term as the whole messianic picture."
       ],
-      "original_explanation": "Heiser and Matt Halsted question whether the Old Testament’s messianic profile can be built only from occurrences of the Hebrew word mashiach. They argue that such a narrow word study can miss the wider story and motifs that New Testament writers use to present Jesus as Messiah.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Heiser and Halsted argue that occurrences of mashiach alone cannot supply a complete messianic profile. Halsted notes that the term appears in varied contexts, including references to historical rulers such as Cyrus, and that word meaning depends on context. Heiser adds that the profile draws on other language and motifs, and on the continuing story of Israel; the term’s uses across kings, priests, and prophets can contribute to that larger picture.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
+          "reference": "Daniel 9:24-27"
+        },
+        {
+          "relationship_type": "supporting_scripture",
           "reference": "2 Samuel 7:12-16"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Psalms 2:1-12"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Isaiah 11:1-10"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–7 and 10–11: verified Halsted’s warning about context and semantic range, and Heiser’s argument that Daniel, Davidic sonship, priestly and prophetic roles, and Israel’s unfinished restoration extend beyond a search for mashiach.",
       "speaker_review_before": "Dr. Matt Halsted",
       "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 15,
-        "claim_term_count": 22,
-        "supporting_pages": [
-          [
-            2,
-            4
-          ],
-          [
-            10,
-            11
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "2 Samuel 7:12-16",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              10
-            ],
-            "chapter_pages": [
-              10
-            ],
-            "anchor_pages": [
-              10
-            ]
-          },
-          {
-            "reference": "Psalms 2:1-12",
-            "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Isaiah 11:1-10",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser",
-            "Halsted"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 2:1-12, Isaiah 11:1-10.",
-          "Book mentioned without a clear chapter-level discussion of: Isaiah 11:1-10."
-        ],
-        "human_reviewed": false
-      },
       "source_locator_before_grounding": "Official transcript, pp. 10–11",
       "automated_grounding_history": [
         {
@@ -111123,137 +111051,136 @@
             "Book mentioned without a clear chapter-level discussion of: Isaiah 11:1-10."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 15,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              2,
+              4
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "2 Samuel 7:12-16",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                10
+              ],
+              "anchor_pages": [
+                10
+              ]
+            },
+            {
+              "reference": "Psalms 2:1-12",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Isaiah 11:1-10",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 2:1-12, Isaiah 11:1-10.",
+            "Book mentioned without a clear chapter-level discussion of: Isaiah 11:1-10."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–7 and 10–11: verified Halsted’s warning about context and semantic range, and Heiser’s argument that Daniel, Davidic sonship, priestly and prophetic roles, and Israel’s unfinished restoration extend beyond a search for mashiach.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 2:1-12, Isaiah 11:1-10."
-      }
-    },
-    {
-      "id": "nbp413-draft-01",
-      "episode_id": "nbp-b9ef36376ee0",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-413-pauls-use-of-the-old-testament-series-the-messianic-story-part-1/",
-      "source_locator": "Official transcript, pp. 2–5 and 16",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Biblical theology and messianic interpretation",
-      "interpretive_qualifications": [
-        "This is a canonical and theological approach; the proposed motifs and their development require interpretation."
-      ],
-      "original_explanation": "Heiser and Matt Halsted begin a ‘storied’ approach to the Old Testament messianic profile, arguing that readers should trace motifs and narrative movement rather than consult a list of verses containing mashiach. The episode frames the story as a way to understand later claims about Jesus.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Genesis 3:15"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 12:1-3"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "2 Samuel 7:12-16"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "speaker_review_before": "Dr. Matt Halsted",
-      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.54,
-        "matched_claim_terms": 14,
-        "claim_term_count": 26,
+        "locator_changed": false,
+        "claim_term_coverage": 0.51,
+        "matched_claim_terms": 19,
+        "claim_term_count": 37,
         "supporting_pages": [
           [
-            2,
-            5
+            4,
+            7
           ],
           [
-            16,
-            16
-          ],
-          [
-            26,
-            26
+            10,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Genesis 3:15",
+            "reference": "Daniel 9:24-27",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              4,
-              6,
-              12,
-              14
+              10
             ],
             "chapter_pages": [
-              4,
-              5,
-              6,
-              10,
-              12,
-              14,
-              16
+              10
             ],
             "anchor_pages": [
-              4
-            ]
-          },
-          {
-            "reference": "Genesis 12:1-3",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5,
-              7,
-              9
-            ],
-            "chapter_pages": [
-              5,
-              7,
-              8,
-              9,
-              13
-            ],
-            "anchor_pages": [
-              5
+              10
             ]
           },
           {
             "reference": "2 Samuel 7:12-16",
             "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              26
+              10
             ],
             "chapter_pages": [
-              16,
-              22,
-              26
+              10
             ],
             "anchor_pages": [
-              26
+              10
             ]
           }
         ],
@@ -111265,12 +111192,55 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2–5, 16, and 26"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp413-draft-01",
+      "episode_id": "nbp-b9ef36376ee0",
+      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-413-pauls-use-of-the-old-testament-series-the-messianic-story-part-1/",
+      "source_locator": "Official transcript, pp. 3–5, 16, and 26",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Biblical theology and messianic interpretation",
+      "interpretive_qualifications": [
+        "Heiser explicitly cautions that Genesis 3:15 is not, in his formulation, a direct messianic prophecy; the speakers treat it as an early, broad offspring motif developed across the story."
+      ],
+      "original_explanation": "Heiser and Halsted use offspring as a recurring story motif: Genesis 3 presents conflict between the serpent’s offspring and the woman’s offspring, and later texts narrow the line through Abraham, Israel, Judah, and David. They connect Paul’s language in Romans 16:20 to this motif while emphasizing that Paul applies the serpent’s defeat to the believers’ plural community. Hebrews 1:5 is cited as a direct application of the Davidic sonship promise to Jesus.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Genesis 3:15"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Romans 16:20"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 12:1-3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 49:8-12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Samuel 7:12-16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 1:5"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–5, 16, and 26: verified the broad offspring motif in Genesis 3, Paul’s plural application in Romans 16:20, its narrowing through Judah and David, and Hebrews’ application of the Davidic promise to Jesus.",
+      "speaker_review_before": "Dr. Matt Halsted",
+      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
       "source_locator_before_grounding": "Official transcript, pp. 4–5",
       "automated_grounding_history": [
         {
@@ -111456,105 +111426,262 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2–5, 16, and 26"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.54,
+          "matched_claim_terms": 14,
+          "claim_term_count": 26,
+          "supporting_pages": [
+            [
+              2,
+              5
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              26,
+              26
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 3:15",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                6,
+                12,
+                14
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                6,
+                10,
+                12,
+                14,
+                16
+              ],
+              "anchor_pages": [
+                4
+              ]
+            },
+            {
+              "reference": "Genesis 12:1-3",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                7,
+                9
+              ],
+              "chapter_pages": [
+                5,
+                7,
+                8,
+                9,
+                13
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "2 Samuel 7:12-16",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                26
+              ],
+              "chapter_pages": [
+                16,
+                22,
+                26
+              ],
+              "anchor_pages": [
+                26
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–5, 16, and 26"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–5, 16, and 26: verified the broad offspring motif in Genesis 3, Paul’s plural application in Romans 16:20, its narrowing through Judah and David, and Hebrews’ application of the Davidic promise to Jesus.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp414-draft-01",
-      "episode_id": "nbp-e8f5fb1267c2",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-414-pauls-use-of-the-old-testament-series-the-messianic-story-part-2/",
-      "source_locator": "Official transcript, pp. 2–3 and 16",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible and messianic interpretation",
-      "interpretive_qualifications": [
-        "The relation among these royal and servant motifs is interpretive and does not imply that every text refers to one figure in the same way."
-      ],
-      "original_explanation": "Heiser and Matt Halsted discuss how messianic language merges with Davidic dynasty motifs, including branch and servant imagery. The episode traces how these story elements contribute to a wider Old Testament profile rather than relying on the title ‘anointed one’ alone.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "2 Samuel 7:12-16"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Isaiah 11:1-10"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Jeremiah 23:5-6"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "speaker_review_before": "Dr. Matt Halsted",
-      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.44,
-        "matched_claim_terms": 11,
-        "claim_term_count": 25,
+        "locator_changed": true,
+        "claim_term_coverage": 0.75,
+        "matched_claim_terms": 27,
+        "claim_term_count": 36,
         "supporting_pages": [
           [
-            2,
-            3
+            3,
+            5
+          ],
+          [
+            14,
+            14
           ],
           [
             16,
             16
+          ],
+          [
+            26,
+            26
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "2 Samuel 7:12-16",
+            "reference": "Genesis 3:15",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              16
+              4,
+              6,
+              12,
+              14
             ],
             "chapter_pages": [
+              4,
+              5,
+              6,
+              10,
+              12,
+              14,
               16
             ],
             "anchor_pages": [
-              16
+              4,
+              14
             ]
           },
           {
-            "reference": "Isaiah 11:1-10",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "reference": "Romans 16:20",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              14
+            ],
+            "chapter_pages": [
+              4,
+              14
+            ],
+            "anchor_pages": [
+              4,
+              14
+            ]
           },
           {
-            "reference": "Jeremiah 23:5-6",
+            "reference": "Genesis 12:1-3",
             "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              7,
+              9
+            ],
+            "chapter_pages": [
+              5,
+              7,
+              8,
+              9,
+              13
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Genesis 49:8-12",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "2 Samuel 7:12-16",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              26
+            ],
+            "chapter_pages": [
+              16,
+              22,
+              26
+            ],
+            "anchor_pages": [
+              26
+            ]
+          },
+          {
+            "reference": "Hebrews 1:5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              26
+            ],
+            "chapter_pages": [
+              26
+            ],
+            "anchor_pages": [
+              26
+            ]
           }
         ],
         "speaker_check": {
@@ -111565,11 +111692,41 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Isaiah 11:1-10, Jeremiah 23:5-6.",
-          "Book mentioned without a clear chapter-level discussion of: Isaiah 11:1-10, Jeremiah 23:5-6."
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3–5, 14, 16, and 26"
+      }
+    },
+    {
+      "id": "nbp414-draft-01",
+      "episode_id": "nbp-e8f5fb1267c2",
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-414-pauls-use-of-the-old-testament-series-the-messianic-story-part-2/",
+      "source_locator": "Official transcript, pp. 14–16",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Hebrew Bible and Pauline interpretation",
+      "interpretive_qualifications": [
+        "Halsted notes debate about the psalm’s date and explicitly distinguishes its role in forming expectation from a direct prophecy of a future messiah."
+      ],
+      "original_explanation": "Halsted reads Psalm 89 as affirming God’s covenant with David and then lamenting the apparent failure of that covenant in the experience of a historical king. He argues that this tension leaves an expectation for another figure without making the psalm an explicit prediction of a future messiah. Heiser agrees that the psalm contributes to a messianic profile; Halsted suggests Paul may draw on its David, servant, and anointing language in Romans 15:8-9.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Psalms 89:20-39"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Romans 15:8-9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 14–16: verified the contrast between Psalm 89’s covenant assurance and lament, Halsted’s qualification that it does not directly prophesy a messiah, and his proposed connection to Paul’s servant-and-Messiah language.",
+      "speaker_review_before": "Dr. Matt Halsted",
+      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
       "source_locator_before_grounding": "Official transcript, pp. 2–3",
       "automated_grounding_history": [
         {
@@ -111700,137 +111857,200 @@
             "Book mentioned without a clear chapter-level discussion of: Isaiah 11:1-10, Jeremiah 23:5-6."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.44,
+          "matched_claim_terms": 11,
+          "claim_term_count": 25,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "2 Samuel 7:12-16",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                16
+              ],
+              "chapter_pages": [
+                16
+              ],
+              "anchor_pages": [
+                16
+              ]
+            },
+            {
+              "reference": "Isaiah 11:1-10",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Jeremiah 23:5-6",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Isaiah 11:1-10, Jeremiah 23:5-6.",
+            "Book mentioned without a clear chapter-level discussion of: Isaiah 11:1-10, Jeremiah 23:5-6."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 14–16: verified the contrast between Psalm 89’s covenant assurance and lament, Halsted’s qualification that it does not directly prophesy a messiah, and his proposed connection to Paul’s servant-and-Messiah language.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Isaiah 11:1-10, Jeremiah 23:5-6."
-      }
-    },
-    {
-      "id": "nbp415-draft-01",
-      "episode_id": "nbp-27e1fef3956a",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-415-pauls-use-of-the-old-testament-series-the-messianic-story-part-3/",
-      "source_locator": "Official transcript, pp. 14–15 and 22–24",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible and New Testament interpretation",
-      "interpretive_qualifications": [
-        "The identity of Isaiah’s servant is debated; the episode traces a Christian messianic reading without presenting it as the only historical interpretation."
-      ],
-      "original_explanation": "Heiser and Matt Halsted examine the Servant of Isaiah as part of the developing messianic story and its relationship to the Davidic motifs discussed in the preceding episode. The episode asks how the servant texts contribute to later New Testament readings of Jesus.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Isaiah 42:1-9"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Isaiah 49:1-7"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Isaiah 52:13-53:12"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "speaker_review_before": "Dr. Matt Halsted",
-      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
+        "locator_changed": true,
         "claim_term_coverage": 0.7,
-        "matched_claim_terms": 14,
-        "claim_term_count": 20,
+        "matched_claim_terms": 23,
+        "claim_term_count": 33,
         "supporting_pages": [
           [
-            14,
-            15
+            2,
+            3
           ],
           [
-            22,
-            24
+            14,
+            16
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Isaiah 42:1-9",
+            "reference": "Psalms 89:20-39",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              15
-            ],
-            "chapter_pages": [
-              14,
-              15
-            ],
-            "anchor_pages": [
-              15
-            ]
-          },
-          {
-            "reference": "Isaiah 49:1-7",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              14,
+              15,
               16
             ],
             "chapter_pages": [
-              14,
+              10,
+              13,
+              15,
               16,
-              17
+              18,
+              29
             ],
             "anchor_pages": [
-              14
+              15,
+              16
             ]
           },
           {
-            "reference": "Isaiah 52:13-53:12",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "reference": "Romans 15:8-9",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              14,
-              19
+              15,
+              16
             ],
             "chapter_pages": [
-              14,
-              19
+              15,
+              16
             ],
             "anchor_pages": [
-              14
+              15,
+              16
             ]
           }
         ],
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Heiser",
-            "Halsted"
+            "Halsted",
+            "Heiser"
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 2–3 and 14–16"
+      }
+    },
+    {
+      "id": "nbp415-draft-01",
+      "episode_id": "nbp-27e1fef3956a",
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-415-pauls-use-of-the-old-testament-series-the-messianic-story-part-3/",
+      "source_locator": "Official transcript, pp. 14–20 and 22–24",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Isaiah and messianic interpretation",
+      "interpretive_qualifications": [
+        "The speakers treat the servant’s corporate and individual dimensions as coexisting; Halsted does not reduce the figure to Israel collectively or present the relation among all servant texts as self-evident."
+      ],
+      "original_explanation": "Halsted argues that Isaiah 49 portrays the servant both as Israel and as a particular representative who brings Israel back to God. In his reading, a faithful Israelite can carry out Israel’s vocation to bring light and rescue to the nations. He connects this servant pattern with Jesus’ service and suffering in Matthew 20 and Isaiah 52–53, and with the broader messianic story discussed by both speakers.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 42:1-9"
+        },
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Isaiah 49:1-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 52:13-53:12"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Matthew 20:27-28"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 14–20 and 22–24: verified that Isaiah 49 names Israel as servant yet also depicts the servant bringing Israel back, and that Halsted links this representative figure to Jesus’ service and suffering.",
+      "speaker_review_before": "Dr. Matt Halsted",
+      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
       "source_locator_before_grounding": "Official transcript, pp. 14–15",
       "automated_grounding_history": [
         {
@@ -111986,133 +112206,242 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Isaiah 42:1-9."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.7,
+          "matched_claim_terms": 14,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              14,
+              15
+            ],
+            [
+              22,
+              24
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Isaiah 42:1-9",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                15
+              ],
+              "chapter_pages": [
+                14,
+                15
+              ],
+              "anchor_pages": [
+                15
+              ]
+            },
+            {
+              "reference": "Isaiah 49:1-7",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                14,
+                16
+              ],
+              "chapter_pages": [
+                14,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                14
+              ]
+            },
+            {
+              "reference": "Isaiah 52:13-53:12",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                14,
+                19
+              ],
+              "chapter_pages": [
+                14,
+                19
+              ],
+              "anchor_pages": [
+                14
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 14–20 and 22–24: verified that Isaiah 49 names Israel as servant yet also depicts the servant bringing Israel back, and that Halsted links this representative figure to Jesus’ service and suffering.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.66,
+        "matched_claim_terms": 19,
+        "claim_term_count": 29,
+        "supporting_pages": [
+          [
+            14,
+            20
+          ],
+          [
+            22,
+            24
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Isaiah 42:1-9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              14,
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Isaiah 49:1-7",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14,
+              16
+            ],
+            "chapter_pages": [
+              14,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              14,
+              16
+            ]
+          },
+          {
+            "reference": "Isaiah 52:13-53:12",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              14,
+              19
+            ],
+            "chapter_pages": [
+              14,
+              19
+            ],
+            "anchor_pages": [
+              14,
+              19
+            ]
+          },
+          {
+            "reference": "Matthew 20:27-28",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              18,
+              19
+            ],
+            "chapter_pages": [
+              18,
+              19
+            ],
+            "anchor_pages": [
+              18,
+              19
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
       "id": "nbp416-draft-01",
       "episode_id": "nbp-ac42b172f9e3",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
+      "speaker": "Dr. Matt Halsted and Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-416-pauls-use-of-the-old-testament-series-the-son-of-man-in-daniel-7/",
-      "source_locator": "Official transcript, pp. 3–4 and 20–21",
+      "source_locator": "Official transcript, pp. 8–16 and 20",
       "review_status": "draft",
       "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible and New Testament interpretation",
+      "research_domain": "Daniel and New Testament interpretation",
       "interpretive_qualifications": [
-        "The identity and meaning of the son of man figure are debated; this is one proposed element in a broader messianic profile."
+        "The speakers acknowledge competing identifications of the son-of-man figure and distinguish its singular presentation from its close relation to the saints. Halsted’s reading of Matthew 24 as not primarily describing Jesus’ distant second coming is his interpretive position."
       ],
-      "original_explanation": "Heiser and Matt Halsted add Daniel 7’s ‘son of man’ figure to the messianic profile developed from Old Testament story motifs. The episode situates the figure in Daniel’s vision of beasts, heavenly court, and dominion.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Halsted reads Daniel 7’s vision as judgment on beastly kingdoms followed by a humanlike figure receiving enduring dominion. He and Heiser reject reducing the figure to an angel; Halsted allows a corporate connection to the saints while maintaining a singular representative figure. Halsted interprets Jesus’ cloud-coming language in Matthew 24 and 26 as drawing on Daniel’s enthronement scene: he reads it as Jesus’ vindication and enthronement through crucifixion, resurrection, and ascension, with Matthew 24 also addressing the temple’s destruction in 70 CE.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Daniel 7:1-14"
         },
         {
-          "relationship_type": "supporting_scripture",
-          "reference": "Mark 14:61-62"
+          "relationship_type": "interpretive_association",
+          "reference": "Matthew 24:29-30"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Matthew 26:63-65"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–16 and 20: verified the four-kingdom vision and son-of-man dominion, the speakers’ singular-and-corporate qualification, and Halsted’s reading of Matthew’s cloud sayings as enthronement and vindication.",
       "speaker_review_before": "Dr. Matt Halsted",
       "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.78,
-        "matched_claim_terms": 14,
-        "claim_term_count": 18,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ],
-          [
-            20,
-            21
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Daniel 7:1-14",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              2,
-              4,
-              5,
-              6,
-              7,
-              11,
-              13,
-              15,
-              16,
-              17,
-              20,
-              21
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              4,
-              5,
-              6,
-              7,
-              11,
-              13,
-              15,
-              16,
-              17,
-              20,
-              21
-            ],
-            "anchor_pages": [
-              4,
-              20,
-              21
-            ]
-          },
-          {
-            "reference": "Mark 14:61-62",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser",
-            "Halsted"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Mark 14:61-62.",
-          "Book mentioned without a clear chapter-level discussion of: Mark 14:61-62."
-        ],
-        "human_reviewed": false
-      },
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -112277,34 +112606,229 @@
             "Book mentioned without a clear chapter-level discussion of: Mark 14:61-62."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.78,
+          "matched_claim_terms": 14,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              20,
+              21
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Daniel 7:1-14",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                11,
+                13,
+                15,
+                16,
+                17,
+                20,
+                21
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                11,
+                13,
+                15,
+                16,
+                17,
+                20,
+                21
+              ],
+              "anchor_pages": [
+                4,
+                20,
+                21
+              ]
+            },
+            {
+              "reference": "Mark 14:61-62",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Mark 14:61-62.",
+            "Book mentioned without a clear chapter-level discussion of: Mark 14:61-62."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–16 and 20: verified the four-kingdom vision and son-of-man dominion, the speakers’ singular-and-corporate qualification, and Halsted’s reading of Matthew’s cloud sayings as enthronement and vindication.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Mark 14:61-62."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.68,
+        "matched_claim_terms": 25,
+        "claim_term_count": 37,
+        "supporting_pages": [
+          [
+            8,
+            16
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Daniel 7:1-14",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              11,
+              13,
+              15,
+              16,
+              17,
+              20,
+              21
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              11,
+              13,
+              15,
+              16,
+              17,
+              20,
+              21
+            ],
+            "anchor_pages": [
+              11,
+              13,
+              15,
+              16,
+              20
+            ]
+          },
+          {
+            "reference": "Matthew 24:29-30",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              13
+            ],
+            "chapter_pages": [
+              12,
+              13,
+              15,
+              18
+            ],
+            "anchor_pages": [
+              13
+            ]
+          },
+          {
+            "reference": "Matthew 26:63-65",
+            "relationship_type": "explicit_cross_reference",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
       "id": "nbp417-draft-01",
       "episode_id": "nbp-18c6232b64ce",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-417-pauls-use-of-the-old-testament-series-the-messiahs-in-daniel-9/",
-      "source_locator": "Official transcript, pp. 2–4 and 16–17",
+      "source_locator": "Official transcript, pp. 3–17",
       "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "Hebrew Bible and New Testament interpretation",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Daniel and messianic interpretation",
       "interpretive_qualifications": [
-        "Daniel 9 has competing historical and messianic interpretations; this draft notes the episode’s layered approach without resolving the chronology."
+        "Halsted says he is confident but not certain about the proposed historical identifications. He does not claim Daniel 9 explicitly predicts Jesus; his act-and-reenactment reading preserves the historical setting while proposing later theological application."
       ],
-      "original_explanation": "Heiser and Matt Halsted discuss the two uses of mashiach in Daniel 9 and the chapter’s historical fulfillment in the second century BCE alongside Jesus’ later reference to the passage. They ask how Daniel 9 contributes to the messianic profile without flattening its historical setting.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Halsted argues that Daniel 9’s anointing language has historical referents in its second-century BCE setting: he considers Zerubbabel or the high priest Joshua plausible for the first anointed one, favors Onias III for the one cut off, and reads the anointing of the sanctuary as its rededication. He then treats Jesus’ use of the desolation language in Matthew 24 as a later reapplication of Daniel’s symbolic categories to the Roman destruction of the temple and, theologically, to the Christ event.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -112312,98 +112836,25 @@
         },
         {
           "relationship_type": "supporting_scripture",
+          "reference": "Jeremiah 25:11-12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Jeremiah 29:10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 26:18-28"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
           "reference": "Matthew 24:15-22"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–17: verified Halsted’s explanation of the seventy weeks, his qualified proposals for the anointed figures and temple rededication, and his distinction between Daniel’s Antiochene setting and Jesus’ later reuse of the desolation language.",
       "speaker_review_before": "Dr. Matt Halsted",
       "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.75,
-        "matched_claim_terms": 15,
-        "claim_term_count": 20,
-        "supporting_pages": [
-          [
-            2,
-            4
-          ],
-          [
-            14,
-            17
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Daniel 9:24-27",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              3,
-              15,
-              16
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              6,
-              10,
-              11,
-              12,
-              13,
-              15,
-              16,
-              17
-            ],
-            "anchor_pages": [
-              3,
-              15,
-              16
-            ]
-          },
-          {
-            "reference": "Matthew 24:15-22",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              14,
-              15
-            ],
-            "chapter_pages": [
-              14,
-              15,
-              16,
-              17
-            ],
-            "anchor_pages": [
-              14,
-              15
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser",
-            "Halsted"
-          ]
-        },
-        "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 2–4 and 14–17"
-      },
       "source_locator_before_grounding": "Official transcript, pp. 16–17",
       "automated_grounding_history": [
         {
@@ -112569,139 +113020,273 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 2–4 and 14–17"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.75,
+          "matched_claim_terms": 15,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              2,
+              4
+            ],
+            [
+              14,
+              17
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Daniel 9:24-27",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                15,
+                16
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                6,
+                10,
+                11,
+                12,
+                13,
+                15,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                3,
+                15,
+                16
+              ]
+            },
+            {
+              "reference": "Matthew 24:15-22",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                14,
+                15
+              ],
+              "chapter_pages": [
+                14,
+                15,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                14,
+                15
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 2–4 and 14–17"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–17: verified Halsted’s explanation of the seventy weeks, his qualified proposals for the anointed figures and temple rededication, and his distinction between Daniel’s Antiochene setting and Jesus’ later reuse of the desolation language.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp418-draft-01",
-      "episode_id": "nbp-e3bb2f81442f",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-418-pauls-use-of-the-old-testament-series-malachi-and-romans/",
-      "source_locator": "Official transcript, pp. 1–3, 16, and 21–23",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible and New Testament interpretation",
-      "interpretive_qualifications": [
-        "The proposed literary setup is interpretive and does not mean Paul explicitly cites every Malachi passage discussed."
-      ],
-      "original_explanation": "Heiser and Matt Halsted discuss how Malachi’s closing position in the Old Testament sets up themes Paul uses in Romans, including Israel’s covenant failure and expectation of divine intervention. The episode treats Malachi as a bridge in the messianic story rather than an isolated prophetic book.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Malachi 3:1-5"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Malachi 4:1-6"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Romans 1:1-4"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "speaker_review_before": "Dr. Matt Halsted",
-      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.73,
-        "matched_claim_terms": 19,
-        "claim_term_count": 26,
+        "locator_changed": false,
+        "claim_term_coverage": 0.81,
+        "matched_claim_terms": 26,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            1,
-            3
-          ],
-          [
-            16,
-            18
-          ],
-          [
-            21,
-            23
+            3,
+            17
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Malachi 3:1-5",
+            "reference": "Daniel 9:24-27",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              17,
-              18,
-              20
+              3,
+              15,
+              16
             ],
             "chapter_pages": [
+              1,
+              2,
               3,
+              6,
+              10,
+              11,
               12,
-              17,
-              18,
-              20
+              13,
+              15,
+              16,
+              17
             ],
             "anchor_pages": [
-              17,
-              18
+              3,
+              15,
+              16
             ]
           },
           {
-            "reference": "Malachi 4:1-6",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Romans 1:1-4",
+            "reference": "Jeremiah 25:11-12",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              16
+              5
             ],
             "chapter_pages": [
-              16
+              5
             ],
             "anchor_pages": [
-              16
+              5
+            ]
+          },
+          {
+            "reference": "Jeremiah 29:10",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Leviticus 26:18-28",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Matthew 24:15-22",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14,
+              15
+            ],
+            "chapter_pages": [
+              14,
+              15,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              14,
+              15
             ]
           }
         ],
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Heiser",
-            "Halsted"
+            "Halsted",
+            "Heiser"
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Malachi 4:1-6.",
-          "Book mentioned without a clear chapter-level discussion of: Malachi 4:1-6.",
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1–3, 16–18, and 21–23"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp418-draft-01",
+      "episode_id": "nbp-e3bb2f81442f",
+      "speaker": "Dr. Matt Halsted and Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-418-pauls-use-of-the-old-testament-series-malachi-and-romans/",
+      "source_locator": "Official transcript, pp. 3, 8–10, 16–18, and 20–23",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Malachi and Pauline interpretation",
+      "interpretive_qualifications": [
+        "Halsted describes Malachi’s categories as suggestive and somewhat vague rather than as a detailed account of Paul’s later theology. The identification of the messengers in Malachi 3 is interpretive; the speakers allow both a human forerunner and a divine covenant messenger."
+      ],
+      "original_explanation": "Halsted reads Malachi as affirming Israel’s election for a priestly vocation among the nations while condemning the priests’ failure to teach faithfully. Malachi’s promise of pure offerings among the nations and its messenger who purifies the priesthood provide, in his reading, categories Paul re-centers on the Messiah: Romans describes the gospel reaching the nations and believers offering themselves as a living sacrifice. Heiser also connects Malachi’s divine messenger coming to the temple with Jesus in John’s Gospel.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Malachi 1:6-11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Malachi 2:7-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Malachi 3:1-5"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Romans 1:4-5"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Romans 12:1-2"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "John 7:14"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3, 8–10, 16–18, and 20–23: verified Malachi’s critique of priestly failure, its promise of pure worship among the nations, the messenger’s purification of the priesthood, and the speakers’ proposed links to Romans and John.",
+      "speaker_review_before": "Dr. Matt Halsted",
+      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
       "source_locator_before_grounding": "Official transcript, pp. 17–18",
       "automated_grounding_history": [
         {
@@ -112866,52 +113451,106 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1–3, 16–18, and 21–23"
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.73,
+          "matched_claim_terms": 19,
+          "claim_term_count": 26,
+          "supporting_pages": [
+            [
+              1,
+              3
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              21,
+              23
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Malachi 3:1-5",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                17,
+                18,
+                20
+              ],
+              "chapter_pages": [
+                3,
+                12,
+                17,
+                18,
+                20
+              ],
+              "anchor_pages": [
+                17,
+                18
+              ]
+            },
+            {
+              "reference": "Malachi 4:1-6",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Romans 1:1-4",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                16
+              ],
+              "chapter_pages": [
+                16
+              ],
+              "anchor_pages": [
+                16
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Malachi 4:1-6.",
+            "Book mentioned without a clear chapter-level discussion of: Malachi 4:1-6.",
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1–3, 16–18, and 21–23"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3, 8–10, 16–18, and 20–23: verified Malachi’s critique of priestly failure, its promise of pure worship among the nations, the messenger’s purification of the priesthood, and the speakers’ proposed links to Romans and John.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Malachi 4:1-6."
-      }
-    },
-    {
-      "id": "nbp419-draft-01",
-      "episode_id": "nbp-3326b35eb98b",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-419-pauls-use-of-the-old-testament-series-romans-1-3/",
-      "source_locator": "Official transcript, pp. 1–2, 5–6, and 15",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Pauline theology and Old Testament reuse",
-      "interpretive_qualifications": [
-        "Paul’s use of the Old Testament and the meaning of faithfulness are debated; this draft summarizes the episode’s framework."
-      ],
-      "original_explanation": "Heiser and Matt Halsted read Romans 1–3 through Israel’s elective vocation and Paul’s account of faith, faithfulness, and Torah observance in light of Christ’s work and resurrection. The episode situates Paul’s argument within the Old Testament story developed in the series.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Romans 1:1-3:31"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Habakkuk 2:4"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 30:11-14"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "speaker_review_before": "Dr. Matt Halsted",
-      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -112919,95 +113558,210 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.59,
-        "matched_claim_terms": 13,
-        "claim_term_count": 22,
+        "claim_term_coverage": 0.77,
+        "matched_claim_terms": 30,
+        "claim_term_count": 39,
         "supporting_pages": [
           [
-            1,
-            2
+            3,
+            3
           ],
           [
-            5,
-            6
+            8,
+            10
           ],
           [
-            15,
-            15
+            16,
+            18
+          ],
+          [
+            20,
+            23
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Romans 1:1-3:31",
+            "reference": "Malachi 1:6-11",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              5
+              8,
+              9,
+              15
             ],
             "chapter_pages": [
-              1,
-              3,
-              5,
-              7,
-              11,
-              20
+              4,
+              6,
+              8,
+              9,
+              15
             ],
             "anchor_pages": [
-              5
+              8,
+              9
             ]
           },
           {
-            "reference": "Habakkuk 2:4",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5,
-              6,
-              9,
-              10
-            ],
-            "chapter_pages": [
-              5,
-              6,
-              9,
-              10
-            ],
-            "anchor_pages": [
-              5,
-              6
-            ]
-          },
-          {
-            "reference": "Deuteronomy 30:11-14",
+            "reference": "Malachi 2:7-8",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
               15
             ],
             "chapter_pages": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
               15
             ],
             "anchor_pages": [
-              15
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Malachi 3:1-5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17,
+              18,
+              20
+            ],
+            "chapter_pages": [
+              3,
+              12,
+              17,
+              18,
+              20
+            ],
+            "anchor_pages": [
+              17,
+              18,
+              20
+            ]
+          },
+          {
+            "reference": "Romans 1:4-5",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              16
+            ],
+            "chapter_pages": [
+              16
+            ],
+            "anchor_pages": [
+              16
+            ]
+          },
+          {
+            "reference": "Romans 12:1-2",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              21,
+              24
+            ],
+            "chapter_pages": [
+              16,
+              21,
+              24
+            ],
+            "anchor_pages": [
+              21
+            ]
+          },
+          {
+            "reference": "John 7:14",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              19,
+              20
+            ],
+            "chapter_pages": [
+              19,
+              20
+            ],
+            "anchor_pages": [
+              20
             ]
           }
         ],
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Heiser",
-            "Halsted"
+            "Halsted",
+            "Heiser"
           ]
         },
         "notes": [
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp419-draft-01",
+      "episode_id": "nbp-3326b35eb98b",
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-419-pauls-use-of-the-old-testament-series-romans-1-3/",
+      "source_locator": "Official transcript, pp. 2, 5–6, and 15",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pauline theology and Old Testament reuse",
+      "interpretive_qualifications": [
+        "Halsted presents “faithfulness” as his preferred rendering and acknowledges that “faith” remains possible if its broader sense is retained. His reading of the pronoun difference and its implications is an interpretive proposal."
+      ],
+      "original_explanation": "Halsted reads Romans 1:16-17 through Habakkuk 2:4 and argues that Paul’s pistis language includes faithfulness or loyalty, not only assent. He notes that Paul omits the possessive pronoun found in the Hebrew and Greek forms of Habakkuk and argues that the passage must be read alongside Paul’s wider account of righteousness. In Romans 3, Halsted sees heart-circumcision texts from the Torah and Prophets as evidence that Paul’s claim about righteousness apart from the law remains connected to Israel’s Scriptures; he presents loyalty to Jesus as the way believers fulfill the law.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Romans 1:16-17"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Habakkuk 2:4"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 3:21-31"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 10:16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 30:6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Jeremiah 4:4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2, 5–6, and 15: verified Halsted’s faith/faithfulness reading of Romans 1:17 and Habakkuk 2:4, his note that Paul omits the pronoun, and his use of heart-circumcision texts to explain Romans 3.",
+      "speaker_review_before": "Dr. Matt Halsted",
+      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
       "source_locator_before_grounding": "Official transcript, pp. 1–2",
       "automated_grounding_history": [
         {
@@ -113184,144 +113938,305 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 1:1-3:31."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.59,
+          "matched_claim_terms": 13,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 1:1-3:31",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                5
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                5,
+                7,
+                11,
+                20
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Habakkuk 2:4",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                6,
+                9,
+                10
+              ],
+              "chapter_pages": [
+                5,
+                6,
+                9,
+                10
+              ],
+              "anchor_pages": [
+                5,
+                6
+              ]
+            },
+            {
+              "reference": "Deuteronomy 30:11-14",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                15
+              ],
+              "chapter_pages": [
+                15
+              ],
+              "anchor_pages": [
+                15
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2, 5–6, and 15: verified Halsted’s faith/faithfulness reading of Romans 1:17 and Habakkuk 2:4, his note that Paul omits the pronoun, and his use of heart-circumcision texts to explain Romans 3.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp420-draft-01",
-      "episode_id": "nbp-b9242268e13f",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-420-pauls-use-of-the-old-testament-series-romans-4/",
-      "source_locator": "Official transcript, pp. 4–5",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Pauline theology and Old Testament reuse",
-      "interpretive_qualifications": [
-        "The relation between faith, works, and circumcision in Romans 4 has multiple interpretations; the episode’s framing is one reading."
-      ],
-      "original_explanation": "Heiser and Matt Halsted discuss Paul’s use of Abraham in Romans 4 to connect Jesus’ faithfulness, the believer’s faith, and the question of works such as circumcision. They read Paul as recontextualizing the Abraham story in light of the risen Christ.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Romans 4:1-25"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 15:1-6"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 17:9-14"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "speaker_review_before": "Dr. Matt Halsted",
-      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.53,
-        "matched_claim_terms": 10,
-        "claim_term_count": 19,
+        "locator_changed": true,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 24,
+        "claim_term_count": 38,
         "supporting_pages": [
           [
-            4,
-            5
+            2,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            14,
+            15
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Romans 4:1-25",
+            "reference": "Romans 1:16-17",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4,
-              6,
-              10,
-              11
+              5
             ],
             "chapter_pages": [
               1,
-              2,
               3,
-              4,
               5,
-              6,
-              9,
-              10,
+              7,
               11,
-              12,
-              14,
-              15
+              20
             ],
             "anchor_pages": [
-              4
+              5
             ]
           },
           {
-            "reference": "Genesis 15:1-6",
+            "reference": "Habakkuk 2:4",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              6,
+              9,
+              10
+            ],
+            "chapter_pages": [
+              5,
+              6,
+              9,
+              10
+            ],
+            "anchor_pages": [
+              5,
+              6,
+              10
+            ]
+          },
+          {
+            "reference": "Romans 3:21-31",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4
+              10,
+              11
             ],
             "chapter_pages": [
-              4,
-              5
+              10,
+              11,
+              12,
+              15,
+              16
             ],
             "anchor_pages": [
-              4
+              10,
+              11
             ]
           },
           {
-            "reference": "Genesis 17:9-14",
+            "reference": "Deuteronomy 10:16",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "Deuteronomy 30:6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Jeremiah 4:4",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              5,
-              7
+              15
             ],
             "chapter_pages": [
-              5,
-              7
+              15
             ],
             "anchor_pages": [
-              5
+              15
             ]
           }
         ],
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Heiser",
-            "Halsted"
+            "Halsted",
+            "Heiser"
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 2, 5–6, 10–11, and 14–15"
+      }
+    },
+    {
+      "id": "nbp420-draft-01",
+      "episode_id": "nbp-b9242268e13f",
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-420-pauls-use-of-the-old-testament-series-romans-4/",
+      "source_locator": "Official transcript, pp. 4–11",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Pauline theology and Abrahamic covenant",
+      "interpretive_qualifications": [
+        "Halsted says the chronology in Genesis alone would not establish that circumcision is no longer required; in his account, Paul’s conclusion also depends on Christology and the wider Genesis 11–12 story."
+      ],
+      "original_explanation": "Halsted argues that Paul’s use of Abraham in Romans 4 depends on the sequence in Genesis: Abraham is counted righteous before receiving circumcision. This supports Paul’s claim that Gentile covenant membership does not depend on circumcision. Halsted adds that Paul reads the Abraham story as an ongoing promise to bless the nations, and interprets Romans 4’s repeated language of deadness and life as preparing that story for connection with Jesus’ resurrection.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Romans 4:1-25"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Genesis 15:6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 17:9-14"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Genesis 11:1-12:3"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–11: verified the Genesis 15-to-17 sequence, Halsted’s qualification that chronology alone is insufficient, and his reading of Romans 4’s deadness-and-resurrection language in the Genesis 11–12 and Christological frame.",
+      "speaker_review_before": "Dr. Matt Halsted",
+      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -113501,33 +114416,239 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 4:1-25."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 10,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 4:1-25",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                6,
+                10,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                9,
+                10,
+                11,
+                12,
+                14,
+                15
+              ],
+              "anchor_pages": [
+                4
+              ]
+            },
+            {
+              "reference": "Genesis 15:1-6",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4,
+                5
+              ],
+              "anchor_pages": [
+                4
+              ]
+            },
+            {
+              "reference": "Genesis 17:9-14",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                5,
+                7
+              ],
+              "chapter_pages": [
+                5,
+                7
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–11: verified the Genesis 15-to-17 sequence, Halsted’s qualification that chronology alone is insufficient, and his reading of Romans 4’s deadness-and-resurrection language in the Genesis 11–12 and Christological frame.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 22,
+        "claim_term_count": 32,
+        "supporting_pages": [
+          [
+            4,
+            11
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 4:1-25",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              6,
+              10,
+              11
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              9,
+              10,
+              11,
+              12,
+              14,
+              15
+            ],
+            "anchor_pages": [
+              4,
+              6,
+              10,
+              11
+            ]
+          },
+          {
+            "reference": "Genesis 15:6",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Genesis 17:9-14",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              5,
+              7
+            ],
+            "chapter_pages": [
+              5,
+              7
+            ],
+            "anchor_pages": [
+              5,
+              7
+            ]
+          },
+          {
+            "reference": "Genesis 11:1-12:3",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6,
+              8
+            ],
+            "chapter_pages": [
+              6,
+              8
+            ],
+            "anchor_pages": [
+              6,
+              8
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
       "id": "nbp421-draft-01",
       "episode_id": "nbp-6cb7c0078723",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-421-pauls-use-of-the-old-testament-series-romans-9-11/",
-      "source_locator": "Official transcript, pp. 1–2",
+      "source_locator": "Official transcript, pp. 2–8 and 13–15",
       "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Pauline theology and Old Testament reuse",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pauline hermeneutics and Israel-Gentile relations",
       "interpretive_qualifications": [
-        "Paul’s use of Hosea and the relation of Israel and Gentiles are debated; this is the episode’s account of the argument."
+        "Halsted reports that scholars disagree about how Paul’s use of Hosea works. His proposal distinguishes Hosea’s original reference to Israel from Paul’s later application to believing Gentiles."
       ],
-      "original_explanation": "Heiser and Matt Halsted examine Paul’s use of Hosea in Romans 9 and argue that Hosea’s language about Israel’s election is reconfigured to include Gentiles. The episode follows Paul’s broader re-reading of Israel’s election in light of the risen Messiah.",
+      "original_explanation": "Halsted notes that Hosea’s “not my people” language originally concerns the restoration of rebellious Israel, whereas Paul uses it in Romans 9 to argue for Gentile inclusion. He rejects the claim that Hosea simply meant Gentiles from the outset and argues that Paul’s Christological reading retains Hosea’s place in Israel’s story: Gentiles united to Christ participate in the covenant family and its vocation. He presents this as a fresh application that goes beyond Hosea’s original referent without making Paul a relativistic reader.",
       "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
@@ -113535,107 +114656,18 @@
           "reference": "Romans 9:24-29"
         },
         {
-          "relationship_type": "supporting_scripture",
+          "relationship_type": "explicit_cross_reference",
           "reference": "Hosea 1:6-10"
         },
         {
-          "relationship_type": "supporting_scripture",
+          "relationship_type": "explicit_cross_reference",
           "reference": "Hosea 2:23"
         }
       ],
-      "refinement_status": "flagged_catalogue_level",
-      "refinement_notes": "Locator refined, but explanation closely tracks prefatory episode summary; flag for catalogue-level treatment or transcript-level rewrite.",
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–8 and 13–15: verified the original Israelite context Halsted assigns to Hosea, the disagreement over Paul’s application, and his conclusion that Gentiles are included through union with Christ.",
       "speaker_review_before": "Dr. Matt Halsted",
       "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
-      "automated_grounding": {
-        "status": "Catalogue-level material",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.67,
-        "matched_claim_terms": 12,
-        "claim_term_count": 18,
-        "supporting_pages": [
-          [
-            1,
-            3
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Romans 9:24-29",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              2,
-              5,
-              6,
-              13
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              5,
-              6,
-              7,
-              8,
-              10,
-              12,
-              13,
-              15,
-              18
-            ],
-            "anchor_pages": [
-              2
-            ]
-          },
-          {
-            "reference": "Hosea 1:6-10",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              3
-            ],
-            "chapter_pages": [
-              3
-            ],
-            "anchor_pages": [
-              3
-            ]
-          },
-          {
-            "reference": "Hosea 2:23",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              3
-            ],
-            "chapter_pages": [
-              3
-            ],
-            "anchor_pages": [
-              3
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser",
-            "Halsted"
-          ]
-        },
-        "notes": [
-          "Explanation remains an episode-level summary rather than a bounded interpretive argument; retained for catalogue-level disposition or later rewrite."
-        ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1–3"
-      },
       "automated_grounding_history": [
         {
           "status": "Catalogue-level material",
@@ -113799,112 +114831,236 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1–3"
+        },
+        {
+          "status": "Catalogue-level material",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.67,
+          "matched_claim_terms": 12,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              1,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 9:24-29",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                5,
+                6,
+                13
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                5,
+                6,
+                7,
+                8,
+                10,
+                12,
+                13,
+                15,
+                18
+              ],
+              "anchor_pages": [
+                2
+              ]
+            },
+            {
+              "reference": "Hosea 1:6-10",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Hosea 2:23",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Explanation remains an episode-level summary rather than a bounded interpretive argument; retained for catalogue-level disposition or later rewrite."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1–3"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–8 and 13–15: verified the original Israelite context Halsted assigns to Hosea, the disagreement over Paul’s application, and his conclusion that Gentiles are included through union with Christ.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Explanation remains an episode-level summary rather than a bounded interpretive argument; retained for catalogue-level disposition or later rewrite."
-      }
-    },
-    {
-      "id": "nbp422-draft-01",
-      "episode_id": "nbp-59f40cebd8f6",
-      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-422-pauls-use-of-the-old-testament-series-romans-12-16/",
-      "source_locator": "Official transcript, pp. 5–6",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Pauline theology and Christian ethics",
-      "interpretive_qualifications": [
-        "This summarizes the episode’s theological synthesis; the practical instructions retain their distinct social and literary contexts."
-      ],
-      "original_explanation": "Heiser and Matt Halsted conclude their Romans series by connecting Paul’s reconfiguration of faith, Torah, and election to practical life in Romans 12–16. The episode argues that Paul’s theology shapes the conduct of a believing community of Jews and Gentiles.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Romans 12:1-16:27"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Romans 9:24-29"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "speaker_review_before": "Dr. Matt Halsted",
-      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Catalogue-level material",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.55,
-        "matched_claim_terms": 11,
-        "claim_term_count": 20,
+        "claim_term_coverage": 0.72,
+        "matched_claim_terms": 31,
+        "claim_term_count": 43,
         "supporting_pages": [
           [
-            5,
-            6
+            2,
+            8
+          ],
+          [
+            13,
+            15
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Romans 12:1-16:27",
+            "reference": "Romans 9:24-29",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              6
+              2,
+              5,
+              6,
+              13
             ],
             "chapter_pages": [
               1,
+              2,
               5,
               6,
+              7,
               8,
-              9
+              10,
+              12,
+              13,
+              15,
+              18
             ],
             "anchor_pages": [
-              6
+              2,
+              5,
+              6,
+              13
             ]
           },
           {
-            "reference": "Romans 9:24-29",
-            "relationship_type": "supporting_scripture",
+            "reference": "Hosea 1:6-10",
+            "relationship_type": "explicit_cross_reference",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              5
+              3
             ],
             "chapter_pages": [
-              5
+              3
             ],
             "anchor_pages": [
-              5
+              3
+            ]
+          },
+          {
+            "reference": "Hosea 2:23",
+            "relationship_type": "explicit_cross_reference",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3
+            ],
+            "anchor_pages": [
+              3
             ]
           }
         ],
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Heiser",
-            "Halsted"
+            "Halsted",
+            "Heiser"
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Explanation remains an episode-level summary rather than a bounded interpretive argument; retained for catalogue-level disposition or later rewrite."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp422-draft-01",
+      "episode_id": "nbp-59f40cebd8f6",
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-422-pauls-use-of-the-old-testament-series-romans-12-16/",
+      "source_locator": "Official transcript, pp. 5–12",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Pauline theology and Christian ethics",
+      "interpretive_qualifications": [
+        "This is Halsted’s theological synthesis of Paul’s argument; the instructions address particular disagreements in the Roman community and do not erase those contexts."
+      ],
+      "original_explanation": "Halsted argues that Paul’s Christology shapes the practical instructions in Romans 12–16. He reads Romans 12’s plural address and singular “living sacrifice” as presenting the mixed Jewish-Gentile church as one body and one offering. In Romans 14, Paul’s freedom regarding food is to be tempered by love and concern for fellow believers, so disagreements over Torah practice do not define the community’s unity.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Romans 12:1-5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 14:1-3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 1:9-2:1"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–12: verified Halsted’s grammatical observation about plural address and singular sacrifice, his link to one body in Christ, and his account of food disputes being governed by mutual welcome and love.",
+      "speaker_review_before": "Dr. Matt Halsted",
+      "speaker_review_note": "Transcript identifies Dr. Michael S. Heiser (teacher) and Dr. Matt Halsted (guest) and the explanation credits both.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -114028,34 +115184,182 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 12:1-16:27."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.55,
+          "matched_claim_terms": 11,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 12:1-16:27",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                1,
+                5,
+                6,
+                8,
+                9
+              ],
+              "anchor_pages": [
+                6
+              ]
+            },
+            {
+              "reference": "Romans 9:24-29",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser",
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–12: verified Halsted’s grammatical observation about plural address and singular sacrifice, his link to one body in Christ, and his account of food disputes being governed by mutual welcome and love.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.72,
+        "matched_claim_terms": 23,
+        "claim_term_count": 32,
+        "supporting_pages": [
+          [
+            5,
+            12
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 12:1-5",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              1,
+              5,
+              6,
+              8,
+              9
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Romans 14:1-3",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              6,
+              9,
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Leviticus 1:9-2:1",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7,
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7,
+              8
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
       "id": "nbp423-draft-01",
       "episode_id": "nbp-3131858206ee",
-      "speaker": "Dr. Peter Goeman",
+      "speaker": "Dr. Peter Goeman, with Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-423-the-queen-of-heaven/",
-      "source_locator": "Official transcript, pp. 12–13",
+      "source_locator": "Official transcript, pp. 8–18",
       "review_status": "draft",
       "evidence_classification": "historical_context",
-      "research_domain": "Hebrew Bible interpretation and ancient Near Eastern religion",
+      "research_domain": "Jeremiah and ancient Near Eastern religion",
       "interpretive_qualifications": [
-        "The identity of the queen of heaven is debated; comparisons with named goddesses are proposals rather than explicit identifications in Jeremiah."
+        "Goeman treats the named-goddess identifications as uncertain and circumstantial. He regards the “Queen of Heaven” reading as more likely than the generic “work/stars of heaven” alternative, but does not claim that the evidence identifies one goddess conclusively."
       ],
-      "original_explanation": "Guest scholar Peter Goeman discusses the ‘queen of heaven’ in Jeremiah, asking what deity the title refers to and whether it can be identified with a named ancient Near Eastern goddess. The episode surveys the textual evidence and the limits of identifying the figure.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Goeman argues that the Jeremiah passages most likely refer to a “Queen of Heaven,” while the identity of the goddess remains uncertain. He surveys proposals involving Anat, Ishtar, and Astarte, weighing such evidence as titles, an Akkadian loanword for the ritual cakes, and possible regional adaptations. He suggests that Israel’s worship may have incorporated local or composite forms rather than mapping neatly onto one goddess; Heiser says reasonable cases can be made for several options.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -114064,80 +115368,19 @@
         {
           "relationship_type": "supporting_scripture",
           "reference": "Jeremiah 44:15-30"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Amos 5:26"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Judges 2:13"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–18: verified Goeman’s assessment of the “Queen of Heaven” reading, the Anat/Ishtar/Astarte proposals and their limitations, and his tentative suggestion of regionally varied or syncretic worship.",
       "speaker_review_note": "Transcript identifies Dr. Peter Goeman as guest and Dr. Michael S. Heiser as teacher; the claim is attributed to Goeman.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.36,
-        "matched_claim_terms": 8,
-        "claim_term_count": 22,
-        "supporting_pages": [
-          [
-            12,
-            13
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Jeremiah 7:16-20",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              6,
-              7,
-              12
-            ],
-            "chapter_pages": [
-              6,
-              7,
-              12
-            ],
-            "anchor_pages": [
-              12
-            ]
-          },
-          {
-            "reference": "Jeremiah 44:15-30",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              6,
-              7,
-              12,
-              16
-            ],
-            "chapter_pages": [
-              6,
-              7,
-              12,
-              16
-            ],
-            "anchor_pages": [
-              12
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Goeman"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -114264,18 +115507,192 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.36,
+          "matched_claim_terms": 8,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jeremiah 7:16-20",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                6,
+                7,
+                12
+              ],
+              "chapter_pages": [
+                6,
+                7,
+                12
+              ],
+              "anchor_pages": [
+                12
+              ]
+            },
+            {
+              "reference": "Jeremiah 44:15-30",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                6,
+                7,
+                12,
+                16
+              ],
+              "chapter_pages": [
+                6,
+                7,
+                12,
+                16
+              ],
+              "anchor_pages": [
+                12
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Goeman"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–18: verified Goeman’s assessment of the “Queen of Heaven” reading, the Anat/Ishtar/Astarte proposals and their limitations, and his tentative suggestion of regionally varied or syncretic worship.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Peter Goeman",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 24,
+        "claim_term_count": 42,
+        "supporting_pages": [
+          [
+            8,
+            18
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Jeremiah 7:16-20",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6,
+              7,
+              12
+            ],
+            "chapter_pages": [
+              6,
+              7,
+              12
+            ],
+            "anchor_pages": [
+              12
+            ]
+          },
+          {
+            "reference": "Jeremiah 44:15-30",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6,
+              7,
+              12,
+              16
+            ],
+            "chapter_pages": [
+              6,
+              7,
+              12,
+              16
+            ],
+            "anchor_pages": [
+              12,
+              16
+            ]
+          },
+          {
+            "reference": "Amos 5:26",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9,
+              15
+            ],
+            "chapter_pages": [
+              9,
+              15
+            ],
+            "anchor_pages": [
+              9,
+              15
+            ]
+          },
+          {
+            "reference": "Judges 2:13",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17
+            ],
+            "chapter_pages": [
+              17
+            ],
+            "anchor_pages": [
+              17
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Goeman",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -144970,65 +146387,21 @@
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-424-qa-50/",
       "source_locator": "Official transcript, pp. 4–5",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
+      "evidence_classification": "theological_interpretation",
       "research_domain": "Kings and prophetic authority",
       "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
+        "Heiser presents the captains’ actions as defiance within his reading of the narrative; the text does not separately state each soldier’s response."
       ],
-      "original_explanation": "The episode asks why King Ahaziah repeatedly sent captains and their companies to Elijah in 2 Kings 1. Heiser discusses the narrative’s repeated scenes and their portrayal of royal authority confronting the prophet.",
+      "original_explanation": "Heiser distinguishes the initial messengers, who return after Elijah’s warning, from the later companies of fifty sent by Ahaziah. He reads the latter dispatches as acts of defiance against Yahweh and his prophet, not merely routine requests to come down. In his account, the first two captains fail to acknowledge Yahweh’s authority, while the third humbles himself and is spared; the episode also contrasts Yahweh’s power with Baal’s inability to protect Ahaziah or his soldiers.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "2 Kings 1:9-15"
+          "reference": "2 Kings 1:2-15"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 8,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            4,
-            5
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "2 Kings 1:9-15",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              4
-            ],
-            "chapter_pages": [
-              4
-            ],
-            "anchor_pages": [
-              4
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–5: verified Heiser’s distinction between the returning messengers and the three military delegations, his explanation of the spared third captain, and the episode’s contrast between Yahweh and Baal.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -145112,42 +146485,63 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 2 Kings 1:9-15."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 8,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "2 Kings 1:9-15",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–5: verified Heiser’s distinction between the returning messengers and the three military delegations, his explanation of the spared third captain, and the episode’s contrast between Yahweh and Baal.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp425-draft-01",
-      "episode_id": "nbp-32479effccda",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-425-qa-51/",
-      "source_locator": "Official transcript, pp. 4–5",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Gospels and historical interpretation",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The Q&A examines Jesus’ reference to Abiathar in Mark 2:26, which appears to differ from the priest named in 1 Samuel 21. Heiser discusses the textual and historical options raised by the apparent discrepancy.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Mark 2:23-28"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -145155,9 +146549,9 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.53,
-        "matched_claim_terms": 8,
-        "claim_term_count": 15,
+        "claim_term_coverage": 0.54,
+        "matched_claim_terms": 21,
+        "claim_term_count": 39,
         "supporting_pages": [
           [
             4,
@@ -145166,7 +146560,7 @@
         ],
         "relationship_checks": [
           {
-            "reference": "Mark 2:23-28",
+            "reference": "2 Kings 1:2-15",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
@@ -145191,7 +146585,46 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp425-draft-01",
+      "episode_id": "nbp-32479effccda",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-425-qa-51/",
+      "source_locator": "Official transcript, pp. 4–6",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Gospels and textual interpretation",
+      "interpretive_qualifications": [
+        "Heiser calls the Aramaic explanation speculative and says none of the proposed resolutions is certain. The commentary proposals are presented as positions from Wessel, France, and Casey, not as all Heiser’s own conclusions."
+      ],
+      "original_explanation": "Heiser reviews several proposed explanations for Mark’s reference to Abiathar: a possible textual addition, a translation of the Greek preposition that refers to an account or period associated with Abiathar, and a suggested Aramaic-to-Greek misunderstanding. He also notes that the Old Testament priest lists show some name variation. He considers the proposals possible but unresolved, and argues that the episode does not warrant confidently saying Jesus made a mistake.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Mark 2:23-28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 21:1-9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 22:20"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "2 Samuel 8:17"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "1 Chronicles 24:6"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–6: verified the cited commentary alternatives, the priest-name variation in Samuel and Chronicles, Heiser’s rejection of a certain resolution, and his judgment that an original Jesus error is not established.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -145275,18 +146708,161 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Mark 2:23-28."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 8,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Mark 2:23-28",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–6: verified the cited commentary alternatives, the priest-name variation in Samuel and Chronicles, Heiser’s rejection of a certain resolution, and his judgment that an original Jesus error is not established.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.68,
+        "matched_claim_terms": 21,
+        "claim_term_count": 31,
+        "supporting_pages": [
+          [
+            4,
+            6
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Mark 2:23-28",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "1 Samuel 21:1-9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "1 Samuel 22:20",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "2 Samuel 8:17",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "1 Chronicles 24:6",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Samuel 22:20.",
+          "Book mentioned without a clear chapter-level discussion of: 1 Samuel 22:20."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -153468,73 +155044,29 @@
     {
       "id": "nbp411-draft-01",
       "episode_id": "nbp-0329cb8d9569",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Dr. Michael S. Heiser and Dr. Matt Halsted",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-411-pauls-use-of-the-old-testament-series-introduction/",
-      "source_locator": "Official transcript, pp. 5–6 and 10–11",
+      "source_locator": "Official transcript, pp. 5–7 and 10–11",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Paul’s use of the Old Testament",
+      "research_domain": "Pauline hermeneutics",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "They acknowledge that Paul gives earlier texts fresh applications; their argument is that this creativity does not make his readings detached from the Old Testament or Jewish interpretive practice."
       ],
-      "original_explanation": "The series introduction previews Paul’s reuse of Israel’s Scriptures, including his quotation of Hosea in Romans 9:25–26 and his retelling of Abraham’s story in Romans 4. It frames the series around how Paul interprets earlier texts in new contexts.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser and Halsted challenge the claim that Paul’s Old Testament readings are arbitrary or disrespectful. Halsted argues that Paul interprets Scripture as a Jew shaped by varied Second Temple approaches, with the resurrection of Jesus informing his rereading. They point to Paul’s use of Hosea in Romans 9 and his retelling of Abraham’s story in Romans 4 as creative readings they regard as coherent within the larger scriptural story.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Romans 9:25-26"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 4:17-25"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.76,
-        "matched_claim_terms": 16,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            5,
-            6
-          ],
-          [
-            10,
-            11
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Romans 9:25-26",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              6
-            ],
-            "anchor_pages": [
-              6
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–7 and 10–11: verified Halsted’s objection to claims that Paul chose the wrong text, the speakers’ account of diverse Second Temple interpretation, and their examples of Paul’s resurrection-shaped reading of Abraham and Hosea.",
       "source_locator_before_grounding": "Official transcript, pp. 10–11",
       "automated_grounding_history": [
         {
@@ -153629,18 +155161,134 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 9:25-26."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.76,
+          "matched_claim_terms": 16,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 9:25-26",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                6
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–7 and 10–11: verified Halsted’s objection to claims that Paul chose the wrong text, the speakers’ account of diverse Second Temple interpretation, and their examples of Paul’s resurrection-shaped reading of Abraham and Hosea.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.61,
+        "matched_claim_terms": 19,
+        "claim_term_count": 31,
+        "supporting_pages": [
+          [
+            5,
+            7
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 9:25-26",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Romans 4:17-25",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10,
+              11
+            ],
+            "chapter_pages": [
+              10,
+              11
+            ],
+            "anchor_pages": [
+              10,
+              11
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser",
+            "Halsted"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -167624,6 +169272,258 @@
         ],
         "human_reviewed": false
       }
+    },
+    {
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 19–21",
+      "original_explanation": "Halsted argues that Paul’s use of Isaiah 45’s universal homage language in Philippians 2 applies a text about Yahweh to Jesus, whom Paul has just described as a servant. He concludes that Paul presents Jesus as the divine servant, and connects this reading to the speakers’ earlier discussion of the Davidic ruler’s unmet expectations. Heiser affirms the connection to the “two powers” framework.",
+      "interpretive_qualifications": [
+        "This is a theological interpretation of Paul’s reuse of Isaiah; Halsted’s claim concerns Paul’s Christological application and does not make the servant passages’ original referents identical."
+      ],
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Pauline Christology and Isaiah",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Philippians 2:5-11"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Isaiah 45:22-23"
+        }
+      ],
+      "id": "nbp415-philippians2-isaiah45-servant-draft-01",
+      "episode_id": "nbp-27e1fef3956a",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-415-pauls-use-of-the-old-testament-series-the-messianic-story-part-3/",
+      "scripture_relationship_count": 2,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 19–21: verified Halsted’s link between Philippians 2’s servant language and Isaiah 45’s homage to Yahweh, and Heiser’s response connecting the divine servant reading to the discussion of Davidic kingship."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 19–21: verified Halsted’s link between Philippians 2’s servant language and Isaiah 45’s homage to Yahweh, and Heiser’s response connecting the divine servant reading to the discussion of Davidic kingship.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 16,
+        "claim_term_count": 28,
+        "supporting_pages": [
+          [
+            19,
+            21
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Philippians 2:5-11",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19
+            ],
+            "anchor_pages": [
+              19
+            ]
+          },
+          {
+            "reference": "Isaiah 45:22-23",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              20
+            ],
+            "chapter_pages": [
+              20,
+              21
+            ],
+            "anchor_pages": [
+              20
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Matt Halsted, with Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 11–15",
+      "original_explanation": "Halsted argues that Paul uses Psalm 69:9 as a voice for Jesus in Romans 15:3 to urge mutual burden-bearing amid disagreements over food. He explains the reading through the messianic profile of Davidic kingship and the suffering servant, together with Paul’s belief in Jesus’ death and resurrection. Because Psalm 69 also depicts a sinful speaker, Halsted considers whether Paul applies only the selected reproach line or reads the psalm more broadly, and proposes that Jesus as the better Davidic king explains the application without transferring every detail to Jesus.",
+      "interpretive_qualifications": [
+        "Halsted presents more than one possible account of Paul’s selective use of the psalm and does not claim that every verse in Psalm 69 describes Jesus."
+      ],
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pauline hermeneutics and messianic interpretation",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Romans 15:1-3"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Psalms 69:5-9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 1:3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Philippians 2:5-11"
+        }
+      ],
+      "id": "nbp422-psalm69-romans15-draft-01",
+      "episode_id": "nbp-59f40cebd8f6",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-422-pauls-use-of-the-old-testament-series-romans-12-16/",
+      "scripture_relationship_count": 4,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 11–15: verified the food-dispute context, Paul’s application of Psalm 69:9 to Christ, the difficulty posed by Psalm 69:5, and Halsted’s proposed Davidic and messianic rationale."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 11–15: verified the food-dispute context, Paul’s application of Psalm 69:9 to Christ, the difficulty posed by Psalm 69:5, and Halsted’s proposed Davidic and messianic rationale.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.68,
+        "matched_claim_terms": 27,
+        "claim_term_count": 40,
+        "supporting_pages": [
+          [
+            11,
+            15
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 15:1-3",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11,
+              12
+            ],
+            "chapter_pages": [
+              11,
+              12,
+              19
+            ],
+            "anchor_pages": [
+              11,
+              12
+            ]
+          },
+          {
+            "reference": "Psalms 69:5-9",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11,
+              12
+            ],
+            "chapter_pages": [
+              11,
+              12,
+              13,
+              15,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              11,
+              12
+            ]
+          },
+          {
+            "reference": "Romans 1:3",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14,
+              15
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              7,
+              14,
+              15
+            ],
+            "anchor_pages": [
+              14,
+              15
+            ]
+          },
+          {
+            "reference": "Philippians 2:5-11",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -167994,15 +169894,15 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 349,
-      "Requires editorial clarification": 147,
+      "Source support confirmed by automated inspection": 354,
+      "Requires editorial clarification": 144,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 503,
+    "processed_observations": 505,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -168805,10 +170705,38 @@
         ],
         "created_ids": [],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 29,
+        "label": "Autonomous dialogue inspection batch 29",
+        "inspected_ids": [
+          "nbp411-draft-01",
+          "nbp412-draft-01",
+          "nbp413-draft-01",
+          "nbp414-draft-01",
+          "nbp415-draft-01",
+          "nbp416-draft-01",
+          "nbp417-draft-01",
+          "nbp418-draft-01",
+          "nbp419-draft-01",
+          "nbp420-draft-01",
+          "nbp421-draft-01",
+          "nbp422-draft-01",
+          "nbp423-draft-01",
+          "nbp424-draft-01",
+          "nbp425-draft-01",
+          "nbp415-philippians2-isaiah45-servant-draft-01",
+          "nbp422-psalm69-romans15-draft-01"
+        ],
+        "created_ids": [
+          "nbp415-philippians2-isaiah45-servant-draft-01",
+          "nbp422-psalm69-romans15-draft-01"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 433,
-    "remaining_pending_count": 70,
+    "completed_count": 450,
+    "remaining_pending_count": 55,
     "updated_at": "2026-12-21"
   }
 }
