@@ -53174,86 +53174,24 @@
       "source_locator": "Official transcript, pp. 17–19",
       "review_status": "draft",
       "evidence_classification": "theological_interpretation",
-      "research_domain": "New Testament interpretation and Christology",
+      "research_domain": "Hebrews and Christology",
       "interpretive_qualifications": [
-        "This is a theological synthesis of Hebrews 2; particular questions about the scope of ‘offspring of Abraham’ remain interpretive."
+        "Heiser reads “everyone” in Hebrews 2 in relation to humanity, in contrast with angels, and identifies Abraham’s offspring as believers by faith. These are his interpretations of the passage’s scope; they do not by themselves establish universal salvation."
       ],
-      "original_explanation": "Heiser reads Hebrews 2 as presenting Jesus’ incarnation, death, and resurrection as the means of defeating the power of death and delivering those enslaved by fear. The episode also addresses the scope of the passage’s language about Jesus’ help to Abraham’s descendants.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser argues that Hebrews 2 presents Jesus’ human nature and death as necessary to redeem human beings: Jesus shares their flesh and blood, dies to defeat death’s power, and helps Abraham’s human descendants rather than angels. He identifies those descendants with believers in Christ through Galatians 3.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Hebrews 2:5-18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Galatians 3:26-29"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 13,
-        "claim_term_count": 19,
-        "supporting_pages": [
-          [
-            17,
-            19
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Hebrews 2:5-18",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              9,
-              15,
-              16,
-              17,
-              18,
-              19
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              6,
-              7,
-              9,
-              12,
-              13,
-              15,
-              16,
-              17,
-              18,
-              19,
-              21,
-              25
-            ],
-            "anchor_pages": [
-              17,
-              18,
-              19
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 17–19: p. 17 connects Jesus’ incarnation and death to human redemption; pp. 18–19 distinguish the human recipients from angels and use Galatians 3 to explain “offspring of Abraham.”",
       "source_locator_before_grounding": "Official transcript, pp. 18–19",
       "automated_grounding_history": [
         {
@@ -53388,108 +53326,155 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 2:5-18."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 13,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              17,
+              19
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 2:5-18",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                9,
+                12,
+                13,
+                15,
+                16,
+                17,
+                18,
+                19,
+                21,
+                25
+              ],
+              "anchor_pages": [
+                17,
+                18,
+                19
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 17–19: p. 17 connects Jesus’ incarnation and death to human redemption; pp. 18–19 distinguish the human recipients from angels and use Galatians 3 to explain “offspring of Abraham.”",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp178-draft-01",
-      "episode_id": "nbp-74ad6a09fb4b",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-178-why-the-world-didnt-end-on-september-23/",
-      "source_locator": "Official transcript, pp. 16–17",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and eschatology",
-      "interpretive_qualifications": [
-        "This records the episode’s critique of a specific prediction and is not a full treatment of every passage about the end times."
-      ],
-      "original_explanation": "Heiser critiques the biblical arguments used to predict an end-time event on September 23, arguing that the date-setting readings ignored features of their cited passages. The episode uses the failed prediction to discuss how genre, context, and textual details constrain prophetic interpretation.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Matthew 24:36-44"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Acts 1:6-8"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "2 Thessalonians 2:1-12"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.29,
-        "matched_claim_terms": 7,
-        "claim_term_count": 24,
+        "claim_term_coverage": 0.6,
+        "matched_claim_terms": 15,
+        "claim_term_count": 25,
         "supporting_pages": [
           [
-            16,
-            17
+            17,
+            19
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Matthew 24:36-44",
+            "reference": "Hebrews 2:5-18",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              13,
-              14,
+              9,
               15,
               16,
-              17
+              17,
+              18,
+              19
             ],
             "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              9,
+              12,
               13,
-              14,
               15,
               16,
-              17
+              17,
+              18,
+              19,
+              21,
+              25
             ],
             "anchor_pages": [
-              16,
-              17
+              17,
+              18,
+              19
             ]
           },
           {
-            "reference": "Acts 1:6-8",
+            "reference": "Galatians 3:26-29",
             "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "2 Thessalonians 2:1-12",
-            "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              4,
+              17,
+              19
+            ],
+            "anchor_pages": [
+              19
+            ]
           }
         ],
         "speaker_check": {
@@ -53499,12 +53484,46 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Acts 1:6-8, 2 Thessalonians 2:1-12.",
-          "Book mentioned without a clear chapter-level discussion of: Acts 1:6-8.",
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp178-draft-01",
+      "episode_id": "nbp-74ad6a09fb4b",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-178-why-the-world-didnt-end-on-september-23/",
+      "source_locator": "Official transcript, pp. 14–18",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "New Testament interpretation and eschatology",
+      "interpretive_qualifications": [
+        "He reports competing interpretations of the “sign of the Son of Man,” including a cross in the sky, a battle standard, and the Son of Man’s own appearance; he says the text does not settle the question.",
+        "His proposal that Matthew’s cosmic imagery may portray spiritual darkness is tentative. He interprets Revelation 12 as describing a past heavenly conflict, not a future event that identifies a date."
+      ],
+      "original_explanation": "Heiser criticizes the September 23 date-setting argument for treating Revelation 12 as the sign of the Son of Man in Matthew 24. He argues that Matthew’s imagery draws on Isaiah 13 and 34, and suggests that its cosmic language may describe spiritual conflict rather than astronomical events.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Matthew 24:29-31"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Revelation 12:1-12"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Isaiah 13:10"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Isaiah 34:4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 14–18: verified Heiser’s comparison of Matthew 24 with Revelation 12, his account of the competing readings of the sign, and his tentative spiritual-conflict interpretation of Isaiah’s imagery.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -53641,18 +53660,219 @@
             "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.29,
+          "matched_claim_terms": 7,
+          "claim_term_count": 24,
+          "supporting_pages": [
+            [
+              16,
+              17
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Matthew 24:36-44",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "chapter_pages": [
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                16,
+                17
+              ]
+            },
+            {
+              "reference": "Acts 1:6-8",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "2 Thessalonians 2:1-12",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Acts 1:6-8, 2 Thessalonians 2:1-12.",
+            "Book mentioned without a clear chapter-level discussion of: Acts 1:6-8.",
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 14–18: verified Heiser’s comparison of Matthew 24 with Revelation 12, his account of the competing readings of the sign, and his tentative spiritual-conflict interpretation of Isaiah’s imagery.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Acts 1:6-8, 2 Thessalonians 2:1-12."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.75,
+        "matched_claim_terms": 15,
+        "claim_term_count": 20,
+        "supporting_pages": [
+          [
+            5,
+            7
+          ],
+          [
+            14,
+            18
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Matthew 24:29-31",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "chapter_pages": [
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          {
+            "reference": "Revelation 12:1-12",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              6,
+              7,
+              11,
+              12
+            ],
+            "chapter_pages": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
+              15,
+              16,
+              19
+            ],
+            "anchor_pages": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "reference": "Isaiah 13:10",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17
+            ],
+            "chapter_pages": [
+              17
+            ],
+            "anchor_pages": [
+              17
+            ]
+          },
+          {
+            "reference": "Isaiah 34:4",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17,
+              18
+            ],
+            "chapter_pages": [
+              17,
+              18
+            ],
+            "anchor_pages": [
+              17,
+              18
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 5–7 and 14–18"
       }
     },
     {
@@ -53663,11 +53883,11 @@
       "source_locator": "Official transcript, pp. 3–4",
       "review_status": "draft",
       "evidence_classification": "theological_interpretation",
-      "research_domain": "New Testament interpretation and soteriology",
+      "research_domain": "Hebrews and soteriology",
       "interpretive_qualifications": [
-        "The meaning of Hebrews’ warning passages is strongly disputed; this records Heiser’s position and does not represent scholarly consensus."
+        "This is Heiser’s reading of Hebrews’ warning passages, which are disputed. He distinguishes deliberate rejection of the gospel from sin or doubt; the passage itself also uses the language of disobedience."
       ],
-      "original_explanation": "Heiser interprets Hebrews 3’s warning statements as concerning unbelief and rejection of the gospel rather than failures to keep Torah or ordinary sins of commission and omission. He argues that the chapter’s conditional language addresses continued trust in the message.",
+      "original_explanation": "Heiser reads Hebrews 3’s warning through its repeated emphasis on unbelief: the wilderness generation failed to enter God’s rest because it rejected God’s promise. He argues that the warning to the letter’s audience concerns continuing to believe, not losing salvation through ordinary moral failures or insufficient performance.",
       "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
@@ -53679,73 +53899,8 @@
           "reference": "Psalms 95:7-11"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.35,
-        "matched_claim_terms": 8,
-        "claim_term_count": 23,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Hebrews 3:1-19",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              3,
-              7,
-              11,
-              16
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              6,
-              7,
-              11,
-              14,
-              16,
-              18
-            ],
-            "anchor_pages": [
-              3
-            ]
-          },
-          {
-            "reference": "Psalms 95:7-11",
-            "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 95:7-11.",
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4: verified Heiser’s focus on unbelief in Hebrews 3:12–19 and his distinction between continued belief and moral performance; the chapter quotes Psalm 95’s warning about hardening the heart.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -53873,18 +54028,147 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 3:1-19."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.35,
+          "matched_claim_terms": 8,
+          "claim_term_count": 23,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 3:1-19",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                7,
+                11,
+                16
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                11,
+                14,
+                16,
+                18
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Psalms 95:7-11",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 95:7-11.",
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4: verified Heiser’s focus on unbelief in Hebrews 3:12–19 and his distinction between continued belief and moral performance; the chapter quotes Psalm 95’s warning about hardening the heart.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 95:7-11."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.4,
+        "matched_claim_terms": 10,
+        "claim_term_count": 25,
+        "supporting_pages": [
+          [
+            3,
+            4
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Hebrews 3:1-19",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3,
+              7,
+              11,
+              16
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              6,
+              7,
+              11,
+              14,
+              16,
+              18
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Psalms 95:7-11",
+            "relationship_type": "supporting_scripture",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Psalms 95:7-11."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -53892,15 +54176,15 @@
       "episode_id": "nbp-6ae97255eca3",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-182-hebrews-41-13/",
-      "source_locator": "Official transcript, pp. 1 and 13–15",
+      "source_locator": "Official transcript, pp. 8–15",
       "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical theology",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews and biblical theology",
       "interpretive_qualifications": [
-        "The identification of God’s rest with eternal life is an interpretive synthesis; Hebrews also draws on the historical wilderness generation."
+        "Identifying the rest with eternal life and a restored global Eden is Heiser’s theological synthesis. He also treats the wilderness generation as a historical analogy for the letter’s audience and emphasizes that the promise remains available."
       ],
-      "original_explanation": "Heiser reads Hebrews 4:1–13 through the analogy between Israel’s failure to enter the promised land and the writer’s call to enter God’s rest. He connects the creation Sabbath with the promise of eternal life and emphasizes that this rest is grounded in God’s work.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Heiser reads Hebrews 4’s creation rest alongside the wilderness generation’s failure to enter the land: the promised rest is life with God, available through faith now and fulfilled in the future. He describes it as the completed home God prepared for his family, not mere inactivity, and argues that Christ—not Sabbath observance or other works—provides this rest.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -53912,105 +54196,19 @@
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Numbers 14:20-35"
+          "reference": "Numbers 14"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 95:7-11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 11:28"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.9,
-        "matched_claim_terms": 18,
-        "claim_term_count": 20,
-        "supporting_pages": [
-          [
-            1,
-            1
-          ],
-          [
-            13,
-            15
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Hebrews 4:1-13",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              1,
-              2,
-              3,
-              8,
-              9,
-              10,
-              14
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              8,
-              9,
-              10,
-              11,
-              12,
-              14,
-              16
-            ],
-            "anchor_pages": [
-              1,
-              14
-            ]
-          },
-          {
-            "reference": "Genesis 2:1-3",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Numbers 14:20-35",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              11
-            ],
-            "chapter_pages": [
-              1,
-              11
-            ],
-            "anchor_pages": [
-              1
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 2:1-3.",
-          "Book mentioned without a clear chapter-level discussion of: Genesis 2:1-3."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–15: verified the connection Heiser makes among the wilderness warning, Psalm 95, and God’s creation rest; pp. 12–14 develop his present-and-future account of rest and his claim that Christ, not Torah observance, is the believer’s Sabbath.",
       "source_locator_before_grounding": "Official transcript, pp. 10–11",
       "automated_grounding_history": [
         {
@@ -54192,74 +54390,143 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 4:1-13."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.9,
+          "matched_claim_terms": 18,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              1,
+              1
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 4:1-13",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                8,
+                9,
+                10,
+                14
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14,
+                16
+              ],
+              "anchor_pages": [
+                1,
+                14
+              ]
+            },
+            {
+              "reference": "Genesis 2:1-3",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Numbers 14:20-35",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                11
+              ],
+              "anchor_pages": [
+                1
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 2:1-3.",
+            "Book mentioned without a clear chapter-level discussion of: Genesis 2:1-3."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–15: verified the connection Heiser makes among the wilderness warning, Psalm 95, and God’s creation rest; pp. 12–14 develop his present-and-future account of rest and his claim that Christ, not Torah observance, is the believer’s Sabbath.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 2:1-3."
-      }
-    },
-    {
-      "id": "nbp183-draft-01",
-      "episode_id": "nbp-a14597403675",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-183-hebrews-414-510/",
-      "source_locator": "Official transcript, pp. 10–11",
-      "review_status": "draft",
-      "evidence_classification": "theological_interpretation",
-      "research_domain": "New Testament interpretation and Christology",
-      "interpretive_qualifications": [
-        "This summarizes Heiser’s pastoral and theological reading; the passage’s claims about priesthood and salvation remain the textual basis."
-      ],
-      "original_explanation": "Heiser focuses on Jesus as the high priest in Hebrews 4:14–5:10, emphasizing that the one who mediates salvation also experienced human weakness and temptation. He argues that this shared humanity supports confidence that believers will not be turned away from eternal life because of weakness.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 4:14-5:10"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.67,
-        "matched_claim_terms": 14,
-        "claim_term_count": 21,
+        "claim_term_coverage": 0.81,
+        "matched_claim_terms": 21,
+        "claim_term_count": 26,
         "supporting_pages": [
           [
-            10,
-            11
+            8,
+            15
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 4:14-5:10",
+            "reference": "Hebrews 4:1-13",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               1,
               2,
               3,
-              4,
-              5,
-              6,
+              8,
+              9,
               10,
-              11,
-              12
+              14
             ],
             "chapter_pages": [
               1,
@@ -54268,13 +54535,75 @@
               4,
               5,
               6,
+              8,
+              9,
               10,
               11,
-              12
+              12,
+              14,
+              16
             ],
             "anchor_pages": [
+              8,
+              9,
               10,
+              14
+            ]
+          },
+          {
+            "reference": "Genesis 2:1-3",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Numbers 14",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
               11
+            ],
+            "chapter_pages": [
+              1,
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Psalms 95:7-11",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Matthew 11:28",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
             ]
           }
         ],
@@ -54285,10 +54614,42 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 2:1-3.",
+          "Book mentioned without a clear chapter-level discussion of: Genesis 2:1-3."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp183-draft-01",
+      "episode_id": "nbp-a14597403675",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-183-hebrews-414-510/",
+      "source_locator": "Official transcript, pp. 9–11",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews and Christology",
+      "interpretive_qualifications": [
+        "The claim that rebellion in the glorified state is extraordinarily unlikely is Heiser’s theological inference from union with Christ, not an explicit statement in Hebrews. He acknowledges that humans remain distinct from God."
+      ],
+      "original_explanation": "Heiser argues that Hebrews grounds believers’ confidence in Jesus’ human experience, obedience, and completed high-priestly work, rather than in their own moral performance. Applying this to future glorification, he says union with the sinless Christ makes rebellion in the new creation extraordinarily unlikely, though humans do not become God.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 4:14-5:10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 10:9-10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 John 3"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–11: verified that Heiser uses Jesus’ obedience and priestly role to ground confidence, then extends the argument to glorification and union with Christ; he explicitly invokes Hebrews 10 and 1 John 3.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -54401,95 +54762,165 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.67,
+          "matched_claim_terms": 14,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 4:14-5:10",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                10,
+                11,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                10,
+                11,
+                12
+              ],
+              "anchor_pages": [
+                10,
+                11
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–11: verified that Heiser uses Jesus’ obedience and priestly role to ground confidence, then extends the argument to glorification and union with Christ; he explicitly invokes Hebrews 10 and 1 John 3.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp184-draft-01",
-      "episode_id": "nbp-0e9243095c6e",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-184-hebrews-511-620/",
-      "source_locator": "Official transcript, pp. 1–4",
-      "review_status": "draft",
-      "evidence_classification": "theological_interpretation",
-      "research_domain": "New Testament interpretation and soteriology",
-      "interpretive_qualifications": [
-        "Interpretations of Hebrews 6 and eternal security differ substantially; this is Heiser’s reading, not a settled conclusion."
-      ],
-      "original_explanation": "Heiser reads Hebrews 6:4–6 in the larger argument about Christ’s priesthood and warns against turning back from the gospel to dead works. He distinguishes rejecting the gospel from losing salvation through sin and frames the warning around continued believing loyalty.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 5:11-6:20"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Hebrews 7:1-28"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.7,
-        "matched_claim_terms": 14,
-        "claim_term_count": 20,
+        "locator_changed": true,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 17,
+        "claim_term_count": 26,
         "supporting_pages": [
           [
-            1,
-            4
+            7,
+            7
+          ],
+          [
+            9,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 5:11-6:20",
+            "reference": "Hebrews 4:14-5:10",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              3
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              10,
+              11,
+              12
             ],
             "chapter_pages": [
               1,
+              2,
               3,
-              7,
-              14,
-              15
+              4,
+              5,
+              6,
+              10,
+              11,
+              12
             ],
             "anchor_pages": [
-              3
+              10,
+              11
             ]
           },
           {
-            "reference": "Hebrews 7:1-28",
+            "reference": "Hebrews 10:9-10",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4
+              9,
+              11
             ],
             "chapter_pages": [
-              4
+              3,
+              9,
+              11
             ],
             "anchor_pages": [
-              4
+              9,
+              11
+            ]
+          },
+          {
+            "reference": "1 John 3",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
             ]
           }
         ],
@@ -54500,10 +54931,43 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 7 and 9–11"
+      }
+    },
+    {
+      "id": "nbp184-draft-01",
+      "episode_id": "nbp-0e9243095c6e",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-184-hebrews-511-620/",
+      "source_locator": "Official transcript, pp. 6–10 and 16–23",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews and soteriology",
+      "interpretive_qualifications": [
+        "Heiser offers a particular reading of a disputed passage. He says its warning is not about losing salvation through a specific sin or inadequate moral performance, and explicitly leaves open the possibility that God can restore someone who has rejected the gospel."
+      ],
+      "original_explanation": "Heiser interprets Hebrews 6:4–6 as warning about people who once embraced the gospel and then deliberately reject it, particularly by returning to a works-based route to salvation. He distinguishes this apostasy from doubt or ordinary sin and reads “impossible” to restore them as extremely difficult or unlikely, not absolutely impossible. He links the warning to the call to turn from dead works and trust Christ’s work.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 5:11-6:20"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 15:1"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 19:23-26"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–10 and 16–23: verified Heiser’s distinction between deliberate apostasy, doubt, and sin; his link between the repentance of 6:6 and the dead works of 6:1; and his reading of “impossible” as great difficulty rather than absolute impossibility.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -54626,50 +55090,82 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 5:11-6:20."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.7,
+          "matched_claim_terms": 14,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              1,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 5:11-6:20",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                7,
+                14,
+                15
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Hebrews 7:1-28",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–10 and 16–23: verified Heiser’s distinction between deliberate apostasy, doubt, and sin; his link between the repentance of 6:6 and the dead works of 6:1; and his reading of “impossible” as great difficulty rather than absolute impossibility.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp185-draft-01",
-      "episode_id": "nbp-dee2e14f3f9c",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-185-hebrews-7/",
-      "source_locator": "Official transcript, pp. 13–14",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical reception",
-      "interpretive_qualifications": [
-        "Hebrews’ ancestral argument and the Shem identification are distinct claims; the latter is a later tradition, not an explicit statement in Genesis or Hebrews."
-      ],
-      "original_explanation": "Heiser discusses Hebrews 7’s argument that Levi paid tithes to Melchizedek through Abraham and how this supports the superiority of Christ’s priesthood. The episode also considers the later tradition identifying Melchizedek with Shem, distinguishing that tradition from Hebrews’ explicit argument.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 7:1-28"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 14:17-24"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Psalms 110:4"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -54677,98 +55173,71 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": true,
-        "claim_term_coverage": 0.78,
-        "matched_claim_terms": 14,
-        "claim_term_count": 18,
+        "claim_term_coverage": 0.7,
+        "matched_claim_terms": 21,
+        "claim_term_count": 30,
         "supporting_pages": [
           [
-            8,
+            3,
+            3
+          ],
+          [
+            6,
             10
           ],
           [
-            13,
-            14
+            16,
+            23
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 7:1-28",
+            "reference": "Hebrews 5:11-6:20",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              6,
-              7,
-              13,
-              14,
-              15,
-              16,
-              17,
-              19,
-              23
+              3
             ],
             "chapter_pages": [
               1,
-              2,
               3,
-              6,
               7,
-              13,
               14,
-              15,
-              16,
-              17,
-              19,
-              23
+              15
             ],
             "anchor_pages": [
-              13,
-              14
+              3
             ]
           },
           {
-            "reference": "Genesis 14:17-24",
+            "reference": "Romans 15:1",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              8,
-              9,
-              10
+              21
             ],
             "chapter_pages": [
-              4,
-              8,
-              9,
-              10,
-              11,
-              13
+              21
             ],
             "anchor_pages": [
-              8,
-              9,
-              10
+              21
             ]
           },
           {
-            "reference": "Psalms 110:4",
+            "reference": "Matthew 19:23-26",
             "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4,
-              5,
-              12,
-              13
+              22
             ],
             "chapter_pages": [
-              4,
-              5,
-              12,
-              13
+              22
             ],
             "anchor_pages": [
-              13
+              22
             ]
           }
         ],
@@ -54783,8 +55252,45 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 8–10 and 13–14"
-      },
+        "new_source_locator": "Official transcript, pp. 3, 6–10, and 16–23"
+      }
+    },
+    {
+      "id": "nbp185-draft-01",
+      "episode_id": "nbp-dee2e14f3f9c",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-185-hebrews-7/",
+      "source_locator": "Official transcript, pp. 5–14, 17–20, 23",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Hebrews and the reception of Melchizedek",
+      "interpretive_qualifications": [
+        "Heiser acknowledges corporate solidarity between Abraham and Levi, but disputes whether it fully explains Hebrews 7:10; he also presents Jeremiah 1:4–5 as open to a foreknowledge reading as well as a possible pre-existence reading.",
+        "The Targumic witnesses are later, but Heiser notes that the Shem identification itself may predate Christianity.",
+        "Heiser presents the proposed target of the rabbinic polemic as disputed and does not settle between the Christian and Jewish/Samaritan explanations."
+      ],
+      "original_explanation": "Heiser reads Hebrews 7:4–10 as using Abraham’s tithe to Melchizedek to establish Melchizedek’s priesthood as superior to Levi’s. He challenges what he calls the standard corporate-solidarity reading because it can leave verse 10’s “in the loins” clause unexplained, and proposes that the wording could imply Levi’s personal existence before birth without embodiment; he leaves this as a possibility rather than claiming Scripture teaches pre-existence with certainty. He rejects identifying Melchizedek as Shem for lack of biblical evidence, while tracing that identification in Targumic, rabbinic, and early Christian reception. He also reports competing proposals that later rabbinic arguments downgrading Melchizedek’s priesthood targeted Christian readings of Jesus or Jewish/Samaritan uses of Psalm 110 associated with Hasmonean rule.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 7:4-10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 14:17-20"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 110:4"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Jeremiah 1:4-5"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–14, 17–20, and 23: verified Heiser’s distinction between the corporate-solidarity reading and his tentative pre-existence proposal, his rejection of the Shem identification as lacking biblical support, and the competing explanations he reports for the later polemic.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -54991,18 +55497,273 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 8–10 and 13–14"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.78,
+          "matched_claim_terms": 14,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              8,
+              10
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 7:1-28",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6,
+                7,
+                13,
+                14,
+                15,
+                16,
+                17,
+                19,
+                23
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                13,
+                14,
+                15,
+                16,
+                17,
+                19,
+                23
+              ],
+              "anchor_pages": [
+                13,
+                14
+              ]
+            },
+            {
+              "reference": "Genesis 14:17-24",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8,
+                9,
+                10
+              ],
+              "chapter_pages": [
+                4,
+                8,
+                9,
+                10,
+                11,
+                13
+              ],
+              "anchor_pages": [
+                8,
+                9,
+                10
+              ]
+            },
+            {
+              "reference": "Psalms 110:4",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                5,
+                12,
+                13
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                13
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 8–10 and 13–14"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–14, 17–20, and 23: verified Heiser’s distinction between the corporate-solidarity reading and his tentative pre-existence proposal, his rejection of the Shem identification as lacking biblical support, and the competing explanations he reports for the later polemic.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 45,
+        "claim_term_count": 61,
+        "supporting_pages": [
+          [
+            5,
+            14
+          ],
+          [
+            17,
+            20
+          ],
+          [
+            23,
+            23
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Hebrews 7:4-10",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6,
+              7,
+              13,
+              14,
+              15,
+              16,
+              17,
+              19,
+              23
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              6,
+              7,
+              13,
+              14,
+              15,
+              16,
+              17,
+              19,
+              23
+            ],
+            "anchor_pages": [
+              6,
+              7,
+              13,
+              14,
+              17,
+              19,
+              23
+            ]
+          },
+          {
+            "reference": "Genesis 14:17-20",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              9,
+              10
+            ],
+            "chapter_pages": [
+              4,
+              8,
+              9,
+              10,
+              11,
+              13
+            ],
+            "anchor_pages": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Psalms 110:4",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              4,
+              5,
+              12,
+              13
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              12,
+              13
+            ],
+            "anchor_pages": [
+              5,
+              12,
+              13
+            ]
+          },
+          {
+            "reference": "Jeremiah 1:4-5",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              20
+            ],
+            "chapter_pages": [
+              20,
+              23
+            ],
+            "anchor_pages": [
+              20
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -110679,17 +111440,17 @@
     {
       "id": "nbp188-draft-01",
       "episode_id": "nbp-e0352313de03",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Ronn Johnson",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-188-ets-conference-interviews-part-2/",
-      "source_locator": "Official transcript, pp. 7 and 18–19",
+      "source_locator": "Official transcript, pp. 17–20",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament atonement and Gentile inclusion",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews, atonement, and Gentile inclusion",
       "interpretive_qualifications": [
-        "This is Ronn Johnson’s exploratory proposal; Hebrews 13 does not explicitly state that Gentiles had no access to atonement before Christ."
+        "Johnson explicitly presents this as an exploratory proposal. Hebrews 13 does not itself identify the “outside the camp” language as Gentile atonement, and the premise that Gentiles lacked access to atonement is Johnson’s claim."
       ],
-      "original_explanation": "Ronn Johnson proposes that Christ’s death ‘outside the camp’ can be read as an atoning ‘yes’ to Gentiles who had been outside Israel’s sacrificial system. Heiser and the other guests probe the proposal as a theological thought experiment rather than presenting it as a settled interpretation.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Johnson proposes, as a sacred-space thought experiment, that Jesus’ death “outside the camp” in Hebrews 13 might be an atoning “yes” to Gentiles he understands as having stood outside Israel’s sacrificial system. Carl Sanders adds a possible connection to the torn veil and the inclusion of Gentiles and other excluded people; the conversation tests these ideas rather than reaching a settled interpretation.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -110697,104 +111458,19 @@
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Romans 5:8-10"
+          "reference": "Acts 10"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Acts 10:44-48"
+          "reference": "Acts 15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Mark 15:38-39"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.48,
-        "matched_claim_terms": 10,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            7,
-            7
-          ],
-          [
-            18,
-            19
-          ],
-          [
-            29,
-            29
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Hebrews 13:11-13",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              19
-            ],
-            "chapter_pages": [
-              19
-            ],
-            "anchor_pages": [
-              19
-            ]
-          },
-          {
-            "reference": "Romans 5:8-10",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              7,
-              27
-            ],
-            "chapter_pages": [
-              7,
-              27
-            ],
-            "anchor_pages": [
-              7
-            ]
-          },
-          {
-            "reference": "Acts 10:44-48",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              29
-            ],
-            "chapter_pages": [
-              18,
-              20,
-              22,
-              29
-            ],
-            "anchor_pages": [
-              29
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 7, 18–19, and 29"
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 17–20: verified that Johnson calls the proposal a thought experiment, links it to Hebrews 13 and Cornelius, and that Sanders separately suggests a connection to Mark’s torn-veil scene.",
       "source_locator_before_grounding": "Official transcript, pp. 18–19",
       "automated_grounding_history": [
         {
@@ -110954,18 +111630,199 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 7, 18–19, and 29"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.48,
+          "matched_claim_terms": 10,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              7,
+              7
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              29,
+              29
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 13:11-13",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                19
+              ],
+              "chapter_pages": [
+                19
+              ],
+              "anchor_pages": [
+                19
+              ]
+            },
+            {
+              "reference": "Romans 5:8-10",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                27
+              ],
+              "chapter_pages": [
+                7,
+                27
+              ],
+              "anchor_pages": [
+                7
+              ]
+            },
+            {
+              "reference": "Acts 10:44-48",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                29
+              ],
+              "chapter_pages": [
+                18,
+                20,
+                22,
+                29
+              ],
+              "anchor_pages": [
+                29
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 7, 18–19, and 29"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 17–20: verified that Johnson calls the proposal a thought experiment, links it to Hebrews 13 and Cornelius, and that Sanders separately suggests a connection to Mark’s torn-veil scene.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.55,
+        "matched_claim_terms": 18,
+        "claim_term_count": 33,
+        "supporting_pages": [
+          [
+            17,
+            20
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Hebrews 13:11-13",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19
+            ],
+            "anchor_pages": [
+              19
+            ]
+          },
+          {
+            "reference": "Acts 10",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              18,
+              20,
+              22,
+              29
+            ],
+            "chapter_pages": [
+              18,
+              20,
+              22,
+              29
+            ],
+            "anchor_pages": [
+              18,
+              20
+            ]
+          },
+          {
+            "reference": "Acts 15",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              18
+            ],
+            "chapter_pages": [
+              18
+            ],
+            "anchor_pages": [
+              18
+            ]
+          },
+          {
+            "reference": "Mark 15:38-39",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Johnson"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Mark 15:38-39.",
+          "Book mentioned without a clear chapter-level discussion of: Mark 15:38-39."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -128584,69 +129441,29 @@
     {
       "id": "nbp180-draft-01",
       "episode_id": "nbp-b2ca1504e723",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Dr. Michael L. Brown",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-180-continuing-the-nar-conversation-with-dr-michael-l-brown/",
-      "source_locator": "Official transcript, pp. 6–7",
+      "source_locator": "Official transcript, pp. 6–8",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Pauline theology and church leadership",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "Brown says the boundaries of the NAR are unclear and that people associated with Peter Wagner do not necessarily identify with it. He presents his own view of continuing apostles and prophets, not a consensus position."
       ],
-      "original_explanation": "The follow-up conversation considers claims that apostles and prophets continue in the church, drawing on Ephesians 4 and 1 Corinthians 12. The discussion compares contemporary movement claims with Paul’s account of gifts and ministry.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Brown says his belief that small-a apostles and prophets continue in the church comes from his study of Ephesians 4 and 1 Corinthians 12, and that such figures have appeared through church history even when they were not called by those titles. He distinguishes this view from Wagner’s more specific claims about a new apostolic movement and criticizes the idea that every church needs an apostle over it.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
+          "reference": "Ephesians 4:11-13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
           "reference": "1 Corinthians 12:4-11"
         }
       ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.6,
-        "matched_claim_terms": 9,
-        "claim_term_count": 15,
-        "supporting_pages": [
-          [
-            6,
-            7
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "1 Corinthians 12:4-11",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              6
-            ],
-            "anchor_pages": [
-              6
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–8: verified that Brown, rather than Heiser, grounds the continuing small-a apostles-and-prophets position in Ephesians 4 and 1 Corinthians 12, and distinguishes it from the universal-apostle oversight he calls an abuse.",
       "source_locator_before_grounding": "Official transcript, episode discussion",
       "automated_grounding_history": [
         {
@@ -128733,42 +129550,64 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.6,
+          "matched_claim_terms": 9,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              6,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Corinthians 12:4-11",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                6
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–8: verified that Brown, rather than Heiser, grounds the continuing small-a apostles-and-prophets position in Ephesians 4 and 1 Corinthians 12, and distinguishes it from the universal-apostle oversight he calls an abuse.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp187-draft-01",
-      "episode_id": "nbp-f32c304ffd6e",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-187-ets-conference-interviews-part-1/",
-      "source_locator": "Official transcript, pp. 10–11",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Acts and philosophical apologetics",
-      "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
-      ],
-      "original_explanation": "A conference guest describes Paul’s speech in Acts 17 as a key text for Christian philosophy and apologetics. The interview considers Paul’s engagement with an audience in Athens and how the speech uses its cultural setting.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Acts 17:16-34"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -128776,9 +129615,240 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.53,
-        "matched_claim_terms": 8,
-        "claim_term_count": 15,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 17,
+        "claim_term_count": 27,
+        "supporting_pages": [
+          [
+            6,
+            8
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Ephesians 4:11-13",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "1 Corinthians 12:4-11",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Brown"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp187-draft-01",
+      "episode_id": "nbp-f32c304ffd6e",
+      "speaker": "Doug Groothuis",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-187-ets-conference-interviews-part-1/",
+      "source_locator": "Official transcript, pp. 10–11",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Acts and Christian apologetics",
+      "interpretive_qualifications": [
+        "Groothuis’s explanation of Colossians 2:8 as addressing an early or proto-Gnostic teaching is presented as a proposal, not a settled identification."
+      ],
+      "original_explanation": "Groothuis argues that Paul’s engagement with philosophers in Acts 17 models reasoned Christian apologetics. He says anti-intellectual readings of 1 Corinthians and Colossians confuse the cross’s offense to unbelievers with irrationality and extend Colossians’ warning against hollow, deceptive philosophy to philosophy as a whole.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Acts 17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Corinthians 1"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Colossians 2:8"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 10–11: verified that Groothuis, not Heiser, describes Paul reasoning with Stoic and Epicurean philosophers at the Areopagus and corrects two passages he says are used to justify anti-intellectualism.",
+      "automated_grounding_history": [
+        {
+          "status": "Source support confirmed by automated inspection",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 8,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 17:16-34",
+              "relationship_type": "primary_passage",
+              "status": "explicit_in_transcript",
+              "explicit_pages": [
+                11
+              ],
+              "anchor_pages": [
+                11
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "2",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 8,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 17:16-34",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                11
+              ],
+              "chapter_pages": [
+                11
+              ],
+              "anchor_pages": [
+                11
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 8,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Acts 17:16-34",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                11
+              ],
+              "chapter_pages": [
+                11
+              ],
+              "anchor_pages": [
+                11
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
+        }
+      ],
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 10–11: verified that Groothuis, not Heiser, describes Paul reasoning with Stoic and Epicurean philosophers at the Areopagus and corrects two passages he says are used to justify anti-intellectualism.",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed"
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.56,
+        "matched_claim_terms": 14,
+        "claim_term_count": 25,
         "supporting_pages": [
           [
             10,
@@ -128787,10 +129857,34 @@
         ],
         "relationship_checks": [
           {
-            "reference": "Acts 17:16-34",
+            "reference": "Acts 17",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "1 Corinthians 1",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Colossians 2:8",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               11
             ],
@@ -128805,14 +129899,46 @@
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Heiser"
+            "Groothuis"
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Corinthians 1.",
+          "Book mentioned without a clear chapter-level discussion of: 1 Corinthians 1."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp190-draft-01",
+      "episode_id": "nbp-eb0c32d689fb",
+      "speaker": "David Burnett",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-190-sbl-conference-interviews-part-1/",
+      "source_locator": "Official transcript, pp. 9–10",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pauline studies and apocalyptic interpretation",
+      "interpretive_qualifications": [
+        "Burnett presents the Deuteronomy connection as a proposal still under discussion, not an established reading. The dialogue describes Romans 4 and 1 Corinthians 15 as parts of his research project but does not spell out a direct textual link between them."
+      ],
+      "original_explanation": "Burnett describes a broader research project that includes his work on Romans 4 and a substantial study of resurrection in 1 Corinthians 15. He says he is exploring Deuteronomy 4 as a possible background to the creature list in 1 Corinthians 15; he reports that Michael Cover instead sees Genesis and Adam as the clear frame and has not yet heard Burnett’s full argument.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Corinthians 15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Romans 4"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Deuteronomy 4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–10: verified that Burnett describes 1 Corinthians 15 as a major dissertation topic, proposes Deuteronomy 4 as background to its creature list, and acknowledges Cover’s Genesis-and-Adam reading and reservations.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -128820,25 +129946,25 @@
           "method": "automated transcript page inspection",
           "locator_resolved": true,
           "locator_changed": false,
-          "claim_term_coverage": 0.53,
-          "matched_claim_terms": 8,
+          "claim_term_coverage": 0.47,
+          "matched_claim_terms": 7,
           "claim_term_count": 15,
           "supporting_pages": [
             [
-              10,
-              11
+              8,
+              9
             ]
           ],
           "relationship_checks": [
             {
-              "reference": "Acts 17:16-34",
+              "reference": "Romans 4:1-25",
               "relationship_type": "primary_passage",
               "status": "explicit_in_transcript",
               "explicit_pages": [
-                11
+                9
               ],
               "anchor_pages": [
-                11
+                9
               ]
             }
           ],
@@ -128860,29 +129986,73 @@
           "method": "automated transcript page inspection",
           "locator_resolved": true,
           "locator_changed": false,
-          "claim_term_coverage": 0.53,
-          "matched_claim_terms": 8,
+          "claim_term_coverage": 0.47,
+          "matched_claim_terms": 7,
           "claim_term_count": 15,
           "supporting_pages": [
             [
-              10,
-              11
+              8,
+              9
             ]
           ],
           "relationship_checks": [
             {
-              "reference": "Acts 17:16-34",
+              "reference": "Romans 4:1-25",
               "relationship_type": "primary_passage",
               "status": "chapter_mentioned_in_transcript",
               "support_level": "explicit_chapter_discussion",
               "explicit_pages": [
-                11
+                9
               ],
               "chapter_pages": [
-                11
+                9
               ],
               "anchor_pages": [
-                11
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.47,
+          "matched_claim_terms": 7,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 4:1-25",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                9
+              ],
+              "chapter_pages": [
+                9
+              ],
+              "anchor_pages": [
+                9
               ]
             }
           ],
@@ -128900,38 +130070,16 @@
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–10: verified that Burnett describes 1 Corinthians 15 as a major dissertation topic, proposes Deuteronomy 4 as background to its creature list, and acknowledges Cover’s Genesis-and-Adam reading and reservations.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp190-draft-01",
-      "episode_id": "nbp-eb0c32d689fb",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-190-sbl-conference-interviews-part-1/",
-      "source_locator": "Official transcript, pp. 8–9",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Pauline theology and Abraham",
-      "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
-      ],
-      "original_explanation": "The conference discussion revisits research on Romans 4 and Paul’s use of Abraham, including how that argument relates to the resurrection discussion in 1 Corinthians 15. It presents the texts as connected pieces in Paul’s reasoning.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Romans 4:1-25"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -128939,19 +130087,37 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.47,
-        "matched_claim_terms": 7,
-        "claim_term_count": 15,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 17,
+        "claim_term_count": 29,
         "supporting_pages": [
           [
-            8,
-            9
+            9,
+            10
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Romans 4:1-25",
+            "reference": "1 Corinthians 15",
             "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              9,
+              10
+            ],
+            "chapter_pages": [
+              9,
+              10
+            ],
+            "anchor_pages": [
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Romans 4",
+            "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
@@ -128963,114 +130129,33 @@
             "anchor_pages": [
               9
             ]
+          },
+          {
+            "reference": "Deuteronomy 4",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
           }
         ],
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Heiser"
+            "Burnett"
           ]
         },
         "notes": [
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
-      "automated_grounding_history": [
-        {
-          "status": "Source support confirmed by automated inspection",
-          "checked_at": "2026-12-20",
-          "method": "automated transcript page inspection",
-          "locator_resolved": true,
-          "locator_changed": false,
-          "claim_term_coverage": 0.47,
-          "matched_claim_terms": 7,
-          "claim_term_count": 15,
-          "supporting_pages": [
-            [
-              8,
-              9
-            ]
-          ],
-          "relationship_checks": [
-            {
-              "reference": "Romans 4:1-25",
-              "relationship_type": "primary_passage",
-              "status": "explicit_in_transcript",
-              "explicit_pages": [
-                9
-              ],
-              "anchor_pages": [
-                9
-              ]
-            }
-          ],
-          "speaker_check": {
-            "status": "consistent_with_transcript",
-            "surnames": [
-              "Heiser"
-            ]
-          },
-          "notes": [
-            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-          ],
-          "human_reviewed": false
-        },
-        {
-          "status": "Source support confirmed by automated inspection",
-          "engine_version": "2",
-          "checked_at": "2026-12-20",
-          "method": "automated transcript page inspection",
-          "locator_resolved": true,
-          "locator_changed": false,
-          "claim_term_coverage": 0.47,
-          "matched_claim_terms": 7,
-          "claim_term_count": 15,
-          "supporting_pages": [
-            [
-              8,
-              9
-            ]
-          ],
-          "relationship_checks": [
-            {
-              "reference": "Romans 4:1-25",
-              "relationship_type": "primary_passage",
-              "status": "chapter_mentioned_in_transcript",
-              "support_level": "explicit_chapter_discussion",
-              "explicit_pages": [
-                9
-              ],
-              "chapter_pages": [
-                9
-              ],
-              "anchor_pages": [
-                9
-              ]
-            }
-          ],
-          "speaker_check": {
-            "status": "consistent_with_transcript",
-            "surnames": [
-              "Heiser"
-            ]
-          },
-          "notes": [
-            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-          ],
-          "human_reviewed": false
-        }
-      ],
-      "editorial_review_state": {
-        "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
-        "human_editorial_approval": "not_reviewed",
-        "publication_eligibility_review": "not_changed"
-      },
-      "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
       }
     },
     {
@@ -129078,71 +130163,24 @@
       "episode_id": "nbp-cad5b278ce46",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-191-sbl-conference-interviews-part-2/",
-      "source_locator": "Official transcript, pp. 7 and 10–11",
+      "source_locator": "Official transcript, pp. 10–12",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Genesis and ancient religious traditions",
+      "research_domain": "Israelite religion and divine plurality",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "Heiser presents ancient Israelite belief as varied, not uniform, and explicitly marks his proposed rationale for worship at high places as speculative.",
+        "Giffone’s separate proposal that the final form balances inherited regional traditions is his own tentative explanation, not Heiser’s position."
       ],
-      "original_explanation": "The interview discusses Genesis 6 and the divine beings tradition alongside ancient religious material, including the account of Elijah and Baal’s prophets in 1 Kings 18. The conversation explores how biblical writers engage their cultural setting.",
+      "original_explanation": "Answering Ben Giffone’s question about whether the Elijah narratives treat Baal as real, Heiser argues that their writers likely regarded Baal as some kind of divine entity. He reasons from the assumed reality of other spiritual beings in older Israelite religion and appeals to what he describes as later Qumran references to divine plurality. On this reading, worshiping Baal means transferring allegiance to a rival, not merely withholding worship from Yahweh. He does not resolve why Elijah offers sacrifice outside Jerusalem; he tentatively suggests that some Israelites may have preferred Yahweh’s worship at a high place to Baal’s.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Genesis 6:1-4"
+          "reference": "1 Kings 18"
         }
       ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.62,
-        "matched_claim_terms": 13,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            7,
-            7
-          ],
-          [
-            10,
-            11
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Genesis 6:1-4",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              7
-            ],
-            "chapter_pages": [
-              7
-            ],
-            "anchor_pages": [
-              7
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 10–12: pp. 10–11 verify that Heiser answers Giffone’s question affirmatively while qualifying the claim through diversity in Israelite belief and divine plurality; p. 11 distinguishes Giffone’s tentative account of the narrative’s composition; p. 12 verifies that Heiser labels his high-place rationale speculative.",
       "source_locator_before_grounding": "Official transcript, episode discussion",
       "automated_grounding_history": [
         {
@@ -129237,72 +130275,97 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 13,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 6:1-4",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                7
+              ],
+              "chapter_pages": [
+                7
+              ],
+              "anchor_pages": [
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 10–12: pp. 10–11 verify that Heiser answers Giffone’s question affirmatively while qualifying the claim through diversity in Israelite belief and divine plurality; p. 11 distinguishes Giffone’s tentative account of the narrative’s composition; p. 12 verifies that Heiser labels his high-place rationale speculative.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp192-draft-01",
-      "episode_id": "nbp-fba8d6bda382",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-192-sbl-conference-interviews-part-3/",
-      "source_locator": "Official transcript, pp. 4–5",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Leviticus and priestly ritual",
-      "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
-      ],
-      "original_explanation": "A conference guest refers to research on Leviticus 10 while discussing the work involved in biblical scholarship. The passage’s account of Nadab and Abihu provides the specific scriptural focus mentioned in the interview.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Leviticus 10:1-3"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.21,
-        "matched_claim_terms": 4,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.62,
+        "matched_claim_terms": 30,
+        "claim_term_count": 48,
         "supporting_pages": [
           [
-            4,
-            5
+            10,
+            12
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Leviticus 10:1-3",
+            "reference": "1 Kings 18",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              4
+              10
             ],
             "chapter_pages": [
-              4
+              10
             ],
             "anchor_pages": [
-              4
+              10
             ]
           }
         ],
@@ -129313,10 +130376,33 @@
           ]
         },
         "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp192-draft-01",
+      "episode_id": "nbp-fba8d6bda382",
+      "speaker": "Tim Mackie",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-192-sbl-conference-interviews-part-3/",
+      "source_locator": "Official transcript, pp. 3–5",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Biblical interpretation and intertextuality",
+      "interpretive_qualifications": [
+        "The reference to Leviticus 10 is passing and illustrative, not a claim about the chapter’s meaning."
+      ],
+      "original_explanation": "Mackie says that tracing the Old Testament quotations and cross-references in the New Testament helped him understand Jesus and the apostles’ claims about him. He mentions wanting to listen to an episode about Leviticus 10 as an example of his study and listening habits; the interview does not interpret Leviticus 10 itself.",
+      "scripture_relationship_count": 1,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Leviticus 10"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–5: p. 3 contains Mackie’s account of reading the New Testament through its Old Testament background; p. 4 mentions Leviticus 10 as a podcast episode he wants to hear while commuting, with no exegesis of that chapter.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -129400,18 +130486,107 @@
             "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.21,
+          "matched_claim_terms": 4,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Leviticus 10:1-3",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–5: p. 3 contains Mackie’s account of reading the New Testament through its Old Testament background; p. 4 mentions Leviticus 10 as a podcast episode he wants to hear while commuting, with no exegesis of that chapter.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.5,
+        "matched_claim_terms": 10,
+        "claim_term_count": 20,
+        "supporting_pages": [
+          [
+            3,
+            5
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Leviticus 10",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Mackie"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -132230,16 +133405,16 @@
     {
       "id": "nbp189-draft-01",
       "episode_id": "nbp-6dbdfe3e653c",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Dr. Michael S. Heiser, responding to an unnamed audience questioner",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-189-live-from-boston/",
-      "source_locator": "Official transcript, pp. 24–25",
+      "source_locator": "Official transcript, pp. 22–24",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Pauline theology and human accountability",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Romans and human accountability",
       "interpretive_qualifications": [
-        "Drafted from the transcript text and recorded as an episode interpretation; source claims require scholarly review."
+        "Heiser characterizes this as a minority view among evangelicals and notes its presence in Eastern Orthodox thought. He expressly declines to provide a typology for when a child becomes accountable."
       ],
-      "original_explanation": "The live Q&A considers death, original sin, and the age of accountability in light of Romans 5:12. Heiser discusses how Paul’s account of Adam’s sin and death bears on human mortality and responsibility.",
+      "original_explanation": "Responding to a question about original sin and a child’s accountability, Heiser says his reading of Romans 5:12 does not make people guilty for another person’s sin; people are accountable when and because they sin. He affirms a category of innocence but says the text does not let him identify a precise age or a detailed threshold for accountability.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -132247,60 +133422,8 @@
           "reference": "Romans 5:12"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.31,
-        "matched_claim_terms": 4,
-        "claim_term_count": 13,
-        "supporting_pages": [
-          [
-            24,
-            25
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Romans 5:12",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              1,
-              22,
-              24,
-              25
-            ],
-            "chapter_pages": [
-              1,
-              22,
-              24,
-              25
-            ],
-            "anchor_pages": [
-              24,
-              25
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 22–24: verified the question’s focus on original sin and age of accountability, Heiser’s personal-sin reading of Romans 5:12, his affirmation of innocence, and his refusal to assign an age threshold.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -132399,18 +133522,123 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Romans 5:12."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.31,
+          "matched_claim_terms": 4,
+          "claim_term_count": 13,
+          "supporting_pages": [
+            [
+              24,
+              25
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Romans 5:12",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                22,
+                24,
+                25
+              ],
+              "chapter_pages": [
+                1,
+                22,
+                24,
+                25
+              ],
+              "anchor_pages": [
+                24,
+                25
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 22–24: verified the question’s focus on original sin and age of accountability, Heiser’s personal-sin reading of Romans 5:12, his affirmation of innocence, and his refusal to assign an age threshold.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.6,
+        "matched_claim_terms": 12,
+        "claim_term_count": 20,
+        "supporting_pages": [
+          [
+            22,
+            24
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Romans 5:12",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              1,
+              22,
+              24,
+              25
+            ],
+            "chapter_pages": [
+              1,
+              22,
+              24,
+              25
+            ],
+            "anchor_pages": [
+              22,
+              24
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "Heiser",
+            "questioner"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -139816,6 +141044,85 @@
         ],
         "human_reviewed": false
       }
+    },
+    {
+      "speaker": "Ben Giffone",
+      "source_locator": "Official transcript, pp. 10–12",
+      "original_explanation": "Giffone asks how the Carmel sacrifice in 1 Kings 18, performed by a non-Aaronide outside Jerusalem, fits a history that emphasizes centralized worship. After considering an exceptional event and a confrontation on Baal’s territory, he offers a tentative literary explanation: compilers preserved regional traditions while the story affirms Yahweh’s sovereignty beyond Jerusalem, without inviting readers to imitate the altar.",
+      "interpretive_qualifications": [
+        "Giffone calls this a hunch and discusses alternatives. Heiser’s suggestion that the episode might reflect pragmatic worship at a high place is also explicitly speculative."
+      ],
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Kings and worship centralization",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Kings 18"
+        }
+      ],
+      "id": "nbp191-ben-giffone-centralization-01",
+      "episode_id": "nbp-cad5b278ce46",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-191-sbl-conference-interviews-part-2/",
+      "scripture_relationship_count": 1,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 10–12: verified Giffone’s question about Elijah’s status and location, his consideration of competing explanations, and his tentative proposal that the narrative preserves regional traditions while affirming Yahweh’s sovereignty."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 10–12: verified Giffone’s question about Elijah’s status and location, his consideration of competing explanations, and his tentative proposal that the narrative preserves regional traditions while affirming Yahweh’s sovereignty.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.31,
+        "matched_claim_terms": 11,
+        "claim_term_count": 36,
+        "supporting_pages": [
+          [
+            10,
+            12
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Kings 18",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Giffone"
+          ]
+        },
+        "notes": [
+          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -140187,14 +141494,14 @@
     ],
     "status_counts": {
       "Source support confirmed by automated inspection": 346,
-      "Requires editorial clarification": 122,
+      "Requires editorial clarification": 123,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 475,
+    "processed_observations": 476,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -140593,10 +141900,35 @@
           "nbp172-royal-priesthood-melchizedek-draft-01"
         ],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 14,
+        "label": "Autonomous dialogue inspection batch 14",
+        "inspected_ids": [
+          "nbp177-draft-01",
+          "nbp178-draft-01",
+          "nbp180-draft-01",
+          "nbp181-draft-01",
+          "nbp182-draft-01",
+          "nbp183-draft-01",
+          "nbp184-draft-01",
+          "nbp187-draft-01",
+          "nbp188-draft-01",
+          "nbp189-draft-01",
+          "nbp190-draft-01",
+          "nbp192-draft-01",
+          "nbp185-draft-01",
+          "nbp191-draft-01",
+          "nbp191-ben-giffone-centralization-01"
+        ],
+        "created_ids": [
+          "nbp191-ben-giffone-centralization-01"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 187,
-    "remaining_pending_count": 288,
+    "completed_count": 202,
+    "remaining_pending_count": 274,
     "updated_at": "2026-12-21"
   }
 }
