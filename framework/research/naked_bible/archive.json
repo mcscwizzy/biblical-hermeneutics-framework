@@ -83232,104 +83232,36 @@
       "episode_id": "nbp-027d1932f72f",
       "speaker": "Dr. Carmen Imes",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-302-bearing-gods-name/",
-      "source_locator": "Official transcript, pp. 5, 8–10, and 13–15",
+      "source_locator": "Official transcript, pp. 7–16",
       "review_status": "draft",
       "evidence_classification": "theological_interpretation",
       "research_domain": "Hebrew Bible covenant theology and Christian interpretation",
       "interpretive_qualifications": [
-        "This records Imes’ account of bearing the divine name; Christian applications to Torah require attention to covenantal and historical differences."
+        "Imes identifies the covenant-representation reading as a minority interpretation and says the idea came to her through Daniel Block.",
+        "Her Christian application preserves a distinction between the law’s setting in Israel and later contexts; she rejects both discarding the Old Testament and reproducing Israelite practice wholesale."
       ],
-      "original_explanation": "Guest scholar Carmen Imes discusses bearing God’s name as representing God’s character and vocation as a people. She relates that idea to Torah and the Sinai events, and asks how the Old Testament law should inform believers without being misapplied.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Imes proposes that Exodus 20:7 prohibits bearing Yahweh’s name emptily by living in a way that misrepresents him, rather than primarily forbidding speech or oath-taking. At Sinai, she says, Israel is claimed as Yahweh’s covenant people and must represent him among the nations. She also argues that the law describes faithful life after deliverance, not a means of earning salvation; Christians should read it in its ancient setting and consider how its purposes carry forward without applying Israel’s laws wholesale.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
+          "reference": "Exodus 20:7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
           "reference": "Exodus 19:5-6"
         },
         {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 20:1-17"
+          "relationship_type": "interpretive_association",
+          "reference": "Exodus 28:1-43"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Numbers 6:22-27"
+          "reference": "Matthew 5:17"
         }
       ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 13,
-        "claim_term_count": 19,
-        "supporting_pages": [
-          [
-            5,
-            5
-          ],
-          [
-            8,
-            10
-          ],
-          [
-            13,
-            15
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Exodus 19:5-6",
-            "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Exodus 20:1-17",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              5,
-              11
-            ],
-            "anchor_pages": [
-              5
-            ]
-          },
-          {
-            "reference": "Numbers 6:22-27",
-            "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Imes"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Numbers 6:22-27.",
-          "Book mentioned without a clear chapter-level discussion of: Exodus 19:5-6.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 19:5-6."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–16: Imes explains her non-speech reading of the name command, links it to Israel’s priestly vocation, and qualifies Christian use of Torah through historical context.",
       "source_locator_before_grounding": "Official transcript, pp. 1–25 (episode discussion)",
       "automated_grounding_history": [
         {
@@ -83467,18 +83399,170 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 19:5-6."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 13,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              5,
+              5
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 19:5-6",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Exodus 20:1-17",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5,
+                11
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Numbers 6:22-27",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Imes"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Numbers 6:22-27.",
+            "Book mentioned without a clear chapter-level discussion of: Exodus 19:5-6.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 19:5-6."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–16: Imes explains her non-speech reading of the name command, links it to Israel’s priestly vocation, and qualifies Christian use of Torah through historical context.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Numbers 6:22-27."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 28,
+        "claim_term_count": 38,
+        "supporting_pages": [
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            16
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 20:7",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              11
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Exodus 19:5-6",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Exodus 28:1-43",
+            "relationship_type": "interpretive_association",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Matthew 5:17",
+            "relationship_type": "supporting_scripture",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Imes"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 19:5-6, Exodus 28:1-43, Matthew 5:17.",
+          "Book mentioned without a clear chapter-level discussion of: Exodus 19:5-6, Exodus 28:1-43.",
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 5 and 7–16"
       }
     },
     {
@@ -83486,95 +83570,36 @@
       "episode_id": "nbp-873122ffe7fd",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-303-exodus-26-27-part-1/",
-      "source_locator": "Official transcript, pp. 3–4",
+      "source_locator": "Official transcript, pp. 3–11",
       "review_status": "draft",
       "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and sacred space",
+      "research_domain": "Hebrew Bible literary theology and sacred space",
       "interpretive_qualifications": [
-        "The theological reading should remain tied to the text’s particular furnishings and layout rather than reducing the instructions to a single symbol."
+        "Heiser reports and endorses proposed literary and theological parallels, while acknowledging that not all arguments in the cited scholarship are persuasive.",
+        "The parallels support his theological reading of the instructions; they do not by themselves establish literary dependence or a single compositional model."
       ],
-      "original_explanation": "Heiser reads the Tabernacle descriptions in Exodus 26–27 as carrying theological meaning rather than serving only as construction specifications. The episode asks how the sanctuary’s design contributes to Israel’s understanding of sacred space and divine presence.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Heiser argues that the Tabernacle instructions communicate theology through the sanctuary’s design. He relates its graded zones of holiness to access on Sinai and to Eden and creation imagery, including parallels involving ordered space, Sabbath, and the sanctuary’s construction. He presents these patterns as signs of divine presence and renewed sacred space, drawing on scholarship by Angel Manuel Rodriguez and others.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Exodus 26:1-37"
+          "reference": "Exodus 26:1-27:21"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Exodus 27:1-21"
+          "reference": "Exodus 25:8"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Exodus 19:10-24:11"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Genesis 1:1-2:3"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.45,
-        "matched_claim_terms": 9,
-        "claim_term_count": 20,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ],
-          [
-            10,
-            10
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Exodus 26:1-37",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              10
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              10
-            ],
-            "anchor_pages": [
-              10
-            ]
-          },
-          {
-            "reference": "Exodus 27:1-21",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              4
-            ],
-            "chapter_pages": [
-              4
-            ],
-            "anchor_pages": [
-              4
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 3–4 and 10"
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–11: Heiser frames the instructions as theological messaging, develops the Sinai-zone comparison and creation patterns, and notes that some proposed parallels are stronger than others.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -83699,18 +83724,189 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 3–4 and 10"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.45,
+          "matched_claim_terms": 9,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 26:1-37",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                10
+              ],
+              "anchor_pages": [
+                10
+              ]
+            },
+            {
+              "reference": "Exodus 27:1-21",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 3–4 and 10"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–11: Heiser frames the instructions as theological messaging, develops the Sinai-zone comparison and creation patterns, and notes that some proposed parallels are stronger than others.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.7,
+        "matched_claim_terms": 23,
+        "claim_term_count": 33,
+        "supporting_pages": [
+          [
+            3,
+            11
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 26:1-27:21",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              10
+            ],
+            "anchor_pages": [
+              3,
+              10
+            ]
+          },
+          {
+            "reference": "Exodus 25:8",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3,
+              7,
+              8,
+              10,
+              15
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Exodus 19:10-24:11",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Genesis 1:1-2:3",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -83718,15 +83914,16 @@
       "episode_id": "nbp-7e4f5ef62696",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-304-exodus-26-27-part-2/",
-      "source_locator": "Official transcript, pp. 4–5",
+      "source_locator": "Official transcript, pp. 3–14",
       "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "Hebrew Bible history and sanctuary",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Hebrew Bible sanctuary history and textual interpretation",
       "interpretive_qualifications": [
-        "The references require historical and textual interpretation; this draft does not establish the Tabernacle’s precise later use or location."
+        "The proposed placement is disputed, not established history; Heiser distinguishes Friedman’s proposal from his own account and includes serious objections.",
+        "Heiser notes that the wording in 1 Chronicles 17:5 has a textual variant and that some later uses of “tabernacle” may be generic or metaphorical."
       ],
-      "original_explanation": "Heiser discusses Old Testament references that appear to place the Tabernacle in use after the Temple was built. The episode asks whether the tent sanctuary continued as part of Israel’s worship and how the wording of those passages bears on that historical question.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Heiser presents Richard Elliott Friedman’s proposal that a tent sanctuary was placed inside Solomon’s Temple. Friedman’s case combines a revised reconstruction of the Tabernacle’s dimensions with passages that continue to use tent or tabernacle language for worship associated with the Temple. Heiser explains why the proposal appeals to him, then presents alternative readings and Victor Hurowitz’s strong rejection of its textual and dimensional arguments.",
+      "scripture_relationship_count": 9,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -83738,92 +83935,35 @@
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "2 Chronicles 1:3-6"
+          "reference": "2 Samuel 7:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Chronicles 16:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Chronicles 16:37-38"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Chronicles 17:4-5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Chronicles 9:17-21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "2 Chronicles 29:3-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 132:7"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.55,
-        "matched_claim_terms": 11,
-        "claim_term_count": 20,
-        "supporting_pages": [
-          [
-            4,
-            5
-          ],
-          [
-            9,
-            9
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Exodus 26:1-37",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              9
-            ],
-            "chapter_pages": [
-              1,
-              5,
-              9,
-              12,
-              18
-            ],
-            "anchor_pages": [
-              9
-            ]
-          },
-          {
-            "reference": "1 Kings 8:1-9",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              3,
-              4
-            ],
-            "chapter_pages": [
-              3,
-              4
-            ],
-            "anchor_pages": [
-              4
-            ]
-          },
-          {
-            "reference": "2 Chronicles 1:3-6",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 2 Chronicles 1:3-6.",
-          "Book mentioned without a clear chapter-level discussion of: 2 Chronicles 1:3-6.",
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-        ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 4–5 and 9"
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–14: Heiser lays out Friedman’s dimensional and textual case, including the tent references in Samuel, Chronicles, and Psalms, then summarizes Hurowitz’s objections.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -83973,46 +84113,100 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 4–5 and 9"
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.55,
+          "matched_claim_terms": 11,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 26:1-37",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9
+              ],
+              "chapter_pages": [
+                1,
+                5,
+                9,
+                12,
+                18
+              ],
+              "anchor_pages": [
+                9
+              ]
+            },
+            {
+              "reference": "1 Kings 8:1-9",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4
+              ],
+              "chapter_pages": [
+                3,
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            },
+            {
+              "reference": "2 Chronicles 1:3-6",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 2 Chronicles 1:3-6.",
+            "Book mentioned without a clear chapter-level discussion of: 2 Chronicles 1:3-6.",
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 4–5 and 9"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–14: Heiser lays out Friedman’s dimensional and textual case, including the tent references in Samuel, Chronicles, and Psalms, then summarizes Hurowitz’s objections.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 2 Chronicles 1:3-6."
-      }
-    },
-    {
-      "id": "nbp306-draft-01",
-      "episode_id": "nbp-08170f47a002",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-306-exodus-28-29/",
-      "source_locator": "Official transcript, pp. 3–4 and 12",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "The symbolic reading is interpretive and does not replace the instructions’ practical and ritual functions."
-      ],
-      "original_explanation": "Heiser reads the priestly garments in Exodus 28–29 as carrying theological themes of kingship, mediation, and Israel’s mission to the nations. The episode treats the vestments as part of the priest’s representative role rather than as decorative details alone.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 28:1-43"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 29:1-46"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -84020,62 +84214,158 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 10,
-        "claim_term_count": 20,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 23,
+        "claim_term_count": 31,
         "supporting_pages": [
           [
             3,
-            4
-          ],
-          [
-            12,
-            12
+            14
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 28:1-43",
+            "reference": "Exodus 26:1-37",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4,
-              5,
-              12,
-              13,
-              14
+              9
             ],
             "chapter_pages": [
               1,
-              3,
-              4,
               5,
-              6,
+              9,
               12,
-              13,
-              14,
-              16,
-              20
+              18
             ],
             "anchor_pages": [
-              4,
-              12
+              9
             ]
           },
           {
-            "reference": "Exodus 29:1-46",
+            "reference": "1 Kings 8:1-9",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              12,
-              19
+              3,
+              4
             ],
             "chapter_pages": [
               3,
-              12,
-              19
+              4
+            ],
+            "anchor_pages": [
+              3,
+              4
+            ]
+          },
+          {
+            "reference": "2 Samuel 7:1-6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8,
+              9,
+              10
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "1 Chronicles 16:1-6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "1 Chronicles 16:37-38",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "1 Chronicles 17:4-5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9,
+              12
+            ],
+            "chapter_pages": [
+              9,
+              12
+            ],
+            "anchor_pages": [
+              9,
+              12
+            ]
+          },
+          {
+            "reference": "1 Chronicles 9:17-21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "2 Chronicles 29:3-7",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Psalms 132:7",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              12
+            ],
+            "chapter_pages": [
+              12
             ],
             "anchor_pages": [
               12
@@ -84092,7 +84382,47 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp306-draft-01",
+      "episode_id": "nbp-08170f47a002",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-306-exodus-28-29/",
+      "source_locator": "Official transcript, pp. 3–13",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrew Bible priesthood and sacred space",
+      "interpretive_qualifications": [
+        "Heiser calls the cited scholars’ divine-image conclusion overstated or incomplete, invoking Genesis 1 and Exodus 19’s corporate priestly language.",
+        "The royal associations are interpretive patterns; the source quoted by Heiser cautions against extending them to every feature of Aaron’s vestments."
+      ],
+      "original_explanation": "Heiser draws on scholarship linking the high priest’s garments to the Tabernacle’s graded sacred spaces and to royal regalia. He sees the clothing as marking the priest’s distinctive access and role, while cautioning that royal imagery does not make the priest a deity or make every garment royal. He adds that the image-bearing vocation is shared by humanity and Israel’s “kingdom of priests,” and connects the separated priestly and royal roles to later readings of the Messiah as priest-king.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 28:1-43"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 19:6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 1:26-27"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 110:4"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 7:11-28"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–13: Heiser relates garment materials to sanctuary zones, notes royal associations, and corrects the suggestion that the high priest alone bears divine-image significance.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -84247,105 +84577,206 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 28:1-43."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 10,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 28:1-43",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                12,
+                13,
+                14
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                12,
+                13,
+                14,
+                16,
+                20
+              ],
+              "anchor_pages": [
+                4,
+                12
+              ]
+            },
+            {
+              "reference": "Exodus 29:1-46",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                12,
+                19
+              ],
+              "chapter_pages": [
+                3,
+                12,
+                19
+              ],
+              "anchor_pages": [
+                12
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–13: Heiser relates garment materials to sanctuary zones, notes royal associations, and corrects the suggestion that the high priest alone bears divine-image significance.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp307-draft-01",
-      "episode_id": "nbp-1111c4a05e06",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-307-exodus-30-31/",
-      "source_locator": "Official transcript, pp. 16–18",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "This is a thematic overview; the episode does not reduce incense or craftsmanship to one symbolic meaning."
-      ],
-      "original_explanation": "Heiser discusses the incense altar, horn imagery, incense, and the craftsmen Bezalel and Oholiab in Exodus 30–31. He attends to how sanctuary ritual and skilled work function within the Tabernacle instructions.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 30:1-38"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 31:1-18"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.75,
-        "matched_claim_terms": 12,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.71,
+        "matched_claim_terms": 24,
+        "claim_term_count": 34,
         "supporting_pages": [
           [
-            16,
-            18
+            3,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 30:1-38",
+            "reference": "Exodus 28:1-43",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               4,
-              10,
+              5,
+              12,
               13,
-              14,
-              15,
-              17
+              14
             ],
             "chapter_pages": [
               1,
               3,
               4,
-              10,
+              5,
+              6,
+              12,
               13,
               14,
-              15,
-              17
+              16,
+              20
             ],
             "anchor_pages": [
-              17
+              4,
+              5,
+              12,
+              13
             ]
           },
           {
-            "reference": "Exodus 31:1-18",
+            "reference": "Exodus 19:6",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              18
+              11,
+              16,
+              17
             ],
             "chapter_pages": [
-              17,
+              11,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Genesis 1:26-27",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              9,
+              11,
               18
             ],
             "anchor_pages": [
-              18
+              11
             ]
+          },
+          {
+            "reference": "Psalms 110:4",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Hebrews 7:11-28",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -84355,10 +84786,51 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Hebrews 7:11-28.",
+          "Book mentioned without a clear chapter-level discussion of: Hebrews 7:11-28."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp307-draft-01",
+      "episode_id": "nbp-1111c4a05e06",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-307-exodus-30-31/",
+      "source_locator": "Official transcript, pp. 4–14",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrew Bible sanctuary ritual and sacred space",
+      "interpretive_qualifications": [
+        "Heiser presents the meaning of altar horns as context-dependent rather than settled.",
+        "Heiser attributes the cloud interpretation to scholarship he discusses and does not deny incense’s practical effect on smell."
+      ],
+      "original_explanation": "Heiser compares the outer bronze altar with the gold incense altar near the Ark, reading their materials and locations as markers of different proximity to divine presence. He treats altar horns as possible symbols of power or ritual efficacy, while stressing that their precise significance varies by context. He argues that the incense cloud both screens the high priest and recalls God’s presence, while the distinctive incense marks sacred space; he acknowledges that incense also had a practical effect on odors.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 30:1-10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 27:1-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 16:2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 16:13"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Exodus 13:21"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–14: Heiser compares the two altars, surveys the uncertain symbolism of horns, and explains the incense cloud’s relation to divine presence and sacred space.",
       "source_locator_before_grounding": "Official transcript, pp. 4–5",
       "automated_grounding_history": [
         {
@@ -84500,46 +84972,91 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 30:1-38."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.75,
+          "matched_claim_terms": 12,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              16,
+              18
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 30:1-38",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                10,
+                13,
+                14,
+                15,
+                17
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                10,
+                13,
+                14,
+                15,
+                17
+              ],
+              "anchor_pages": [
+                17
+              ]
+            },
+            {
+              "reference": "Exodus 31:1-18",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                18
+              ],
+              "chapter_pages": [
+                17,
+                18
+              ],
+              "anchor_pages": [
+                18
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–14: Heiser compares the two altars, surveys the uncertain symbolism of horns, and explains the incense cloud’s relation to divine presence and sacred space.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp308-draft-01",
-      "episode_id": "nbp-ce68a856c418",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-308-exodus-32/",
-      "source_locator": "Official transcript, pp. 1 and 6–8",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ancient religion",
-      "interpretive_qualifications": [
-        "The precise intended representation of the calf is debated; this draft does not assume the Israelites simply abandoned Yahweh for an unrelated deity."
-      ],
-      "original_explanation": "Heiser reads the golden-calf episode as a crisis shaped by Moses’ absence and the people’s uncertainty about divine presence and leadership. He examines what the calf represented and how Israel’s demand for a visible god becomes an act of apostasy.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 32:1-35"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 20:1-6"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -84547,71 +85064,108 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.41,
-        "matched_claim_terms": 7,
-        "claim_term_count": 17,
+        "claim_term_coverage": 0.78,
+        "matched_claim_terms": 31,
+        "claim_term_count": 40,
         "supporting_pages": [
           [
-            1,
-            1
-          ],
-          [
-            6,
-            8
+            4,
+            14
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 32:1-35",
+            "reference": "Exodus 30:1-10",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              1,
               4,
-              6,
-              7,
-              8,
-              12,
-              13,
-              14,
-              16,
-              21
+              10,
+              14
             ],
             "chapter_pages": [
               1,
+              3,
               4,
-              6,
-              7,
-              8,
-              12,
+              10,
               13,
               14,
-              16,
-              21
+              15,
+              17
             ],
             "anchor_pages": [
-              1,
-              6,
-              7,
-              8
+              4,
+              10,
+              14
             ]
           },
           {
-            "reference": "Exodus 20:1-6",
+            "reference": "Exodus 27:1-8",
             "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              9
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              9
+            ],
+            "anchor_pages": [
+              4,
+              9
+            ]
+          },
+          {
+            "reference": "Leviticus 16:2",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              5,
+              11,
+              12
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Leviticus 16:13",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              5,
+              11,
+              12
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Exodus 13:21",
+            "relationship_type": "comparative_context",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              6,
-              22
+              14
             ],
             "chapter_pages": [
-              6,
-              22
+              14
             ],
             "anchor_pages": [
-              6
+              14
             ]
           }
         ],
@@ -84625,7 +85179,39 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp308-draft-01",
+      "episode_id": "nbp-ce68a856c418",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-308-exodus-32/",
+      "source_locator": "Official transcript, pp. 4–9",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Exodus narrative and ancient Israelite religion",
+      "interpretive_qualifications": [
+        "Heiser does not resolve whether the calf was meant to represent Yahweh or replace him; he presents the narrative’s wording as ambiguous.",
+        "The panic-and-presence framing draws on Hundley’s interpretation, which Heiser reports and develops."
+      ],
+      "original_explanation": "Heiser reads the people’s demand for a calf against Moses’ forty-day absence and the loss of an evident divine presence. Drawing on Michael Hundley’s analysis, he presents two possible motives: manifesting Yahweh’s presence or replacing Yahweh and Moses. The plural “gods” language leaves the intended identity unclear, but Heiser argues that either motive makes the act idolatrous in light of the command against images.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 32:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 24:18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 20:4-6"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–9: Heiser connects the demand to Moses’ absence, then explains the competing readings of the calf and the ambiguous plural elohim.",
       "source_locator_before_grounding": "Official transcript, pp. 7–8",
       "automated_grounding_history": [
         {
@@ -84780,46 +85366,105 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.41,
+          "matched_claim_terms": 7,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              1,
+              1
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 32:1-35",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                4,
+                6,
+                7,
+                8,
+                12,
+                13,
+                14,
+                16,
+                21
+              ],
+              "chapter_pages": [
+                1,
+                4,
+                6,
+                7,
+                8,
+                12,
+                13,
+                14,
+                16,
+                21
+              ],
+              "anchor_pages": [
+                1,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "reference": "Exodus 20:1-6",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                6,
+                22
+              ],
+              "chapter_pages": [
+                6,
+                22
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–9: Heiser connects the demand to Moses’ absence, then explains the competing readings of the calf and the ambiguous plural elohim.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp309-draft-01",
-      "episode_id": "nbp-8781a8a724f6",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-309-exodus-32-33/",
-      "source_locator": "Official transcript, pp. 13–14 and 17–19",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and theology",
-      "interpretive_qualifications": [
-        "The narrative’s account of divine presence and judgment is difficult and admits multiple theological readings."
-      ],
-      "original_explanation": "Heiser and guests discuss the judgment after the golden calf and Moses’ intercession, asking how mercy and continued punishment coexist. They also consider the promise of an angelic guide without God’s immediate presence and the tension this creates with earlier promises.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 32:30-35"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 33:1-17"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -84827,66 +85472,85 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.62,
-        "matched_claim_terms": 13,
-        "claim_term_count": 21,
+        "claim_term_coverage": 0.55,
+        "matched_claim_terms": 18,
+        "claim_term_count": 33,
         "supporting_pages": [
           [
-            13,
-            14
-          ],
-          [
-            17,
-            19
+            4,
+            9
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 32:30-35",
+            "reference": "Exodus 32:1-6",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              14
+              1,
+              4,
+              6,
+              7,
+              8,
+              12,
+              13,
+              14,
+              16,
+              21
             ],
             "chapter_pages": [
               1,
               4,
               6,
+              7,
               8,
-              10,
-              11,
+              12,
               13,
               14,
-              20
+              16,
+              21
             ],
             "anchor_pages": [
-              14
+              4,
+              6,
+              7,
+              8
             ]
           },
           {
-            "reference": "Exodus 33:1-17",
+            "reference": "Exodus 24:18",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              13,
-              14,
-              19,
-              20
+              7,
+              8
             ],
             "chapter_pages": [
-              4,
-              6,
-              13,
-              14,
-              19,
-              20
+              7,
+              8
             ],
             "anchor_pages": [
-              13,
-              14,
-              19
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Exodus 20:4-6",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6,
+              22
+            ],
+            "chapter_pages": [
+              6,
+              22
+            ],
+            "anchor_pages": [
+              6
             ]
           }
         ],
@@ -84900,7 +85564,43 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp309-draft-01",
+      "episode_id": "nbp-8781a8a724f6",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-309-exodus-32-33/",
+      "source_locator": "Official transcript, pp. 12–19",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Exodus and divine-presence theology",
+      "interpretive_qualifications": [
+        "The test reading and identification of the angel with Yahweh are Heiser’s interpretations of the wording and intertexts; Exodus 33:2 does not itself identify the angel as Yahweh.",
+        "Heiser treats the wording shift from “my angel” to “an angel” as significant, but this inference is not presented as an uncontested conclusion."
+      ],
+      "original_explanation": "Heiser explains that the executions and plague at the end of Exodus 32 do not remove the narrative’s concern about Israel’s guilt and God’s presence. He reads the unspecified angel and threat of divine absence in Exodus 33:2–3 as ominous, and suggests the threat may test Moses. Moses’ intercession is followed by God’s assurance that his presence will go with Israel. Heiser connects this response to the earlier promise of Yahweh’s angel and to Isaiah’s “angel of the presence,” identifying that angel with Yahweh’s visible presence.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 32:30-35"
+        },
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 33:1-17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 23:20-23"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 63:9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 12–19: Heiser traces the unresolved judgment into the threat of absence, Moses’ plea, the promise of presence, and his Angel-of-Yahweh interpretation.",
       "source_locator_before_grounding": "Official transcript, pp. 13–14",
       "automated_grounding_history": [
         {
@@ -85057,50 +85757,100 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 32:30-35."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 13,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              13,
+              14
+            ],
+            [
+              17,
+              19
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 32:30-35",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                14
+              ],
+              "chapter_pages": [
+                1,
+                4,
+                6,
+                8,
+                10,
+                11,
+                13,
+                14,
+                20
+              ],
+              "anchor_pages": [
+                14
+              ]
+            },
+            {
+              "reference": "Exodus 33:1-17",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                13,
+                14,
+                19,
+                20
+              ],
+              "chapter_pages": [
+                4,
+                6,
+                13,
+                14,
+                19,
+                20
+              ],
+              "anchor_pages": [
+                13,
+                14,
+                19
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 12–19: Heiser traces the unresolved judgment into the threat of absence, Moses’ plea, the promise of presence, and his Angel-of-Yahweh interpretation.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp310-draft-01",
-      "episode_id": "nbp-32306935d752",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-310-exodus-33-34/",
-      "source_locator": "Official transcript, pp. 3–4",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and theology",
-      "interpretive_qualifications": [
-        "The relationship between Yahweh’s presence and the angel is interpreted in different ways; later theological categories should not be assumed without argument."
-      ],
-      "original_explanation": "Heiser reads Moses’ request to see God’s glory in Exodus 33–34 alongside the Angel of the Presence language in Exodus 23. He relates the anthropomorphic portrayal of Yahweh to Old Testament divine-identity language and Israel’s journey into the land.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 33:12-23"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 34:1-9"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 23:20-23"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -85108,92 +85858,98 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.56,
-        "matched_claim_terms": 10,
-        "claim_term_count": 18,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 19,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            3,
-            4
+            12,
+            19
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 33:12-23",
+            "reference": "Exodus 32:30-35",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
-              6,
-              10
+              14
             ],
             "chapter_pages": [
               1,
-              2,
-              3,
               4,
               6,
               8,
               10,
-              14
+              11,
+              13,
+              14,
+              20
             ],
             "anchor_pages": [
-              3,
-              4
+              14
             ]
           },
           {
-            "reference": "Exodus 34:1-9",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "reference": "Exodus 33:1-17",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
-              7,
-              8,
-              9,
-              10,
+              13,
               14,
               19,
-              21
+              20
             ],
             "chapter_pages": [
-              3,
               4,
-              7,
-              8,
-              9,
-              10,
+              6,
+              13,
               14,
               19,
-              21
+              20
             ],
             "anchor_pages": [
-              3,
-              4
+              13,
+              14,
+              19
             ]
           },
           {
             "reference": "Exodus 23:20-23",
             "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
-              8
+              13,
+              14,
+              19
             ],
             "chapter_pages": [
-              3,
-              4,
-              8
+              13,
+              14,
+              19
             ],
             "anchor_pages": [
-              3,
-              4
+              13,
+              14,
+              19
+            ]
+          },
+          {
+            "reference": "Isaiah 63:9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19
+            ],
+            "anchor_pages": [
+              19
             ]
           }
         ],
@@ -85207,7 +85963,43 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp310-draft-01",
+      "episode_id": "nbp-32306935d752",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-310-exodus-33-34/",
+      "source_locator": "Official transcript, pp. 3–9",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrew Bible divine presence and language",
+      "interpretive_qualifications": [
+        "The distinction between mediated presence and unfiltered glory is Heiser’s theological reading of the face, back, and glory language; it is not simply a lexical definition of panim.",
+        "Heiser treats the angel links as an interpretive connection across passages."
+      ],
+      "original_explanation": "Heiser distinguishes God’s promised “presence” from the “glory” Moses asks to see. In his reading, Moses is allowed to experience Yahweh in a visible, humanlike form, but not the unfiltered divine glory; the hand-and-back imagery conveys that limit. He connects this reading of Exodus 33–34 with the angel associated with Yahweh’s name in Exodus 23 and the “angel of the presence” in Isaiah 63.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 33:12-23"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 34:1-9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 23:20-23"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 63:9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–9: Heiser contrasts panim and kavod in the episode, reads the hand-and-back scene as mediated presence, and links it to the Angel passages.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -85399,122 +86191,239 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 33:12-23."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.56,
+          "matched_claim_terms": 10,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 33:12-23",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4,
+                6,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8,
+                10,
+                14
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "reference": "Exodus 34:1-9",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                4,
+                7,
+                8,
+                9,
+                10,
+                14,
+                19,
+                21
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                7,
+                8,
+                9,
+                10,
+                14,
+                19,
+                21
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "reference": "Exodus 23:20-23",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                4,
+                8
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                8
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–9: Heiser contrasts panim and kavod in the episode, reads the hand-and-back scene as mediated presence, and links it to the Angel passages.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp311-draft-01",
-      "episode_id": "nbp-3980fa7dfc31",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-311-exodus-35-40/",
-      "source_locator": "Official transcript, pp. 11–12",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible composition and literary structure",
-      "interpretive_qualifications": [
-        "The proposed patterns are interpretive; literary repetition alone does not establish a particular model of composition or editing."
-      ],
-      "original_explanation": "Heiser compares the Tabernacle instructions in Exodus 25–31 with their implementation in chapters 35–40, emphasizing that repetition and changed order may carry literary and theological intent. The episode cautions against dismissing repeated material as careless duplication.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 25:1-31:18"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 35:1-40:38"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.55,
-        "matched_claim_terms": 11,
-        "claim_term_count": 20,
+        "locator_changed": false,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 20,
+        "claim_term_count": 27,
         "supporting_pages": [
           [
-            9,
+            3,
             9
-          ],
-          [
-            11,
-            12
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 25:1-31:18",
+            "reference": "Exodus 33:12-23",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
+              3,
               4,
-              5,
               6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12,
-              14
+              10
             ],
             "chapter_pages": [
+              1,
+              2,
+              3,
               4,
-              5,
               6,
-              7,
               8,
-              9,
               10,
-              11,
-              12,
               14
             ],
             "anchor_pages": [
-              9,
-              11,
-              12
+              3,
+              4,
+              6
             ]
           },
           {
-            "reference": "Exodus 35:1-40:38",
+            "reference": "Exodus 34:1-9",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              4,
+              7,
+              8,
+              9,
+              10,
+              14,
+              19,
+              21
+            ],
+            "chapter_pages": [
+              3,
+              4,
+              7,
+              8,
+              9,
+              10,
+              14,
+              19,
+              21
+            ],
+            "anchor_pages": [
+              3,
+              4,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "reference": "Exodus 23:20-23",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              4,
+              8
+            ],
+            "chapter_pages": [
+              3,
+              4,
+              8
+            ],
+            "anchor_pages": [
+              3,
+              4,
+              8
+            ]
+          },
+          {
+            "reference": "Isaiah 63:9",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              9
+              4
             ],
             "chapter_pages": [
-              1,
-              3,
-              8,
-              9,
-              12,
-              13,
-              14,
-              15
+              4
             ],
             "anchor_pages": [
-              9
+              4
             ]
           }
         ],
@@ -85525,12 +86434,42 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 9 and 11–12"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp311-draft-01",
+      "episode_id": "nbp-3980fa7dfc31",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-311-exodus-35-40/",
+      "source_locator": "Official transcript, pp. 6–13",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Exodus literary structure and theology",
+      "interpretive_qualifications": [
+        "Heiser does not treat repetition as careless duplication, but neither does he claim that a pattern by itself settles the text’s compositional history.",
+        "He presents Durham’s presence-centered reading alongside creation-pattern proposals and an ancient Near Eastern instruction-and-fulfillment parallel."
+      ],
+      "original_explanation": "Heiser compares the Tabernacle instructions in Exodus 25–31 with their execution in Exodus 35–40, arguing that altered order and repetition draw attention to Yahweh’s presence among Israel. He reports creation-pattern readings, including the sevenfold structure and Sabbath, and Durham’s emphasis on presence and the sections’ complementary roles as instruction and fulfillment. Heiser allows literary, theological, didactic, and liturgical purposes to work together.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 25:1-31:18"
+        },
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 35:1-40:38"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Genesis 1:1-2:3"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–13: Heiser weighs creation-sevens against Durham’s presence-centered account and explains how repetition and reordered material may serve several compatible purposes.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -85698,18 +86637,218 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 9 and 11–12"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.55,
+          "matched_claim_terms": 11,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              9,
+              9
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 25:1-31:18",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14
+              ],
+              "anchor_pages": [
+                9,
+                11,
+                12
+              ]
+            },
+            {
+              "reference": "Exodus 35:1-40:38",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                8,
+                9,
+                12,
+                13,
+                14,
+                15
+              ],
+              "anchor_pages": [
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 9 and 11–12"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–13: Heiser weighs creation-sevens against Durham’s presence-centered account and explains how repetition and reordered material may serve several compatible purposes.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 26,
+        "claim_term_count": 35,
+        "supporting_pages": [
+          [
+            5,
+            13
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 25:1-31:18",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14
+            ],
+            "anchor_pages": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "reference": "Exodus 35:1-40:38",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              8,
+              9,
+              12,
+              13,
+              14,
+              15
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "Genesis 1:1-2:3",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 5–13"
       }
     },
     {
@@ -129711,14 +130850,15 @@
       "episode_id": "nbp-4b9a85121524",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-312-exodus-qa-part-1/",
-      "source_locator": "Official transcript, pp. 14–16",
+      "source_locator": "Official transcript, pp. 15–17",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Exodus and textual variants",
+      "evidence_classification": "textual_observation",
+      "research_domain": "Exodus textual criticism and translation",
       "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
+        "Heiser’s account of the translator’s motive is a plausible but unproven explanation, which he presents as a judgment rather than a textual fact.",
+        "He distinguishes the main Septuagint editions from manuscripts that include the possessive variant."
       ],
-      "original_explanation": "The Exodus Q&A considers the Septuagint version of the episode involving Zipporah and the circumcision of her son in Exodus 4:24–26. Heiser discusses the variant wording and how it affects interpretation of the difficult scene.",
+      "original_explanation": "Heiser notes that the major Septuagint editions read that Zipporah “fell at the feet,” without the possessive “his”; some Greek manuscripts include it. He says the Greek verb can still represent the Hebrew verb in the Masoretic Text, and speculates that the translator chose an ambiguous expression to avoid making the scene sexually explicit. He also rejects the claim that the Septuagint names the Angel of the Lord in this passage.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -129726,60 +130866,8 @@
           "reference": "Exodus 4:24-26"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.67,
-        "matched_claim_terms": 8,
-        "claim_term_count": 12,
-        "supporting_pages": [
-          [
-            9,
-            9
-          ],
-          [
-            14,
-            16
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Exodus 4:24-26",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              9
-            ],
-            "chapter_pages": [
-              9,
-              13,
-              14
-            ],
-            "anchor_pages": [
-              9
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 9 and 14–16"
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 15–17: Heiser separates the main Greek reading from a manuscript variant, compares its verb with the Hebrew, and labels his explanation of the translator’s choice as speculation.",
       "source_locator_before_grounding": "Official transcript, pp. 9–10",
       "automated_grounding_history": [
         {
@@ -129878,78 +130966,107 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 9 and 14–16"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.67,
+          "matched_claim_terms": 8,
+          "claim_term_count": 12,
+          "supporting_pages": [
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 4:24-26",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9
+              ],
+              "chapter_pages": [
+                9,
+                13,
+                14
+              ],
+              "anchor_pages": [
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 9 and 14–16"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 15–17: Heiser separates the main Greek reading from a manuscript variant, compares its verb with the Hebrew, and labels his explanation of the translator’s choice as speculation.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp313-draft-01",
-      "episode_id": "nbp-a07db5ff7984",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-313-exodus-qa-part-2/",
-      "source_locator": "Official transcript, pp. 2–3 and 14–16",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Exodus and Hebrew verbal usage",
-      "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
-      ],
-      "original_explanation": "The episode asks why Exodus uses the Hebrew verbs chazaq and qashah in its descriptions of Pharaoh’s heart. Heiser examines the wording across the plague narrative and its bearing on the relationship between Pharaoh’s agency and divine action.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 7:3-5"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
+        "locator_changed": true,
         "claim_term_coverage": 0.68,
-        "matched_claim_terms": 13,
-        "claim_term_count": 19,
+        "matched_claim_terms": 21,
+        "claim_term_count": 31,
         "supporting_pages": [
           [
-            2,
-            3
+            9,
+            9
           ],
           [
-            14,
-            16
+            15,
+            17
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 7:3-5",
+            "reference": "Exodus 4:24-26",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              5
+              9
             ],
             "chapter_pages": [
-              3,
-              5
+              9,
+              13,
+              14
             ],
             "anchor_pages": [
-              3
+              9
             ]
           }
         ],
@@ -129960,10 +131077,36 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 9 and 15–17"
+      }
+    },
+    {
+      "id": "nbp313-draft-01",
+      "episode_id": "nbp-a07db5ff7984",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-313-exodus-qa-part-2/",
+      "source_locator": "Official transcript, pp. 2–3",
+      "review_status": "draft",
+      "evidence_classification": "language_observation",
+      "research_domain": "Hebrew verbal usage in Exodus",
+      "interpretive_qualifications": [
+        "Heiser describes related meanings with different nuances, not exact synonymy in every context.",
+        "The question names Exodus 7; the answer generalizes to the hardening passages without analyzing each occurrence."
+      ],
+      "original_explanation": "Heiser says the verbs chazaq and qashah in the hardening passages make substantially the same point, with different nuances: chazaq evokes firmness or strength, while qashah conveys severity or difficulty and can describe stubbornness. He does not assign them sharply different theological roles in the Pharaoh narrative.",
+      "scripture_relationship_count": 1,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 7:3-5"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–3: the question asks about Exodus 7, and Heiser compares the two verbs’ physical and metaphorical senses without assigning them distinct roles.",
       "source_locator_before_grounding": "Official transcript, pp. 2–3",
       "automated_grounding_history": [
         {
@@ -130062,42 +131205,69 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 13,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 7:3-5",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                5
+              ],
+              "chapter_pages": [
+                3,
+                5
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–3: the question asks about Exodus 7, and Heiser compares the two verbs’ physical and metaphorical senses without assigning them distinct roles.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp314-draft-01",
-      "episode_id": "nbp-95940c306326",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-314-exodus-qa-part-3/",
-      "source_locator": "Official transcript, pp. 12–14",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Exodus and narrative interpretation",
-      "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
-      ],
-      "original_explanation": "The Q&A examines Aaron’s account of the golden calf in Exodus 32:24 and whether the text portrays the calf as appearing spontaneously. Heiser reads Aaron’s statement alongside the surrounding narrative, which explicitly describes him fashioning the image.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 32:1-6"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -130105,31 +131275,31 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.65,
-        "matched_claim_terms": 11,
-        "claim_term_count": 17,
+        "claim_term_coverage": 0.55,
+        "matched_claim_terms": 12,
+        "claim_term_count": 22,
         "supporting_pages": [
           [
-            12,
-            14
+            2,
+            3
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 32:1-6",
+            "reference": "Exodus 7:3-5",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              10,
-              12
+              3,
+              5
             ],
             "chapter_pages": [
-              10,
-              12
+              3,
+              5
             ],
             "anchor_pages": [
-              12
+              3
             ]
           }
         ],
@@ -130143,7 +131313,35 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp314-draft-01",
+      "episode_id": "nbp-95940c306326",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-314-exodus-qa-part-3/",
+      "source_locator": "Official transcript, pp. 10–15",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Exodus narrative interpretation",
+      "interpretive_qualifications": [
+        "Heiser reports Loewenstamm’s alternative and acknowledges that the text does not explicitly state Aaron’s motive.",
+        "The calf’s self-production is a scholarly proposal Heiser disputes, not the episode’s uncontested meaning."
+      ],
+      "original_explanation": "Heiser rejects the suggestion that Aaron’s claim in Exodus 32:24 describes a calf that emerged supernaturally from the fire. He summarizes Loewenstamm’s argument from Midrashic and Ugaritic parallels, but finds the parallels weak and reads Aaron’s statement as an excuse. He argues that the narrative can support that inference even though it never explicitly calls Aaron a liar.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 32:1-6"
+        },
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 32:20-24"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 10–15: Heiser weighs Loewenstamm’s self-production proposal and its parallels, then explains why he reads Aaron’s words as an excuse.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -130234,42 +131432,65 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.65,
+          "matched_claim_terms": 11,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              12,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 32:1-6",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                10,
+                12
+              ],
+              "chapter_pages": [
+                10,
+                12
+              ],
+              "anchor_pages": [
+                12
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 10–15: Heiser weighs Loewenstamm’s self-production proposal and its parallels, then explains why he reads Aaron’s words as an excuse.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp315-draft-01",
-      "episode_id": "nbp-68799ef1bbd1",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-315-exodus-qa-part-4/",
-      "source_locator": "Official transcript, pp. 7–8",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Exodus and Israel’s identity",
-      "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
-      ],
-      "original_explanation": "The episode asks who is meant by the ‘mixed multitude’ that leaves Egypt with Israel in Exodus 12:38. Heiser compares the wording and context rather than assuming that the phrase names a particular later ethnic group.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 12:38"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -130277,32 +131498,48 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.53,
-        "matched_claim_terms": 10,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.71,
+        "matched_claim_terms": 20,
+        "claim_term_count": 28,
         "supporting_pages": [
           [
-            7,
-            8
+            10,
+            15
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 12:38",
+            "reference": "Exodus 32:1-6",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10,
+              12
+            ],
+            "chapter_pages": [
+              10,
+              12
+            ],
+            "anchor_pages": [
+              10,
+              12
+            ]
+          },
+          {
+            "reference": "Exodus 32:20-24",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              7,
-              8
+              10
             ],
             "chapter_pages": [
-              7,
-              8
+              10,
+              12
             ],
             "anchor_pages": [
-              7,
-              8
+              10
             ]
           }
         ],
@@ -130316,7 +131553,43 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp315-draft-01",
+      "episode_id": "nbp-68799ef1bbd1",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-315-exodus-qa-part-4/",
+      "source_locator": "Official transcript, pp. 7–9",
+      "review_status": "draft",
+      "evidence_classification": "language_observation",
+      "research_domain": "Hebrew lexicography and Israelite identity",
+      "interpretive_qualifications": [
+        "Heiser allows that later interpreters connected the groups, but treats that as an interpretive tradition rather than proof of identity.",
+        "He challenges a commentator’s explanation of the Numbers group’s role by noting that Exodus 12:38 does not describe that group incurring wrath."
+      ],
+      "original_explanation": "Heiser identifies the “mixed multitude” of Exodus 12:38 as people of foreign descent, based on uses of the Hebrew term elsewhere. He distinguishes that term from the word for “rabble” in Numbers 11:4. Although he describes rabbinic and commentary traditions that connect the groups, including a likely harmonization in Targum Onkelos, he says the different Hebrew roots do not establish that they were the same group and objects to reading the Exodus group as the source of God’s wrath there.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 12:38"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Numbers 11:4"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Nehemiah 13:3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Jeremiah 25:20"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–9: Heiser distinguishes the Hebrew terms, traces the later identification through rabbinic commentary and Targum Onkelos, and questions the claim that Exodus blames the group.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -130405,18 +131678,160 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 12:38."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 10,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              7,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 12:38",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                8
+              ],
+              "chapter_pages": [
+                7,
+                8
+              ],
+              "anchor_pages": [
+                7,
+                8
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–9: Heiser distinguishes the Hebrew terms, traces the later identification through rabbinic commentary and Targum Onkelos, and questions the claim that Exodus blames the group.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 24,
+        "claim_term_count": 35,
+        "supporting_pages": [
+          [
+            7,
+            9
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 12:38",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Numbers 11:4",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Nehemiah 13:3",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Jeremiah 25:20",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -148551,65 +149966,21 @@
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-300-qa-36-part-1/",
       "source_locator": "Official transcript, pp. 8–9",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
+      "evidence_classification": "theological_interpretation",
       "research_domain": "Gospel parables",
       "interpretive_qualifications": [
-        "Draft transcript-based synopsis that records the episode’s discussion; it requires human review before publication."
+        "This is Heiser’s reading of the three parables’ shared emphasis within Luke’s sequence."
       ],
-      "original_explanation": "The Q&A discusses the parable of the prodigal son in Luke 15 and asks how it relates to the surrounding parables. Heiser considers the story within Luke’s sequence and the themes developed across the chapter.",
+      "original_explanation": "Heiser reads the prodigal son alongside the lost sheep and lost coin in Luke 15. Because all three stories center on someone seeking what was lost, he argues that the father—not the son’s misconduct—is the main focus of the final parable.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Luke 15:11-32"
+          "reference": "Luke 15:1-32"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.64,
-        "matched_claim_terms": 9,
-        "claim_term_count": 14,
-        "supporting_pages": [
-          [
-            8,
-            9
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Luke 15:11-32",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              8
-            ],
-            "chapter_pages": [
-              8
-            ],
-            "anchor_pages": [
-              8
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–9: Heiser connects the three parables and identifies the seeker, especially the father, as the interpretive focus.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -148693,42 +150064,63 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.64,
+          "matched_claim_terms": 9,
+          "claim_term_count": 14,
+          "supporting_pages": [
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Luke 15:11-32",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                8
+              ],
+              "chapter_pages": [
+                8
+              ],
+              "anchor_pages": [
+                8
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–9: Heiser connects the three parables and identifies the seeker, especially the father, as the interpretive focus.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp301-draft-01",
-      "episode_id": "nbp-de07251c129a",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-301-qa-36-part-2/",
-      "source_locator": "Official transcript, pp. 5–6",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Genesis and Gospel interpretation",
-      "interpretive_qualifications": [
-        "Draft transcript-based synopsis that records the episode’s discussion; it requires human review before publication."
-      ],
-      "original_explanation": "The Q&A revisits Genesis 6 and asks whether Matthew’s discussion of the days of Noah alludes to the Nephilim. Heiser notes that Matthew does not quote the Septuagint wording of Genesis 6 and cautions against assuming a direct citation.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Genesis 6:1-4"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -148741,24 +150133,24 @@
         "claim_term_count": 17,
         "supporting_pages": [
           [
-            5,
-            6
+            8,
+            9
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Genesis 6:1-4",
+            "reference": "Luke 15:1-32",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              6
+              8
             ],
             "chapter_pages": [
-              6
+              8
             ],
             "anchor_pages": [
-              6
+              8
             ]
           }
         ],
@@ -148772,7 +150164,35 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp301-draft-01",
+      "episode_id": "nbp-de07251c129a",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-301-qa-36-part-2/",
+      "source_locator": "Official transcript, pp. 5–7",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Genesis and Gospel intertextuality",
+      "interpretive_qualifications": [
+        "Heiser presents several post-flood explanations as possibilities rather than established accounts.",
+        "His conclusion about Matthew rests in part on the absence of a verbal match, which he treats as evidence against a direct allusion rather than proof that no thematic association is possible."
+      ],
+      "original_explanation": "In answering how Nephilim lineages might persist after the flood, Heiser considers regional-flood and genealogical possibilities but calls the proposed mechanisms speculative; he says the ancient framework is lineage and genealogy rather than modern genetics. He rejects possession as an adequate explanation and argues that Matthew 24 does not signal a Nephilim allusion: its wording does not match the Septuagint’s Genesis 6 language. He allows that a grammatical reading of Genesis 6:4 can support a limited version of the idea, but says Matthew does not make that connection.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Genesis 6:1-4"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Matthew 24:37-39"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–7: Heiser weighs flood and lineage explanations, rejects possession as his preferred account, and compares Matthew’s wording with the Septuagint of Genesis 6.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -148856,18 +150276,121 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 6:1-4."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 9,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 6:1-4",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                6
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–7: Heiser weighs flood and lineage explanations, rejects possession as his preferred account, and compares Matthew’s wording with the Septuagint of Genesis 6.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.5,
+        "matched_claim_terms": 19,
+        "claim_term_count": 38,
+        "supporting_pages": [
+          [
+            5,
+            7
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Genesis 6:1-4",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Matthew 24:37-39",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -155281,6 +156804,273 @@
         "human_reviewed": false,
         "new_source_locator": "Official transcript, pp. 1–2 and 14–15"
       }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 17–18",
+      "original_explanation": "Heiser reads the description of Bezalel as filled with ruach elohim in Exodus 31:3 as referring to God’s Spirit enabling skilled work. He contrasts it with the “spirit of skill” in Exodus 28:3 and places the craftsmen’s empowerment within his account of task-specific Spirit activity in the Old Testament.",
+      "interpretive_qualifications": [
+        "Heiser acknowledges that ruach elohim could be rendered as an excellent or divine spirit, but argues that the wording and context favor God’s Spirit.",
+        "His account of Old Testament task-specific empowerment is Heiser’s theological synthesis, not a claim that the passage explains every aspect of the Spirit’s activity."
+      ],
+      "evidence_classification": "language_observation",
+      "research_domain": "Hebrew Bible language and Spirit theology",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 31:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 28:3"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Genesis 1:2"
+        }
+      ],
+      "id": "nbp307-spirit-enabled-craft-01",
+      "episode_id": "nbp-1111c4a05e06",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-307-exodus-30-31/",
+      "scripture_relationship_count": 3,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 17–18: Heiser contrasts ruach elohim with ruach chokmah and argues that the craftsmen are specifically enabled by God’s Spirit."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 17–18: Heiser contrasts ruach elohim with ruach chokmah and argues that the craftsmen are specifically enabled by God’s Spirit.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.6,
+        "matched_claim_terms": 12,
+        "claim_term_count": 20,
+        "supporting_pages": [
+          [
+            17,
+            18
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 31:1-6",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              18
+            ],
+            "chapter_pages": [
+              17,
+              18
+            ],
+            "anchor_pages": [
+              18
+            ]
+          },
+          {
+            "reference": "Exodus 28:3",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17,
+              18
+            ],
+            "chapter_pages": [
+              17,
+              18
+            ],
+            "anchor_pages": [
+              17,
+              18
+            ]
+          },
+          {
+            "reference": "Genesis 1:2",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17
+            ],
+            "chapter_pages": [
+              17
+            ],
+            "anchor_pages": [
+              17
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 11–17",
+      "original_explanation": "Heiser rejects the inference that the calf episode proves all Israelites or the biblical writers viewed Yahweh as a bull deity. He argues that later bovine imagery and divine epithets do not establish what every Israelite believed in the Exodus setting, where religious views need not have been uniform. He also points to Jacob’s burial of foreign gods as evidence against assuming that Israel’s patriarchal tradition endorsed worship of Yahweh through an idol.",
+      "interpretive_qualifications": [
+        "Heiser does not deny bovine symbolism in ancient Near Eastern religion; he argues that it cannot establish one uniform Israelite belief or the calf’s intended identity.",
+        "His response is directed against a scholarly reconstruction he discusses and rejects, rather than a comprehensive account of Israelite religious practice."
+      ],
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Ancient Israelite religion and biblical interpretation",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 32:1-6"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "1 Kings 12:26-30"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 35:2-4"
+        }
+      ],
+      "id": "nbp308-diverse-israelite-beliefs-01",
+      "episode_id": "nbp-ce68a856c418",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-308-exodus-32/",
+      "scripture_relationship_count": 3,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 11–17: Heiser critiques Wyatt’s bull-deity inference, separates later parallels from the Exodus narrative, and argues against treating Israelite belief as uniform."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 11–17: Heiser critiques Wyatt’s bull-deity inference, separates later parallels from the Exodus narrative, and argues against treating Israelite belief as uniform.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.76,
+        "matched_claim_terms": 28,
+        "claim_term_count": 37,
+        "supporting_pages": [
+          [
+            9,
+            9
+          ],
+          [
+            11,
+            17
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 32:1-6",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              4,
+              6,
+              7,
+              8,
+              12,
+              13,
+              14,
+              16,
+              21
+            ],
+            "chapter_pages": [
+              1,
+              4,
+              6,
+              7,
+              8,
+              12,
+              13,
+              14,
+              16,
+              21
+            ],
+            "anchor_pages": [
+              12,
+              13,
+              14,
+              16
+            ]
+          },
+          {
+            "reference": "1 Kings 12:26-30",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14,
+              18
+            ],
+            "chapter_pages": [
+              14,
+              18
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "Genesis 35:2-4",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 9 and 11–17"
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -155651,7 +157441,7 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 348,
+      "Source support confirmed by automated inspection": 350,
       "Requires editorial clarification": 143,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
@@ -155659,7 +157449,7 @@
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 498,
+    "processed_observations": 500,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -156293,10 +158083,38 @@
           "nbp293-land-boundary-claim-draft-01"
         ],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 22,
+        "label": "Autonomous dialogue inspection batch 22",
+        "inspected_ids": [
+          "nbp300-draft-01",
+          "nbp301-draft-01",
+          "nbp302-draft-01",
+          "nbp303-draft-01",
+          "nbp304-draft-01",
+          "nbp306-draft-01",
+          "nbp307-draft-01",
+          "nbp308-draft-01",
+          "nbp309-draft-01",
+          "nbp310-draft-01",
+          "nbp311-draft-01",
+          "nbp312-draft-01",
+          "nbp313-draft-01",
+          "nbp314-draft-01",
+          "nbp315-draft-01",
+          "nbp307-spirit-enabled-craft-01",
+          "nbp308-diverse-israelite-beliefs-01"
+        ],
+        "created_ids": [
+          "nbp307-spirit-enabled-craft-01",
+          "nbp308-diverse-israelite-beliefs-01"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 328,
-    "remaining_pending_count": 170,
+    "completed_count": 345,
+    "remaining_pending_count": 155,
     "updated_at": "2026-12-21"
   }
 }
