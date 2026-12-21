@@ -115700,73 +115700,36 @@
       "episode_id": "nbp-e9e49f0d1935",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-432-the-epistle-of-jude-part-1/",
-      "source_locator": "Official transcript, pp. 4–6 and 8–10",
+      "source_locator": "Official transcript, pp. 3–8",
       "review_status": "draft",
       "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and Second Temple context",
+      "research_domain": "Jude authorship and literary setting",
       "interpretive_qualifications": [
-        "This is an introductory framing and does not resolve the letter’s authorship, date, or relation to 2 Peter."
+        "Heiser presents the brother-of-Jesus identification as the majority view he accepts, while acknowledging competing authorship proposals.",
+        "He says the letter’s occasion, place of composition, and date cannot be established securely from the available evidence."
       ],
-      "original_explanation": "Heiser introduces Jude as a brief but densely allusive letter, setting up a close reading of its use of Jewish traditions and Old Testament episodes. The episode frames the series around how Jude’s references help explain his warning against false teachers.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser describes Jude as following the common first-century letter pattern of greeting, main body, and closing benediction. On authorship, he favors Jude, the brother of James and Jesus, distinguishing him from the disciple called Jude son of James by the wording in Jude 1:1 and the Gospel references to Jesus’ brothers. He nevertheless treats the letter’s provenance and date as uncertain and notes that views of pseudonymity affect those questions.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Jude 1:1-25"
+          "reference": "Jude 1:1"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Mark 6:3"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Luke 6:16"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Acts 1:13"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.57,
-        "matched_claim_terms": 12,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            4,
-            6
-          ],
-          [
-            8,
-            10
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Jude 1:1-25",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              4
-            ],
-            "chapter_pages": [
-              4,
-              5,
-              6
-            ],
-            "anchor_pages": [
-              4
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–8: Heiser outlines Jude’s letter structure, distinguishes Jude 1:1 from the disciple named in Luke and Acts, and states both his preferred authorship and the limits on dating and provenance.",
       "source_locator_before_grounding": "Official transcript, pp. 4–5",
       "automated_grounding_history": [
         {
@@ -115867,103 +115830,155 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Jude 1:1-25."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.57,
+          "matched_claim_terms": 12,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              4,
+              6
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 1:1-25",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                6
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–8: Heiser outlines Jude’s letter structure, distinguishes Jude 1:1 from the disciple named in Luke and Acts, and states both his preferred authorship and the limits on dating and provenance.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp433-draft-01",
-      "episode_id": "nbp-5ee9061e48a4",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-433-the-epistle-of-jude-part-2/",
-      "source_locator": "Official transcript, pp. 15–16",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation and Jewish theology",
-      "interpretive_qualifications": [
-        "The reading of Jude 5 and its textual variants is debated; later two-powers traditions are reception history, not a direct paraphrase of Jude."
-      ],
-      "original_explanation": "Heiser discusses Jude 4–5, especially the statement that Jesus saved Israel from Egypt. He relates the reading to Old Testament divine-identity language and later Jewish ‘two powers in heaven’ traditions.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Jude 4-5"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 12:31-42"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 14:19-31"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.59,
-        "matched_claim_terms": 10,
-        "claim_term_count": 17,
+        "claim_term_coverage": 0.81,
+        "matched_claim_terms": 26,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            15,
-            16
+            3,
+            8
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Jude 4-5",
+            "reference": "Jude 1:1",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              2,
-              3,
-              16
+              4
             ],
             "chapter_pages": [
-              2,
-              3,
-              16
+              4,
+              5,
+              6
             ],
             "anchor_pages": [
-              16
+              4
             ]
           },
           {
-            "reference": "Exodus 12:31-42",
+            "reference": "Mark 6:3",
             "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              5
+            ],
+            "chapter_pages": [
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4,
+              5
+            ]
           },
           {
-            "reference": "Exodus 14:19-31",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "reference": "Luke 6:16",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              5
+            ],
+            "chapter_pages": [
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4,
+              5
+            ]
+          },
+          {
+            "reference": "Acts 1:13",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              4,
+              5,
+              7
+            ],
+            "anchor_pages": [
+              5
+            ]
           }
         ],
         "speaker_check": {
@@ -115973,11 +115988,42 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 12:31-42, Exodus 14:19-31.",
-          "Book mentioned without a clear chapter-level discussion of: Exodus 12:31-42, Exodus 14:19-31."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp433-draft-01",
+      "episode_id": "nbp-5ee9061e48a4",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-433-the-epistle-of-jude-part-2/",
+      "source_locator": "Official transcript, pp. 14–16",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Jude and Jewish divine-identity traditions",
+      "interpretive_qualifications": [
+        "Heiser acknowledges variants in Jude 5 but argues that the Jesus reading has strong manuscript support.",
+        "He uses the later-preserved Targums as witnesses to traditions he considers older; their manuscript dates and the proposed history of the Memra tradition are distinct questions."
+      ],
+      "original_explanation": "Heiser supports the textual reading of Jude 5 that names Jesus as the one who saved Israel from Egypt. He connects that reading with the burning-bush account, where the angel of the Lord and God’s speech are associated, and with Targumic references to the Memra, or Word of the Lord, as deliverer. He relates this Jewish background to John’s description of Jesus as the Word and to “two powers” traditions.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Jude 4-5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 3:2-6"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "John 1:1-14"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 14–16: Heiser endorses the Jesus reading in Jude 5 and builds his contextual case from the burning bush and Targumic Memra language, explicitly connecting the Word of the Lord with John 1.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -116103,18 +116149,172 @@
             "Book mentioned without a clear chapter-level discussion of: Exodus 12:31-42, Exodus 14:19-31."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.59,
+          "matched_claim_terms": 10,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              15,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 4-5",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                3,
+                16
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                16
+              ],
+              "anchor_pages": [
+                16
+              ]
+            },
+            {
+              "reference": "Exodus 12:31-42",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Exodus 14:19-31",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 12:31-42, Exodus 14:19-31.",
+            "Book mentioned without a clear chapter-level discussion of: Exodus 12:31-42, Exodus 14:19-31."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 14–16: Heiser endorses the Jesus reading in Jude 5 and builds his contextual case from the burning bush and Targumic Memra language, explicitly connecting the Word of the Lord with John 1.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Exodus 12:31-42, Exodus 14:19-31."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.66,
+        "matched_claim_terms": 19,
+        "claim_term_count": 29,
+        "supporting_pages": [
+          [
+            5,
+            7
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Jude 4-5",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              3,
+              16
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              16
+            ],
+            "anchor_pages": [
+              16
+            ]
+          },
+          {
+            "reference": "Exodus 3:2-6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              15,
+              16
+            ],
+            "chapter_pages": [
+              15,
+              16
+            ],
+            "anchor_pages": [
+              15,
+              16
+            ]
+          },
+          {
+            "reference": "John 1:1-14",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              16
+            ],
+            "chapter_pages": [
+              16
+            ],
+            "anchor_pages": [
+              16
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 5–7 and 14–16"
       }
     },
     {
@@ -116122,14 +116322,15 @@
       "episode_id": "nbp-e0853bd67106",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-434-the-epistle-of-jude-part-3/",
-      "source_locator": "Official transcript, pp. 3–4",
+      "source_locator": "Official transcript, pp. 3–5",
       "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "New Testament interpretation and Second Temple context",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Jude and Second Temple Jewish tradition",
       "interpretive_qualifications": [
-        "The relationship among Jude, 2 Peter, 1 Enoch, and Genesis 6 is interpretive; the passage does not name the Watchers explicitly."
+        "Jude 6 does not name the Watchers or spell out the Genesis 6 episode; those details come from the surrounding Jewish tradition, especially 1 Enoch, which Heiser brings to bear.",
+        "Jude and 2 Peter are related in this discussion but are not treated as identical in every detail."
       ],
-      "original_explanation": "Heiser reads Jude 6’s imprisoned angels alongside 2 Peter 2:4 and 1 Enoch, arguing that the texts point back to the angelic sin associated with Genesis 6. He uses Second Temple literature to explain why Jude invokes the episode in his warning against false teachers.",
+      "original_explanation": "Heiser reads Jude’s imprisoned angels as the Watchers of Jewish tradition, associating Jude 6 with the angelic transgression linked to Genesis 6 and comparing it with 2 Peter 2:4. He treats Jude’s use of that episode as a warning example for the false teachers. He quotes commentators to support the connection and then explicitly endorses the Watchers reading.",
       "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
@@ -116145,145 +116346,8 @@
           "reference": "Genesis 6:1-4"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.62,
-        "matched_claim_terms": 13,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Jude 6",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              2,
-              3,
-              4,
-              6,
-              7,
-              9,
-              10,
-              11,
-              12,
-              15,
-              16,
-              17
-            ],
-            "chapter_pages": [
-              2,
-              3,
-              4,
-              6,
-              7,
-              9,
-              10,
-              11,
-              12,
-              15,
-              16,
-              17
-            ],
-            "anchor_pages": [
-              3,
-              4
-            ]
-          },
-          {
-            "reference": "2 Peter 2:4",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              3,
-              4,
-              6,
-              7,
-              9,
-              17
-            ],
-            "chapter_pages": [
-              3,
-              4,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12,
-              14,
-              17
-            ],
-            "anchor_pages": [
-              3,
-              4
-            ]
-          },
-          {
-            "reference": "Genesis 6:1-4",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              13,
-              14,
-              15,
-              16
-            ],
-            "chapter_pages": [
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              13,
-              14,
-              15,
-              16,
-              17,
-              18
-            ],
-            "anchor_pages": [
-              4
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–5: Heiser frames Jude 6 as an analogy for judgment on false teachers, compares it with 2 Peter, and endorses the commentator’s connection to the Watchers tradition and Genesis 6.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -116528,105 +116592,284 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 13,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 6",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2,
+                3,
+                4,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12,
+                15,
+                16,
+                17
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12,
+                15,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "reference": "2 Peter 2:4",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4,
+                6,
+                7,
+                9,
+                17
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14,
+                17
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "reference": "Genesis 6:1-4",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                14,
+                15,
+                16
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–5: Heiser frames Jude 6 as an analogy for judgment on false teachers, compares it with 2 Peter, and endorses the commentator’s connection to the Watchers tradition and Genesis 6.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp435-draft-01",
-      "episode_id": "nbp-7d609485d0b4",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-435-the-epistle-of-jude-part-4/",
-      "source_locator": "Official transcript, pp. 10–11",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation and Second Temple context",
-      "interpretive_qualifications": [
-        "The interpretation of Jude 7 and the nature of Sodom’s sin are contested; this draft reports Heiser’s reading."
-      ],
-      "original_explanation": "Heiser discusses Jude’s comparison of false teachers with the people of Sodom and Gomorrah, arguing that Jude’s concern extends beyond a narrow reading of sexual sin to a supernatural boundary violation. The episode reads Jude’s allusion in light of its ancient Jewish context.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Jude 7"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 19:1-29"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.45,
-        "matched_claim_terms": 10,
-        "claim_term_count": 22,
+        "locator_changed": true,
+        "claim_term_coverage": 0.72,
+        "matched_claim_terms": 18,
+        "claim_term_count": 25,
         "supporting_pages": [
           [
-            10,
-            11
+            3,
+            5
+          ],
+          [
+            18,
+            19
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Jude 7",
+            "reference": "Jude 6",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
+              2,
               3,
+              4,
+              6,
               7,
+              9,
               10,
-              11
+              11,
+              12,
+              15,
+              16,
+              17
             ],
             "chapter_pages": [
+              2,
               3,
+              4,
+              6,
               7,
+              9,
               10,
-              11
+              11,
+              12,
+              15,
+              16,
+              17
             ],
             "anchor_pages": [
-              10,
-              11
+              3,
+              4
             ]
           },
           {
-            "reference": "Genesis 19:1-29",
+            "reference": "2 Peter 2:4",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3,
+              4,
+              6,
+              7,
+              9,
+              17
+            ],
+            "chapter_pages": [
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
+              17
+            ],
+            "anchor_pages": [
+              3,
+              4
+            ]
+          },
+          {
+            "reference": "Genesis 6:1-4",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               4,
               5,
-              10
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16
             ],
             "chapter_pages": [
               4,
               5,
+              6,
               7,
               8,
+              9,
               10,
-              11
+              11,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
             ],
             "anchor_pages": [
-              10
+              4,
+              5
             ]
           }
         ],
@@ -116637,10 +116880,40 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3–5 and 18–19"
+      }
+    },
+    {
+      "id": "nbp435-draft-01",
+      "episode_id": "nbp-7d609485d0b4",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-435-the-epistle-of-jude-part-4/",
+      "source_locator": "Official transcript, pp. 9–11",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Jude and Second Temple interpretation",
+      "interpretive_qualifications": [
+        "Heiser is adopting a contested lexical and interpretive proposal from Bauckham; it should be reported as their reading, not as an uncontested meaning of Jude 7.",
+        "The Genesis narrative depicts an attempted assault on the visitors; Heiser’s argument concerns how Jude’s readers would understand the visitors’ angelic identity and the boundary violation."
+      ],
+      "original_explanation": "Heiser endorses Bauckham’s reading of Jude 7’s “strange flesh” as referring to the angels in the Sodom story, rather than to same-sex relations in general. He argues that Jude’s sequence links the angels’ boundary transgression in verse 6, Sodom’s attempted assault on the visitors in Genesis 19, and the false teachers’ conduct in verse 8. The comparison stresses rebellion against divinely established order as well as sexual sin.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Jude 6-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 19:1-11"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–11: Heiser quotes Green and Bauckham, endorses the “strange flesh” reading as angelic visitors, and explains how Jude 8 extends the analogy to the false teachers.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -116776,118 +117049,148 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.45,
+          "matched_claim_terms": 10,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 7",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                7,
+                10,
+                11
+              ],
+              "chapter_pages": [
+                3,
+                7,
+                10,
+                11
+              ],
+              "anchor_pages": [
+                10,
+                11
+              ]
+            },
+            {
+              "reference": "Genesis 19:1-29",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4,
+                5,
+                10
+              ],
+              "chapter_pages": [
+                4,
+                5,
+                7,
+                8,
+                10,
+                11
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–11: Heiser quotes Green and Bauckham, endorses the “strange flesh” reading as angelic visitors, and explains how Jude 8 extends the analogy to the false teachers.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp436-draft-01",
-      "episode_id": "nbp-bc048f00c970",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-436-the-epistle-of-jude-part-5/",
-      "source_locator": "Official transcript, pp. 3–5",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation and Jewish tradition",
-      "interpretive_qualifications": [
-        "The source of Jude’s account is uncertain; the proposed cosmic-geographical background is not explicit in Deuteronomy or Zechariah."
-      ],
-      "original_explanation": "Heiser interprets Jude 9’s dispute between Michael and the Devil through Old Testament cosmic-geography themes rather than the commonly proposed allusion to Zechariah 3. The episode asks what the dispute over Moses’ body means within Jude’s argument.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Jude 9"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 34:5-6"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Zechariah 3:1-5"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.72,
-        "matched_claim_terms": 13,
-        "claim_term_count": 18,
+        "locator_changed": true,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 24,
+        "claim_term_count": 37,
         "supporting_pages": [
           [
-            3,
-            5
+            7,
+            7
+          ],
+          [
+            9,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Jude 9",
+            "reference": "Jude 6-8",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              3,
-              4,
               7
             ],
             "chapter_pages": [
-              3,
-              4,
               7
             ],
             "anchor_pages": [
-              3,
-              4
+              7
             ]
           },
           {
-            "reference": "Deuteronomy 34:5-6",
+            "reference": "Genesis 19:1-11",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              5
-            ],
-            "anchor_pages": [
-              5
-            ]
-          },
-          {
-            "reference": "Zechariah 3:1-5",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              3
-            ],
-            "chapter_pages": [
-              3,
               4,
+              5,
+              10
+            ],
+            "chapter_pages": [
+              4,
+              5,
               7,
-              8
+              8,
+              10,
+              11
             ],
             "anchor_pages": [
-              3
+              10
             ]
           }
         ],
@@ -116898,10 +117201,56 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 7 and 9–11"
+      }
+    },
+    {
+      "id": "nbp436-draft-01",
+      "episode_id": "nbp-bc048f00c970",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-436-the-epistle-of-jude-part-5/",
+      "source_locator": "Official transcript, pp. 3–7",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Jude 9 and biblical cosmic geography",
+      "interpretive_qualifications": [
+        "Heiser calls the origin of the dispute a tradition and presents the geographic explanation as a proposal; Jude 9 itself does not explain the dispute.",
+        "Heiser allows that Zechariah 3 may be a proposed parallel but considers it unlikely, partly because he reads its Hebrew “the satan” as an unidentified adversary rather than the later devil figure."
+      ],
+      "original_explanation": "Heiser rejects the common proposal that Jude 9 derives the Michael–devil dispute from Zechariah 3, noting that Jude says nothing about Moses being accused or guilty. He instead offers a cosmic-geography reconstruction: Moses was buried in Transjordan, a region He associates with the dead, while Michael’s role as Israel’s prince could explain a tradition in which he contests the dead Moses’ body for Yahweh’s domain.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Jude 9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 34:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Numbers 21:10-11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Daniel 10:21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Daniel 12:1"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Zechariah 3:1-2"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–7: Heiser identifies the missing accusation and guilt in Jude 9 as problems for the Zechariah proposal, then develops his alternative from Moses’ burial location, Transjordan place names, and Michael’s role as Israel’s prince.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -117054,18 +117403,226 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.72,
+          "matched_claim_terms": 13,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              3,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 9",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                4,
+                7
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                7
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "reference": "Deuteronomy 34:5-6",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Zechariah 3:1-5",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                7,
+                8
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–7: Heiser identifies the missing accusation and guilt in Jude 9 as problems for the Zechariah proposal, then develops his alternative from Moses’ burial location, Transjordan place names, and Michael’s role as Israel’s prince.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.81,
+        "matched_claim_terms": 25,
+        "claim_term_count": 31,
+        "supporting_pages": [
+          [
+            3,
+            7
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Jude 9",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              4,
+              7
+            ],
+            "chapter_pages": [
+              3,
+              4,
+              7
+            ],
+            "anchor_pages": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "reference": "Deuteronomy 34:1-6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Numbers 21:10-11",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              6
+            ],
+            "chapter_pages": [
+              5,
+              6
+            ],
+            "anchor_pages": [
+              5,
+              6
+            ]
+          },
+          {
+            "reference": "Daniel 10:21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Daniel 12:1",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Zechariah 3:1-2",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3,
+              4,
+              7,
+              8
+            ],
+            "anchor_pages": [
+              3
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Daniel 12:1.",
+          "Book mentioned without a clear chapter-level discussion of: Daniel 12:1."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -117073,15 +117630,16 @@
       "episode_id": "nbp-72b61376515b",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-437-the-epistle-of-jude-part-6/",
-      "source_locator": "Official transcript, pp. 3–4 and 8–9",
+      "source_locator": "Official transcript, pp. 3–10",
       "review_status": "draft",
       "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and Second Temple context",
+      "research_domain": "Jude’s use of Old Testament examples",
       "interpretive_qualifications": [
-        "The three comparisons function rhetorically in Jude; each Old Testament narrative has a distinct setting and should not be collapsed into one type of sin."
+        "Heiser says the precise reason Cain’s offering was rejected is unstated and treats some explanations as inference.",
+        "He notes Balaam’s biblical portrayal is mixed; his reading of Balaam as a betrayer depends especially on later references to Peor and Balaam’s advice."
       ],
-      "original_explanation": "Heiser reads Jude 11–13’s comparisons with Cain, Balaam, and Korah as a set of archetypal rebellions used to characterize the false teachers. He asks how the Old Testament episodes and Jewish traditions illuminate Jude’s selection of these examples.",
-      "scripture_relationship_count": 4,
+      "original_explanation": "Heiser reads Jude 11’s Cain, Balaam, and Korah comparisons as distinct patterns used to condemn the false teachers: Cain’s hatred and alienation, Balaam’s betrayal of Israel under the guise of religious service, and Korah’s challenge to appointed authority. He follows each example through its biblical narrative and later Jewish interpretation rather than reducing them to one kind of rebellion.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -117097,114 +117655,15 @@
         },
         {
           "relationship_type": "supporting_scripture",
+          "reference": "Numbers 31:16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
           "reference": "Numbers 16:1-35"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.84,
-        "matched_claim_terms": 16,
-        "claim_term_count": 19,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ],
-          [
-            6,
-            6
-          ],
-          [
-            8,
-            9
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Jude 11-13",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              3
-            ],
-            "chapter_pages": [
-              3
-            ],
-            "anchor_pages": [
-              3
-            ]
-          },
-          {
-            "reference": "Genesis 4:1-16",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              4
-            ],
-            "chapter_pages": [
-              4
-            ],
-            "anchor_pages": [
-              4
-            ]
-          },
-          {
-            "reference": "Numbers 22:1-25:9",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              6,
-              7,
-              8
-            ],
-            "anchor_pages": [
-              6
-            ]
-          },
-          {
-            "reference": "Numbers 16:1-35",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              9,
-              10
-            ],
-            "chapter_pages": [
-              9,
-              10
-            ],
-            "anchor_pages": [
-              9
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 3–4, 6, and 8–9"
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–10: Heiser identifies three separate analogies, treats Cain’s rejection and exile, explains Balaam through the Peor tradition, and presents Korah as a challenge to authority and sacred order.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -117390,112 +117849,220 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 3–4, 6, and 8–9"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.84,
+          "matched_claim_terms": 16,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 11-13",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Genesis 4:1-16",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            },
+            {
+              "reference": "Numbers 22:1-25:9",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                6,
+                7,
+                8
+              ],
+              "anchor_pages": [
+                6
+              ]
+            },
+            {
+              "reference": "Numbers 16:1-35",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9,
+                10
+              ],
+              "chapter_pages": [
+                9,
+                10
+              ],
+              "anchor_pages": [
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 3–4, 6, and 8–9"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–10: Heiser identifies three separate analogies, treats Cain’s rejection and exile, explains Balaam through the Peor tradition, and presents Korah as a challenge to authority and sacred order.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp438-draft-01",
-      "episode_id": "nbp-ccb4393c80ed",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-438-the-epistle-of-jude-part-7/",
-      "source_locator": "Official transcript, pp. 5–6 and 8",
-      "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "New Testament interpretation and Second Temple literature",
-      "interpretive_qualifications": [
-        "Jude’s use of 1 Enoch does not by itself settle the work’s status as Scripture; the source traditions behind the quotation are debated."
-      ],
-      "original_explanation": "Heiser discusses Jude’s citation of 1 Enoch 1:9 and its Old Testament sources, considering what the quotation implies about Jude’s use of noncanonical literature. The episode distinguishes a text’s citation and influence from a claim about its canonical status.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Jude 14-16"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 33:2"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Daniel 7:9-10"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 8,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.76,
+        "matched_claim_terms": 26,
+        "claim_term_count": 34,
         "supporting_pages": [
           [
-            5,
-            6
-          ],
-          [
-            8,
-            8
+            3,
+            10
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Jude 14-16",
+            "reference": "Jude 11-13",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              1,
-              2,
-              5
+              3
             ],
             "chapter_pages": [
-              1,
-              2,
-              5
+              3
             ],
             "anchor_pages": [
-              5
+              3
             ]
           },
           {
-            "reference": "Deuteronomy 33:2",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Daniel 7:9-10",
+            "reference": "Genesis 4:1-16",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              8
+              4
             ],
             "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Numbers 22:1-25:9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6,
+              7,
               8
             ],
             "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Numbers 31:16",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
               8
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Numbers 16:1-35",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9,
+              10
+            ],
+            "chapter_pages": [
+              9,
+              10
+            ],
+            "anchor_pages": [
+              9,
+              10
             ]
           }
         ],
@@ -117506,11 +118073,46 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 33:2.",
-          "Book mentioned without a clear chapter-level discussion of: Deuteronomy 33:2."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp438-draft-01",
+      "episode_id": "nbp-ccb4393c80ed",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-438-the-epistle-of-jude-part-7/",
+      "source_locator": "Official transcript, pp. 4–7",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Jude, 1 Enoch, and canon",
+      "interpretive_qualifications": [
+        "Heiser quotes Green’s alternative view that Jude’s language treats the source as authoritative, then rejects the inference that this means it had the status of Old Testament books.",
+        "Heiser’s account of Jewish canon criteria and the history of 1 Enoch’s reception is his argument in the dialogue, not a settled conclusion established there."
+      ],
+      "original_explanation": "Heiser argues that Jude’s use of “prophesied” for Enoch and the quotation formula do not establish 1 Enoch as canonical Scripture. He accepts that Jude treats the source as authoritative and Enoch as a revered prophetic figure, but proposes that Jude quotes 1 Enoch 1:9 because it conveniently combines judgment imagery from Jeremiah, Isaiah, and Zechariah. On this reading, Jude endorses the scriptural content gathered in the quotation without making a claim about the book’s canonical status.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Jude 14-15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Jeremiah 25:30-31"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 66:15-16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Zechariah 14:5"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–7: Heiser distinguishes Enoch’s authority and Jude’s reverence for Enoch from canonical status, then argues that 1 Enoch 1:9 condenses judgment motifs from three Old Testament passages.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -117655,42 +118257,96 @@
             "Book mentioned without a clear chapter-level discussion of: Deuteronomy 33:2."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 8,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 14-16",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                5
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                5
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Deuteronomy 33:2",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Daniel 7:9-10",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8
+              ],
+              "chapter_pages": [
+                8
+              ],
+              "anchor_pages": [
+                8
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 33:2.",
+            "Book mentioned without a clear chapter-level discussion of: Deuteronomy 33:2."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–7: Heiser distinguishes Enoch’s authority and Jude’s reverence for Enoch from canonical status, then argues that 1 Enoch 1:9 condenses judgment motifs from three Old Testament passages.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 33:2."
-      }
-    },
-    {
-      "id": "nbp439-draft-01",
-      "episode_id": "nbp-cf33aca84371",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-439-the-epistle-of-jude-part-8/",
-      "source_locator": "Official transcript, pp. 2 and 14–16",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and pastoral theology",
-      "interpretive_qualifications": [
-        "This summarizes the closing argument and does not establish one interpretation of Jude’s warning passages or apostasy language."
-      ],
-      "original_explanation": "Heiser reads Jude 17–25’s closing exhortations through its Christology and warnings about apostasy. The episode presents Jude’s opponents as predicted and predictable and examines the letter’s call to preserve the community while showing mercy.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Jude 17-25"
-        }
-      ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -117698,33 +118354,78 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 8,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.75,
+        "matched_claim_terms": 24,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            2,
-            2
-          ],
-          [
-            14,
-            16
+            4,
+            7
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Jude 17-25",
+            "reference": "Jude 14-15",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              2
+              1,
+              2,
+              5
             ],
             "chapter_pages": [
-              2
+              1,
+              2,
+              5
             ],
             "anchor_pages": [
-              2
+              5
+            ]
+          },
+          {
+            "reference": "Jeremiah 25:30-31",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Isaiah 66:15-16",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Zechariah 14:5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
             ]
           }
         ],
@@ -117738,7 +118439,35 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp439-draft-01",
+      "episode_id": "nbp-cf33aca84371",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-439-the-epistle-of-jude-part-8/",
+      "source_locator": "Official transcript, pp. 14–17",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Jude and pastoral theology",
+      "interpretive_qualifications": [
+        "Heiser is interpreting Jude’s rescue language in its immediate pastoral context; his contrast with 1 Thessalonians 4 addresses a different use of related “snatch” language.",
+        "He frames apostasy as a real danger in Jude’s warning, while also emphasizing God’s ability to keep the audience."
+      ],
+      "original_explanation": "Heiser reads Jude’s call to “snatch” some from the fire as an urgent communal effort to rescue people at risk of apostasy, not as a reference to believers being taken in a rapture. He affirms that errant members should be sought out, while maintaining abhorrence of their sin. He also reads Jude’s closing prayer that God keep the audience from stumbling as protection from the false teachers’ path and the danger of apostasy.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Jude 22-25"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "1 Thessalonians 4:17"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 14–17: Heiser interprets Jude 23 as rescuing wayward members from judgment, explicitly rejects a rapture reading, and connects the doxology’s keeping language with protection from apostasy.",
       "source_locator_before_grounding": "Official transcript, pp. 1–19 (episode discussion)",
       "automated_grounding_history": [
         {
@@ -117833,18 +118562,120 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 8,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              2,
+              2
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 17-25",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                2
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 14–17: Heiser interprets Jude 23 as rescuing wayward members from judgment, explicitly rejects a rapture reading, and connects the doxology’s keeping language with protection from apostasy.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 23,
+        "claim_term_count": 31,
+        "supporting_pages": [
+          [
+            14,
+            17
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Jude 22-25",
+            "relationship_type": "primary_passage",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "1 Thessalonians 4:17",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Book mentioned without a clear chapter-level discussion of: Jude 22-25.",
+          "Primary passage not explicitly anchored by book/chapter on the cited pages: Jude 22-25."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -118118,112 +118949,42 @@
     {
       "id": "nbp441-draft-01",
       "episode_id": "nbp-f4308be09dca",
-      "speaker": "Dr. Justin Bass",
+      "speaker": "Dr. Justin Bass and Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-441-the-afterlife-part-2/",
-      "source_locator": "Official transcript, pp. 3–4 and 7",
+      "source_locator": "Official transcript, pp. 4–10",
       "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "Biblical interpretation and afterlife",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Afterlife vocabulary and biblical cosmic geography",
       "interpretive_qualifications": [
-        "These terms appear in different literary and historical settings; their relation should not be harmonized without attention to each text."
+        "The claims about Gehenna, the Lake of Fire, and their relation are the speakers’ interpretations of distinct biblical images and settings.",
+        "Bass argues for everlasting punishment; Heiser says he has not settled the question between that view and annihilation."
       ],
-      "original_explanation": "Heiser and guest Justin Bass continue their discussion of afterlife language, focusing on Gehenna, the lake of fire, Paradise, and Abraham’s bosom. The episode considers how biblical texts use these terms rather than assuming they describe one uniform geography of the afterlife.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Bass distinguishes Gehenna as a future place of punishment from Hades in Luke 16 and argues that Gehenna and Revelation’s Lake of Fire are conceptually parallel. He sees Daniel 7’s river of fire and judgment scene behind Revelation 20’s imagery. Heiser adds that Jesus’ “fire prepared for the devil and his angels” draws on familiar Enochic language, while saying he remains undecided between eternal punishment and annihilation; Bass argues for eternal punishment from Revelation 14 and 20 and Matthew 25.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
-          "relationship_type": "primary_passage",
+          "relationship_type": "comparative_context",
           "reference": "Luke 16:19-31"
         },
         {
-          "relationship_type": "supporting_scripture",
-          "reference": "Luke 23:39-43"
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 20:11-15"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Revelation 20:11-15"
+          "reference": "Daniel 7:9-10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 25:41"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 25:46"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.79,
-        "matched_claim_terms": 15,
-        "claim_term_count": 19,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ],
-          [
-            7,
-            7
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Luke 16:19-31",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              4,
-              12
-            ],
-            "chapter_pages": [
-              4,
-              12
-            ],
-            "anchor_pages": [
-              4
-            ]
-          },
-          {
-            "reference": "Luke 23:39-43",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Revelation 20:11-15",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              7,
-              9,
-              10
-            ],
-            "chapter_pages": [
-              7,
-              9,
-              10
-            ],
-            "anchor_pages": [
-              7
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Bass"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 23:39-43.",
-          "Book mentioned without a clear chapter-level discussion of: Luke 23:39-43."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–10: Bass distinguishes Hades from future Gehenna, links the Lake of Fire with Daniel 7, and argues for everlasting punishment; Heiser adds the Enochic context and explicitly says he remains undecided between eternal punishment and annihilation.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -118370,18 +119131,220 @@
             "Book mentioned without a clear chapter-level discussion of: Luke 23:39-43."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.79,
+          "matched_claim_terms": 15,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Luke 16:19-31",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                4,
+                12
+              ],
+              "chapter_pages": [
+                4,
+                12
+              ],
+              "anchor_pages": [
+                4
+              ]
+            },
+            {
+              "reference": "Luke 23:39-43",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Revelation 20:11-15",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                7,
+                9,
+                10
+              ],
+              "chapter_pages": [
+                7,
+                9,
+                10
+              ],
+              "anchor_pages": [
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Bass"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 23:39-43.",
+            "Book mentioned without a clear chapter-level discussion of: Luke 23:39-43."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–10: Bass distinguishes Hades from future Gehenna, links the Lake of Fire with Daniel 7, and argues for everlasting punishment; Heiser adds the Enochic context and explicitly says he remains undecided between eternal punishment and annihilation.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 23:39-43."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Justin Bass",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.71,
+        "matched_claim_terms": 25,
+        "claim_term_count": 35,
+        "supporting_pages": [
+          [
+            4,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Luke 16:19-31",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              4,
+              12
+            ],
+            "chapter_pages": [
+              4,
+              12
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Revelation 20:11-15",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7,
+              9,
+              10
+            ],
+            "chapter_pages": [
+              7,
+              9,
+              10
+            ],
+            "anchor_pages": [
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Daniel 7:9-10",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8,
+              9
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Matthew 25:41",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8,
+              10
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Matthew 25:46",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7,
+              8,
+              10
+            ],
+            "chapter_pages": [
+              7,
+              8,
+              10
+            ],
+            "anchor_pages": [
+              7,
+              8,
+              10
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Bass",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -128636,99 +129599,32 @@
       "episode_id": "nbp-c5ae8bc427c5",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-430-john-walton-on-demons-and-spirits/",
-      "source_locator": "Official transcript, pp. 3–5 and 19",
+      "source_locator": "Official transcript, pp. 3–6 and 18–20",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation and ancient context",
+      "research_domain": "Demonology and contextual hermeneutics",
       "interpretive_qualifications": [
-        "This records a scholarly disagreement; neither the episode nor this draft represents a settled consensus about demons and spirits."
+        "Heiser quotes Farrar’s review while characterizing the Waltons’ method; this is his polemical account of their argument, not a statement of scholarly consensus.",
+        "The episode argues for Heiser’s reading of the cited passages but does not resolve the broader methodological disagreement."
       ],
-      "original_explanation": "Heiser responds to John and J. Harvey Walton’s reading of demons and spirits in biblical theology, focusing on the importance of cultural and literary context. The episode contrasts Walton’s approach with Heiser’s account of supernatural beings and considers how each framework affects interpretation of biblical texts.",
+      "original_explanation": "Heiser challenges John and J. Harvey Walton’s claim, as he presents it through Thomas Farrar’s review, that biblical references to demons and Satan draw on cultural ideas without affirming their existence or nature. He argues that this reading leaves New Testament passages about Satan’s activity and spiritual conflict unexplained, citing Romans 16:20 and Ephesians 6:11–18. For Heiser, contextual reading does not require treating such passages as devoid of theological claims about supernatural beings.",
       "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Mark 1:21-28"
+          "reference": "Ephesians 6:11-18"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Luke 8:26-39"
+          "reference": "Romans 16:20"
         },
         {
-          "relationship_type": "supporting_scripture",
-          "reference": "Ephesians 6:10-18"
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 3:15"
         }
       ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.71,
-        "matched_claim_terms": 17,
-        "claim_term_count": 24,
-        "supporting_pages": [
-          [
-            3,
-            5
-          ],
-          [
-            19,
-            19
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Mark 1:21-28",
-            "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Luke 8:26-39",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          },
-          {
-            "reference": "Ephesians 6:10-18",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              19
-            ],
-            "chapter_pages": [
-              19
-            ],
-            "anchor_pages": [
-              19
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 8:26-39.",
-          "Book mentioned without a clear chapter-level discussion of: Mark 1:21-28, Luke 8:26-39.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Mark 1:21-28."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–6 and 18–20: Heiser first outlines the Waltons’ approach through Farrar, then challenges its implications with Paul’s language about Satan, including the armor passage and Romans 16:20.",
       "source_locator_before_grounding": "Official transcript, pp. 1–35 (episode discussion)",
       "automated_grounding_history": [
         {
@@ -128856,18 +129752,169 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Mark 1:21-28."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.71,
+          "matched_claim_terms": 17,
+          "claim_term_count": 24,
+          "supporting_pages": [
+            [
+              3,
+              5
+            ],
+            [
+              19,
+              19
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Mark 1:21-28",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Luke 8:26-39",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Ephesians 6:10-18",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                19
+              ],
+              "chapter_pages": [
+                19
+              ],
+              "anchor_pages": [
+                19
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 8:26-39.",
+            "Book mentioned without a clear chapter-level discussion of: Mark 1:21-28, Luke 8:26-39.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Mark 1:21-28."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–6 and 18–20: Heiser first outlines the Waltons’ approach through Farrar, then challenges its implications with Paul’s language about Satan, including the armor passage and Romans 16:20.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 8:26-39."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.73,
+        "matched_claim_terms": 27,
+        "claim_term_count": 37,
+        "supporting_pages": [
+          [
+            3,
+            6
+          ],
+          [
+            18,
+            20
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Ephesians 6:11-18",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19
+            ],
+            "anchor_pages": [
+              19
+            ]
+          },
+          {
+            "reference": "Romans 16:20",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              18
+            ],
+            "chapter_pages": [
+              18
+            ],
+            "anchor_pages": [
+              18
+            ]
+          },
+          {
+            "reference": "Genesis 3:15",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11,
+              18
+            ],
+            "chapter_pages": [
+              11,
+              13,
+              18,
+              20,
+              21
+            ],
+            "anchor_pages": [
+              18
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -146875,9 +147922,10 @@
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "New Testament textual and editorial practice",
       "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
+        "He offers a general explanation of the editorial choice without naming a particular translation or documenting a specific publisher’s policy.",
+        "His explanation relies on the verse’s stated speaker while acknowledging that the title used in it is later applied to Jesus."
       ],
-      "original_explanation": "The episode asks why some translations do not print Revelation 1:8 in red letters. Heiser explains how publishers identify Jesus’ speech and why the verse’s speaker must be established from context rather than typography.",
+      "original_explanation": "Heiser explains that Revelation 1:8 is not printed in red in some editions because the verse attributes the statement to “the Lord God,” rather than explicitly to Jesus. He notes that the title “Alpha and Omega” is later applied to Jesus, which makes red-letter decisions difficult where Revelation blurs the distinction between God and Jesus. He also discourages red-letter editions because he rejects treating Jesus’ words as more inspired or important than the rest of Scripture.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -146885,52 +147933,8 @@
           "reference": "Revelation 1:8"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.25,
-        "matched_claim_terms": 4,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            5,
-            6
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Revelation 1:8",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              5
-            ],
-            "anchor_pages": [
-              5
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–6: p. 5 records the question and quotes Revelation 1:8; p. 6 verifies Heiser’s attribution-based explanation for the red-letter choice, his qualification about the title later being applied to Jesus, and his objection to implying that Jesus’ words are more inspired than other Scripture.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -147015,42 +148019,63 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Revelation 1:8."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.25,
+          "matched_claim_terms": 4,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 1:8",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–6: p. 5 records the question and quotes Revelation 1:8; p. 6 verifies Heiser’s attribution-based explanation for the red-letter choice, his qualification about the title later being applied to Jesus, and his objection to implying that Jesus’ words are more inspired than other Scripture.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
-      }
-    },
-    {
-      "id": "nbp427-draft-01",
-      "episode_id": "nbp-0f32a06582ba",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-427-qa-53/",
-      "source_locator": "Official transcript, pp. 4–5",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Pauline letters and church practice",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The Q&A asks what Paul means by citing ‘the law’ in 1 Corinthians 14:34–35. Heiser discusses proposals for the referent and the passage’s tension with Paul’s earlier mention of women praying and prophesying.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Corinthians 14:34-35"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -147058,33 +148083,28 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.44,
-        "matched_claim_terms": 7,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 17,
+        "claim_term_count": 29,
         "supporting_pages": [
           [
-            4,
-            5
+            5,
+            6
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Corinthians 14:34-35",
+            "reference": "Revelation 1:8",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
               5
             ],
             "chapter_pages": [
-              3,
-              4,
               5
             ],
             "anchor_pages": [
-              4,
               5
             ]
           }
@@ -147099,7 +148119,39 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp427-draft-01",
+      "episode_id": "nbp-0f32a06582ba",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-427-qa-53/",
+      "source_locator": "Official transcript, pp. 4–5",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pauline letters and church practice",
+      "interpretive_qualifications": [
+        "Heiser says the passage does not disclose the specific conduct Paul is correcting, so he does not identify the law’s referent or the Corinthian problem with certainty.",
+        "The proposal about evaluating prophecies is attributed to Grudem; Heiser calls it possible but leaves the issue unresolved."
+      ],
+      "original_explanation": "Heiser says Paul gives no specific citation for “the law” in 1 Corinthians 14:34–35, so proposals such as a creation-order reference remain conjectural. Because Paul elsewhere assumes women pray and prophesy, Heiser rejects these verses as a blanket ban on women speaking in church. He suggests they address a particular Corinthian problem that Paul does not explain; he presents Wayne Grudem’s proposal about evaluating prophecies as a possible alternative, not his own conclusion.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Corinthians 14:34-35"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Corinthians 11:5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Acts 21:8-9"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–5: Heiser reads the disputed verses alongside women’s prayer and prophecy in 1 Corinthians 11 and Acts 21, then distinguishes his unspecified-local-problem proposal from Grudem’s more specific alternative.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -147192,42 +148244,68 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Corinthians 14:34-35."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.44,
+          "matched_claim_terms": 7,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              4,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Corinthians 14:34-35",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4,
+                5
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                5
+              ],
+              "anchor_pages": [
+                4,
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–5: Heiser reads the disputed verses alongside women’s prayer and prophecy in 1 Corinthians 11 and Acts 21, then distinguishes his unspecified-local-problem proposal from Grudem’s more specific alternative.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp428-draft-01",
-      "episode_id": "nbp-68b398204ae7",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-428-qa-54/",
-      "source_locator": "Official transcript, pp. 2–3",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Joshua and ancient Near Eastern context",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The episode asks whether Joshua’s prayer for the sun to stop reflects ancient Near Eastern cosmology. Heiser considers the language of Joshua 10 and the historical setting of the battle account.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Joshua 10:12-15"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -147235,30 +148313,67 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.56,
-        "matched_claim_terms": 9,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.45,
+        "matched_claim_terms": 14,
+        "claim_term_count": 31,
         "supporting_pages": [
           [
-            2,
-            3
+            4,
+            5
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Joshua 10:12-15",
+            "reference": "1 Corinthians 14:34-35",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              2
+              3,
+              4,
+              5
             ],
             "chapter_pages": [
-              2,
+              3,
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4,
+              5
+            ]
+          },
+          {
+            "reference": "1 Corinthians 11:5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4,
+              5
+            ],
+            "chapter_pages": [
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4,
+              5
+            ]
+          },
+          {
+            "reference": "Acts 21:8-9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
               4
             ],
             "anchor_pages": [
-              2
+              4
             ]
           }
         ],
@@ -147272,7 +148387,35 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp428-draft-01",
+      "episode_id": "nbp-68b398204ae7",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-428-qa-54/",
+      "source_locator": "Official transcript, pp. 2–4",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Joshua and ancient Near Eastern context",
+      "interpretive_qualifications": [
+        "Heiser does not settle the passage’s meaning; he describes both the omen proposal and the divine-supremacy reading as possibilities requiring judgment from the text.",
+        "He acknowledges that a literal physical intervention is possible, while questioning whether it is the best reading."
+      ],
+      "original_explanation": "Heiser treats a Mesopotamian celestial-omen background for Joshua 10 as possible but speculative: military settings elsewhere include appeals to celestial omens, yet Joshua’s wording does not secure that connection. He also presents an alternative reading, based on Habakkuk 3, in which Yahweh’s command of the sun and moon signals superiority over Canaanite deities rather than a literal halt of the heavenly bodies.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Joshua 10:12-15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Habakkuk 3:3-11"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–4: Heiser explains the military-omen parallel, its evidential limits in Joshua, and the alternative reading drawn from Habakkuk’s depiction of the sun, moon, and other powers under Yahweh.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -147359,42 +148502,64 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Joshua 10:12-15."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.56,
+          "matched_claim_terms": 9,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Joshua 10:12-15",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                2,
+                4
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–4: Heiser explains the military-omen parallel, its evidential limits in Joshua, and the alternative reading drawn from Habakkuk’s depiction of the sun, moon, and other powers under Yahweh.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp431-draft-01",
-      "episode_id": "nbp-b9548daa9cd9",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-431-qa-55/",
-      "source_locator": "Official transcript, pp. 3–4",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Kings and prophetic judgment",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The Q&A asks why Jehu was commended for carrying out judgment on Ahab’s house yet condemned for his own conduct. Heiser reads the evaluation in 2 Kings alongside Hosea 1:4–5 and distinguishes the stated commission from Jehu’s motives and subsequent actions.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "2 Kings 10:28-31"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -147402,32 +148567,48 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.58,
-        "matched_claim_terms": 11,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.52,
+        "matched_claim_terms": 17,
+        "claim_term_count": 33,
         "supporting_pages": [
           [
-            3,
+            2,
             4
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "2 Kings 10:28-31",
+            "reference": "Joshua 10:12-15",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3
+              2
             ],
             "chapter_pages": [
               2,
-              3,
-              4,
-              5
+              4
             ],
             "anchor_pages": [
-              3
+              2
+            ]
+          },
+          {
+            "reference": "Habakkuk 3:3-11",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2,
+              4
+            ],
+            "chapter_pages": [
+              2,
+              4
+            ],
+            "anchor_pages": [
+              2,
+              4
             ]
           }
         ],
@@ -147441,7 +148622,35 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp431-draft-01",
+      "episode_id": "nbp-b9548daa9cd9",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-431-qa-55/",
+      "source_locator": "Official transcript, pp. 3–4",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Kings and prophetic judgment",
+      "interpretive_qualifications": [
+        "Archer’s motive-based account is quoted in the transcript but is not Heiser’s position.",
+        "Heiser’s response focuses on the wider evaluation in 2 Kings and does not fully explain how Hosea’s phrase “bloodshed of Jezreel” relates to Jehu’s commission."
+      ],
+      "original_explanation": "Heiser says 2 Kings commends Jehu for eliminating Baal worship and carrying out the judgment on Ahab’s house, while condemning his continued adherence to Jeroboam’s calf worship. He therefore rejects Gleason Archer’s quoted explanation that Hosea’s judgment rests on Jehu’s self-interested motives for the commission; Heiser locates Jehu’s disobedience in his broader conduct, especially 2 Kings 10:29.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "2 Kings 10:28-31"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hosea 1:4-5"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4: after quoting Archer’s explanation about Jehu’s motives, Heiser explicitly rejects it and points to Jehu’s retention of Jeroboam’s calves as the disobedience named in 2 Kings.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -147534,18 +148743,132 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 2 Kings 10:28-31."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.58,
+          "matched_claim_terms": 11,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "2 Kings 10:28-31",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4: after quoting Archer’s explanation about Jehu’s motives, Heiser explicitly rejects it and points to Jehu’s retention of Jeroboam’s calves as the disobedience named in 2 Kings.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.44,
+        "matched_claim_terms": 14,
+        "claim_term_count": 32,
+        "supporting_pages": [
+          [
+            3,
+            4
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "2 Kings 10:28-31",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Hosea 1:4-5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2,
+              3,
+              4
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4
+            ],
+            "anchor_pages": [
+              3,
+              4
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -160543,70 +161866,30 @@
     {
       "id": "nbp429-draft-01",
       "episode_id": "nbp-8a486d9bebe3",
-      "speaker": "Frank Turek",
+      "speaker": "Frank Turek, with Dr. Michael S. Heiser responding",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-429-hollywood-heroes/",
-      "source_locator": "Official transcript, pp. 16–17",
+      "source_locator": "Official transcript, pp. 15–18",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Popular culture and Christian theology",
+      "research_domain": "Popular culture and biblical narrative",
       "interpretive_qualifications": [
-        "Drafted from the transcript text and recorded as an episode interpretation; source claims require scholarly review."
+        "The parallels are Turek’s interpretation, and his account of Rowling’s intent is reported speech in the dialogue; the discussion does not establish direct borrowing from the Gospels.",
+        "Heiser’s comments support the moral comparison but do not independently endorse every parallel Turek lists."
       ],
-      "original_explanation": "The episode compares superhero and fantasy stories with the Gospel’s hope for a world where evil and death are overcome. The discussion invokes the Christian expectation of resurrection and the defeat of death, while presenting the comparison as an apologetic reading of popular culture.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Turek argues that Harry Potter’s story has several parallels with the Jesus narrative: a prophesied savior threatened in infancy, a moral life, self-sacrifice, death and return, and followers’ faith. He reports that Rowling described the series through biblical lines about death’s defeat and the heart’s treasure. Heiser agrees that the story has a discernible moral line and discusses how heroic characters’ power is portrayed. This is an apologetic literary comparison.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
-          "relationship_type": "primary_passage",
-          "reference": "1 Corinthians 15:20-28"
+          "relationship_type": "interpretive_association",
+          "reference": "1 Corinthians 15:26"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Matthew 6:21"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.33,
-        "matched_claim_terms": 7,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            16,
-            17
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "1 Corinthians 15:20-28",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              17
-            ],
-            "chapter_pages": [
-              17
-            ],
-            "anchor_pages": [
-              17
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Turek"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 15–18: Turek gives four proposed Harry Potter–Jesus parallels and attributes two biblical summary lines to Rowling; Heiser’s response focuses on moral portrayal and the use of power.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -160692,18 +161975,120 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.33,
+          "matched_claim_terms": 7,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              16,
+              17
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Corinthians 15:20-28",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                17
+              ],
+              "chapter_pages": [
+                17
+              ],
+              "anchor_pages": [
+                17
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Turek"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 15–18: Turek gives four proposed Harry Potter–Jesus parallels and attributes two biblical summary lines to Rowling; Heiser’s response focuses on moral portrayal and the use of power.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Frank Turek",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.47,
+        "matched_claim_terms": 18,
+        "claim_term_count": 38,
+        "supporting_pages": [
+          [
+            15,
+            18
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Corinthians 15:26",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              17
+            ],
+            "chapter_pages": [
+              17
+            ],
+            "anchor_pages": [
+              17
+            ]
+          },
+          {
+            "reference": "Matthew 6:21",
+            "relationship_type": "interpretive_association",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "Turek",
+            "responding"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 6:21.",
+          "Book mentioned without a clear chapter-level discussion of: Matthew 6:21.",
+          "Speaker name could not be matched to transcript header/dialogue."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -169894,8 +171279,8 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 354,
-      "Requires editorial clarification": 144,
+      "Source support confirmed by automated inspection": 356,
+      "Requires editorial clarification": 142,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
@@ -170733,10 +172118,33 @@
           "nbp422-psalm69-romans15-draft-01"
         ],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 30,
+        "label": "Autonomous dialogue inspection batch 30",
+        "inspected_ids": [
+          "nbp427-draft-01",
+          "nbp428-draft-01",
+          "nbp429-draft-01",
+          "nbp430-draft-01",
+          "nbp431-draft-01",
+          "nbp432-draft-01",
+          "nbp433-draft-01",
+          "nbp434-draft-01",
+          "nbp435-draft-01",
+          "nbp436-draft-01",
+          "nbp437-draft-01",
+          "nbp438-draft-01",
+          "nbp439-draft-01",
+          "nbp441-draft-01",
+          "nbp426-draft-01"
+        ],
+        "created_ids": [],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 450,
-    "remaining_pending_count": 55,
+    "completed_count": 465,
+    "remaining_pending_count": 40,
     "updated_at": "2026-12-21"
   }
 }
