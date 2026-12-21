@@ -127861,96 +127861,32 @@
       "episode_id": "nbp-dc02a890a860",
       "speaker": "Dr. Matthew Halsted",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-478-1-samuel-29/",
-      "source_locator": "Official transcript, pp. 4, 8–10, and 12–13",
+      "source_locator": "Official transcript, pp. 8–13",
       "review_status": "draft",
       "evidence_classification": "literary_observation",
       "research_domain": "Hebrew Bible narrative and kingship",
       "interpretive_qualifications": [
-        "Halsted’s reading of the battle as the instrument of dynastic transition is a narrative-theological proposal."
+        "This literary and theological reading is Halsted’s proposal; the narrator does not explicitly explain the reversal or the judgment motif this way.",
+        "Halsted leaves Achish’s motives uncertain: Achish may have had doubts about David, but Halsted also considers that he may simply have yielded to his commanders."
       ],
-      "original_explanation": "Matthew Halsted argues that 1 Samuel 29 delays the expected David–Saul confrontation and uses the Philistine battle as the means by which Saul will be dethroned and David enthroned. On his reading, the narrative reveals how God’s judgment works through the battle itself, while the Philistine commanders’ refusal removes David from having to fight against Israel.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Halsted reads 1 Samuel 29 as building the expectation that David and Saul will face each other in battle, then sending David away and redirecting attention to Saul’s impending defeat. He sees this reversal as part of the narrative’s transition from Saul’s failed dynasty toward David. Citing Robert Alter’s description of Saul’s night as symbolic darkness, Halsted also draws a contrast with David’s departure at first light. He interprets the battle as the means by which Saul is dethroned and David eventually enthroned, illustrating divine judgment as the consequences of one’s alignment with good or evil.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "1 Samuel 29:1-11"
+          "reference": "1 Samuel 29:2-11"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "1 Samuel 27:1-12"
+          "reference": "1 Samuel 27:1-2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 28"
         }
       ],
       "refinement_status": "revised_source_grounded",
-      "refinement_notes": "Corrected misspelled speaker to Dr. Matthew Halsted; replaced summary with Halsted’s dethronement/enthronement argument on pp. 12-13.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.7,
-        "matched_claim_terms": 19,
-        "claim_term_count": 27,
-        "supporting_pages": [
-          [
-            4,
-            4
-          ],
-          [
-            8,
-            10
-          ],
-          [
-            12,
-            13
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "1 Samuel 29:1-11",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              8
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              8
-            ],
-            "anchor_pages": [
-              8
-            ]
-          },
-          {
-            "reference": "1 Samuel 27:1-12",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              4
-            ],
-            "chapter_pages": [
-              4
-            ],
-            "anchor_pages": [
-              4
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Halsted"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_notes": "Inspected pp. 8–13: verified the commanders’ objection and David’s departure, Halsted’s account of the anticipated confrontation being subverted, the night and first-light contrast (which he connects to Alter), and his proposed reading of the battle as the instrument of Saul’s removal and David’s accession. Page 9 also confirms that he leaves Achish’s motive open.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -128083,46 +128019,88 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel 29:1-11."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.7,
+          "matched_claim_terms": 19,
+          "claim_term_count": 27,
+          "supporting_pages": [
+            [
+              4,
+              4
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 29:1-11",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                8
+              ],
+              "anchor_pages": [
+                8
+              ]
+            },
+            {
+              "reference": "1 Samuel 27:1-12",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–13: verified the commanders’ objection and David’s departure, Halsted’s account of the anticipated confrontation being subverted, the night and first-light contrast (which he connects to Alter), and his proposed reading of the battle as the instrument of Saul’s removal and David’s accession. Page 9 also confirms that he leaves Achish’s motive open.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp479-draft-01",
-      "episode_id": "nbp-b687f14fde41",
-      "speaker": "Dr. Matthew Halsted",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-479-1-samuel-30-31/",
-      "source_locator": "Official transcript, pp. 8–11",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and kingship",
-      "interpretive_qualifications": [
-        "Halsted’s reading of David’s heart and hermeneutic is an interpretive proposal; the narrator does not explicitly state David’s inner motives."
-      ],
-      "original_explanation": "Matthew Halsted highlights David’s distribution of the spoil after his recovery at Ziklag (1 Samuel 30:26–31). Halsted argues that David attributes his victory and protection to God’s gracious work rather than his own effort, and he reads the gift to Judah’s elders as a glimpse of David’s commitment to justice and mercy. He also draws attention to the Septuagint’s use of euaggelizo (“bring good news”) for the report of Saul’s death in 1 Samuel 31, a term with later gospel associations.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 30:1-31:13"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "2 Samuel 1:1-16"
-        }
-      ],
-      "refinement_status": "revised_source_grounded",
-      "refinement_notes": "Replaced episode-summary paraphrase with Halsted’s reading of David’s spoil distribution and the euaggelizo point on pp. 8-14; locator narrowed to spoil core pp. 8-11.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Requires editorial clarification",
         "engine_version": "3",
@@ -128130,45 +128108,57 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": true,
-        "claim_term_coverage": 0.56,
-        "matched_claim_terms": 22,
-        "claim_term_count": 39,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 31,
+        "claim_term_count": 48,
         "supporting_pages": [
           [
-            6,
-            6
+            4,
+            4
           ],
           [
             8,
-            11
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 30:1-31:13",
+            "reference": "1 Samuel 29:2-11",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              6
+              8
             ],
             "chapter_pages": [
               1,
-              3,
-              6,
-              7,
-              8,
-              10
+              2,
+              8
             ],
             "anchor_pages": [
-              6
+              8
             ]
           },
           {
-            "reference": "2 Samuel 1:1-16",
+            "reference": "1 Samuel 27:1-2",
             "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "1 Samuel 28",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
             "explicit_pages": [],
             "chapter_pages": [],
             "anchor_pages": []
@@ -128181,12 +128171,41 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 2 Samuel 1:1-16.",
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Samuel 28.",
+          "Book mentioned without a clear chapter-level discussion of: 1 Samuel 28.",
           "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
         ],
         "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 6 and 8–11"
-      },
+        "new_source_locator": "Official transcript, pp. 4 and 8–13"
+      }
+    },
+    {
+      "id": "nbp479-draft-01",
+      "episode_id": "nbp-b687f14fde41",
+      "speaker": "Dr. Matthew Halsted",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-479-1-samuel-30-31/",
+      "source_locator": "Official transcript, pp. 8–10",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrew Bible narrative and communal ethics",
+      "interpretive_qualifications": [
+        "Halsted’s claim that the episode reveals David’s inner character and pursuit of righteousness is an interpretation; he also acknowledges David’s serious moral failures.",
+        "The Christian community application is Halsted’s theological extension of the narrative."
+      ],
+      "original_explanation": "Halsted reads David’s equal division of the recovered spoil between the fighting men and the two hundred who stayed with the baggage as rejecting the claim that only those who fought deserved a share. Because David says the Lord preserved the group and handed the raiding party over to them, Halsted interprets David’s decision as crediting the victory to God rather than human effort. He presents the sharing as evidence of David’s pursuit of justice and kindness and connects it to Christian communal sharing, including the account in Acts.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 30:21-25"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Acts 2"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–10: verified that David cites the Lord’s preservation and provision as his reason for equal shares, including for those who stayed with the baggage. Halsted extends the sharing principle to Christian community and identifies Acts as an example, while noting David is not morally perfect.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -128304,18 +128323,141 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 6 and 8–11"
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.56,
+          "matched_claim_terms": 22,
+          "claim_term_count": 39,
+          "supporting_pages": [
+            [
+              6,
+              6
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 30:1-31:13",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                6,
+                7,
+                8,
+                10
+              ],
+              "anchor_pages": [
+                6
+              ]
+            },
+            {
+              "reference": "2 Samuel 1:1-16",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Halsted"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 2 Samuel 1:1-16.",
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 6 and 8–11"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–10: verified that David cites the Lord’s preservation and provision as his reason for equal shares, including for those who stayed with the baggage. Halsted extends the sharing principle to Christian community and identifies Acts as an example, while noting David is not morally perfect.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 2 Samuel 1:1-16."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.53,
+        "matched_claim_terms": 21,
+        "claim_term_count": 40,
+        "supporting_pages": [
+          [
+            8,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 30:21-25",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              6,
+              7,
+              8,
+              10
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Acts 2",
+            "relationship_type": "interpretive_association",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Acts 2.",
+          "Book mentioned without a clear chapter-level discussion of: Acts 2."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -174552,6 +174694,124 @@
         "human_reviewed": false,
         "new_source_locator": "Official transcript, pp. 3–4 and 12–13"
       }
+    },
+    {
+      "speaker": "Dr. Matthew Halsted",
+      "source_locator": "Official transcript, pp. 12–14",
+      "original_explanation": "Halsted notes that the Greek Old Testament uses euaggelizō in 1 Samuel 31:9 for the Philistines’ announcement of Saul’s death and Israel’s defeat as good news. He treats this military and political use as a conceptual category for proclaiming Jesus’ victory over hostile powers, and invokes 1 Corinthians 2:8 and Colossians 2:15 in developing that connection.",
+      "interpretive_qualifications": [
+        "Halsted explicitly rejects identifying Saul as a type of Jesus. He presents the passage as a conceptual analogy for gospel proclamation, not a typological identification."
+      ],
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Greek Old Testament and gospel imagery",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 31:8-13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Corinthians 2:8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Colossians 2:15"
+        }
+      ],
+      "id": "nbp479-draft-02",
+      "episode_id": "nbp-b687f14fde41",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-479-1-samuel-30-31/",
+      "scripture_relationship_count": 3,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 12–14: verified Halsted’s discussion of euaggelizō in 1 Samuel 31:9, his military-victory framing of the Philistine announcement, and his explicit rejection of a Saul–Jesus typology. On p. 14 he connects the gospel claim to 1 Corinthians 2:8 and Colossians 2:15."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 12–14: verified Halsted’s discussion of euaggelizō in 1 Samuel 31:9, his military-victory framing of the Philistine announcement, and his explicit rejection of a Saul–Jesus typology. On p. 14 he connects the gospel claim to 1 Corinthians 2:8 and Colossians 2:15.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 16,
+        "claim_term_count": 28,
+        "supporting_pages": [
+          [
+            12,
+            14
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 31:8-13",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10,
+              12
+            ],
+            "chapter_pages": [
+              10,
+              12
+            ],
+            "anchor_pages": [
+              12
+            ]
+          },
+          {
+            "reference": "1 Corinthians 2:8",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "Colossians 2:15",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Halsted"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -174923,14 +175183,14 @@
     ],
     "status_counts": {
       "Source support confirmed by automated inspection": 362,
-      "Requires editorial clarification": 144,
+      "Requires editorial clarification": 145,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 513,
+    "processed_observations": 514,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -175848,10 +176108,23 @@
           "nbp477-mediums-reality-claim"
         ],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 33,
+        "label": "Autonomous dialogue inspection batch 33",
+        "inspected_ids": [
+          "nbp478-draft-01",
+          "nbp479-draft-01",
+          "nbp479-draft-02"
+        ],
+        "created_ids": [
+          "nbp479-draft-02"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 503,
-    "remaining_pending_count": 10,
+    "completed_count": 506,
+    "remaining_pending_count": 8,
     "updated_at": "2026-12-21"
   }
 }
