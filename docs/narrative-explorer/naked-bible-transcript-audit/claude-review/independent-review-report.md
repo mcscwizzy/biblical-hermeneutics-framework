@@ -6,10 +6,10 @@ Status: **in progress**. Source-based review of the archive's 514 observations, 
 
 | Measure | Count |
 |---|---|
-| Independently inspected observations | 160 |
-| Remaining | 354 |
-| Of inspected, previously flagged | 160 |
-| supported_as_written | 102 |
+| Independently inspected observations | 162 |
+| Remaining | 352 |
+| Of inspected, previously flagged | 162 |
+| supported_as_written | 104 |
 | minor_revision | 45 |
 | substantive_revision | 2 |
 | attribution_correction (principal) | 0 |
