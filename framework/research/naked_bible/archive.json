@@ -78666,99 +78666,40 @@
       "episode_id": "nbp-c80fbc4e675c",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-286-exodus-19/",
-      "source_locator": "Official transcript, pp. 7–8",
+      "source_locator": "Official transcript, pp. 7–9",
       "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible covenant theology",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Abrahamic and Sinai covenants",
       "interpretive_qualifications": [
-        "The relation between the Sinai and Abrahamic covenants is a theological interpretation; the episode does not reduce one covenant to the other."
+        "Heiser does not say that Abraham’s covenant lacks God’s unilateral commitment; he argues that this commitment coexists with obligations of loyalty and obedience.",
+        "Heiser distinguishes covenant faithfulness from earning salvation through rule-keeping."
       ],
-      "original_explanation": "Heiser and guest Drenna Heiser discuss the preparations in Exodus 19 for the Sinai covenant and its relation to the earlier Abrahamic covenant. They focus on Exodus 19:5–6 and the stated goal of Israel’s covenant identity as a treasured people and kingdom of priests.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Heiser connects Israel’s Sinai identity as Yahweh’s treasured possession and kingdom of priests with promises made to Abraham, including land, descendants, and blessing for the nations. He rejects a simple contrast in which the Abrahamic covenant is wholly unconditional and the Sinai covenant alone imposes obligations: Genesis 15 presents God’s unilateral covenant act, while Genesis 17 and 22 also portray Abraham’s loyalty and obedience as covenant responsibilities.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Exodus 19:1-8"
+          "reference": "Exodus 19:4-6"
         },
         {
           "relationship_type": "supporting_scripture",
           "reference": "Genesis 12:1-3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 15:1-21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 17:1-14"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 22:15-18"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 8,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            7,
-            8
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Exodus 19:1-8",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              6,
-              7,
-              10
-            ],
-            "chapter_pages": [
-              1,
-              4,
-              5,
-              6,
-              7,
-              10,
-              11,
-              15,
-              16,
-              17,
-              18
-            ],
-            "anchor_pages": [
-              7
-            ]
-          },
-          {
-            "reference": "Genesis 12:1-3",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              8
-            ],
-            "chapter_pages": [
-              8,
-              9
-            ],
-            "anchor_pages": [
-              8
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–9: Heiser links the Sinai descriptions of Israel to Abrahamic promises, then uses Genesis 17 and 22 to qualify the claim that the Abrahamic covenant was unconditional in every respect.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -78900,114 +78841,204 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 19:1-8."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 8,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              7,
+              8
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 19:1-8",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6,
+                7,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                4,
+                5,
+                6,
+                7,
+                10,
+                11,
+                15,
+                16,
+                17,
+                18
+              ],
+              "anchor_pages": [
+                7
+              ]
+            },
+            {
+              "reference": "Genesis 12:1-3",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8
+              ],
+              "chapter_pages": [
+                8,
+                9
+              ],
+              "anchor_pages": [
+                8
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–9: Heiser links the Sinai descriptions of Israel to Abrahamic promises, then uses Genesis 17 and 22 to qualify the claim that the Abrahamic covenant was unconditional in every respect.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp287-draft-01",
-      "episode_id": "nbp-fa53124da541",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-287-exodus-20-part-1/",
-      "source_locator": "Official transcript, pp. 5–6 and 8–10",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ancient law",
-      "interpretive_qualifications": [
-        "Treaty parallels provide context but do not establish that the Decalogue simply copies one treaty form or has no broader ethical application."
-      ],
-      "original_explanation": "Heiser discusses the Decalogue’s placement within the Sinai theophany, its legal character, numbering differences, and possible treaty context. The episode frames Exodus 20:1–17 as a covenant text within the larger narrative rather than as an isolated list of universal maxims.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 19:16-20:21"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 20:1-17"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.59,
-        "matched_claim_terms": 13,
-        "claim_term_count": 22,
+        "locator_changed": true,
+        "claim_term_coverage": 0.62,
+        "matched_claim_terms": 21,
+        "claim_term_count": 34,
         "supporting_pages": [
           [
-            5,
-            6
+            7,
+            9
           ],
           [
-            8,
-            10
+            11,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 19:16-20:21",
+            "reference": "Exodus 19:4-6",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              5,
-              7,
-              12
-            ],
-            "chapter_pages": [
-              5,
-              7,
-              12
-            ],
-            "anchor_pages": [
-              5
-            ]
-          },
-          {
-            "reference": "Exodus 20:1-17",
-            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              8,
-              10,
-              11
+              6,
+              7,
+              10
             ],
             "chapter_pages": [
               1,
-              2,
-              3,
               4,
               5,
               6,
               7,
-              8,
-              9,
               10,
               11,
-              13,
+              15,
+              16,
+              17,
               18
             ],
             "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Genesis 12:1-3",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
               8,
-              10
+              9
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "Genesis 15:1-21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              8,
+              9,
+              11,
+              17
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Genesis 17:1-14",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              8,
+              9
+            ],
+            "chapter_pages": [
+              8,
+              9
+            ],
+            "anchor_pages": [
+              8,
+              9
+            ]
+          },
+          {
+            "reference": "Genesis 22:15-18",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
             ]
           }
         ],
@@ -79018,10 +79049,56 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 7–9 and 11"
+      }
+    },
+    {
+      "id": "nbp287-draft-01",
+      "episode_id": "nbp-fa53124da541",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-287-exodus-20-part-1/",
+      "source_locator": "Official transcript, pp. 5–10",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Decalogue and Pentateuchal literary form",
+      "interpretive_qualifications": [
+        "Heiser presents covenant-form and literary explanations as proposals rather than proof that Exodus copies one treaty or that source-critical questions are settled.",
+        "The episode distinguishes the Hebrew designation “Ten Words” from the conventional English “Ten Commandments” and notes that Jewish and Christian traditions count and group the statements differently."
+      ],
+      "original_explanation": "Heiser discusses the Decalogue’s placement within the Sinai narrative, its relation to ancient covenant and legal forms, and its varying enumeration and wording. He treats the apparent interruption of the Sinai scene as potentially purposeful within the larger covenant structure, and notes that Exodus 20, Exodus 34, and Deuteronomy preserve related but non-identical formulations and counting traditions.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 19:16-20:21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 20:1-17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 34:27-28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 4:13"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 5:6-21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 10:4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–10: Heiser weighs the Decalogue’s placement in the Sinai sequence, then verifies that the label “Ten Words,” the numbering, and the Exodus and Deuteronomy forms do not align in a single simple way.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -79180,93 +79257,241 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.59,
+          "matched_claim_terms": 13,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 19:16-20:21",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                5,
+                7,
+                12
+              ],
+              "chapter_pages": [
+                5,
+                7,
+                12
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Exodus 20:1-17",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8,
+                10,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                18
+              ],
+              "anchor_pages": [
+                8,
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–10: Heiser weighs the Decalogue’s placement in the Sinai sequence, then verifies that the label “Ten Words,” the numbering, and the Exodus and Deuteronomy forms do not align in a single simple way.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp288-draft-01",
-      "episode_id": "nbp-b7dd1454907e",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-288-exodus-20-part-2/",
-      "source_locator": "Official transcript, pp. 1 and 22–24",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ancient law",
-      "interpretive_qualifications": [
-        "This summary groups distinct commandments and does not exhaust their later Jewish or Christian interpretation."
-      ],
-      "original_explanation": "Heiser discusses the first four commandments in Exodus 20, focusing on exclusive loyalty to Yahweh, images, bearing the divine name, and Sabbath. He reads the commands within the covenant relationship established at Sinai.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 20:1-11"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.83,
-        "matched_claim_terms": 15,
-        "claim_term_count": 18,
+        "locator_changed": false,
+        "claim_term_coverage": 0.52,
+        "matched_claim_terms": 14,
+        "claim_term_count": 27,
         "supporting_pages": [
           [
-            1,
-            1
-          ],
-          [
-            3,
-            4
-          ],
-          [
-            22,
-            24
+            5,
+            10
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 20:1-11",
+            "reference": "Exodus 19:16-20:21",
             "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              5,
+              7,
+              12
+            ],
+            "chapter_pages": [
+              5,
+              7,
+              12
+            ],
+            "anchor_pages": [
+              5,
+              7
+            ]
+          },
+          {
+            "reference": "Exodus 20:1-17",
+            "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
               8,
-              16,
-              18
+              10,
+              11
             ],
             "chapter_pages": [
               1,
+              2,
               3,
               4,
+              5,
+              6,
+              7,
               8,
+              9,
               10,
-              12,
+              11,
               13,
-              16,
               18
             ],
             "anchor_pages": [
-              3,
-              4
+              8,
+              10
+            ]
+          },
+          {
+            "reference": "Exodus 34:27-28",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              8,
+              9,
+              12
+            ],
+            "chapter_pages": [
+              7,
+              8,
+              9,
+              11,
+              12
+            ],
+            "anchor_pages": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "reference": "Deuteronomy 4:13",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Deuteronomy 5:6-21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10,
+              14
+            ],
+            "chapter_pages": [
+              8,
+              9,
+              10,
+              14
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Deuteronomy 10:4",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7,
+              8
+            ],
+            "anchor_pages": [
+              7
             ]
           }
         ],
@@ -79277,12 +79502,39 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1, 3–4, and 22–24"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp288-draft-01",
+      "episode_id": "nbp-b7dd1454907e",
+      "speaker": "Dr. Michael S. Heiser (MH; his exposition includes quotations from named commentators)",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-288-exodus-20-part-2/",
+      "source_locator": "Official transcript, pp. 1, 3–14, 16–18, 21–25",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Decalogue, covenant, and Sabbath",
+      "interpretive_qualifications": [
+        "Heiser uses the conventional numbering of ten commandments for clarity while acknowledging that Jewish counting can treat Exodus 20:2 as a “word” and group verses 3–6 differently.",
+        "He does not describe covenant obedience as dispensable: he presents it as an expression of belief and loyalty, rather than a way to put God in one’s debt.",
+        "He locates the image prohibition’s force in worship and representation; he cites the commanded cherubim to distinguish it from a ban on every crafted image."
+      ],
+      "original_explanation": "Heiser frames the Sinai commandments as covenant obligations expressing believing loyalty to Yahweh, not meritorious performance that puts God in debt. He reads the first command as requiring exclusive allegiance without denying the existence of other elohim. He takes the image prohibition to forbid worshiping created things as representations of God, and the command about Yahweh’s name to concern both irreverent speech and Israel’s broader responsibility to represent God faithfully. He connects Sabbath observance with imitating the Creator and, through Deuteronomy 5:15, with the exodus as an act of creating a people anew.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 20:2-11"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Deuteronomy 5:15"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 1, 3–14, 16–18, 21–25: verified Heiser’s covenantal framing of obedience as believing loyalty; his exclusive-allegiance reading without denying other elohim; his worship-centered reading of the image prohibition; and his broader account of bearing Yahweh’s name. Confirmed his explicit connection between the Sabbath command’s creation rationale and Deuteronomy 5:15’s exodus rationale, while distinguishing Heiser’s exposition from the commentators he quotes.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -79412,18 +79664,173 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1, 3–4, and 22–24"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.83,
+          "matched_claim_terms": 15,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              22,
+              24
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 20:1-11",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4,
+                8,
+                16,
+                18
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                8,
+                10,
+                12,
+                13,
+                16,
+                18
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1, 3–4, and 22–24"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 1, 3–14, 16–18, 21–25: verified Heiser’s covenantal framing of obedience as believing loyalty; his exclusive-allegiance reading without denying other elohim; his worship-centered reading of the image prohibition; and his broader account of bearing Yahweh’s name. Confirmed his explicit connection between the Sabbath command’s creation rationale and Deuteronomy 5:15’s exodus rationale, while distinguishing Heiser’s exposition from the commentators he quotes.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.83,
+        "matched_claim_terms": 40,
+        "claim_term_count": 48,
+        "supporting_pages": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            16,
+            18
+          ],
+          [
+            21,
+            25
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 20:2-11",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3,
+              4,
+              8,
+              16,
+              18
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              4,
+              8,
+              10,
+              12,
+              13,
+              16,
+              18
+            ],
+            "anchor_pages": [
+              3,
+              4,
+              8,
+              16,
+              18
+            ]
+          },
+          {
+            "reference": "Deuteronomy 5:15",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              21
+            ],
+            "chapter_pages": [
+              21
+            ],
+            "anchor_pages": [
+              21
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "commentators)"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -79431,15 +79838,15 @@
       "episode_id": "nbp-3219d3bfa2b7",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-289-exodus-20-part-3/",
-      "source_locator": "Official transcript, pp. 1–2 and 24",
+      "source_locator": "Official transcript, pp. 2–3 and 23–24",
       "review_status": "draft",
       "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ancient law",
+      "research_domain": "Decalogue and Hebrew lexical interpretation",
       "interpretive_qualifications": [
-        "The existence and scope of legal exceptions require case-by-case analysis and do not make the commandments meaningless."
+        "Heiser presents the meaning and scope of ḥamad as disputed; the summary follows the interpretation he explicitly endorses from Wenham rather than treating it as uncontested."
       ],
-      "original_explanation": "Heiser reviews the final six commandments and notes that some are harder to define than familiar summaries suggest and may have exceptions elsewhere in biblical law. The episode encourages readers to interpret each command within its legal and narrative context.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Heiser introduces the final six commandments as requiring contextual interpretation, with some difficult definitions and apparent biblical exceptions. In his discussion of the command against coveting, he reports Sarna’s observation that ḥamad can describe inward desire or desire that prompts action, then agrees with Wenham that obsessive coveting can be the first step toward breaking other commandments.",
+      "scripture_relationship_count": 7,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -79447,79 +79854,31 @@
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 5:16-21"
+          "reference": "Exodus 34:24"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Proverbs 6:25"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 7:25"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Joshua 7:21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Micah 2:2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "James 1:14-15"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.39,
-        "matched_claim_terms": 7,
-        "claim_term_count": 18,
-        "supporting_pages": [
-          [
-            1,
-            2
-          ],
-          [
-            24,
-            24
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Exodus 20:12-17",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              2,
-              10
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              10,
-              24,
-              25
-            ],
-            "anchor_pages": [
-              2
-            ]
-          },
-          {
-            "reference": "Deuteronomy 5:16-21",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              24
-            ],
-            "chapter_pages": [
-              24
-            ],
-            "anchor_pages": [
-              24
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–3 and 23–24: Heiser states that some commands need contextual qualification and, on coveting, compares inward desire with desire that leads to action before adopting Wenham’s “gateway” reading.",
       "source_locator_before_grounding": "Official transcript, pp. 1–2",
       "automated_grounding_history": [
         {
@@ -79651,113 +80010,211 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 20:12-17."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.39,
+          "matched_claim_terms": 7,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              1,
+              2
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 20:12-17",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                10,
+                24,
+                25
+              ],
+              "anchor_pages": [
+                2
+              ]
+            },
+            {
+              "reference": "Deuteronomy 5:16-21",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                24
+              ],
+              "chapter_pages": [
+                24
+              ],
+              "anchor_pages": [
+                24
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–3 and 23–24: Heiser states that some commands need contextual qualification and, on coveting, compares inward desire with desire that leads to action before adopting Wenham’s “gateway” reading.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp290-draft-01",
-      "episode_id": "nbp-cfdf12291e46",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-290-exodus-21-23-part-1/",
-      "source_locator": "Official transcript, pp. 3–5 and 11–13",
-      "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "Hebrew Bible interpretation and ancient law",
-      "interpretive_qualifications": [
-        "This is a historical and literary framing; it does not establish a complete date or composition history for each case law."
-      ],
-      "original_explanation": "Heiser introduces the case laws in Exodus 21–23 as applications of principles expressed in the Decalogue and discusses why they can seem uneven, difficult, or out of period to modern readers. The episode treats them as the Book of the Covenant within Israel’s ancient legal setting.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 20:1-17"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 21:1-23:19"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.84,
+        "claim_term_coverage": 0.59,
         "matched_claim_terms": 16,
-        "claim_term_count": 19,
+        "claim_term_count": 27,
         "supporting_pages": [
           [
-            3,
-            5
+            2,
+            3
           ],
           [
-            11,
-            13
+            23,
+            24
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 20:1-17",
+            "reference": "Exodus 20:12-17",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              3,
-              4,
-              5,
-              9,
-              14,
-              17,
-              19,
-              21,
-              22
-            ],
-            "anchor_pages": [
-              5
-            ]
-          },
-          {
-            "reference": "Exodus 21:1-23:19",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5
+              2,
+              10
             ],
             "chapter_pages": [
               1,
               2,
-              4,
-              5,
-              7,
-              9,
               10,
-              11,
-              13,
-              18
+              24,
+              25
             ],
             "anchor_pages": [
-              5
+              2
             ]
+          },
+          {
+            "reference": "Exodus 34:24",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              23
+            ],
+            "chapter_pages": [
+              23
+            ],
+            "anchor_pages": [
+              23
+            ]
+          },
+          {
+            "reference": "Proverbs 6:25",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              23
+            ],
+            "chapter_pages": [
+              23
+            ],
+            "anchor_pages": [
+              23
+            ]
+          },
+          {
+            "reference": "Deuteronomy 7:25",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              23
+            ],
+            "chapter_pages": [
+              23
+            ],
+            "anchor_pages": [
+              23
+            ]
+          },
+          {
+            "reference": "Joshua 7:21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              23
+            ],
+            "chapter_pages": [
+              23
+            ],
+            "anchor_pages": [
+              23
+            ]
+          },
+          {
+            "reference": "Micah 2:2",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              23
+            ],
+            "chapter_pages": [
+              23
+            ],
+            "anchor_pages": [
+              23
+            ]
+          },
+          {
+            "reference": "James 1:14-15",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -79767,10 +80224,43 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: James 1:14-15.",
+          "Book mentioned without a clear chapter-level discussion of: James 1:14-15."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp290-draft-01",
+      "episode_id": "nbp-cfdf12291e46",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-290-exodus-21-23-part-1/",
+      "source_locator": "Official transcript, pp. 3–5 and 11–13",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pentateuchal law and composition",
+      "interpretive_qualifications": [
+        "Heiser calls the proposed late dating of these laws too extreme and does not establish a specific date or final editor.",
+        "He distinguishes broad Decalogue principles from concrete case-law applications and does not treat the Book of the Covenant as a complete legal code."
+      ],
+      "original_explanation": "Heiser introduces Exodus 20:22–23:19 as the Book of the Covenant and discusses its apparent thematic disorder, tensions with other legal collections, and agricultural setting. Engaging Olson and Sprinkle, he argues that in its present literary context the case laws function as illustrative, non-exhaustive applications of the Decalogue. He allows that laws may reflect different periods and situations, while rejecting both a JEDP account and traditional single-author Mosaic authorship as he understands them.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 20:22-23:19"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Exodus 20:1-17"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 24:7"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–5 and 11–13: Heiser presents Olson’s concerns about the Book of the Covenant, then endorses its illustrative function while allowing for varied historical situations and editorial development.",
       "source_locator_before_grounding": "Official transcript, pp. 4–5",
       "automated_grounding_history": [
         {
@@ -79934,46 +80424,99 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 20:1-17."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.84,
+          "matched_claim_terms": 16,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              3,
+              5
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 20:1-17",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                5,
+                9,
+                14,
+                17,
+                19,
+                21,
+                22
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Exodus 21:1-23:19",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                4,
+                5,
+                7,
+                9,
+                10,
+                11,
+                13,
+                18
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–5 and 11–13: Heiser presents Olson’s concerns about the Book of the Covenant, then endorses its illustrative function while allowing for varied historical situations and editorial development.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp291-draft-01",
-      "episode_id": "nbp-68128b919af0",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-291-exodus-21-23-part-2/",
-      "source_locator": "Official transcript, pp. 3–4, 15, and 17–19",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ancient law",
-      "interpretive_qualifications": [
-        "The proposed links are interpretive and do not imply that every case law maps neatly onto one commandment."
-      ],
-      "original_explanation": "Heiser selects laws from Exodus 21–23 to show how the Book of the Covenant applies principles from the Ten Commandments to ancient Israelite life. The episode reads the case laws in relation to the Decalogue rather than as unrelated legal fragments.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 20:1-17"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 21:1-23:19"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -79981,63 +80524,89 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.83,
-        "matched_claim_terms": 15,
-        "claim_term_count": 18,
+        "claim_term_coverage": 0.78,
+        "matched_claim_terms": 28,
+        "claim_term_count": 36,
         "supporting_pages": [
           [
             3,
-            4
+            5
           ],
           [
-            15,
-            15
-          ],
-          [
-            17,
-            19
+            11,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 20:1-17",
+            "reference": "Exodus 20:22-23:19",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              15
+              3,
+              4,
+              5,
+              9,
+              14,
+              17,
+              19,
+              21,
+              22
             ],
             "chapter_pages": [
-              15
+              3,
+              4,
+              5,
+              9,
+              14,
+              17,
+              19,
+              21,
+              22
             ],
             "anchor_pages": [
-              15
+              3,
+              4,
+              5
             ]
           },
           {
-            "reference": "Exodus 21:1-23:19",
+            "reference": "Exodus 20:1-17",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              3,
+              4,
+              5,
+              9,
+              14,
+              17,
+              19,
+              21,
+              22
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Exodus 24:7",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
-              6,
-              7
+              4
             ],
             "chapter_pages": [
-              1,
               3,
-              4,
-              6,
-              7,
-              8,
-              11,
-              12,
-              15
+              4
             ],
             "anchor_pages": [
-              3,
               4
             ]
           }
@@ -80052,7 +80621,43 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp291-draft-01",
+      "episode_id": "nbp-68128b919af0",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-291-exodus-21-23-part-2/",
+      "source_locator": "Official transcript, pp. 3–4 and 15",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Book of the Covenant and Decalogue interpretation",
+      "interpretive_qualifications": [
+        "Heiser calls the household-ancestor reading workable but not certain and says it is not a position he would insist on.",
+        "These are selected examples; he does not claim that every case law maps neatly onto a single commandment."
+      ],
+      "original_explanation": "Heiser says he is selecting examples from Exodus 21–23 to show how case laws can apply Decalogue principles. He tentatively links the household-slave law in Exodus 21:1–6 to honoring parents if its reference to elohim concerns household ancestors, while connecting the prohibitions in Exodus 22:18–20 to exclusive loyalty to Yahweh and the ban on other gods.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 21:1-6"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Exodus 20:12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 22:18-20"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Exodus 20:3-6"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4 and 15: Heiser links the slave-household case to the command to honor parents only conditionally, then directly ties the prohibitions on sorcery, bestiality, and sacrifice to other gods to Decalogue loyalty.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -80202,91 +80807,197 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.83,
+          "matched_claim_terms": 15,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              17,
+              19
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 20:1-17",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                15
+              ],
+              "chapter_pages": [
+                15
+              ],
+              "anchor_pages": [
+                15
+              ]
+            },
+            {
+              "reference": "Exodus 21:1-23:19",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4,
+                6,
+                7
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                6,
+                7,
+                8,
+                11,
+                12,
+                15
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4 and 15: Heiser links the slave-household case to the command to honor parents only conditionally, then directly ties the prohibitions on sorcery, bestiality, and sacrifice to other gods to Decalogue loyalty.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp293-draft-01",
-      "episode_id": "nbp-aa4e93bc44b6",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-293-exodus-2320-33/",
-      "source_locator": "Official transcript, pp. 3–4 and 14–16",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and Jewish theology",
-      "interpretive_qualifications": [
-        "The angel and divine-name language is interpreted differently; later ‘two powers’ traditions are reception history, not a direct statement of Exodus’ doctrine."
-      ],
-      "original_explanation": "Heiser discusses the angel in Exodus 23:20–33 in whom God’s name dwells and relates this figure to Old Testament language about divine identity and later Jewish ‘two powers in heaven’ traditions. He also addresses the hornets and the land’s boundaries.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 23:20-33"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.8,
-        "matched_claim_terms": 16,
-        "claim_term_count": 20,
+        "locator_changed": false,
+        "claim_term_coverage": 0.58,
+        "matched_claim_terms": 14,
+        "claim_term_count": 24,
         "supporting_pages": [
           [
-            1,
+            3,
             4
           ],
           [
-            14,
-            16
+            15,
+            15
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 23:20-33",
+            "reference": "Exodus 21:1-6",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              1,
-              2,
-              5,
-              8,
-              9,
-              11
+              3,
+              4,
+              6
             ],
             "chapter_pages": [
               1,
-              2,
               3,
               4,
-              5,
+              6,
+              7,
               8,
-              9,
               11,
-              13,
-              21
+              12,
+              15
             ],
             "anchor_pages": [
-              1,
-              2
+              3,
+              4
+            ]
+          },
+          {
+            "reference": "Exodus 20:12",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Exodus 22:18-20",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              12,
+              15,
+              17,
+              20
+            ],
+            "chapter_pages": [
+              3,
+              12,
+              15,
+              17,
+              20
+            ],
+            "anchor_pages": [
+              3,
+              15
+            ]
+          },
+          {
+            "reference": "Exodus 20:3-6",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
             ]
           }
         ],
@@ -80297,12 +81008,42 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1–4 and 14–16"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp293-draft-01",
+      "episode_id": "nbp-aa4e93bc44b6",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-293-exodus-2320-33/",
+      "source_locator": "Official transcript, pp. 3–4",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Angel of Yahweh and divine identity",
+      "interpretive_qualifications": [
+        "Heiser presents Name Theology and the identification of the angel with Yahweh as his argued interpretation, which he acknowledges is disputed.",
+        "The later “Two Powers” tradition is reception history that Heiser relates to Old Testament passages; it is not a phrase or doctrinal statement found in Exodus 23 itself."
+      ],
+      "original_explanation": "Heiser reads the angel who goes before Israel and bears Yahweh’s name in Exodus 23:20–22 as evidence for a visible divine figure identified with Yahweh while distinct from the transcendent Yahweh. He argues that a standard messenger-as-proxy explanation does not account for Genesis 48:15–16, where Jacob’s prayer applies God and the angel language to the same figure without the angel speaking. He relates this reading to the later Jewish “Two Powers” tradition.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 23:20-22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 48:15-16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 3:1-14"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4: Heiser grounds his Two Powers reading in the name-bearing angel of Exodus and argues that Jacob’s prayer in Genesis 48 cannot be explained by the angel merely speaking as a royal messenger.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -80432,105 +81173,159 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1–4 and 14–16"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.8,
+          "matched_claim_terms": 16,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              1,
+              4
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 23:20-33",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                2,
+                5,
+                8,
+                9,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                8,
+                9,
+                11,
+                13,
+                21
+              ],
+              "anchor_pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1–4 and 14–16"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4: Heiser grounds his Two Powers reading in the name-bearing angel of Exodus and argues that Jacob’s prayer in Genesis 48 cannot be explained by the angel merely speaking as a royal messenger.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp294-draft-01",
-      "episode_id": "nbp-89eaba140d15",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-294-exodus-24-part-1/",
-      "source_locator": "Official transcript, pp. 3 and 8–9",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible covenant and ritual",
-      "interpretive_qualifications": [
-        "The ritual’s meaning is interpreted from the narrative; later Christian readings should be distinguished from its Israelite covenant setting."
-      ],
-      "original_explanation": "Heiser reads Exodus 24:1–8 as the ratification of the Sinai covenant and focuses on the unusual handling of blood and the twelve pillars. He interprets the offerings and shared ritual as affirming Israel’s relationship with Yahweh and its vocation as a kingdom of priests.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 24:1-8"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 19:5-6"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.57,
-        "matched_claim_terms": 12,
-        "claim_term_count": 21,
+        "locator_changed": true,
+        "claim_term_coverage": 0.61,
+        "matched_claim_terms": 19,
+        "claim_term_count": 31,
         "supporting_pages": [
           [
-            3,
-            3
-          ],
-          [
-            8,
-            9
+            1,
+            4
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 24:1-8",
+            "reference": "Exodus 23:20-22",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3
+              1,
+              2,
+              5
             ],
             "chapter_pages": [
+              1,
+              2,
               3,
               4,
+              5,
               8,
               9,
-              10,
               11,
-              12,
               13,
-              14,
-              15,
-              16
+              21
             ],
             "anchor_pages": [
-              3
+              1,
+              2
             ]
           },
           {
-            "reference": "Exodus 19:5-6",
+            "reference": "Genesis 48:15-16",
             "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3
+              4,
+              5
             ],
             "chapter_pages": [
-              3
+              4,
+              5
             ],
             "anchor_pages": [
-              3
+              4
+            ]
+          },
+          {
+            "reference": "Exodus 3:1-14",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4,
+              5
+            ],
+            "anchor_pages": [
+              4
             ]
           }
         ],
@@ -80541,10 +81336,52 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 1–4"
+      }
+    },
+    {
+      "id": "nbp294-draft-01",
+      "episode_id": "nbp-89eaba140d15",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-294-exodus-24-part-1/",
+      "source_locator": "Official transcript, pp. 6–9",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Sinai covenant ritual",
+      "interpretive_qualifications": [
+        "Heiser treats sprinkling the pillars as a plausible proposal, not a certain reconstruction of the event.",
+        "The transcript reports competing scholarly explanations for the blood ritual; Heiser does not collapse them into one settled meaning."
+      ],
+      "original_explanation": "Heiser frames Exodus 24:1–8 as the culmination of the Sinai scene and a covenant-ratification ceremony. He confirms that the twelve pillars represent Israel’s twelve tribes and presents the proposal that blood described as thrown “on the people” may have been sprinkled on those representative stones. He surveys several interpretations of the divided blood, including covenant bonding and the life-and-death consequences of covenant, without claiming that the text explains the ritual’s meaning.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 24:1-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 20:24"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 31:45-54"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Joshua 24:27"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 8:22-30"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–9: Heiser verifies that the pillars represent the tribes, relays the proposal that blood was applied to them as representatives of the people, and reviews distinct scholarly accounts of the blood’s covenant function.",
       "source_locator_before_grounding": "Official transcript, pp. 8–9",
       "automated_grounding_history": [
         {
@@ -80693,88 +81530,124 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 24:1-8."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.57,
+          "matched_claim_terms": 12,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              3,
+              3
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 24:1-8",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3,
+                4,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Exodus 19:5-6",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–9: Heiser verifies that the pillars represent the tribes, relays the proposal that blood was applied to them as representatives of the people, and reviews distinct scholarly accounts of the blood’s covenant function.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp295-draft-01",
-      "episode_id": "nbp-faf5a9f2683a",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-295-exodus-24-part-2/",
-      "source_locator": "Official transcript, pp. 13–14",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible and New Testament interpretation",
-      "interpretive_qualifications": [
-        "The proposed meal parallels are interpretive; Exodus’ account should not be equated without qualification with later Christian communion."
-      ],
-      "original_explanation": "Heiser discusses the meal with Yahweh in Exodus 24:9–11 and the question of how the leaders can see God and live. He considers precedents for divine meals and possible New Testament connections while attending to the scene’s place in covenant ratification.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 24:9-18"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Exodus 18:12"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Matthew 26:26-29"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.69,
-        "matched_claim_terms": 11,
-        "claim_term_count": 16,
+        "locator_changed": true,
+        "claim_term_coverage": 0.64,
+        "matched_claim_terms": 21,
+        "claim_term_count": 33,
         "supporting_pages": [
           [
-            13,
-            14
+            3,
+            3
+          ],
+          [
+            6,
+            9
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 24:9-18",
+            "reference": "Exodus 24:1-8",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4,
-              9,
-              10,
-              12,
-              14,
-              15,
-              17
+              3
             ],
             "chapter_pages": [
-              1,
               3,
               4,
-              6,
-              7,
               8,
               9,
               10,
@@ -80783,36 +81656,74 @@
               13,
               14,
               15,
-              16,
-              17
+              16
             ],
             "anchor_pages": [
-              14
+              3
             ]
           },
           {
-            "reference": "Exodus 18:12",
+            "reference": "Exodus 20:24",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              13
+              6
             ],
             "chapter_pages": [
-              13
+              4,
+              6,
+              11
             ],
             "anchor_pages": [
-              13
+              6
             ]
           },
           {
-            "reference": "Matthew 26:26-29",
+            "reference": "Genesis 31:45-54",
             "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Joshua 24:27",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Leviticus 8:22-30",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9,
+              10
+            ],
+            "anchor_pages": [
+              9
+            ]
           }
         ],
         "speaker_check": {
@@ -80822,10 +81733,68 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 26:26-29."
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3 and 6–9"
+      }
+    },
+    {
+      "id": "nbp295-draft-01",
+      "episode_id": "nbp-faf5a9f2683a",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-295-exodus-24-part-2/",
+      "source_locator": "Official transcript, pp. 9–14",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Exodus theophany and covenant meal",
+      "interpretive_qualifications": [
+        "Heiser does not present one account of the elders’ vision as certain; he notes problems with each proposal and says God’s presence on earth remains on the table.",
+        "He explicitly avoids inferring that Yahweh ate in Exodus 24 from the plural verbs describing the elders’ meal."
+      ],
+      "original_explanation": "Heiser discusses the elders’ vision in Exodus 24:9–11 and presents three proposals for what they see: God above a firmament, God at a mountain summit conceived as reaching heaven, or Yahweh present on earth. He regards the third as viable while acknowledging unresolved difficulties in each proposal. He then distinguishes the meal from covenant ratification: Exodus says the elders ate and drank in God’s presence, not that God ate, and Heiser treats the meal as celebration after the blood ceremony. Genesis 18 is his clearest biblical precedent for God participating in a meal.",
+      "scripture_relationship_count": 9,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 24:9-11"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Exodus 24:3-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 18:1-8"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 18:1-12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 32:6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 12:7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 14:26"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 27:7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Chronicles 29:22"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–14: Heiser lays out competing locations for the vision, says the text depicts the elders eating rather than God, and argues that the meal celebrates a covenant already ratified by blood.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -81004,87 +81973,298 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 24:9-18."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.69,
+          "matched_claim_terms": 11,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              13,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 24:9-18",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4,
+                9,
+                10,
+                12,
+                14,
+                15,
+                17
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                14
+              ]
+            },
+            {
+              "reference": "Exodus 18:12",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                13
+              ],
+              "chapter_pages": [
+                13
+              ],
+              "anchor_pages": [
+                13
+              ]
+            },
+            {
+              "reference": "Matthew 26:26-29",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 26:26-29."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–14: Heiser lays out competing locations for the vision, says the text depicts the elders eating rather than God, and argues that the meal celebrates a covenant already ratified by blood.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 26:26-29."
-      }
-    },
-    {
-      "id": "nbp296-draft-01",
-      "episode_id": "nbp-3fa3c448d3c3",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-296-exodus-25-part-1/",
-      "source_locator": "Official transcript, pp. 5–7",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "This records the episode’s focus and does not settle every question about the Ark’s historical form or later fate."
-      ],
-      "original_explanation": "Heiser introduces the Tabernacle instructions in Exodus 25 and focuses on the Ark’s nature and purposes. He reads the Ark within the sacred-space setting of the sanctuary rather than only as a famous lost artifact.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 25:1-22"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.57,
-        "matched_claim_terms": 8,
-        "claim_term_count": 14,
+        "claim_term_coverage": 0.71,
+        "matched_claim_terms": 25,
+        "claim_term_count": 35,
         "supporting_pages": [
           [
-            5,
-            7
+            9,
+            14
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 25:1-22",
+            "reference": "Exodus 24:9-11",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               3,
-              7,
-              8,
-              9,
+              4,
               10,
-              11,
-              16
+              12,
+              15,
+              17
             ],
             "chapter_pages": [
               1,
               3,
+              4,
+              6,
               7,
               8,
               9,
               10,
               11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              10,
+              12
+            ]
+          },
+          {
+            "reference": "Exodus 24:3-8",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "reference": "Genesis 18:1-8",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              13
+            ],
+            "chapter_pages": [
+              5,
+              12,
               13,
               16
             ],
             "anchor_pages": [
-              7
+              13
             ]
+          },
+          {
+            "reference": "Exodus 18:1-12",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              13
+            ],
+            "chapter_pages": [
+              13
+            ],
+            "anchor_pages": [
+              13
+            ]
+          },
+          {
+            "reference": "Exodus 32:6",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              13
+            ],
+            "chapter_pages": [
+              13
+            ],
+            "anchor_pages": [
+              13
+            ]
+          },
+          {
+            "reference": "Deuteronomy 12:7",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              13
+            ],
+            "chapter_pages": [
+              13,
+              16
+            ],
+            "anchor_pages": [
+              13
+            ]
+          },
+          {
+            "reference": "Deuteronomy 14:26",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Deuteronomy 27:7",
+            "relationship_type": "supporting_scripture",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "1 Chronicles 29:22",
+            "relationship_type": "supporting_scripture",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -81094,10 +82274,47 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 14:26, Deuteronomy 27:7, 1 Chronicles 29:22.",
+          "Book mentioned without a clear chapter-level discussion of: Deuteronomy 14:26, Deuteronomy 27:7."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp296-draft-01",
+      "episode_id": "nbp-3fa3c448d3c3",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-296-exodus-25-part-1/",
+      "source_locator": "Official transcript, pp. 8–11",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Tabernacle and Ark interpretation",
+      "interpretive_qualifications": [
+        "Heiser notes that biblical passages differ or appear to conflict about what was stored in the Ark; he does not settle every question about its history or later fate.",
+        "He distinguishes the Ark’s association with divine presence and communication from the claim that Yahweh lived inside it."
+      ],
+      "original_explanation": "Heiser describes the Ark’s construction and its relation to the tablets, then summarizes its functions as a sign of Yahweh’s presence, a place of meeting and communication with Moses, and a throne or footstool associated with cherubim. He stresses that the Ark does not contain God and is not a weapon or a conduit that mechanically transmits revelation. He also points out that the popular claim that it held the tablets, manna, and Aaron’s rod sits uneasily beside 1 Kings 8:9, which says it held only the tablets.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 25:10-22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Kings 8:9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Chronicles 28:2"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Joshua 3:8-17"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–11: Heiser summarizes the Ark’s contents and functions, contrasts common claims about its contents with 1 Kings 8:9, and emphasizes that Yahweh communicates from above the Ark rather than residing inside it.",
       "source_locator_before_grounding": "Official transcript, pp. 10–11",
       "automated_grounding_history": [
         {
@@ -81214,60 +82431,91 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 25:1-22."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.57,
+          "matched_claim_terms": 8,
+          "claim_term_count": 14,
+          "supporting_pages": [
+            [
+              5,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 25:1-22",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                7,
+                8,
+                9,
+                10,
+                11,
+                16
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                16
+              ],
+              "anchor_pages": [
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–11: Heiser summarizes the Ark’s contents and functions, contrasts common claims about its contents with 1 Kings 8:9, and emphasizes that Yahweh communicates from above the Ark rather than residing inside it.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp297-draft-01",
-      "episode_id": "nbp-e8dd114ce2a6",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-297-exodus-25-part-2/",
-      "source_locator": "Official transcript, pp. 11–13",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and Egyptian material culture",
-      "interpretive_qualifications": [
-        "Comparative objects can illuminate context but do not prove direct borrowing or identical function."
-      ],
-      "original_explanation": "Heiser compares the Israelite Ark with Egyptian sacred barks or palanquins, discussing similarities in form and function as context for the sanctuary instructions. The episode uses the comparison to situate Israelite ritual objects in the ancient Near Eastern world.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 25:10-22"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.77,
+        "locator_changed": false,
+        "claim_term_coverage": 0.5,
         "matched_claim_terms": 17,
-        "claim_term_count": 22,
+        "claim_term_count": 34,
         "supporting_pages": [
           [
-            3,
-            4
-          ],
-          [
-            11,
-            13
+            8,
+            11
           ]
         ],
         "relationship_checks": [
@@ -81277,21 +82525,85 @@
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
-              4
+              7,
+              8,
+              9,
+              10,
+              11
             ],
             "chapter_pages": [
               1,
               3,
-              4,
-              5,
+              7,
+              8,
+              9,
+              10,
               11,
-              12,
+              13,
+              16
+            ],
+            "anchor_pages": [
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "reference": "1 Kings 8:9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              10,
+              11,
+              13,
+              14,
+              15
+            ],
+            "chapter_pages": [
+              8,
+              10,
+              11,
+              13,
+              14,
               15
             ],
             "anchor_pages": [
-              3,
-              4
+              8,
+              10,
+              11
+            ]
+          },
+          {
+            "reference": "1 Chronicles 28:2",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Joshua 3:8-17",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
             ]
           }
         ],
@@ -81302,12 +82614,42 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 3–4 and 11–13"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp297-draft-01",
+      "episode_id": "nbp-e8dd114ce2a6",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-297-exodus-25-part-2/",
+      "source_locator": "Official transcript, pp. 11–13",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Ark and Egyptian material culture",
+      "interpretive_qualifications": [
+        "Heiser accepts the comparative case while rejecting parts of Noegel’s wider symbolic argument as overextended.",
+        "The proposed Egyptian template is a comparative inference; the transcript does not demonstrate direct borrowing or identical function."
+      ],
+      "original_explanation": "After evaluating Scott Noegel’s evidence, Heiser says Egyptian sacred barks or palanquins are the strongest comparative candidate and likely served as a template familiar to Moses for the Ark’s design. He accepts substantial similarities in form and function but stresses that Yahweh is never said to occupy the Ark as Egyptian deities occupy their carriers. For Heiser, Israel’s theological distinction lies chiefly in the deity and use of the object, not in requiring every ritual object to have a wholly unprecedented shape.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 25:10-22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 25:9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 25:40"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 11–13: Heiser accepts the Egyptian palanquin comparison as the strongest candidate, points out that Yahweh is not said to inhabit the Ark, and locates Israelite distinctiveness in theology and use rather than total material difference.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -81420,76 +82762,167 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 3–4 and 11–13"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.77,
+          "matched_claim_terms": 17,
+          "claim_term_count": 22,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 25:10-22",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                4
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                5,
+                11,
+                12,
+                15
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 3–4 and 11–13"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 11–13: Heiser accepts the Egyptian palanquin comparison as the strongest candidate, points out that Yahweh is not said to inhabit the Ark, and locates Israelite distinctiveness in theology and use rather than total material difference.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp298-draft-01",
-      "episode_id": "nbp-e8a11ea0ab67",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-298-exodus-25-part-3/",
-      "source_locator": "Official transcript, pp. 5–6",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrew Bible interpretation and ritual",
-      "interpretive_qualifications": [
-        "The symbolic meanings are interpretive and should be distinguished from the instructions’ explicit descriptions."
-      ],
-      "original_explanation": "Heiser examines the Bread of the Presence and the golden lampstand in Exodus 25:23–40, asking what the objects meant in Israelite worship and thought. The episode extends the sanctuary discussion beyond the Ark to the furnishings of the holy space.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Exodus 25:23-40"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.53,
-        "matched_claim_terms": 9,
-        "claim_term_count": 17,
+        "locator_changed": true,
+        "claim_term_coverage": 0.64,
+        "matched_claim_terms": 27,
+        "claim_term_count": 42,
         "supporting_pages": [
           [
-            5,
-            6
+            3,
+            4
+          ],
+          [
+            11,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Exodus 25:23-40",
+            "reference": "Exodus 25:10-22",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
+              3,
+              4
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              4,
               5,
+              11,
+              12,
+              15
+            ],
+            "anchor_pages": [
+              3,
+              4
+            ]
+          },
+          {
+            "reference": "Exodus 25:9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3,
+              11,
               12
             ],
             "chapter_pages": [
               1,
+              3,
               4,
               5,
-              12
+              11,
+              12,
+              15
             ],
             "anchor_pages": [
-              5
+              3,
+              11,
+              12
+            ]
+          },
+          {
+            "reference": "Exodus 25:40",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3,
+              12
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              4,
+              5,
+              11,
+              12,
+              15
+            ],
+            "anchor_pages": [
+              3,
+              12
             ]
           }
         ],
@@ -81500,10 +82933,48 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3–4 and 11–13"
+      }
+    },
+    {
+      "id": "nbp298-draft-01",
+      "episode_id": "nbp-e8a11ea0ab67",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-298-exodus-25-part-3/",
+      "source_locator": "Official transcript, pp. 1, 5–23",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Tabernacle ritual and symbolism",
+      "interpretive_qualifications": [
+        "The symbolic claims are interpretations of the ritual details; Exodus 25 does not state these meanings directly.",
+        "Heiser presents Egyptian and Mesopotamian comparisons as debated proposals and gives weight to Hachlili’s objections; the lampstand’s full significance remains uncertain."
+      ],
+      "original_explanation": "Heiser reads the bread table and lampstand together as signs of Yahweh dwelling with Israel as Creator and provider, without depending on human offerings for sustenance. Drawing on Gane and Cassuto, he interprets the bread, eaten by priests and replaced weekly, as joining Sabbath and creation imagery to Yahweh’s provision. He surveys Egyptian and Mesopotamian proposals for the lampstand, then favors Hachlili’s view that its distinctive form chiefly signifies light, which he associates with creation. He concludes that the furnishings recall the Creator’s presence with people, while acknowledging that describing the sanctuary as a microcosm may go too far.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 25:23-40"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Leviticus 24:5-9"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Genesis 2:2-3"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 1:1-5"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 1 and 5–23: p. 1 identifies Heiser as teacher and Stricklin as host; pp. 9–12 develop the weekly bread, priestly eating, and Sabbath/creation argument; pp. 15–19 present Egyptian and Mesopotamian lampstand proposals alongside Hachlili’s objections; pp. 22–23 verify Heiser’s qualified creation-and-light reading and his caution that the microcosm description may overstate the case.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -81597,18 +83068,163 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Exodus 25:23-40."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 9,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Exodus 25:23-40",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                4,
+                5,
+                12
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 1 and 5–23: p. 1 identifies Heiser as teacher and Stricklin as host; pp. 9–12 develop the weekly bread, priestly eating, and Sabbath/creation argument; pp. 15–19 present Egyptian and Mesopotamian lampstand proposals alongside Hachlili’s objections; pp. 22–23 verify Heiser’s qualified creation-and-light reading and his caution that the microcosm description may overstate the case.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.8,
+        "matched_claim_terms": 40,
+        "claim_term_count": 50,
+        "supporting_pages": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 25:23-40",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              12
+            ],
+            "chapter_pages": [
+              1,
+              4,
+              5,
+              12
+            ],
+            "anchor_pages": [
+              5,
+              12
+            ]
+          },
+          {
+            "reference": "Leviticus 24:5-9",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              9
+            ],
+            "chapter_pages": [
+              8,
+              9,
+              21
+            ],
+            "anchor_pages": [
+              8,
+              9
+            ]
+          },
+          {
+            "reference": "Genesis 2:2-3",
+            "relationship_type": "explicit_cross_reference",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Genesis 1:1-5",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 2:2-3.",
+          "Book mentioned without a clear chapter-level discussion of: Genesis 2:2-3."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -115850,17 +117466,18 @@
     {
       "id": "nbp285-draft-01",
       "episode_id": "nbp-708392360169",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Archie Wright, in dialogue with Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-285-evil-and-satan/",
-      "source_locator": "Official transcript, pp. 3–4 and 6–7",
+      "source_locator": "Official transcript, pp. 6–15",
       "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "Second Temple context and biblical theology",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Satan traditions and Second Temple demonology",
       "interpretive_qualifications": [
-        "The development is complex and varied; this draft does not imply that later descriptions of Satan are already fully present in every Old Testament text."
+        "Wright presents the proposed role of Mastema in Jubilees as a possible explanation, not a settled account of how the tradition arose.",
+        "The speakers caution against treating diverse Second Temple writings as one consistent view or assuming that every Old Testament reference already contains the later Satan figure."
       ],
-      "original_explanation": "Guest scholar Archie Wright discusses the development of Jewish and Christian ideas about Satan and supernatural evil from the Old Testament through Second Temple literature. The episode situates New Testament descriptions within this history of evolving concepts and figures.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Wright distinguishes the Hebrew Bible’s uses of satan as an adversarial or prosecutorial role from the later idea of a single autonomous opponent of God. He describes Second Temple developments in evil-spirit traditions and terms such as Mastema, Belial, and the angel of darkness, while stressing that the texts do not establish one clear, uniform line from the Hebrew Bible’s satan to later figures. Heiser adds that ha-satan’s definite article signals a role or title rather than a personal name.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -115868,87 +117485,23 @@
         },
         {
           "relationship_type": "supporting_scripture",
+          "reference": "Numbers 22:22-35"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Job 2:1-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
           "reference": "Zechariah 3:1-7"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Matthew 4:1-11"
+          "reference": "Genesis 6:1-4"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.84,
-        "matched_claim_terms": 16,
-        "claim_term_count": 19,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ],
-          [
-            6,
-            7
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Job 1:6-12",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              6
-            ],
-            "anchor_pages": [
-              6
-            ]
-          },
-          {
-            "reference": "Zechariah 3:1-7",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              7
-            ],
-            "chapter_pages": [
-              7
-            ],
-            "anchor_pages": [
-              7
-            ]
-          },
-          {
-            "reference": "Matthew 4:1-11",
-            "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 4:1-11."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–15: Wright identifies the satan in Job and Zechariah as a role, notes the Angel of the Lord’s adversarial function in Numbers, and describes uncertain, varied Second Temple developments, including the proposed role of Mastema in Jubilees.",
       "source_locator_before_grounding": "Official transcript, pp. 6–7",
       "automated_grounding_history": [
         {
@@ -116085,18 +117638,202 @@
             "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 4:1-11."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.84,
+          "matched_claim_terms": 16,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Job 1:6-12",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                6
+              ],
+              "anchor_pages": [
+                6
+              ]
+            },
+            {
+              "reference": "Zechariah 3:1-7",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                7
+              ],
+              "chapter_pages": [
+                7
+              ],
+              "anchor_pages": [
+                7
+              ]
+            },
+            {
+              "reference": "Matthew 4:1-11",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 4:1-11."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–15: Wright identifies the satan in Job and Zechariah as a role, notes the Angel of the Lord’s adversarial function in Numbers, and describes uncertain, varied Second Temple developments, including the proposed role of Mastema in Jubilees.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 4:1-11."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.68,
+        "matched_claim_terms": 27,
+        "claim_term_count": 40,
+        "supporting_pages": [
+          [
+            6,
+            15
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Job 1:6-12",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Numbers 22:22-35",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Job 2:1-7",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Zechariah 3:1-7",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Genesis 6:1-4",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3,
+              11,
+              17,
+              22
+            ],
+            "chapter_pages": [
+              3,
+              11,
+              17,
+              22
+            ],
+            "anchor_pages": [
+              11
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Wright",
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -146592,12 +148329,13 @@
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-299-ets-sbl-conferences/",
       "source_locator": "Official transcript, pp. 6–7",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Genesis and scholarly interpretation",
+      "evidence_classification": "secondary_source_report_of_evidence",
+      "research_domain": "Genesis 6 scholarship and conference reporting",
       "interpretive_qualifications": [
-        "Draft transcript-based synopsis that records the episode’s discussion; it requires human review before publication."
+        "The panel had not yet taken place in the dialogue, so the transcript supplies no findings or range of views from its participants.",
+        "The transcript pages do not connect this conference preview to Revelation 12."
       ],
-      "original_explanation": "The conference episode discusses scholarly interpretation of Genesis 6:1–4 and how debates about the passage relate to other topics, including Revelation 12. It describes the conference conversation and the range of views without resolving the debated interpretation.",
+      "original_explanation": "Heiser previews an upcoming conference panel titled “Genesis 6:1–4 in Recent Interpretation.” He says he plans to attend to hear recent scholarship on the sons of God and Nephilim, and wonders whether the Apkallu proposal will enter the discussion. The episode reports his interest in the planned session; it does not report the panel’s conclusions or a resolved interpretation of Genesis 6.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -146605,56 +148343,8 @@
           "reference": "Genesis 6:1-4"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.31,
-        "matched_claim_terms": 4,
-        "claim_term_count": 13,
-        "supporting_pages": [
-          [
-            6,
-            7
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Genesis 6:1-4",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              6,
-              7
-            ],
-            "chapter_pages": [
-              6,
-              7
-            ],
-            "anchor_pages": [
-              6,
-              7
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–7: Heiser describes a future four-person panel on recent interpretation of Genesis 6:1–4 and raises the Apkallu discussion as something he hopes to hear; no panel results are given.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -146745,18 +148435,113 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Genesis 6:1-4."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.31,
+          "matched_claim_terms": 4,
+          "claim_term_count": 13,
+          "supporting_pages": [
+            [
+              6,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 6:1-4",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6,
+                7
+              ],
+              "chapter_pages": [
+                6,
+                7
+              ],
+              "anchor_pages": [
+                6,
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–7: Heiser describes a future four-person panel on recent interpretation of Genesis 6:1–4 and raises the Apkallu discussion as something he hopes to hear; no panel results are given.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.56,
+        "matched_claim_terms": 14,
+        "claim_term_count": 25,
+        "supporting_pages": [
+          [
+            6,
+            7
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Genesis 6:1-4",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6,
+              7
+            ],
+            "chapter_pages": [
+              6,
+              7
+            ],
+            "anchor_pages": [
+              6,
+              7
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -153039,6 +154824,463 @@
         "human_reviewed": false,
         "new_source_locator": "Official transcript, pp. 6 and 19"
       }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 6–7",
+      "original_explanation": "Heiser argues that Exodus 19:4’s image of Israel being carried on eagles’ wings echoes Deuteronomy 32:11. He reads Exodus 19:4–6 within the wider Deuteronomy 32 account of the nations’ allotment and Israel as Yahweh’s portion, linking that framework with the nations in Genesis 10–11 and the corrupt divine beings judged in Psalm 82.",
+      "interpretive_qualifications": [
+        "This is Heiser’s literary and theological synthesis of the passages; the episode presents it as a coherent worldview rather than claiming Exodus 19 explicitly explains every element of Deuteronomy 32."
+      ],
+      "evidence_classification": "literary_observation",
+      "research_domain": "Deuteronomy 32 worldview and Exodus intertext",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 19:4-6"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Deuteronomy 32:11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 32:8-9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 10:1-11:9"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 82"
+        }
+      ],
+      "id": "nbp286-deuteronomy-32-worldview-draft-01",
+      "episode_id": "nbp-c80fbc4e675c",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-286-exodus-19/",
+      "scripture_relationship_count": 5,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 6–7: Heiser explicitly identifies the eagle imagery as a textual connection to Deuteronomy 32:11 and then connects Israel’s Sinai identity to the nations-allotment framework and Psalm 82."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 6–7: Heiser explicitly identifies the eagle imagery as a textual connection to Deuteronomy 32:11 and then connects Israel’s Sinai identity to the nations-allotment framework and Psalm 82.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 15,
+        "claim_term_count": 23,
+        "supporting_pages": [
+          [
+            6,
+            7
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 19:4-6",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6,
+              7,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              4,
+              5,
+              6,
+              7,
+              10,
+              11,
+              15,
+              16,
+              17,
+              18
+            ],
+            "anchor_pages": [
+              6,
+              7
+            ]
+          },
+          {
+            "reference": "Deuteronomy 32:11",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              5,
+              6,
+              7,
+              10,
+              17
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Deuteronomy 32:8-9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              5,
+              6,
+              7,
+              10,
+              17
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Genesis 10:1-11:9",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Psalms 82",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 17–19",
+      "original_explanation": "From the commands protecting sojourners, widows, and orphans, Heiser argues that Christians and churches should work to relieve suffering and address social wrongs while not treating a modern nation as a new Israel or seeking to make it a theocracy. He distinguishes such good works from the gospel itself and rejects transferring the church’s responsibility to the state.",
+      "interpretive_qualifications": [
+        "Heiser explicitly treats this as an application of the passage’s concern for vulnerable people, not a direct transfer of Israel’s theocratic laws to a modern state.",
+        "He distinguishes social good works from the gospel and does not present them as a substitute for evangelism."
+      ],
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Torah and contemporary Christian ethics",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 22:21-24"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "John 18:36"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Matthew 28:18-20"
+        }
+      ],
+      "id": "nbp291-church-state-application-draft-01",
+      "episode_id": "nbp-68128b919af0",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-291-exodus-21-23-part-2/",
+      "scripture_relationship_count": 3,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 17–19: Heiser moves from Exodus’s protections for vulnerable people to church responsibility, while expressly rejecting both a modern theocracy and the equation of social aid with the gospel."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 17–19: Heiser moves from Exodus’s protections for vulnerable people to church responsibility, while expressly rejecting both a modern theocracy and the equation of social aid with the gospel.",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.75,
+        "matched_claim_terms": 21,
+        "claim_term_count": 28,
+        "supporting_pages": [
+          [
+            17,
+            19
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 22:21-24",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              17,
+              20
+            ],
+            "chapter_pages": [
+              3,
+              12,
+              15,
+              17,
+              20
+            ],
+            "anchor_pages": [
+              17
+            ]
+          },
+          {
+            "reference": "John 18:36",
+            "relationship_type": "interpretive_association",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Matthew 28:18-20",
+            "relationship_type": "interpretive_association",
+            "status": "not_found_in_transcript",
+            "support_level": "unsupported_or_unresolved",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: John 18:36, Matthew 28:18-20."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 14–15",
+      "original_explanation": "Discussing Exodus 23:31, Heiser notes that the stated ideal boundaries were never realized in Israel’s history, even at the height of the Davidic-Solomonic empire. He says this could bear on eschatological readings of the land promise, but also raises covenantal expulsion, the extent of post-exilic restoration, and Acts 2 as competing considerations.",
+      "interpretive_qualifications": [
+        "Heiser expressly says the unfulfilled-boundary observation is not decisive for a future territorial fulfillment; he identifies several further questions that complicate that conclusion.",
+        "He reports Sarna’s claim about the historical boundaries and adds his own discussion of possible theological implications."
+      ],
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Land promise and biblical eschatology",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 23:31"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 15:18-21"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Kings 5:1"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 26"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Acts 2"
+        }
+      ],
+      "id": "nbp293-land-boundary-claim-draft-01",
+      "episode_id": "nbp-aa4e93bc44b6",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-293-exodus-2320-33/",
+      "scripture_relationship_count": 5,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 14–15: Heiser notes the stated land dimensions were not achieved, then qualifies their eschatological use by discussing covenant curses, restoration of all tribes, and the Acts 2 reading of the kingdom."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 14–15: Heiser notes the stated land dimensions were not achieved, then qualifies their eschatological use by discussing covenant curses, restoration of all tribes, and the Acts 2 reading of the kingdom.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.56,
+        "matched_claim_terms": 14,
+        "claim_term_count": 25,
+        "supporting_pages": [
+          [
+            1,
+            2
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Exodus 23:31",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              1,
+              2
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              11,
+              13,
+              21
+            ],
+            "anchor_pages": [
+              1,
+              2
+            ]
+          },
+          {
+            "reference": "Genesis 15:18-21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "1 Kings 5:1",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "Leviticus 26",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          },
+          {
+            "reference": "Acts 2",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              15
+            ],
+            "chapter_pages": [
+              15
+            ],
+            "anchor_pages": [
+              15
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 1–2 and 14–15"
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -153410,14 +155652,14 @@
     ],
     "status_counts": {
       "Source support confirmed by automated inspection": 348,
-      "Requires editorial clarification": 140,
+      "Requires editorial clarification": 143,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 495,
+    "processed_observations": 498,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -154022,10 +156264,39 @@
           "nbp284-elders-nations-mirror"
         ],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 21,
+        "label": "Autonomous dialogue inspection batch 21",
+        "inspected_ids": [
+          "nbp285-draft-01",
+          "nbp286-draft-01",
+          "nbp287-draft-01",
+          "nbp289-draft-01",
+          "nbp290-draft-01",
+          "nbp291-draft-01",
+          "nbp293-draft-01",
+          "nbp294-draft-01",
+          "nbp295-draft-01",
+          "nbp296-draft-01",
+          "nbp297-draft-01",
+          "nbp299-draft-01",
+          "nbp288-draft-01",
+          "nbp298-draft-01",
+          "nbp286-deuteronomy-32-worldview-draft-01",
+          "nbp291-church-state-application-draft-01",
+          "nbp293-land-boundary-claim-draft-01"
+        ],
+        "created_ids": [
+          "nbp286-deuteronomy-32-worldview-draft-01",
+          "nbp291-church-state-application-draft-01",
+          "nbp293-land-boundary-claim-draft-01"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 311,
-    "remaining_pending_count": 184,
+    "completed_count": 328,
+    "remaining_pending_count": 170,
     "updated_at": "2026-12-21"
   }
 }
