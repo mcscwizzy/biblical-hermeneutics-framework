@@ -55771,15 +55771,17 @@
       "episode_id": "nbp-b4ee9fdbc136",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-193-hebrews-8/",
-      "source_locator": "Official transcript, pp. 3–4 and 13–14",
+      "source_locator": "Official transcript, pp. 1, 3–4, 11–15",
       "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical theology",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews, priesthood, and covenant",
       "interpretive_qualifications": [
-        "This records Heiser’s reading of Hebrews’ covenant argument; the relation between the covenants remains a debated theological question."
+        "The Zechariah connection is Lane’s proposed secondary allusion; Heiser’s main emphasis is the Psalm 110 connection and Jesus’ royal-priestly role.",
+        "The alternative reading of Hebrews 8:8 is Guthrie’s textual-critical proposal. Heiser says it makes better sense, without presenting the textual issue as settled.",
+        "Heiser develops the Isaiah connection through Rata’s discussion and his own synthesis; Hebrews 8 does not quote those Isaiah passages here."
       ],
-      "original_explanation": "Heiser reads Hebrews 8 as continuing the letter’s claim about Jesus’ superior priesthood and the heavenly sanctuary. The episode attends to the author’s use of covenant language and the way the new-covenant promise is applied to Jesus’ ministry.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Heiser frames Hebrews 8 as moving from Christ’s superior heavenly priesthood to the superiority of the new covenant promised in Jeremiah. For Hebrews 8:1, he draws on Lane’s reading that Jesus’ session at God’s right hand signals a heavenly office: Psalm 110:1 is the main allusion, while Zechariah 6:13 LXX is only a possible secondary allusion. Heiser draws the royal-priestly conclusion himself. On Hebrews 8:8, he considers Guthrie’s variant reading more coherent: God faults the old covenant and speaks to the people. He also links Isaiah’s servant and covenant themes to Jesus and the new covenant.",
+      "scripture_relationship_count": 8,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -55788,99 +55790,34 @@
         {
           "relationship_type": "supporting_scripture",
           "reference": "Jeremiah 31:31-34"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Psalms 110:1"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Zechariah 6:13"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Hebrews 1:3"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Hebrews 10:12-13"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Isaiah 42:6"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Isaiah 52:13-53:12"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.71,
-        "matched_claim_terms": 12,
-        "claim_term_count": 17,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ],
-          [
-            13,
-            14
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Hebrews 8:1-13",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5,
-              7,
-              10,
-              11,
-              14,
-              23
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              5,
-              7,
-              10,
-              11,
-              14,
-              15,
-              18,
-              23
-            ],
-            "anchor_pages": [
-              14
-            ]
-          },
-          {
-            "reference": "Jeremiah 31:31-34",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              12,
-              14,
-              15,
-              22,
-              23
-            ],
-            "chapter_pages": [
-              12,
-              13,
-              14,
-              15,
-              16,
-              19,
-              22,
-              23
-            ],
-            "anchor_pages": [
-              14
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 1, 3–4, and 11–15: p. 1 identifies Heiser as teacher; pp. 3–4 establish the priestly and royal reading, with Lane supplying the main Psalm 110 allusion and tentative Zechariah allusion. Pages 11–15 connect Hebrews 8:6–13 with Jeremiah 31, present Guthrie’s proposed reading of 8:8—which Heiser says makes better sense—and link Isaiah’s servant and covenant themes to Jesus.",
       "source_locator_before_grounding": "Official transcript, pp. 13–14",
       "automated_grounding_history": [
         {
@@ -56055,112 +55992,268 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 8:1-13."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.71,
+          "matched_claim_terms": 12,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 8:1-13",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                7,
+                10,
+                11,
+                14,
+                23
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                10,
+                11,
+                14,
+                15,
+                18,
+                23
+              ],
+              "anchor_pages": [
+                14
+              ]
+            },
+            {
+              "reference": "Jeremiah 31:31-34",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                12,
+                14,
+                15,
+                22,
+                23
+              ],
+              "chapter_pages": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                19,
+                22,
+                23
+              ],
+              "anchor_pages": [
+                14
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 1, 3–4, and 11–15: p. 1 identifies Heiser as teacher; pp. 3–4 establish the priestly and royal reading, with Lane supplying the main Psalm 110 allusion and tentative Zechariah allusion. Pages 11–15 connect Hebrews 8:6–13 with Jeremiah 31, present Guthrie’s proposed reading of 8:8—which Heiser says makes better sense—and link Isaiah’s servant and covenant themes to Jesus.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp194-draft-01",
-      "episode_id": "nbp-29fe0b73fe52",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-194-hebrews-9/",
-      "source_locator": "Official transcript, pp. 8–9",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical ritual",
-      "interpretive_qualifications": [
-        "Hebrews’ use of Israelite ritual is theological interpretation and should not be taken as a complete description of every function of the Levitical system."
-      ],
-      "original_explanation": "Heiser reads Hebrews 9’s comparison between Christ’s sacrifice and the Day of Atonement ritual as part of the author’s argument for the superiority of Jesus’ priesthood. The episode focuses on the heavenly sanctuary and the contrast between repeated ritual offerings and Christ’s self-offering.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 9:1-28"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Leviticus 16:1-34"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": true,
-        "claim_term_coverage": 0.63,
-        "matched_claim_terms": 12,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.76,
+        "matched_claim_terms": 31,
+        "claim_term_count": 41,
         "supporting_pages": [
           [
-            4,
+            1,
+            1
+          ],
+          [
+            3,
             4
           ],
           [
-            8,
-            9
+            11,
+            15
+          ],
+          [
+            21,
+            21
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 9:1-28",
+            "reference": "Hebrews 8:1-13",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
+              5,
               7,
-              8,
-              9,
-              12,
-              19
+              10,
+              11,
+              14,
+              23
             ],
             "chapter_pages": [
               1,
               2,
-              4,
+              3,
+              5,
               7,
-              8,
-              9,
-              12,
+              10,
+              11,
+              14,
               15,
-              17,
-              19,
-              20
+              18,
+              23
             ],
             "anchor_pages": [
-              8,
-              9
+              11,
+              14
             ]
           },
           {
-            "reference": "Leviticus 16:1-34",
+            "reference": "Jeremiah 31:31-34",
             "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              12,
+              14,
+              15,
+              22,
+              23
+            ],
+            "chapter_pages": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              19,
+              22,
+              23
+            ],
+            "anchor_pages": [
+              12,
+              14,
+              15
+            ]
+          },
+          {
+            "reference": "Psalms 110:1",
+            "relationship_type": "interpretive_association",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               4
             ],
             "chapter_pages": [
-              4,
-              8
+              4
             ],
             "anchor_pages": [
               4
             ]
+          },
+          {
+            "reference": "Zechariah 6:13",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Hebrews 1:3",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              21
+            ],
+            "chapter_pages": [
+              5,
+              21
+            ],
+            "anchor_pages": [
+              21
+            ]
+          },
+          {
+            "reference": "Hebrews 10:12-13",
+            "relationship_type": "explicit_cross_reference",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Isaiah 42:6",
+            "relationship_type": "interpretive_association",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Isaiah 52:13-53:12",
+            "relationship_type": "interpretive_association",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -56170,12 +56263,41 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Hebrews 10:12-13, Isaiah 42:6, Isaiah 52:13-53:12.",
+          "Book mentioned without a clear chapter-level discussion of: Hebrews 10:12-13, Isaiah 42:6, Isaiah 52:13-53:12.",
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
         ],
         "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 4 and 8–9"
-      },
+        "new_source_locator": "Official transcript, pp. 1, 3–4, 11–15, and 21"
+      }
+    },
+    {
+      "id": "nbp194-draft-01",
+      "episode_id": "nbp-29fe0b73fe52",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-194-hebrews-9/",
+      "source_locator": "Official transcript, pp. 8–9",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews, atonement, and Israelite ritual",
+      "interpretive_qualifications": [
+        "Heiser’s lexical argument appeals to an ancient Near Eastern background and rejects common expiation and propitiation readings; this is his interpretive proposal.",
+        "His distinction between ritual purgation and forgiveness of moral guilt is his reading of Leviticus and Hebrews, not a comprehensive account of every function of the Levitical system."
+      ],
+      "original_explanation": "Heiser argues that Hebrews 9:5’s use of hilastērion evokes the atonement cover and the Day of Atonement’s purging of sacred space. He prefers the sense of cleansing or decontamination to standard translations framed as expiation or propitiation, and reads Christ’s offering as permanently securing access to God’s presence. He also says Hebrews 9:6–10 draws together elements of the wider sacrificial system with the high priest’s annual rite.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 9:5-10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Leviticus 16:1-34"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 8–9: Heiser rejects the usual expiation or propitiation glosses for the ritual context, argues for purging sacred space, and then qualifies how Hebrews 9:6–10 relates the Day of Atonement to the broader sacrificial system.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -56328,80 +56450,170 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 4 and 8–9"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.63,
+          "matched_claim_terms": 12,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              4,
+              4
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 9:1-28",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                8,
+                9,
+                12,
+                19
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                4,
+                7,
+                8,
+                9,
+                12,
+                15,
+                17,
+                19,
+                20
+              ],
+              "anchor_pages": [
+                8,
+                9
+              ]
+            },
+            {
+              "reference": "Leviticus 16:1-34",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4,
+                8
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 4 and 8–9"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 8–9: Heiser rejects the usual expiation or propitiation glosses for the ritual context, argues for purging sacred space, and then qualifies how Hebrews 9:6–10 relates the Day of Atonement to the broader sacrificial system.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp195-draft-01",
-      "episode_id": "nbp-ea681cadface",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-195-is-christmas-a-pagan-holiday/",
-      "source_locator": "Official transcript, pp. 11–13",
-      "review_status": "draft",
-      "evidence_classification": "historical_context",
-      "research_domain": "Christian reception history and biblical interpretation",
-      "interpretive_qualifications": [
-        "This summarizes a historical discussion; similarities between customs do not alone prove direct borrowing or establish a biblical command about modern celebration."
-      ],
-      "original_explanation": "Heiser evaluates claims that Christmas traditions, especially December 25 and Christmas trees, derive directly from pagan worship. The episode asks whether those claims have support in the historical evidence and what relationship they bear to biblical teaching.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Jeremiah 10:1-5"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Luke 2:1-20"
-        }
-      ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.55,
-        "matched_claim_terms": 11,
-        "claim_term_count": 20,
+        "locator_changed": true,
+        "claim_term_coverage": 0.64,
+        "matched_claim_terms": 23,
+        "claim_term_count": 36,
         "supporting_pages": [
           [
-            11,
-            13
+            4,
+            4
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            12,
+            14
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Jeremiah 10:1-5",
+            "reference": "Hebrews 9:5-10",
             "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              8,
+              9,
+              12
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              4,
+              7,
+              8,
+              9,
+              12,
+              15,
+              17,
+              19,
+              20
+            ],
+            "anchor_pages": [
+              8,
+              9,
+              12
+            ]
           },
           {
-            "reference": "Luke 2:1-20",
+            "reference": "Leviticus 16:1-34",
             "relationship_type": "supporting_scripture",
-            "status": "not_found_in_transcript",
-            "support_level": "unsupported_or_unresolved",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4,
+              8
+            ],
+            "anchor_pages": [
+              4
+            ]
           }
         ],
         "speaker_check": {
@@ -56411,12 +56623,36 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 2:1-20.",
-          "Book mentioned without a clear chapter-level discussion of: Jeremiah 10:1-5.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Jeremiah 10:1-5."
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 4, 8–9, and 12–14"
+      }
+    },
+    {
+      "id": "nbp195-draft-01",
+      "episode_id": "nbp-ea681cadface",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-195-is-christmas-a-pagan-holiday/",
+      "source_locator": "Official transcript, pp. 9–14",
+      "review_status": "draft",
+      "evidence_classification": "historical_context",
+      "research_domain": "Christian festival origins and biblical interpretation",
+      "interpretive_qualifications": [
+        "Heiser says he does not regard December 25 as Jesus’ actual birth date; his argument concerns the date’s proposed historical derivation.",
+        "The Clement evidence he quotes is described as ambiguous, and the discussion distinguishes early date calculations from evidence of a Nativity festival."
+      ],
+      "original_explanation": "Heiser argues that the December 25 date was not simply borrowed from Aurelian’s solar festival. He points to pre-Aurelian Christian calculations, including material from Hippolytus and Clement, and says the birth-date calculation grew out of efforts to date Jesus’ death and resurrection and preceded liturgical celebration. He separates the date’s history from later Christmas customs, which he says have no direct biblical attachment, and interprets Exodus 20:3–6 as locating the idolatry issue in worship and bowing to an image rather than its mere presence.",
+      "scripture_relationship_count": 1,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Exodus 20:3-6"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–14: confirmed Heiser’s own position follows his cited historical material—he rejects December 25 as the actual birth date, distinguishes early calculations from liturgical celebration, and acknowledges the quoted discussion of Clement as ambiguous. On p. 12 he separates the date question from later customs; on pp. 13–14 he reads Exodus 20:3–6 and argues that worship of an image, rather than an image’s mere existence, is the relevant distinction.",
       "source_locator_before_grounding": "Official transcript, pp. 1–29 (episode discussion)",
       "automated_grounding_history": [
         {
@@ -56513,46 +56749,68 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Jeremiah 10:1-5."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.55,
+          "matched_claim_terms": 11,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              11,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jeremiah 10:1-5",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Luke 2:1-20",
+              "relationship_type": "supporting_scripture",
+              "status": "not_found_in_transcript",
+              "support_level": "unsupported_or_unresolved",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 2:1-20.",
+            "Book mentioned without a clear chapter-level discussion of: Jeremiah 10:1-5.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Jeremiah 10:1-5."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–14: confirmed Heiser’s own position follows his cited historical material—he rejects December 25 as the actual birth date, distinguishes early calculations from liturgical celebration, and acknowledges the quoted discussion of Clement as ambiguous. On p. 12 he separates the date question from later customs; on pp. 13–14 he reads Exodus 20:3–6 and argues that worship of an image, rather than an image’s mere existence, is the relevant distinction.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Luke 2:1-20."
-      }
-    },
-    {
-      "id": "nbp196-draft-01",
-      "episode_id": "nbp-fde65f055cc9",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-196-hebrews-10/",
-      "source_locator": "Official transcript, pp. 1 and 8–9",
-      "review_status": "draft",
-      "evidence_classification": "theological_interpretation",
-      "research_domain": "New Testament interpretation and soteriology",
-      "interpretive_qualifications": [
-        "The episode’s reading of the warning and its relation to Torah observance is disputed; this is Heiser’s interpretation."
-      ],
-      "original_explanation": "Heiser reads Hebrews 10 as closing the author’s argument about Jesus’ superior priesthood and the inability of Torah sacrifices to take away sin. He then emphasizes the chapter’s warning against shrinking back from the gospel to reliance on law-keeping for salvation.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 10:1-39"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Psalms 40:6-8"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -56560,72 +56818,32 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.57,
-        "matched_claim_terms": 12,
-        "claim_term_count": 21,
+        "claim_term_coverage": 0.64,
+        "matched_claim_terms": 28,
+        "claim_term_count": 44,
         "supporting_pages": [
           [
-            1,
-            1
-          ],
-          [
-            8,
-            9
+            9,
+            14
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 10:1-39",
+            "reference": "Exodus 20:3-6",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              7,
-              8,
-              9,
-              10,
               13,
-              17,
-              23,
-              24
+              14
             ],
             "chapter_pages": [
-              1,
-              3,
-              6,
-              7,
-              8,
-              9,
-              10,
               13,
-              14,
-              17,
-              20,
-              22,
-              23,
-              24
+              14
             ],
             "anchor_pages": [
-              8,
-              9
-            ]
-          },
-          {
-            "reference": "Psalms 40:6-8",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              8,
-              9
-            ],
-            "chapter_pages": [
-              8,
-              9
-            ],
-            "anchor_pages": [
-              8,
-              9
+              13,
+              14
             ]
           }
         ],
@@ -56639,7 +56857,38 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp196-draft-01",
+      "episode_id": "nbp-fde65f055cc9",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-196-hebrews-10/",
+      "source_locator": "Official transcript, pp. 3, 8–13, 15–24",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews and soteriology",
+      "interpretive_qualifications": [
+        "This is Heiser’s theological interpretation of Hebrews 10’s warnings; he explicitly allows voluntary Torah practices as matters of conscience when they do not displace Christ or become a basis for meriting standing with God."
+      ],
+      "original_explanation": "Heiser presents Hebrews 10 as concluding the argument for Jesus’ superior priesthood and sacrifice. In his reading, repeated Torah sacrifices could not absolve moral guilt; Christ’s single offering is sufficient, while the former sacrifices served repeated purification of sacred space. He notes that Hebrews 10:5–7 follows the Septuagint wording of Psalm 40:6–8 (“a body” rather than the Hebrew text’s “ears”) and relays Karen Jobes’s proposal that this wording enables oral wordplay directing hearers to Christ’s person and work. He interprets the chapter’s warnings, including “deliberate sin” and “shrinking back,” as warning against persistent rejection of the gospel, relating the language of trampling the Son to Hebrews 6:6. The warning, in his view, is not about ordinary moral struggle or voluntary Torah observance; it concerns treating observance as a means of meriting salvation or displacing Christ.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 10:1-39"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Psalms 40:6-8"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Hebrews 6:6"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3, 8–13, and 15–24: verified Heiser’s framing of Hebrews 10, his account of its Septuagint quotation of Psalm 40 and Jobes’s wordplay proposal, and his qualification that voluntary Torah observance is permissible when it does not displace Christ. Pages 18–24 clarify that he reads the warning about deliberate sin and shrinking back as persistent rejection of the gospel rather than ordinary struggle with sin, and explicitly connects the trampling language to Hebrews 6:6.",
       "source_locator_before_grounding": "Official transcript, pp. 8–9",
       "automated_grounding_history": [
         {
@@ -56807,117 +57056,205 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 10:1-39."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.57,
+          "matched_claim_terms": 12,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              1,
+              1
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 10:1-39",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                8,
+                9,
+                10,
+                13,
+                17,
+                23,
+                24
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                6,
+                7,
+                8,
+                9,
+                10,
+                13,
+                14,
+                17,
+                20,
+                22,
+                23,
+                24
+              ],
+              "anchor_pages": [
+                8,
+                9
+              ]
+            },
+            {
+              "reference": "Psalms 40:6-8",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                8,
+                9
+              ],
+              "chapter_pages": [
+                8,
+                9
+              ],
+              "anchor_pages": [
+                8,
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3, 8–13, and 15–24: verified Heiser’s framing of Hebrews 10, his account of its Septuagint quotation of Psalm 40 and Jobes’s wordplay proposal, and his qualification that voluntary Torah observance is permissible when it does not displace Christ. Pages 18–24 clarify that he reads the warning about deliberate sin and shrinking back as persistent rejection of the gospel rather than ordinary struggle with sin, and explicitly connects the trampling language to Hebrews 6:6.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp197-draft-01",
-      "episode_id": "nbp-344316494a44",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-197-hebrews-11/",
-      "source_locator": "Official transcript, pp. 13–15",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation and biblical theology",
-      "interpretive_qualifications": [
-        "The episode’s emphasis on perseverance is a reading of Hebrews’ argument and does not claim that the chapter says moral conduct is irrelevant."
-      ],
-      "original_explanation": "Heiser reads Hebrews 11 in the context of Hebrews 10:35–39 and argues that the named figures are examples of persevering faith rather than moral perfection or freedom from doubt. Their role is to illustrate continued trust in God’s promise under testing.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 10:35-39"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Hebrews 11:1-40"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.63,
-        "matched_claim_terms": 12,
-        "claim_term_count": 19,
+        "locator_changed": false,
+        "claim_term_coverage": 0.71,
+        "matched_claim_terms": 47,
+        "claim_term_count": 66,
         "supporting_pages": [
           [
-            1,
-            1
+            3,
+            3
           ],
           [
-            5,
-            5
+            8,
+            13
           ],
           [
-            13,
-            15
+            15,
+            24
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 10:35-39",
+            "reference": "Hebrews 10:1-39",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              1,
-              3
+              7,
+              8,
+              9,
+              10,
+              13,
+              17,
+              23,
+              24
             ],
             "chapter_pages": [
               1,
               3,
-              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              13,
               14,
-              19
+              17,
+              20,
+              22,
+              23,
+              24
             ],
             "anchor_pages": [
-              1
+              8,
+              9,
+              10,
+              13,
+              17,
+              23,
+              24
             ]
           },
           {
-            "reference": "Hebrews 11:1-40",
-            "relationship_type": "supporting_scripture",
+            "reference": "Psalms 40:6-8",
+            "relationship_type": "explicit_cross_reference",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5
+              8,
+              9
             ],
             "chapter_pages": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              9,
-              12,
-              13,
-              16,
-              18,
-              19,
-              20
+              8,
+              9
             ],
             "anchor_pages": [
-              5
+              8,
+              9
+            ]
+          },
+          {
+            "reference": "Hebrews 6:6",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              19
+            ],
+            "chapter_pages": [
+              19,
+              20,
+              23
+            ],
+            "anchor_pages": [
+              19
             ]
           }
         ],
@@ -56928,12 +57265,42 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1, 5, and 13–15"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp197-draft-01",
+      "episode_id": "nbp-344316494a44",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-197-hebrews-11/",
+      "source_locator": "Official transcript, pp. 12–15",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews, faith, and perseverance",
+      "interpretive_qualifications": [
+        "This is Heiser’s interpretation of faith in Hebrews 11; his distinction between uncertainty and unbelief does not claim that moral conduct is irrelevant.",
+        "Heiser treats Abraham’s expectation of resurrection as a plausible inference, not something he says Genesis explicitly states."
+      ],
+      "original_explanation": "Heiser presents Hebrews 11’s figures as examples of believing loyalty despite moral failures, uncertainty, and suffering. In his reading, Abraham’s trust at the binding of Isaac does not require that Abraham knew exactly how events would unfold; rather, he trusted God to keep the promise, potentially by raising Isaac. He applies this distinction to Hebrews’ audience: questions and hardship do not equal abandoning faith.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 11:7-28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 12:1-3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Genesis 22:1-18"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 12–15: Heiser uses Noah, Abraham, Sarah, Isaac, Jacob, Joseph, and Moses to distinguish faith from moral perfection, then treats Abraham’s possible reasoning about Isaac’s resurrection as an inference rather than an explicit detail in Genesis.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -57095,110 +57462,194 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1, 5, and 13–15"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.63,
+          "matched_claim_terms": 12,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 10:35-39",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                3
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                14,
+                19
+              ],
+              "anchor_pages": [
+                1
+              ]
+            },
+            {
+              "reference": "Hebrews 11:1-40",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                12,
+                13,
+                16,
+                18,
+                19,
+                20
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1, 5, and 13–15"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 12–15: Heiser uses Noah, Abraham, Sarah, Isaac, Jacob, Joseph, and Moses to distinguish faith from moral perfection, then treats Abraham’s possible reasoning about Isaac’s resurrection as an inference rather than an explicit detail in Genesis.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp198-draft-01",
-      "episode_id": "nbp-2d98d17d4fd0",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-198-hebrews-12/",
-      "source_locator": "Official transcript, pp. 3–4",
-      "review_status": "draft",
-      "evidence_classification": "theological_interpretation",
-      "research_domain": "New Testament interpretation and soteriology",
-      "interpretive_qualifications": [
-        "Warnings in Hebrews 12 have multiple interpretations; this draft records Heiser’s theological reading without resolving the debate."
-      ],
-      "original_explanation": "Heiser interprets Hebrews 12 in light of the preceding ‘hall of faith’ and the book’s wider argument. He resists reading the chapter’s warnings as saying that moral imperfection itself excludes believers from the kingdom, and emphasizes salvation as grounded in Christ’s work.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 11:1-40"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Hebrews 12:1-29"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.44,
-        "matched_claim_terms": 11,
-        "claim_term_count": 25,
+        "locator_changed": false,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 20,
+        "claim_term_count": 35,
         "supporting_pages": [
           [
-            3,
-            5
+            12,
+            15
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 11:1-40",
+            "reference": "Hebrews 11:7-28",
             "relationship_type": "primary_passage",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
               1,
+              2,
               3,
               4,
               5,
-              21,
-              25
+              6,
+              7,
+              9,
+              12,
+              13,
+              16,
+              18,
+              19,
+              20
             ],
             "chapter_pages": [
               1,
+              2,
               3,
               4,
               5,
-              21,
-              25
+              6,
+              7,
+              9,
+              12,
+              13,
+              16,
+              18,
+              19,
+              20
             ],
             "anchor_pages": [
-              3,
-              4,
-              5
+              12,
+              13
             ]
           },
           {
-            "reference": "Hebrews 12:1-29",
+            "reference": "Genesis 12:1-3",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              5
+              14
             ],
             "chapter_pages": [
-              1,
-              3,
-              5,
-              8,
-              9,
-              14,
-              15,
-              25
+              14
             ],
             "anchor_pages": [
-              5
+              14
+            ]
+          },
+          {
+            "reference": "Genesis 22:1-18",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              13,
+              14
+            ],
+            "anchor_pages": [
+              14
             ]
           }
         ],
@@ -57209,12 +57660,37 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 3–5"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp198-draft-01",
+      "episode_id": "nbp-2d98d17d4fd0",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-198-hebrews-12/",
+      "source_locator": "Official transcript, pp. 3–8",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Hebrews interpretation and soteriology",
+      "interpretive_qualifications": [
+        "He presents unbelief or apostasy as a contextual proposal, not as the only possible interpretation of Hebrews 12’s warning."
+      ],
+      "original_explanation": "Reading Hebrews 12:1–4 after Hebrews 11, Heiser argues that the “sin” to lay aside and struggle against is not an individualized habitual moral offense but the shared danger of unbelief: recanting or abandoning the gospel under persecution. He bases this proposal on the call to endure while looking to Jesus and on verse 4’s image of resisting to the point of bloodshed, which he understands in light of pressure toward martyrdom. He therefore reads the warning as urging continued faith in salvation grounded in Jesus’ obedience, rather than making moral perfection the basis of security.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 12:1-4"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 11:1-40"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–8: Heiser links Hebrews 12:1’s “therefore” to the faith chapter in Hebrews 11, proposes that “the sin” concerns abandoning faith rather than an individual recurring moral lapse, and supports that reading from the calls to endure and look to Jesus and the reference to resisting to the point of bloodshed.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -57360,46 +57836,99 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 3–5"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.44,
+          "matched_claim_terms": 11,
+          "claim_term_count": 25,
+          "supporting_pages": [
+            [
+              3,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 11:1-40",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                3,
+                4,
+                5,
+                21,
+                25
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                5,
+                21,
+                25
+              ],
+              "anchor_pages": [
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "reference": "Hebrews 12:1-29",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                5,
+                8,
+                9,
+                14,
+                15,
+                25
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 3–5"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–8: Heiser links Hebrews 12:1’s “therefore” to the faith chapter in Hebrews 11, proposes that “the sin” concerns abandoning faith rather than an individual recurring moral lapse, and supports that reading from the calls to endure and look to Jesus and the reference to resisting to the point of bloodshed.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp199-draft-01",
-      "episode_id": "nbp-4e526b453f55",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-199-hebrews-13/",
-      "source_locator": "Official transcript, pp. 1–3, 5–6, and 14",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "New Testament interpretation",
-      "interpretive_qualifications": [
-        "This is a broad account of the chapter’s closing function; it does not assign one theme to every instruction in the chapter."
-      ],
-      "original_explanation": "Heiser reads Hebrews 13 as a closing combination of pastoral exhortation, communal instruction, and encouragement under pressure. The episode highlights how the author joins faithfulness in community with the book’s continuing claim about Jesus’ superiority.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 13:1-25"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Hebrews 1:1-4"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -57407,60 +57936,67 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": true,
-        "claim_term_coverage": 0.58,
-        "matched_claim_terms": 11,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.77,
+        "matched_claim_terms": 34,
+        "claim_term_count": 44,
         "supporting_pages": [
           [
-            1,
-            3
-          ],
-          [
-            5,
-            6
-          ],
-          [
-            12,
-            12
+            3,
+            8
           ],
           [
             14,
-            14
+            16
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 13:1-25",
+            "reference": "Hebrews 12:1-4",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              12
+              5
             ],
             "chapter_pages": [
               1,
-              2,
               3,
-              12,
-              15
+              5,
+              8,
+              9,
+              14,
+              15,
+              25
             ],
             "anchor_pages": [
-              12
+              5
             ]
           },
           {
-            "reference": "Hebrews 1:1-4",
+            "reference": "Hebrews 11:1-40",
             "relationship_type": "supporting_scripture",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              14
+              1,
+              3,
+              4,
+              5,
+              21,
+              25
             ],
             "chapter_pages": [
-              14
+              1,
+              3,
+              4,
+              5,
+              21,
+              25
             ],
             "anchor_pages": [
-              14
+              3,
+              4,
+              5
             ]
           }
         ],
@@ -57475,8 +58011,40 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1–3, 5–6, 12, and 14"
-      },
+        "new_source_locator": "Official transcript, pp. 3–8 and 14–16"
+      }
+    },
+    {
+      "id": "nbp199-draft-01",
+      "episode_id": "nbp-4e526b453f55",
+      "speaker": "Dr. Michael S. Heiser, citing William Lane",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-199-hebrews-13/",
+      "source_locator": "Official transcript, pp. 5–7",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Hebrews and community life under pressure",
+      "interpretive_qualifications": [
+        "The persecution context is Heiser’s framing of the letter’s exhortation, not a claim that every instruction in Hebrews 13 addresses only persecution.",
+        "Heiser identifies Genesis 18–19 as the likeliest background to Hebrews 13:2 but mentions other possible angel-encounter traditions."
+      ],
+      "original_explanation": "Heiser reads Hebrews 13:1–6 as pastoral instruction that sustains community solidarity under hostility: brotherly love, hospitality, care for prisoners, and freedom from love of money reinforce mutual support and faithful witness. He endorses Lane’s observation that this conduct recalls the community’s earlier experience of hardship. Heiser identifies Genesis 18–19 as the likely background for entertaining angels unknowingly, while noting other possible examples.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 13:1-6"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 10:24-34"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 18-19"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–7: Heiser explains brotherly love and hospitality as mutual support during hardship, connects the exhortations to Hebrews 10:24 and 10:32–34 through Lane, and names Genesis 18–19 as the likely angel-hosting background while acknowledging alternatives.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -57621,115 +58189,228 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1–3, 5–6, 12, and 14"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.58,
+          "matched_claim_terms": 11,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              1,
+              3
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 13:1-25",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                12,
+                15
+              ],
+              "anchor_pages": [
+                12
+              ]
+            },
+            {
+              "reference": "Hebrews 1:1-4",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                14
+              ],
+              "chapter_pages": [
+                14
+              ],
+              "anchor_pages": [
+                14
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1–3, 5–6, 12, and 14"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–7: Heiser explains brotherly love and hospitality as mutual support during hardship, connects the exhortations to Hebrews 10:24 and 10:32–34 through Lane, and names Genesis 18–19 as the likely angel-hosting background while acknowledging alternatives.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.42,
+        "matched_claim_terms": 16,
+        "claim_term_count": 38,
+        "supporting_pages": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Hebrews 13:1-6",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              12,
+              15
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              12,
+              15
+            ],
+            "anchor_pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "reference": "Hebrews 10:24-34",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              14
+            ],
+            "chapter_pages": [
+              14
+            ],
+            "anchor_pages": [
+              14
+            ]
+          },
+          {
+            "reference": "Genesis 18-19",
+            "relationship_type": "interpretive_association",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "Heiser",
+            "Lane"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue.",
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 1–3, 5–7, and 14"
       }
     },
     {
       "id": "nbp205-draft-01",
       "episode_id": "nbp-eefeb1cfdef0",
-      "speaker": "Dr. David Burnett",
+      "speaker": "Dr. David Burnett (guest; Dr. Michael S. Heiser interviews and prompts him)",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-205-the-sword-and-the-servant-with-david-burnett/",
-      "source_locator": "Official transcript, pp. 2–3",
+      "source_locator": "Official transcript, pp. 5–17",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Luke, narrative structure, and the servant motif",
       "interpretive_qualifications": [
-        "The meaning of the two-swords saying is disputed; this draft records the episode’s interpretive discussion rather than endorsing one reading as settled."
+        "This is Burnett’s narrative-critical proposal; he contrasts it with common literal and symbolic interpretations, and the reading is not presented as settled consensus.",
+        "Heiser prompts and sometimes restates the argument, but the proposed narrative interpretation is Burnett’s."
       ],
-      "original_explanation": "Guest researcher David Burnett examines Jesus’ instruction about the two swords in Luke 22:35–38, surveying figurative and literal readings of the passage. The episode asks how the saying fits the disciples’ coming trial and the narrative’s account of Jesus’ arrest.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Burnett proposes that Jesus’ instruction to sell a cloak and buy a sword is a prophetic enactment of the disciples’ coming denial, structured within Luke’s account of the Last Supper, prayer, and arrest. He reads the two swords as witnesses to the group’s participation in the transgression of taking up the sword, not as sufficient weapons or a general endorsement of self-defense. Burnett connects Luke’s quotation of Isaiah 53:12 to the narrative’s portrayal of Jesus as the servant who intercedes for transgressors and heals the wounded servant.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Luke 22:35-38"
         },
         {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Isaiah 53:12"
+        },
+        {
           "relationship_type": "supporting_scripture",
-          "reference": "Luke 22:47-53"
+          "reference": "Luke 22:31-34"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Luke 22:39-53"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.33,
-        "matched_claim_terms": 7,
-        "claim_term_count": 21,
-        "supporting_pages": [
-          [
-            2,
-            3
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Luke 22:35-38",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              3
-            ],
-            "chapter_pages": [
-              3,
-              6,
-              7,
-              8
-            ],
-            "anchor_pages": [
-              3
-            ]
-          },
-          {
-            "reference": "Luke 22:47-53",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              3,
-              6,
-              7,
-              8
-            ],
-            "chapter_pages": [
-              3,
-              6,
-              7,
-              8
-            ],
-            "anchor_pages": [
-              3
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Burnett"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–17: Burnett develops the proposed chiasm and temptation frame, connects the swords to Isaiah 53:12 and the disciples’ denial, and uses the prayer and arrest scenes—including Jesus’ rebuke and healing—to support the reading.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -57853,18 +58534,213 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Luke 22:35-38."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.33,
+          "matched_claim_terms": 7,
+          "claim_term_count": 21,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Luke 22:35-38",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3,
+                6,
+                7,
+                8
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Luke 22:47-53",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                6,
+                7,
+                8
+              ],
+              "chapter_pages": [
+                3,
+                6,
+                7,
+                8
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Burnett"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–17: Burnett develops the proposed chiasm and temptation frame, connects the swords to Isaiah 53:12 and the disciples’ denial, and uses the prayer and arrest scenes—including Jesus’ rebuke and healing—to support the reading.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. David Burnett",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.67,
+        "matched_claim_terms": 26,
+        "claim_term_count": 39,
+        "supporting_pages": [
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            17
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Luke 22:35-38",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3,
+              6,
+              7,
+              8
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Isaiah 53:12",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11,
+              12
+            ],
+            "chapter_pages": [
+              11,
+              12,
+              17,
+              18,
+              19,
+              21,
+              22
+            ],
+            "anchor_pages": [
+              11,
+              12
+            ]
+          },
+          {
+            "reference": "Luke 22:31-34",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              6,
+              7,
+              8
+            ],
+            "chapter_pages": [
+              3,
+              6,
+              7,
+              8
+            ],
+            "anchor_pages": [
+              3,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "reference": "Luke 22:39-53",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              6,
+              7,
+              8
+            ],
+            "chapter_pages": [
+              3,
+              6,
+              7,
+              8
+            ],
+            "anchor_pages": [
+              3,
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "interviews",
+            "him)"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue.",
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3 and 5–17"
       }
     },
     {
@@ -57872,15 +58748,16 @@
       "episode_id": "nbp-490d7c7b1a08",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-206-the-70-bulls-of-the-feast-of-tabernacles/",
-      "source_locator": "Official transcript, pp. 2–3, 5–7, and 10",
+      "source_locator": "Official transcript, pp. 3–12 and 14–17",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Hebrew Bible interpretation and ancient ritual",
       "interpretive_qualifications": [
-        "The proposed symbolism is interpretive; the text lists the sacrifices but does not explicitly explain the number seventy in these terms."
+        "Numbers 29 lists the offerings but does not explain the symbolic meaning of seventy; the symbolism and deliverance reading are Heiser’s interpretation.",
+        "Heiser presents Zechariah’s future Sukkot observance as a transformed fulfillment and disclaims commitment to a named eschatological system."
       ],
-      "original_explanation": "Heiser discusses the seventy bulls offered at the Feast of Tabernacles and surveys proposals connecting the number with the nations in Genesis 10 and Deuteronomy 32. He presents an alternative connection with the Deuteronomy 32 worldview while distinguishing it from claims that the ritual was polytheistic or an atonement for the nations.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Heiser proposes that the seventy bulls in Numbers 29 signify the totality of hostile supernatural powers associated with the nations and commemorate Yahweh’s deliverance of Israel through the wilderness. He rejects Noga Ayali-Darshan’s proposal that the rite preserves an offering to seventy gods and the rabbinic atonement-for-the-nations reading he discusses through Milgrom. He appeals to Zechariah 14:16, where surviving nations keep Sukkot under Yahweh’s kingship, as consistent with his reading of the feast as celebrating Yahweh’s victory.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -57893,100 +58770,14 @@
         {
           "relationship_type": "supporting_scripture",
           "reference": "Genesis 10:1-32"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Zechariah 14:16"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.68,
-        "matched_claim_terms": 13,
-        "claim_term_count": 19,
-        "supporting_pages": [
-          [
-            2,
-            3
-          ],
-          [
-            5,
-            7
-          ],
-          [
-            10,
-            10
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Numbers 29:12-34",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              2,
-              3
-            ],
-            "chapter_pages": [
-              2,
-              3,
-              7,
-              9
-            ],
-            "anchor_pages": [
-              2,
-              3
-            ]
-          },
-          {
-            "reference": "Deuteronomy 32:8-9",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              5,
-              10,
-              11,
-              17
-            ],
-            "anchor_pages": [
-              5
-            ]
-          },
-          {
-            "reference": "Genesis 10:1-32",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              10
-            ],
-            "chapter_pages": [
-              10
-            ],
-            "anchor_pages": [
-              10
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–12 and 14–17: verified that Heiser—not the quoted scholars—advances the deliverance interpretation; pp. 6–9 distinguish Ayali-Darshan’s Emar-based proposal and the atonement reading He attributes to Milgrom’s rabbinic citation, while pp. 10–12 develop Heiser’s wilderness and totality rationale. Pages 14–17 connect his proposal to Zechariah 14:16 and qualify its future fulfillment.",
       "source_locator_before_grounding": "Official transcript, pp. 2–3",
       "automated_grounding_history": [
         {
@@ -58156,50 +58947,109 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Numbers 29:12-34."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.68,
+          "matched_claim_terms": 13,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Numbers 29:12-34",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2,
+                3
+              ],
+              "chapter_pages": [
+                2,
+                3,
+                7,
+                9
+              ],
+              "anchor_pages": [
+                2,
+                3
+              ]
+            },
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5,
+                10,
+                11,
+                17
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Genesis 10:1-32",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                10
+              ],
+              "chapter_pages": [
+                10
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–12 and 14–17: verified that Heiser—not the quoted scholars—advances the deliverance interpretation; pp. 6–9 distinguish Ayali-Darshan’s Emar-based proposal and the atonement reading He attributes to Milgrom’s rabbinic citation, while pp. 10–12 develop Heiser’s wilderness and totality rationale. Pages 14–17 connect his proposal to Zechariah 14:16 and qualify its future fulfillment.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp207-draft-01",
-      "episode_id": "nbp-682bf0333c75",
-      "speaker": "Dr. Alan Bandy",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-207-revelation-4-5-with-dr-alan-bandy/",
-      "source_locator": "Official transcript, pp. 2–3 and 5",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament interpretation and biblical intertextuality",
-      "interpretive_qualifications": [
-        "This is Bandy’s scholarly proposal, not a consensus classification of the scene; the courtroom and covenant-lawsuit connections are interpretive."
-      ],
-      "original_explanation": "Guest scholar Alan Bandy reads Revelation 4–5 as a divine-council and courtroom scene, drawing on Old Testament council meetings and covenant-lawsuit imagery. The episode presents his proposal that the heavenly throne room scene involves a judicial assessment of covenant loyalty and judgment.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Revelation 4:1-11"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Revelation 5:1-14"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Daniel 7:9-14"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -58207,92 +59057,145 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.65,
-        "matched_claim_terms": 13,
-        "claim_term_count": 20,
+        "claim_term_coverage": 0.83,
+        "matched_claim_terms": 30,
+        "claim_term_count": 36,
         "supporting_pages": [
           [
-            2,
-            3
+            3,
+            12
           ],
           [
-            5,
-            5
+            14,
+            17
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Revelation 4:1-11",
+            "reference": "Numbers 29:12-34",
             "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              1,
               2,
-              3,
-              5,
-              7,
-              8,
-              20
+              3
             ],
             "chapter_pages": [
-              1,
               2,
               3,
-              5,
               7,
-              8,
-              20
+              9
             ],
             "anchor_pages": [
-              2,
-              3,
-              5
+              3
             ]
           },
           {
-            "reference": "Revelation 5:1-14",
-            "relationship_type": "supporting_scripture",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              5
-            ],
-            "anchor_pages": [
-              5
-            ]
-          },
-          {
-            "reference": "Daniel 7:9-14",
+            "reference": "Deuteronomy 32:8-9",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3
-            ],
-            "chapter_pages": [
-              3,
               5
             ],
+            "chapter_pages": [
+              5,
+              10,
+              11,
+              17
+            ],
             "anchor_pages": [
-              3
+              5
+            ]
+          },
+          {
+            "reference": "Genesis 10:1-32",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              10
+            ],
+            "chapter_pages": [
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          },
+          {
+            "reference": "Zechariah 14:16",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              12,
+              15
+            ],
+            "chapter_pages": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "anchor_pages": [
+              12,
+              15
             ]
           }
         ],
         "speaker_check": {
           "status": "consistent_with_transcript",
           "surnames": [
-            "Bandy"
+            "Heiser"
           ]
         },
         "notes": [
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp207-draft-01",
+      "episode_id": "nbp-682bf0333c75",
+      "speaker": "Dr. Alan Bandy",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-207-revelation-4-5-with-dr-alan-bandy/",
+      "source_locator": "Official transcript, pp. 4–6",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Revelation and covenant lawsuit",
+      "interpretive_qualifications": [
+        "Bandy presents the lawsuit as a book-wide motif, while allowing that not every verse or chapter directly expresses it.",
+        "The courtroom and divine-council framework is Bandy’s interpretive synthesis, influenced in part by scholarship on witness language; the dialogue does not describe Revelation 4–5 specifically as a trial assessing each person’s covenant loyalty."
+      ],
+      "original_explanation": "Bandy reads Revelation 4–5 as a divine-council courtroom that frames the judgments unfolding through Revelation 4–16. The enthroned God and the slain yet standing Lamb establish the authority and worthiness of judgment; the thrones recall Daniel 7, and the council participates in carrying out divine decrees. In his broader covenant-lawsuit reading of Revelation, Jesus examines the churches in chapters 2–3, while later judgments expose the nations’ idolatry and violence against the saints. Bandy points to Revelation 6:9–11 as a central picture of faithful witnesses awaiting vindication.",
+      "scripture_relationship_count": 5,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 4:1-11"
+        },
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Revelation 5:1-14"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Daniel 7:9-14"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "1 Kings 22:19-22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Revelation 6:9-11"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–6: on p. 4 Bandy traces his lawsuit reading to witness language and explains its emphasis on just judgment; on p. 5 he connects the throne-room court in Revelation 4–5 with the judgments through chapter 16 and cites Revelation 6:9–11 on vindication; on p. 6 he compares the scene with Daniel 7 and 1 Kings 22 and describes the council as participating in carrying out decrees. These pages support the revised account and qualify the draft’s claim about a specific assessment of covenant loyalty.",
       "source_locator_before_grounding": "Official transcript, pp. 2–3",
       "automated_grounding_history": [
         {
@@ -58466,18 +59369,237 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.65,
+          "matched_claim_terms": 13,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Revelation 4:1-11",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                8,
+                20
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                8,
+                20
+              ],
+              "anchor_pages": [
+                2,
+                3,
+                5
+              ]
+            },
+            {
+              "reference": "Revelation 5:1-14",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5
+              ],
+              "anchor_pages": [
+                5
+              ]
+            },
+            {
+              "reference": "Daniel 7:9-14",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3
+              ],
+              "chapter_pages": [
+                3,
+                5
+              ],
+              "anchor_pages": [
+                3
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Bandy"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–6: on p. 4 Bandy traces his lawsuit reading to witness language and explains its emphasis on just judgment; on p. 5 he connects the throne-room court in Revelation 4–5 with the judgments through chapter 16 and cites Revelation 6:9–11 on vindication; on p. 6 he compares the scene with Daniel 7 and 1 Kings 22 and describes the council as participating in carrying out decrees. These pages support the revised account and qualify the draft’s claim about a specific assessment of covenant loyalty.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.78,
+        "matched_claim_terms": 32,
+        "claim_term_count": 41,
+        "supporting_pages": [
+          [
+            3,
+            6
+          ],
+          [
+            15,
+            17
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Revelation 4:1-11",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              8,
+              20
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              8,
+              20
+            ],
+            "anchor_pages": [
+              3,
+              5
+            ]
+          },
+          {
+            "reference": "Revelation 5:1-14",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Daniel 7:9-14",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3,
+              5
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "1 Kings 22:19-22",
+            "relationship_type": "comparative_context",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              3
+            ],
+            "chapter_pages": [
+              3
+            ],
+            "anchor_pages": [
+              3
+            ]
+          },
+          {
+            "reference": "Revelation 6:9-11",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              8,
+              11
+            ],
+            "anchor_pages": [
+              5
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Bandy"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3–6 and 15–17"
       }
     },
     {
@@ -111828,16 +112950,17 @@
     {
       "id": "nbp204-draft-01",
       "episode_id": "nbp-4d85f133ca81",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Dr. Steve Runge (guest; Dr. Michael S. Heiser hosts and prompts the discussion)",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-204-grammar-and-bible-study/",
-      "source_locator": "Official transcript, pp. 5–7",
+      "source_locator": "Official transcript, pp. 4–7",
       "review_status": "draft",
       "evidence_classification": "language_observation",
       "research_domain": "New Testament discourse grammar",
       "interpretive_qualifications": [
-        "The episode presents discourse analysis as an interpretive aid; grammatical observations do not remove the need to consider literary and historical context."
+        "Runge says discourse units become less definite as analysis moves to larger levels and that the method does not provide a definitive answer to every interpretive question.",
+        "The episode presents discourse analysis as an aid to close reading, not a replacement for context or interpretation."
       ],
-      "original_explanation": "Steve Runge demonstrates discourse-level grammar through Ephesians 2:1–10, showing how clauses and larger textual units shape interpretation beyond individual word meanings. He also discusses how discourse methods can help English readers attend to the structure and flow of Paul’s argument.",
+      "original_explanation": "Runge describes discourse analysis as attention to how language works above the sentence or clause level, including signals that help readers group information and follow an author’s argument. Using Ephesians 2:1–10, he notes that verses 1–7 form a large connected construction and explains how discourse features can guide a reader through its parts. He says the method can narrow interpretive options but cannot settle every theological question.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -111845,58 +112968,8 @@
           "reference": "Ephesians 2:1-10"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.48,
-        "matched_claim_terms": 13,
-        "claim_term_count": 27,
-        "supporting_pages": [
-          [
-            5,
-            7
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Ephesians 2:1-10",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              7,
-              10,
-              19
-            ],
-            "chapter_pages": [
-              5,
-              7,
-              9,
-              10,
-              19
-            ],
-            "anchor_pages": [
-              7
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–7: Heiser introduces the method, Runge defines discourse above clause level, and the two discuss Ephesians 2:1–10, including Runge’s observation about verses 1–7 and his qualification that discourse analysis leaves interpretive flexibility.",
       "source_locator_before_grounding": "Official transcript, pp. 7–8",
       "automated_grounding_history": [
         {
@@ -111997,18 +113070,120 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Ephesians 2:1-10."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.48,
+          "matched_claim_terms": 13,
+          "claim_term_count": 27,
+          "supporting_pages": [
+            [
+              5,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Ephesians 2:1-10",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                10,
+                19
+              ],
+              "chapter_pages": [
+                5,
+                7,
+                9,
+                10,
+                19
+              ],
+              "anchor_pages": [
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–7: Heiser introduces the method, Runge defines discourse above clause level, and the two discuss Ephesians 2:1–10, including Runge’s observation about verses 1–7 and his qualification that discourse analysis leaves interpretive flexibility.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 25,
+        "claim_term_count": 36,
+        "supporting_pages": [
+          [
+            4,
+            7
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Ephesians 2:1-10",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              10,
+              19
+            ],
+            "chapter_pages": [
+              5,
+              7,
+              9,
+              10,
+              19
+            ],
+            "anchor_pages": [
+              7
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "hosts",
+            "discussion)"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -117758,74 +118933,32 @@
       "episode_id": "nbp-a554855dc104",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-201-hebrews-qa-part-1/",
-      "source_locator": "Official transcript, pp. 5–6",
+      "source_locator": "Official transcript, pp. 2–7",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrews and atonement",
+      "research_domain": "Hebrews and sanctification",
       "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
+        "Heiser does not dismiss holy living: he says believers should live holy because they belong to God, not to earn that status.",
+        "Heiser links the continuation of this status to holding faith to the end, appealing to Hebrews 3:12–14."
       ],
-      "original_explanation": "The first Hebrews Q&A examines how Hebrews 10:14 can say that one offering has perfected believers while also describing them as being sanctified. Heiser addresses the verse’s completed and ongoing language in the surrounding argument about Christ’s sacrifice.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Heiser argues that Hebrews 10:14 presents believers’ perfected status as secured by Jesus’ single offering, with “being sanctified” describing the offering’s continuing effect. He appeals to the active and passive uses of hagiazō to argue that believers receive this sanctifying status from God rather than earning it through works. He distinguishes that status from holy living, which he affirms as discipleship, and says believers must continue in faith for the result to endure.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Hebrews 10:14"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Hebrews 10:10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Hebrews 3:12-14"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.62,
-        "matched_claim_terms": 10,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            5,
-            6
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Hebrews 10:14",
-            "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              1,
-              2,
-              3,
-              5
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              3,
-              5,
-              7
-            ],
-            "anchor_pages": [
-              5
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected official transcript, pp. 2–7: verified Heiser’s answer to the Hebrews 10:14 question, his active/passive hagiazō argument, his distinction between sanctifying status and holy discipleship, and his use of Hebrews 3:12–14 to qualify the claim with perseverance in faith.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -117924,42 +119057,70 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 10:14."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 10,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 10:14",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                2,
+                3,
+                5
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                5,
+                7
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected official transcript, pp. 2–7: verified Heiser’s answer to the Hebrews 10:14 question, his active/passive hagiazō argument, his distinction between sanctifying status and holy discipleship, and his use of Hebrews 3:12–14 to qualify the claim with perseverance in faith.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp202-draft-01",
-      "episode_id": "nbp-666febd2ac23",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-202-hebrews-qa-part-2/",
-      "source_locator": "Official transcript, pp. 9–10",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Hebrews and heavenly witnesses",
-      "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
-      ],
-      "original_explanation": "This Q&A considers whether the ‘great cloud of witnesses’ in Hebrews 12:1 means departed believers observe the living. Heiser connects the image to Hebrews 11 and explains the role of the witnesses within the letter’s exhortation.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Hebrews 12:1"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -117967,31 +119128,81 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.44,
-        "matched_claim_terms": 7,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.65,
+        "matched_claim_terms": 22,
+        "claim_term_count": 34,
         "supporting_pages": [
           [
-            9,
-            10
+            2,
+            7
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Hebrews 12:1",
+            "reference": "Hebrews 10:14",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              9
+              1,
+              2,
+              3,
+              5
             ],
             "chapter_pages": [
-              9,
-              11,
-              14
+              1,
+              2,
+              3,
+              5,
+              7
             ],
             "anchor_pages": [
-              9
+              2,
+              3,
+              5
+            ]
+          },
+          {
+            "reference": "Hebrews 10:10",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              7
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              5,
+              7
+            ],
+            "anchor_pages": [
+              5,
+              7
+            ]
+          },
+          {
+            "reference": "Hebrews 3:12-14",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              1,
+              6,
+              7,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              6,
+              7,
+              10
+            ],
+            "anchor_pages": [
+              6,
+              7
             ]
           }
         ],
@@ -118005,7 +119216,39 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp202-draft-01",
+      "episode_id": "nbp-666febd2ac23",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-202-hebrews-qa-part-2/",
+      "source_locator": "Official transcript, pp. 9–11",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Hebrews, heavenly witnesses, and covenant imagery",
+      "interpretive_qualifications": [
+        "Heiser treats the witnesses’ ability to observe the living as a qualified inference, not the primary point of Hebrews 12:1.",
+        "The connection to Psalm 89 is Heiser’s interpretive association, developed through a cited scholarly article."
+      ],
+      "original_explanation": "Asked whether departed believers watch the living, Heiser gives a qualified yes but says the primary force of Hebrews 12:1 is that the witnesses testify to God’s promise being fulfilled: they have completed the course and inherited what was promised. He associates this witness imagery with covenant witnesses in the ancient Near East and especially with the “faithful witness” of Psalm 89. He argues that glorified believers could see earthly events, while suggesting they would be more interested in God’s world.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 12:1"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 John 3"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Psalms 89:36-37"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–11: Heiser answers the spectator question with a qualified yes, then prioritizes the witnesses’ testimony to God’s fulfilled promise and develops a covenant-witness association with Psalm 89:36–37.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -118095,42 +119338,65 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Hebrews 12:1."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.44,
+          "matched_claim_terms": 7,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              9,
+              10
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Hebrews 12:1",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9
+              ],
+              "chapter_pages": [
+                9,
+                11,
+                14
+              ],
+              "anchor_pages": [
+                9
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–11: Heiser answers the spectator question with a qualified yes, then prioritizes the witnesses’ testimony to God’s fulfilled promise and develops a covenant-witness association with Psalm 89:36–37.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp203-draft-01",
-      "episode_id": "nbp-98ed31af7623",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-203-qa-24/",
-      "source_locator": "Official transcript, pp. 10–11",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "New Testament textual history",
-      "interpretive_qualifications": [
-        "Drafted from the episode transcript; cited scholarship and interpretive claims remain subject to human review."
-      ],
-      "original_explanation": "The Q&A asks whether Mark 16:9–20 should be treated as Scripture or as a later textual addition. The discussion considers the passage’s manuscript history and how textual evidence informs decisions about its status.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Mark 16:9-20"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -118138,32 +119404,65 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.53,
-        "matched_claim_terms": 8,
-        "claim_term_count": 15,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 25,
+        "claim_term_count": 36,
         "supporting_pages": [
           [
-            10,
+            9,
             11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Mark 16:9-20",
+            "reference": "Hebrews 12:1",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              1,
+              9
+            ],
+            "chapter_pages": [
+              9,
+              11,
+              14
+            ],
+            "anchor_pages": [
+              9
+            ]
+          },
+          {
+            "reference": "1 John 3",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
               10
             ],
             "chapter_pages": [
-              1,
-              10,
-              13
+              10
             ],
             "anchor_pages": [
               10
+            ]
+          },
+          {
+            "reference": "Psalms 89:36-37",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "anchor_pages": [
+              11
             ]
           }
         ],
@@ -118177,7 +119476,31 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp203-draft-01",
+      "episode_id": "nbp-98ed31af7623",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-203-qa-24/",
+      "source_locator": "Official transcript, pp. 10–11",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "New Testament textual history",
+      "interpretive_qualifications": [
+        "Heiser explicitly disclaims expertise in textual criticism and says his position aligns with most, but not all, textual critics.",
+        "The manuscript descriptions are drawn from cited textual scholarship; the episode does not present a full independent survey of the manuscript tradition."
+      ],
+      "original_explanation": "Heiser says he is not a textual critic, but reports that he has not seen a persuasive defense of Mark 16:9–20 and aligns himself with most textual critics who regard the longer ending as inauthentic. He cites the manuscript evidence presented by Omanson and Metzger, especially later manuscripts with an alternative short ending, and notes the relevance of the passage’s use in dangerous snake-handling practices.",
+      "scripture_relationship_count": 1,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Mark 16:9-20"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 10–11: Heiser states his non-specialist qualification and position, then reports Omanson and Metzger’s description of later manuscripts with an alternative ending and the subsequent continuation with verses 9–20.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -118268,18 +119591,112 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Mark 16:9-20."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 8,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Mark 16:9-20",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                10,
+                13
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 10–11: Heiser states his non-specialist qualification and position, then reports Omanson and Metzger’s description of later manuscripts with an alternative ending and the subsequent continuation with verses 9–20.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.54,
+        "matched_claim_terms": 15,
+        "claim_term_count": 28,
+        "supporting_pages": [
+          [
+            10,
+            11
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Mark 16:9-20",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              1,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              10,
+              13
+            ],
+            "anchor_pages": [
+              10
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -130592,72 +132009,26 @@
     {
       "id": "nbp200-draft-01",
       "episode_id": "nbp-f91322252d01",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Charles Curtis (CC)",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-200-global-reach/",
       "source_locator": "Official transcript, pp. 3–4",
       "review_status": "draft",
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Divine council and church application",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "Curtis relays requests and reactions from ministry partners, including responses to Beth’s earlier visit; he does not present these as his own direct observations of every participant.",
+        "Curtis phrases the connection between the Deuteronomy 32 and Kingdom worldviews tentatively (“I think”)."
       ],
-      "original_explanation": "The episode asks how the Deuteronomy 32 worldview and divine council material should be applied in churches. Heiser discusses the framework’s theological significance and its possible implications for Christian teaching and mission.",
+      "original_explanation": "Curtis reports that Tanzanian ministry partners, after an introduction to the Deuteronomy 32/divine council worldview and the availability of the Swahili translation, wanted further teaching on the framework and its practical use in churches. Their stated aim was to help churches grow deeper rather than simply bigger. Curtis tentatively connected this request with an earlier Kingdom of God conference based mainly on Dallas Willard’s The Divine Conspiracy; he described a planned conference, not a demonstrated outcome.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Deuteronomy 32:8-9"
+          "reference": "Deuteronomy 32"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.56,
-        "matched_claim_terms": 9,
-        "claim_term_count": 16,
-        "supporting_pages": [
-          [
-            3,
-            4
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Deuteronomy 32:8-9",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              3,
-              4
-            ],
-            "chapter_pages": [
-              3,
-              4
-            ],
-            "anchor_pages": [
-              3,
-              4
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4: verified Curtis’s account of the partners’ request for teaching on the Deuteronomy 32 worldview and church application, their specific goal of deeper rather than larger churches, and his tentative link to the prior Kingdom of God conference. The dialogue describes a planned conference, not an established result.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -130746,18 +132117,113 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.56,
+          "matched_claim_terms": 9,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Deuteronomy 32:8-9",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                3,
+                4
+              ],
+              "chapter_pages": [
+                3,
+                4
+              ],
+              "anchor_pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4: verified Curtis’s account of the partners’ request for teaching on the Deuteronomy 32 worldview and church application, their specific goal of deeper rather than larger churches, and his tentative link to the prior Kingdom of God conference. The dialogue describes a planned conference, not an established result.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 23,
+        "claim_term_count": 39,
+        "supporting_pages": [
+          [
+            3,
+            4
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Deuteronomy 32",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              3,
+              4
+            ],
+            "chapter_pages": [
+              3,
+              4
+            ],
+            "anchor_pages": [
+              3,
+              4
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "(CC)"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -141123,6 +142589,127 @@
         ],
         "human_reviewed": false
       }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser, presenting Karen Jobes’s proposal",
+      "source_locator": "Official transcript, pp. 7–12",
+      "original_explanation": "Heiser notes that Hebrews 10:5–7 follows the Septuagint’s “a body you prepared for me,” whereas the Hebrew text of Psalm 40 has wording rendered as an “open ear.” Drawing on Karen Jobes, he argues that Hebrews deliberately uses the Septuagint form because it enables wordplay within the chapter and helps an audience hearing the text attend to the author’s emphasis on Christ’s body and work. He treats the wording as a purposeful literary choice rather than an accidental misquotation.",
+      "interpretive_qualifications": [
+        "Heiser presents this as Jobes’s scholarly proposal and does not detail the specific wordplay on these pages.",
+        "The discussion concerns the author’s use of the Septuagint wording, not a claim that the Hebrew and Greek texts are identical."
+      ],
+      "evidence_classification": "literary_observation",
+      "research_domain": "Septuagint, Hebrews, and oral rhetoric",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Hebrews 10:5-7"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Psalms 40:6-8"
+        }
+      ],
+      "id": "nbp196-psalm40-lxx-wordplay",
+      "episode_id": "nbp-fde65f055cc9",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-196-hebrews-10/",
+      "scripture_relationship_count": 2,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–12: Heiser contrasts Hebrews’ Septuagint wording with the Hebrew wording in Psalm 40, cites Jobes’s argument for intentional wordplay, and links the choice to an audience that heard the text."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–12: Heiser contrasts Hebrews’ Septuagint wording with the Hebrew wording in Psalm 40, cites Jobes’s argument for intentional wordplay, and links the choice to an audience that heard the text.",
+      "automated_grounding": {
+        "status": "Requires editorial clarification",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.59,
+        "matched_claim_terms": 20,
+        "claim_term_count": 34,
+        "supporting_pages": [
+          [
+            7,
+            12
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Hebrews 10:5-7",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              6,
+              7,
+              8,
+              9,
+              10,
+              13,
+              14,
+              17,
+              20,
+              22,
+              23,
+              24
+            ],
+            "anchor_pages": [
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Psalms 40:6-8",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              9
+            ],
+            "chapter_pages": [
+              8,
+              9
+            ],
+            "anchor_pages": [
+              8,
+              9
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "speaker_name_not_found",
+          "surnames": [
+            "Heiser",
+            "proposal"
+          ]
+        },
+        "notes": [
+          "Speaker name could not be matched to transcript header/dialogue."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -141493,15 +143080,15 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 346,
-      "Requires editorial clarification": 123,
+      "Source support confirmed by automated inspection": 343,
+      "Requires editorial clarification": 127,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 476,
+    "processed_observations": 477,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -141925,10 +143512,36 @@
           "nbp191-ben-giffone-centralization-01"
         ],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 15,
+        "label": "Autonomous dialogue inspection batch 15",
+        "inspected_ids": [
+          "nbp194-draft-01",
+          "nbp197-draft-01",
+          "nbp199-draft-01",
+          "nbp202-draft-01",
+          "nbp203-draft-01",
+          "nbp204-draft-01",
+          "nbp205-draft-01",
+          "nbp193-draft-01",
+          "nbp196-draft-01",
+          "nbp198-draft-01",
+          "nbp200-draft-01",
+          "nbp206-draft-01",
+          "nbp195-draft-01",
+          "nbp201-draft-01",
+          "nbp207-draft-01",
+          "nbp196-psalm40-lxx-wordplay"
+        ],
+        "created_ids": [
+          "nbp196-psalm40-lxx-wordplay"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 202,
-    "remaining_pending_count": 274,
+    "completed_count": 218,
+    "remaining_pending_count": 259,
     "updated_at": "2026-12-21"
   }
 }
