@@ -6,19 +6,19 @@ Status: **in progress**. Source-based review of the archive's 514 observations, 
 
 | Measure | Count |
 |---|---|
-| Independently inspected observations | 244 |
-| Remaining | 270 |
+| Independently inspected observations | 266 |
+| Remaining | 248 |
 | Of inspected, previously flagged | 188 |
-| supported_as_written | 171 |
-| minor_revision | 60 |
+| supported_as_written | 188 |
+| minor_revision | 65 |
 | substantive_revision | 2 |
 | attribution_correction (principal) | 0 |
 | scripture_relationship_correction (principal) | 11 |
 | insufficient_source_support | 0 |
 | requires_human_judgment (principal) | 0 |
 | potential_duplicate | 0 |
-| Findings with human-decision flag | 2 |
-| Unsupported-association relationship actions | 16 |
+| Findings with human-decision flag | 3 |
+| Unsupported-association relationship actions | 17 |
 | Proposed additional observations | 1 |
 | Opus escalation items | 1 |
 | Agreement with existing observation | 80% agree, 20% partial, 0% disagree |
