@@ -106,6 +106,14 @@ def test_reference_normalization_rejects_ambiguous_missing_verse_boundaries():
     assert runner.normalize_scripture_reference("Genesis 6:1-4") == "Genesis 6:1-4"
 
 
+def test_explicit_semicolon_reference_list_expands_but_comma_shorthand_stays_rejected():
+    assert runner.normalize_scripture_references("Revelation 21:1–4; 22:1–5") == [
+        "Revelation 21:1-4", "Revelation 22:1-5",
+    ]
+    assert runner.normalize_scripture_references("Daniel 10:13, 21") is None
+    assert runner.normalize_scripture_references("Genesis 6 1-4; 7:1") is None
+
+
 def test_worker_validation_normalizes_unambiguous_reference_before_validation(tmp_path):
     manifest = _manifest()
     text_dir = tmp_path / "text"
@@ -122,6 +130,28 @@ def test_worker_validation_normalizes_unambiguous_reference_before_validation(tm
         {"relationship_type": "primary_passage", "reference": "Genesis 6:1-4"}
     ]
     assert created == []
+    assert failures == {}
+
+
+def test_worker_validation_expands_explicit_reference_list_into_relationships(tmp_path):
+    manifest = _manifest()
+    text_dir = tmp_path / "text"
+    _write_transcripts(manifest, text_dir)
+    assigned = runner.select_batch(manifest, 1)
+    proposal = _proposal(assigned[0]["id"])
+    proposal["scripture_relationships"] = [{
+        "relationship_type": "literary_theological_connection",
+        "reference": "Revelation 21:1–4; 22:1–5",
+    }]
+
+    accepted, _created, failures = runner.validate_worker_result_partial(
+        {"results": [proposal], "new_observations": []}, manifest, assigned, text_dir,
+    )
+
+    assert accepted[assigned[0]["id"]]["scripture_relationships"] == [
+        {"relationship_type": "literary_theological_connection", "reference": "Revelation 21:1-4"},
+        {"relationship_type": "literary_theological_connection", "reference": "Revelation 22:1-5"},
+    ]
     assert failures == {}
 
 

@@ -35,6 +35,7 @@ if str(ROOT) not in sys.path:
 from tools import naked_bible_research as nb
 from tools import naked_bible_verification as verification
 from framework.canonical_library.normalization import normalize_alias
+from framework.canonical_library.scripture import parse_scripture_references
 
 DEFAULT_TEXT_DIR = Path.home() / "plaisio-source-cache/text"
 DEFAULT_PROMPT_TEMPLATE = ROOT / "tools/prompts/naked_bible_substantive_inspection.md"
@@ -242,6 +243,40 @@ def normalize_scripture_reference(value: Any) -> str | None:
         return None
     parsed = nb.parse_scripture_reference(f"{book} {suffix}", book_alias_lookup=book_lookup)
     return nb.format_scripture_reference(parsed) if parsed is not None else None
+
+
+def normalize_scripture_references(value: Any) -> list[str] | None:
+    """Normalize one reference or an explicitly semicolon-separated list."""
+    if not isinstance(value, str):
+        return None
+    text = value.translate(REFERENCE_DASHES).strip()
+    text = re.sub(r"\s*([:-])\s*", r"\1", text)
+    text = re.sub(r"\s+", " ", text)
+    if ";" not in text:
+        single = normalize_scripture_reference(text)
+        return [single] if single is not None else None
+
+    parts = [part.strip() for part in text.split(";")]
+    if any(not part for part in parts):
+        return None
+    canonical_parts: list[str] = []
+    current_book: str | None = None
+    for part in parts:
+        canonical = normalize_scripture_reference(part)
+        if canonical is None and current_book is not None and REFERENCE_SUFFIX_RE.fullmatch(part):
+            canonical = normalize_scripture_reference(f"{current_book} {part}")
+        if canonical is None:
+            return None
+        parsed = nb.parse_scripture_reference(canonical, book_alias_lookup=nb.BOOK_ALIAS_LOOKUP)
+        if parsed is None:
+            return None
+        current_book = parsed.book
+        canonical_parts.append(canonical)
+
+    parsed_parts = parse_scripture_references(text, book_alias_lookup=nb.BOOK_ALIAS_LOOKUP)
+    if [nb.format_scripture_reference(item) for item in parsed_parts] != canonical_parts:
+        return None
+    return canonical_parts
 
 
 def output_schema() -> dict[str, Any]:
@@ -485,6 +520,7 @@ def validate_worker_result_partial(
             reject(row_id, "invalid interpretive qualifications")
         if not isinstance(row["scripture_relationships"], list) or not row["scripture_relationships"]:
             reject(row_id, "needs at least one Scripture relationship")
+        normalized_relationships: list[dict[str, str]] = []
         for relationship in row["scripture_relationships"]:
             if not isinstance(relationship, dict) or set(relationship) != {"relationship_type", "reference"}:
                 raw_reference = relationship.get("reference") if isinstance(relationship, dict) else repr(relationship)
@@ -493,15 +529,14 @@ def validate_worker_result_partial(
                        relationship_type=relation_type)
             raw_reference = relationship["reference"]
             relation_type = relationship["relationship_type"]
-            canonical_reference = normalize_scripture_reference(raw_reference)
-            if canonical_reference is None or not nb.valid_reference(canonical_reference):
+            canonical_references = normalize_scripture_references(raw_reference)
+            if canonical_references is None or not all(nb.valid_reference(item) for item in canonical_references):
                 reject(
                     row_id,
                     "reference is invalid or ambiguous under supported Scripture syntax",
                     reference=raw_reference,
                     relationship_type=relation_type,
                 )
-            relationship["reference"] = canonical_reference
             if not isinstance(relation_type, str) or relation_type not in nb.RELATIONSHIPS:
                 reject(
                     row_id,
@@ -509,6 +544,11 @@ def validate_worker_result_partial(
                     reference=raw_reference,
                     relationship_type=relation_type,
                 )
+            normalized_relationships.extend(
+                {"relationship_type": relation_type, "reference": reference}
+                for reference in canonical_references
+            )
+        row["scripture_relationships"] = normalized_relationships
         if not row["source_locator"].casefold().startswith("official transcript,"):
             reject(row_id, "locator must identify the official transcript")
         pages = _page_numbers(row["source_locator"])
