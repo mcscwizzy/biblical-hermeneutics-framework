@@ -1,0 +1,36 @@
+{
+  "phase": "5C.7",
+  "baseline_commit": "36c2c8a1",
+  "status": "complete_with_recorded_limitations",
+  "queue": {
+    "section_a_observations": 24,
+    "section_b_concerns": 31,
+    "section_c_decisions": 19,
+    "distinct_observations": 58
+  },
+  "observations_covered": 58,
+  "findings": 66,
+  "supplemental_findings": 6,
+  "opus_assessment": {
+    "confirms": 47,
+    "contradicts": 2,
+    "partially_confirms": 10,
+    "insufficient": 6,
+    "not_tested": 1
+  },
+  "conclusion_kind": {
+    "verified_fact": 44,
+    "interpretive_judgment": 15,
+    "unresolved": 7
+  },
+  "sources": {
+    "total": 46,
+    "primary_or_text_edition": 26,
+    "secondary": 20
+  },
+  "unresolved": 16,
+  "human_decisions_still_required": 12,
+  "revisions_ready": 37,
+  "audio_records_resolved": 3,
+  "access_date": "2026-12-21"
+}
