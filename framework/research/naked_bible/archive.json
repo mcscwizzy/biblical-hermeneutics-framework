@@ -119355,78 +119355,24 @@
       "source_locator": "Official transcript, pp. 10–11",
       "review_status": "draft",
       "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and kingship",
+      "research_domain": "Samuel and Deuteronomistic history",
       "interpretive_qualifications": [
-        "This is a broad literary framing; the book’s evaluation of monarchy is complex and varies across episodes."
+        "Heiser stresses that the book is not an exhaustive chronicle and that its overall thematic framing remains debated."
       ],
-      "original_explanation": "Heiser introduces 1 Samuel as a theological history of Israel’s transition to monarchy, highlighting Hannah, David, and the book’s concern with God’s kingship and Israel’s divided loyalty. The episode frames the narrative around the tension between accepting divine rule and seeking human security.",
+      "original_explanation": "Heiser notes there is no scholarly consensus on a single theme for 1 Samuel or 1–2 Samuel. He endorses Cartledge’s summary that the narrative repeatedly presents God as king and covenant obedience as the wise course. He describes 1 Samuel as a selective theological history that begins with Samuel and shifts toward Saul and David, judging its characters in light of Deuteronomy and the wider Torah.",
       "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "1 Samuel 1:1-2:11"
+          "reference": "1 Samuel"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "1 Samuel 8:1-22"
+          "reference": "Deuteronomy"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Requires editorial clarification",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.44,
-        "matched_claim_terms": 11,
-        "claim_term_count": 25,
-        "supporting_pages": [
-          [
-            10,
-            11
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "1 Samuel 1:1-2:11",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              11
-            ],
-            "chapter_pages": [
-              11
-            ],
-            "anchor_pages": [
-              11
-            ]
-          },
-          {
-            "reference": "1 Samuel 8:1-22",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Samuel 8:1-22.",
-          "Book mentioned without a clear chapter-level discussion of: 1 Samuel 8:1-22."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 10–11: verified Heiser’s qualification that there is no consensus on a single theme, his endorsement of Cartledge’s summary, and his description of the book as selective theological history.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -119528,94 +119474,93 @@
             "Book mentioned without a clear chapter-level discussion of: 1 Samuel 8:1-22."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.44,
+          "matched_claim_terms": 11,
+          "claim_term_count": 25,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 1:1-2:11",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                11
+              ],
+              "chapter_pages": [
+                11
+              ],
+              "anchor_pages": [
+                11
+              ]
+            },
+            {
+              "reference": "1 Samuel 8:1-22",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Samuel 8:1-22.",
+            "Book mentioned without a clear chapter-level discussion of: 1 Samuel 8:1-22."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 10–11: verified Heiser’s qualification that there is no consensus on a single theme, his endorsement of Cartledge’s summary, and his description of the book as selective theological history.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 1 Samuel 8:1-22."
-      }
-    },
-    {
-      "id": "nbp447-draft-01",
-      "episode_id": "nbp-ec409ab23522",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-447-1-samuel-11-211/",
-      "source_locator": "Official transcript, pp. 5–6",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and ancient religion",
-      "interpretive_qualifications": [
-        "Connections between Hannah, earlier barren matriarchs, and Canaanite religion are interpretive; the text does not label Samuel a Nazirite explicitly."
-      ],
-      "original_explanation": "Heiser reads Hannah’s story and prayer in 1 Samuel 1–2 alongside patriarchal narratives and later Davidic themes. The episode also asks about Samuel’s possible Nazirite status and whether Hannah’s prayer challenges Canaanite religious claims.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 1:1-2:11"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Genesis 21:1-7"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Judges 13:2-7"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.35,
-        "matched_claim_terms": 7,
-        "claim_term_count": 20,
+        "locator_changed": false,
+        "claim_term_coverage": 0.69,
+        "matched_claim_terms": 20,
+        "claim_term_count": 29,
         "supporting_pages": [
           [
-            1,
-            1
-          ],
-          [
-            5,
-            6
+            10,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 1:1-2:11",
+            "reference": "1 Samuel",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              1,
-              11
-            ],
-            "chapter_pages": [
-              1,
-              6,
-              8,
-              11,
-              13
-            ],
-            "anchor_pages": [
-              1
-            ]
-          },
-          {
-            "reference": "Genesis 21:1-7",
-            "relationship_type": "supporting_scripture",
             "status": "book_mentioned_only",
             "support_level": "book_mention_only",
             "explicit_pages": [],
@@ -119623,19 +119568,13 @@
             "anchor_pages": []
           },
           {
-            "reference": "Judges 13:2-7",
+            "reference": "Deuteronomy",
             "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              5
-            ],
-            "anchor_pages": [
-              5
-            ]
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
           }
         ],
         "speaker_check": {
@@ -119645,13 +119584,47 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 21:1-7.",
-          "Book mentioned without a clear chapter-level discussion of: Genesis 21:1-7.",
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy.",
+          "Book mentioned without a clear chapter-level discussion of: 1 Samuel, Deuteronomy.",
+          "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 1 and 5–6"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp447-draft-01",
+      "episode_id": "nbp-ec409ab23522",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-447-1-samuel-11-211/",
+      "source_locator": "Official transcript, pp. 5–8 and 11–13",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Samuel narrative and intertextuality",
+      "interpretive_qualifications": [
+        "The patriarchal and Baal connections are interpretive links presented through commentaries; 1 Samuel does not explicitly name Baal in Hannah’s prayer."
+      ],
+      "original_explanation": "Heiser frames Hannah’s story as a turning point after Judges: Samuel’s birth begins a movement toward deliverance and, later, David’s kingship. He connects Hannah’s barrenness with the barren matriarchs and reads her prayer as affirming Yahweh’s control of fertility, life, and death. He endorses a commentator’s proposal that the song also challenges Baal’s fertility claims.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 1:1-2:11"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Judges 13:2-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 28:15-18"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Genesis 3:15"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–8 and 11–13: verified the Judges-to-Samuel transition, the barren-woman connection, and Heiser’s endorsement of the Baal polemic drawn from Hannah’s song; the polemic is presented as an interpretive reading.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -119799,46 +119772,99 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 1 and 5–6"
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.35,
+          "matched_claim_terms": 7,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 1:1-2:11",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                6,
+                8,
+                11,
+                13
+              ],
+              "anchor_pages": [
+                1
+              ]
+            },
+            {
+              "reference": "Genesis 21:1-7",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            },
+            {
+              "reference": "Judges 13:2-7",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 21:1-7.",
+            "Book mentioned without a clear chapter-level discussion of: Genesis 21:1-7.",
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 1 and 5–6"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–8 and 11–13: verified the Judges-to-Samuel transition, the barren-woman connection, and Heiser’s endorsement of the Baal polemic drawn from Hannah’s song; the polemic is presented as an interpretive reading.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Genesis 21:1-7."
-      }
-    },
-    {
-      "id": "nbp448-draft-01",
-      "episode_id": "nbp-e673cc215389",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-448-1-samuel-212-36/",
-      "source_locator": "Official transcript, pp. 1–2 and 6–7",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and prophecy",
-      "interpretive_qualifications": [
-        "The relationship between Samuel’s role and the oracle’s fulfillment is a narrative interpretation, not a complete account of priestly succession."
-      ],
-      "original_explanation": "Heiser contrasts Samuel’s developing ministry with the corruption of Eli’s sons and examines the unnamed man of God’s oracle against Eli. The episode reads the chapter as part of the transfer of priestly and prophetic authority.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 2:12-36"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "1 Samuel 3:1-21"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -119846,72 +119872,80 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.62,
-        "matched_claim_terms": 10,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.72,
+        "matched_claim_terms": 23,
+        "claim_term_count": 32,
         "supporting_pages": [
           [
-            1,
-            2
+            5,
+            8
           ],
           [
-            6,
-            7
+            11,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 2:12-36",
+            "reference": "1 Samuel 1:1-2:11",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
               1,
-              2,
-              4,
-              5,
-              8,
-              9,
-              12
+              11
             ],
             "chapter_pages": [
               1,
-              2,
-              4,
-              5,
               6,
-              7,
               8,
-              9,
-              10,
               11,
-              12,
               13
             ],
             "anchor_pages": [
-              1,
-              2
+              11
             ]
           },
           {
-            "reference": "1 Samuel 3:1-21",
+            "reference": "Judges 13:2-7",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Deuteronomy 28:15-18",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              7,
-              9,
-              11,
-              12,
-              13
+              7
             ],
             "chapter_pages": [
-              5,
-              7,
-              9,
-              11,
-              12,
-              13
+              7
+            ],
+            "anchor_pages": [
+              7
+            ]
+          },
+          {
+            "reference": "Genesis 3:15",
+            "relationship_type": "literary_theological_connection",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              7
+            ],
+            "chapter_pages": [
+              7
             ],
             "anchor_pages": [
               7
@@ -119928,7 +119962,34 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp448-draft-01",
+      "episode_id": "nbp-e673cc215389",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-448-1-samuel-212-36/",
+      "source_locator": "Official transcript, pp. 4–5 and 8–10",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Samuel, priesthood, and prophetic authority",
+      "interpretive_qualifications": [
+        "Heiser describes Samuel as priest-like in limited respects, not as the immediate or complete successor to Eli’s priestly line; the identification of the promised priest with Zadok is attributed to Hoffner."
+      ],
+      "original_explanation": "Heiser reads the alternating portraits of Eli’s corrupt household and Samuel’s growth as a contrast that prepares the transfer of prophetic authority. He describes Samuel as a transitional Levite who performs some priestly duties but is not an Aaronic priest. Citing Hoffner, he distinguishes Samuel from the “faithful priest” promised in the oracle, identifying that figure with Zadok in the later narrative.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 2:12-36"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 3:1-21"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 4–5 and 8–10: verified the alternating character contrast, Samuel’s limited status as a Levite rather than an Aaronic priest, and Heiser’s report of Hoffner’s identification of Zadok as the promised faithful priest.",
       "source_locator_before_grounding": "Official transcript, pp. 12–13",
       "automated_grounding_history": [
         {
@@ -120092,46 +120153,109 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel 2:12-36."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 10,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 2:12-36",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                1,
+                2,
+                4,
+                5,
+                8,
+                9,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "reference": "1 Samuel 3:1-21",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                9,
+                11,
+                12,
+                13
+              ],
+              "chapter_pages": [
+                5,
+                7,
+                9,
+                11,
+                12,
+                13
+              ],
+              "anchor_pages": [
+                7
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 4–5 and 8–10: verified the alternating character contrast, Samuel’s limited status as a Levite rather than an Aaronic priest, and Heiser’s report of Hoffner’s identification of Zadok as the promised faithful priest.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp449-draft-01",
-      "episode_id": "nbp-9da3e9545679",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-449-1-samuel-3/",
-      "source_locator": "Official transcript, pp. 3–4",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and textual criticism",
-      "interpretive_qualifications": [
-        "The ‘prophet like Moses’ connection is interpretive; textual variants and the scope of the comparison require separate assessment."
-      ],
-      "original_explanation": "Heiser discusses Samuel’s prophetic call in 1 Samuel 3, focusing on the theophany, the prophet’s relation to Moses, and a textual-critical issue. He reads the chapter as both Samuel’s commissioning and a continuation of judgment on Eli’s house.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 3:1-21"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 18:15-22"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -120139,55 +120263,77 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.47,
-        "matched_claim_terms": 8,
-        "claim_term_count": 17,
+        "claim_term_coverage": 0.7,
+        "matched_claim_terms": 21,
+        "claim_term_count": 30,
         "supporting_pages": [
           [
-            3,
-            4
+            4,
+            5
+          ],
+          [
+            8,
+            10
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 3:1-21",
+            "reference": "1 Samuel 2:12-36",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              3,
+              1,
+              2,
+              4,
               5,
-              6,
-              7,
-              10
+              8,
+              9,
+              12
             ],
             "chapter_pages": [
               1,
               2,
-              3,
               4,
               5,
               6,
               7,
-              10
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
             ],
             "anchor_pages": [
-              3
+              4,
+              5,
+              8,
+              9
             ]
           },
           {
-            "reference": "Deuteronomy 18:15-22",
+            "reference": "1 Samuel 3:1-21",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4
+              7,
+              9,
+              11,
+              12,
+              13
             ],
             "chapter_pages": [
-              4
+              5,
+              7,
+              9,
+              11,
+              12,
+              13
             ],
             "anchor_pages": [
-              4
+              9
             ]
           }
         ],
@@ -120201,7 +120347,50 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp449-draft-01",
+      "episode_id": "nbp-9da3e9545679",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-449-1-samuel-3/",
+      "source_locator": "Official transcript, pp. 3–9",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Samuel’s call and theophany",
+      "interpretive_qualifications": [
+        "Heiser allows that “the word of the LORD” can be auditory in other contexts; the visible-appearance reading is his interpretation of this chapter’s wording and parallels."
+      ],
+      "original_explanation": "Heiser reads Samuel’s call as both a commissioning and a continuation of judgment against Eli’s house. He connects the repeated call and Samuel’s response with Moses, including the “prophet like Moses” texts. He also proposes that “the word of the LORD” in this chapter is a visible divine appearance, citing the language of the Lord standing and appearing; he connects this reading with the Word language in John 1.",
+      "scripture_relationship_count": 6,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 3:1-21"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Deuteronomy 18:15-18"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 3:4"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 99:6-7"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Jeremiah 1:9"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "John 1:1-14"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–9: verified the Moses comparison, the repeated-call pattern, and Heiser’s visual-theophany argument from “stood,” “appeared,” and the Jeremiah parallel; he explicitly relates this reading to John 1.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -120336,89 +120525,152 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel 3:1-21."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.47,
+          "matched_claim_terms": 8,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              3,
+              4
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 3:1-21",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                3,
+                5,
+                6,
+                7,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "anchor_pages": [
+                3
+              ]
+            },
+            {
+              "reference": "Deuteronomy 18:15-22",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–9: verified the Moses comparison, the repeated-call pattern, and Heiser’s visual-theophany argument from “stood,” “appeared,” and the Jeremiah parallel; he explicitly relates this reading to John 1.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp450-draft-01",
-      "episode_id": "nbp-8ae430774890",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-450-1-samuel-4/",
-      "source_locator": "Official transcript, pp. 5–6",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and ritual",
-      "interpretive_qualifications": [
-        "The Ark’s capture does not imply that Yahweh was defeated; the narrative distinguishes the symbol of divine presence from control of God."
-      ],
-      "original_explanation": "Heiser reads the capture of the Ark in 1 Samuel 4 as fulfillment of the word spoken to Samuel and discusses the Ark’s nature and role in the narrative. The episode asks how Israel’s loss of the Ark relates to the collapse of Eli’s priestly line.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 4:1-22"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "1 Samuel 2:27-36"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": true,
-        "claim_term_coverage": 0.41,
-        "matched_claim_terms": 7,
-        "claim_term_count": 17,
+        "locator_changed": false,
+        "claim_term_coverage": 0.78,
+        "matched_claim_terms": 21,
+        "claim_term_count": 27,
         "supporting_pages": [
           [
-            5,
-            6
-          ],
-          [
-            13,
-            13
+            3,
+            9
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 4:1-22",
+            "reference": "1 Samuel 3:1-21",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              13
-            ],
-            "chapter_pages": [
-              1,
               3,
               5,
               6,
-              9,
-              13
+              7,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10
             ],
             "anchor_pages": [
-              13
+              3,
+              5,
+              6,
+              7
             ]
           },
           {
-            "reference": "1 Samuel 2:27-36",
+            "reference": "Deuteronomy 18:15-18",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Exodus 3:4",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
@@ -120426,11 +120678,63 @@
               5
             ],
             "chapter_pages": [
-              5,
-              13
+              5
             ],
             "anchor_pages": [
               5
+            ]
+          },
+          {
+            "reference": "Psalms 99:6-7",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              8
+            ],
+            "chapter_pages": [
+              5,
+              8
+            ],
+            "anchor_pages": [
+              5,
+              8
+            ]
+          },
+          {
+            "reference": "Jeremiah 1:9",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8,
+              9
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "John 1:1-14",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              7,
+              9
+            ],
+            "chapter_pages": [
+              7,
+              9
+            ],
+            "anchor_pages": [
+              7,
+              9
             ]
           }
         ],
@@ -120441,12 +120745,41 @@
           ]
         },
         "notes": [
-          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false,
-        "new_source_locator": "Official transcript, pp. 5–6 and 13"
-      },
+        "human_reviewed": false
+      }
+    },
+    {
+      "id": "nbp450-draft-01",
+      "episode_id": "nbp-8ae430774890",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-450-1-samuel-4/",
+      "source_locator": "Official transcript, p. 5 and pp. 7–8",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Ark of the covenant and narrative theology",
+      "interpretive_qualifications": [
+        "Heiser distinguishes the ark as the appointed place associated with Yahweh’s presence from the claim that Yahweh resides inside the object."
+      ],
+      "original_explanation": "Heiser treats the ark’s capture and Eli’s family’s deaths as the initial fulfillment of the earlier oracle against Eli’s house. He argues that the Israelites’ use of the ark as though it could bring Yahweh into battle misunderstands its role: the biblical description places God’s meeting presence above the ark’s mercy seat, and the ark is not described as a weapon or container of divine power.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 4:1-22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 2:27-36"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Exodus 25:17-22"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected p. 5 and pp. 7–8: verified the link between the capture and the oracle against Eli’s house, and Heiser’s distinction between meeting Yahweh above the mercy seat and treating the ark as a container or weapon.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -120579,78 +120912,164 @@
           ],
           "human_reviewed": false,
           "new_source_locator": "Official transcript, pp. 5–6 and 13"
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": true,
+          "claim_term_coverage": 0.41,
+          "matched_claim_terms": 7,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              5,
+              6
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 4:1-22",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                13
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                5,
+                6,
+                9,
+                13
+              ],
+              "anchor_pages": [
+                13
+              ]
+            },
+            {
+              "reference": "1 Samuel 2:27-36",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5,
+                13
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false,
+          "new_source_locator": "Official transcript, pp. 5–6 and 13"
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected p. 5 and pp. 7–8: verified the link between the capture and the oracle against Eli’s house, and Heiser’s distinction between meeting Yahweh above the mercy seat and treating the ark as a container or weapon.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships."
-      }
-    },
-    {
-      "id": "nbp451-draft-01",
-      "episode_id": "nbp-00e0db7308e7",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-451-1-samuel-5-6/",
-      "source_locator": "Official transcript, pp. 4–7",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and ancient religion",
-      "interpretive_qualifications": [
-        "The meaning of the tumors and offerings is debated; the Philistines’ actions are narrated from Israel’s perspective and should not be treated as a complete Philistine ritual account."
-      ],
-      "original_explanation": "Heiser discusses the Ark’s presence among the Philistines in 1 Samuel 5–6, including the cosmic-geographical scene at Dagon’s temple and the Philistines’ guilt offering. He reads the returned objects as clues to the form of Yahweh’s judgment.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 5:1-6:21"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.61,
-        "matched_claim_terms": 11,
-        "claim_term_count": 18,
+        "locator_changed": true,
+        "claim_term_coverage": 0.77,
+        "matched_claim_terms": 24,
+        "claim_term_count": 31,
         "supporting_pages": [
           [
-            4,
-            7
+            5,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            13,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 5:1-6:21",
+            "reference": "1 Samuel 4:1-22",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              6,
-              9,
-              11
+              13
             ],
             "chapter_pages": [
               1,
+              3,
               5,
               6,
               9,
-              11
+              13
             ],
             "anchor_pages": [
-              6
+              13
+            ]
+          },
+          {
+            "reference": "1 Samuel 2:27-36",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5
+            ],
+            "chapter_pages": [
+              5,
+              13
+            ],
+            "anchor_pages": [
+              5
+            ]
+          },
+          {
+            "reference": "Exodus 25:17-22",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              8
+            ],
+            "anchor_pages": [
+              8
             ]
           }
         ],
@@ -120661,10 +121080,39 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 5, 7–8, and 13"
+      }
+    },
+    {
+      "id": "nbp451-draft-01",
+      "episode_id": "nbp-00e0db7308e7",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-451-1-samuel-5-6/",
+      "source_locator": "Official transcript, pp. 5–7",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Samuel and ancient Near Eastern religion",
+      "interpretive_qualifications": [
+        "Heiser rejects Leithart’s proposed Genesis 3:15 head-crushing echo here, arguing that the verb in 1 Samuel means “cut,” not “crush.”"
+      ],
+      "original_explanation": "Heiser reads Dagon’s repeated fall and the Philistine priests’ avoidance of the temple threshold as a narrative of Yahweh’s superiority and territorial victory. He presents the threshold detail as showing that the Philistines regarded the temple space as conquered by Yahweh.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 5:1-5"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 3:15"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 5–7: verified Heiser’s reading of Dagon’s prostration and the threshold as territorial defeat, and his specific rejection of a head-crushing link to Genesis 3:15 on lexical grounds.",
       "source_locator_before_grounding": "Official transcript, pp. 6–7",
       "automated_grounding_history": [
         {
@@ -120763,18 +121211,131 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel 5:1-6:21."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.61,
+          "matched_claim_terms": 11,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              4,
+              7
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 5:1-6:21",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                6,
+                9,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                5,
+                6,
+                9,
+                11
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 5–7: verified Heiser’s reading of Dagon’s prostration and the threshold as territorial defeat, and his specific rejection of a head-crushing link to Genesis 3:15 on lexical grounds.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.6,
+        "matched_claim_terms": 12,
+        "claim_term_count": 20,
+        "supporting_pages": [
+          [
+            5,
+            7
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 5:1-5",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              1,
+              5,
+              6,
+              9,
+              11
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Genesis 3:15",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -121032,14 +121593,14 @@
       "episode_id": "nbp-61d1b25ce881",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-454-1-samuel-8-10-part-1/",
-      "source_locator": "Official transcript, pp. 3–5 and 11",
+      "source_locator": "Official transcript, pp. 2–6 and 10–11",
       "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible kingship and narrative",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Kingship in the Hebrew Bible",
       "interpretive_qualifications": [
-        "The episode’s distinction is interpretive; 1 Samuel presents both a negative account of the request and the eventual appointment of Saul."
+        "The positive-kingship thesis is one Heiser adopts from Gerbrandt and Howard; he presents it as a way to account for both positive portrayals of kingship and the criticism of Israel’s request."
       ],
-      "original_explanation": "Heiser examines whether Israel’s request for a king in 1 Samuel 8 was inherently wrong by tracing kingship themes in the Torah and earlier biblical narrative. The episode distinguishes the institution of kingship from the people’s desire for a king like other nations.",
+      "original_explanation": "Heiser endorses Gerbrandt’s thesis as presented by David Howard: the biblical problem in 1 Samuel 8 is not kingship as an institution, since the Torah contains positive expectations and limits for kings. He reads the people’s request for a king “like all the nations” as a demand for a military ruler who would take Yahweh’s place as Israel’s deliverer, rather than a covenant leader whose loyalty to Yahweh would guide the people.",
       "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
@@ -121048,101 +121609,15 @@
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 17:14-20"
+          "reference": "Genesis 17:6"
         },
         {
           "relationship_type": "supporting_scripture",
-          "reference": "Genesis 49:8-12"
+          "reference": "Deuteronomy 17:14-20"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.75,
-        "matched_claim_terms": 15,
-        "claim_term_count": 20,
-        "supporting_pages": [
-          [
-            3,
-            5
-          ],
-          [
-            11,
-            11
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "1 Samuel 8:1-22",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              1,
-              2,
-              4,
-              10,
-              12
-            ],
-            "chapter_pages": [
-              1,
-              2,
-              4,
-              10,
-              12
-            ],
-            "anchor_pages": [
-              4
-            ]
-          },
-          {
-            "reference": "Deuteronomy 17:14-20",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              11
-            ],
-            "chapter_pages": [
-              11
-            ],
-            "anchor_pages": [
-              11
-            ]
-          },
-          {
-            "reference": "Genesis 49:8-12",
-            "relationship_type": "supporting_scripture",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
-            "explicit_pages": [
-              5
-            ],
-            "chapter_pages": [
-              5
-            ],
-            "anchor_pages": [
-              5
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–6 and 10–11: verified that Heiser explicitly agrees with Gerbrandt’s account, distinguishing the institution of kingship from Israel’s motive for requesting a king like other nations.",
       "source_locator_before_grounding": "Official transcript, pp. 3–4",
       "automated_grounding_history": [
         {
@@ -121301,50 +121776,105 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.75,
+          "matched_claim_terms": 15,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              3,
+              5
+            ],
+            [
+              11,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 8:1-22",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                1,
+                2,
+                4,
+                10,
+                12
+              ],
+              "chapter_pages": [
+                1,
+                2,
+                4,
+                10,
+                12
+              ],
+              "anchor_pages": [
+                4
+              ]
+            },
+            {
+              "reference": "Deuteronomy 17:14-20",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                11
+              ],
+              "chapter_pages": [
+                11
+              ],
+              "anchor_pages": [
+                11
+              ]
+            },
+            {
+              "reference": "Genesis 49:8-12",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5
+              ],
+              "chapter_pages": [
+                5
+              ],
+              "anchor_pages": [
+                5
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–6 and 10–11: verified that Heiser explicitly agrees with Gerbrandt’s account, distinguishing the institution of kingship from Israel’s motive for requesting a king like other nations.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp455-draft-01",
-      "episode_id": "nbp-9b605deacd70",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-455-1-samuel-8-10-part-2/",
-      "source_locator": "Official transcript, pp. 4–9",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible kingship and narrative",
-      "interpretive_qualifications": [
-        "The episode distinguishes the institution from the manner of the request; this does not erase the book’s critique of Israel’s motives."
-      ],
-      "original_explanation": "Heiser continues the account of Saul’s anointing and argues that the wider Bible can view kingship positively even as 1 Samuel 8 condemns the people’s request as a rejection of Yahweh. The episode reads Saul’s appointment within the tension between divine kingship and human monarchy.",
-      "scripture_relationship_count": 3,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 8:1-22"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "1 Samuel 9:1-10:27"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 17:14-20"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
@@ -121352,60 +121882,58 @@
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.55,
-        "matched_claim_terms": 11,
-        "claim_term_count": 20,
+        "claim_term_coverage": 0.81,
+        "matched_claim_terms": 29,
+        "claim_term_count": 36,
         "supporting_pages": [
           [
-            4,
-            9
+            2,
+            6
+          ],
+          [
+            10,
+            11
           ]
         ],
         "relationship_checks": [
           {
             "reference": "1 Samuel 8:1-22",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              5,
-              6,
-              8
+              1,
+              2,
+              4,
+              10,
+              12
             ],
             "chapter_pages": [
               1,
-              3,
+              2,
               4,
-              5,
-              6,
-              7,
-              8,
+              10,
               12
             ],
             "anchor_pages": [
-              5,
-              6,
-              8
+              2,
+              4,
+              10
             ]
           },
           {
-            "reference": "1 Samuel 9:1-10:27",
+            "reference": "Genesis 17:6",
             "relationship_type": "supporting_scripture",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              7,
-              8
+              5
             ],
             "chapter_pages": [
-              7,
-              8,
-              9,
-              12
+              5
             ],
             "anchor_pages": [
-              7,
-              8
+              5
             ]
           },
           {
@@ -121414,13 +121942,13 @@
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
-              4
+              11
             ],
             "chapter_pages": [
-              4
+              11
             ],
             "anchor_pages": [
-              4
+              11
             ]
           }
         ],
@@ -121434,7 +121962,42 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp455-draft-01",
+      "episode_id": "nbp-9b605deacd70",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-455-1-samuel-8-10-part-2/",
+      "source_locator": "Official transcript, pp. 3–6 and 11–16",
+      "review_status": "draft",
+      "evidence_classification": "textual_observation",
+      "research_domain": "Saul’s appointment and Samuel textual criticism",
+      "interpretive_qualifications": [
+        "Heiser’s argument about the wording in 1 Samuel 10 depends on a textual choice; he leaves Saul’s precise reason for not going to Gilgal open, offering several possibilities."
+      ],
+      "original_explanation": "Building on the previous episode’s account of kingship, Heiser reads the different terms used for Saul’s appointment as significant: the narrative calls him a nagid and uses a verb for governing or restraining rather than the ordinary terms for king and reign. He argues that Saul’s failure to follow Samuel’s instruction to wait at Gilgal is an early sign of his unfitness. He also discusses a textual reconstruction of 1 Samuel 10:1 that aligns the Septuagint and Dead Sea Scrolls against the Masoretic Text.",
+      "scripture_relationship_count": 4,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 9:15-10:16"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 8:5-22"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 17:14-20"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Joshua 3:1-4:24"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–6 and 11–16: verified Heiser’s distinction between nagid/‘atsar and king/reign, his preferred Septuagint and Dead Sea Scroll reading at 10:1, and Saul’s failure to wait at Gilgal; his account of Saul’s motive remains tentative.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -121597,71 +122160,161 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel 8:1-22."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.55,
+          "matched_claim_terms": 11,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              4,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 8:1-22",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                6,
+                8
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                12
+              ],
+              "anchor_pages": [
+                5,
+                6,
+                8
+              ]
+            },
+            {
+              "reference": "1 Samuel 9:1-10:27",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                7,
+                8
+              ],
+              "chapter_pages": [
+                7,
+                8,
+                9,
+                12
+              ],
+              "anchor_pages": [
+                7,
+                8
+              ]
+            },
+            {
+              "reference": "Deuteronomy 17:14-20",
+              "relationship_type": "supporting_scripture",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                4
+              ],
+              "chapter_pages": [
+                4
+              ],
+              "anchor_pages": [
+                4
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–6 and 11–16: verified Heiser’s distinction between nagid/‘atsar and king/reign, his preferred Septuagint and Dead Sea Scroll reading at 10:1, and Saul’s failure to wait at Gilgal; his account of Saul’s motive remains tentative.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp456-draft-01",
-      "episode_id": "nbp-a867a6b5a061",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-456-1-samuel-11/",
-      "source_locator": "Official transcript, pp. 10–11",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible narrative and kingship",
-      "interpretive_qualifications": [
-        "This records the episode’s narrative reading; the chapter contains both public success and questions about Saul’s obedience."
-      ],
-      "original_explanation": "Heiser reads Saul’s victory over Ammon as both a successful defense of Israel and an episode that begins to expose Saul’s unfitness. The chapter’s link back to the covenant-renewal instruction at Gilgal frames the question of how Saul uses his new kingship.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 11:1-15"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "1 Samuel 10:8"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
         "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.5,
-        "matched_claim_terms": 10,
-        "claim_term_count": 20,
+        "locator_changed": true,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 29,
+        "claim_term_count": 39,
         "supporting_pages": [
           [
-            10,
-            11
+            3,
+            6
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            11,
+            16
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 11:1-15",
+            "reference": "1 Samuel 9:15-10:16",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
+              8
+            ],
+            "chapter_pages": [
+              7,
+              8,
               9,
-              11
+              12
+            ],
+            "anchor_pages": [
+              8
+            ]
+          },
+          {
+            "reference": "1 Samuel 8:5-22",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              6,
+              8
             ],
             "chapter_pages": [
               1,
@@ -121669,40 +122322,44 @@
               4,
               5,
               6,
-              9,
-              10,
-              11,
-              12,
-              13,
-              14,
-              16,
-              17
+              7,
+              8,
+              12
             ],
             "anchor_pages": [
-              11
+              5,
+              6,
+              8
             ]
           },
           {
-            "reference": "1 Samuel 10:8",
+            "reference": "Deuteronomy 17:14-20",
             "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              4
+            ],
+            "chapter_pages": [
+              4
+            ],
+            "anchor_pages": [
+              4
+            ]
+          },
+          {
+            "reference": "Joshua 3:1-4:24",
+            "relationship_type": "comparative_context",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              8,
-              9,
-              10,
-              13,
-              14
+              15
             ],
             "chapter_pages": [
-              8,
-              9,
-              10,
-              13,
-              14
+              15
             ],
             "anchor_pages": [
-              10
+              15
             ]
           }
         ],
@@ -121713,10 +122370,43 @@
           ]
         },
         "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3–6, 8, and 11–16"
+      }
+    },
+    {
+      "id": "nbp456-draft-01",
+      "episode_id": "nbp-a867a6b5a061",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-456-1-samuel-11/",
+      "source_locator": "Official transcript, pp. 9–11",
+      "review_status": "draft",
+      "evidence_classification": "literary_observation",
+      "research_domain": "Samuel and the serpent motif",
+      "interpretive_qualifications": [
+        "Heiser treats the serpent and messianic reading as a possibility rather than a settled meaning, and notes that Saul’s later disobedience undermines the initial promise of his victory."
+      ],
+      "original_explanation": "Heiser discusses Verrett’s proposal that 1 Samuel 11 echoes the end of Judges and, through the name Nahash, participates in a Genesis 3 serpent motif. On this reading Saul’s victory temporarily casts him as the deliverer Israel needs. Heiser notes the narrative parallels but cautions that Verrett may be overreading the messianic identification; Saul’s kingship soon fails.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 11:1-15"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Judges 19-21"
+        },
+        {
+          "relationship_type": "interpretive_association",
+          "reference": "Genesis 3:14-15"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–11: verified the cited parallels with Judges 19–21 and the proposed Nahash/serpent connection, while preserving Heiser’s warning that the messianic reading may overreach.",
       "source_locator_before_grounding": "Official transcript, pp. 8–9",
       "automated_grounding_history": [
         {
@@ -121877,99 +122567,195 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel 11:1-15."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.5,
+          "matched_claim_terms": 10,
+          "claim_term_count": 20,
+          "supporting_pages": [
+            [
+              10,
+              11
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 11:1-15",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                9,
+                11
+              ],
+              "chapter_pages": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                17
+              ],
+              "anchor_pages": [
+                11
+              ]
+            },
+            {
+              "reference": "1 Samuel 10:8",
+              "relationship_type": "supporting_scripture",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                8,
+                9,
+                10,
+                13,
+                14
+              ],
+              "chapter_pages": [
+                8,
+                9,
+                10,
+                13,
+                14
+              ],
+              "anchor_pages": [
+                10
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–11: verified the cited parallels with Judges 19–21 and the proposed Nahash/serpent connection, while preserving Heiser’s warning that the messianic reading may overreach.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp457-draft-01",
-      "episode_id": "nbp-9dff6eb684f5",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-457-1-samuel-12/",
-      "source_locator": "Official transcript, pp. 8–9",
-      "review_status": "draft",
-      "evidence_classification": "literary_observation",
-      "research_domain": "Hebrew Bible covenant and kingship",
-      "interpretive_qualifications": [
-        "This is a theological reading of Samuel’s speech; the chapter’s warnings and promises should be read in their covenant setting."
-      ],
-      "original_explanation": "Heiser reads Samuel’s address in 1 Samuel 12 as more than a farewell, arguing that it places Israel’s new king under covenant evaluation. The chapter links the king’s loyalty and the people’s future to continued allegiance to Yahweh.",
-      "scripture_relationship_count": 2,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Samuel 12:1-25"
-        },
-        {
-          "relationship_type": "supporting_scripture",
-          "reference": "Deuteronomy 28:1-14"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.53,
-        "matched_claim_terms": 10,
-        "claim_term_count": 19,
+        "claim_term_coverage": 0.64,
+        "matched_claim_terms": 18,
+        "claim_term_count": 28,
         "supporting_pages": [
           [
-            8,
-            9
+            9,
+            11
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Samuel 12:1-25",
+            "reference": "1 Samuel 11:1-15",
             "relationship_type": "primary_passage",
             "status": "explicit_verse_in_transcript",
             "support_level": "explicit_verse_or_overlapping_range",
             "explicit_pages": [
+              9,
+              11
+            ],
+            "chapter_pages": [
+              1,
+              3,
+              4,
               5,
               6,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              9,
+              11
+            ]
+          },
+          {
+            "reference": "Judges 19-21",
+            "relationship_type": "literary_theological_connection",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
               7,
               8,
               9,
               10
             ],
             "chapter_pages": [
-              1,
-              4,
-              5,
-              6,
               7,
               8,
               9,
               10
             ],
             "anchor_pages": [
-              8,
-              9
+              9,
+              10
             ]
           },
           {
-            "reference": "Deuteronomy 28:1-14",
-            "relationship_type": "supporting_scripture",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "reference": "Genesis 3:14-15",
+            "relationship_type": "interpretive_association",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              6,
+              8,
+              10,
+              11
+            ],
+            "chapter_pages": [
+              3,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11,
+              14,
+              16,
+              17
+            ],
+            "anchor_pages": [
+              10,
+              11
+            ]
           }
         ],
         "speaker_check": {
@@ -121979,11 +122765,37 @@
           ]
         },
         "notes": [
-          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 28:1-14.",
-          "Book mentioned without a clear chapter-level discussion of: Deuteronomy 28:1-14."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp457-draft-01",
+      "episode_id": "nbp-9dff6eb684f5",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-457-1-samuel-12/",
+      "source_locator": "Official transcript, pp. 7–10",
+      "review_status": "draft",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Samuel’s covenant speech and kingship",
+      "interpretive_qualifications": [
+        "Heiser distinguishes the criticism of Israel’s request from the ongoing possibility of blessing under the king; the chapter continues to call both people and king to covenant loyalty."
+      ],
+      "original_explanation": "Heiser reads Samuel’s speech as explaining that Israel requested a king during the crisis with Nahash even though Yahweh could have delivered the people as before. He treats the request as a rejection of Yahweh’s role as deliverer and stresses that, despite the people’s wrongful motive, Samuel still says the people and king may prosper if they remain loyal to the covenant. The king’s faithfulness now affects the people’s future relationship with Yahweh.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 12:1-25"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 17:14-20"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 7–10: verified Heiser’s reading of the Nahash crisis as the occasion for the request, the covenant conditions for the king and people, and the warning sign in the unusual wheat-harvest thunder and rain.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -122113,18 +122925,159 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Samuel 12:1-25."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.53,
+          "matched_claim_terms": 10,
+          "claim_term_count": 19,
+          "supporting_pages": [
+            [
+              8,
+              9
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Samuel 12:1-25",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "chapter_pages": [
+                1,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "anchor_pages": [
+                8,
+                9
+              ]
+            },
+            {
+              "reference": "Deuteronomy 28:1-14",
+              "relationship_type": "supporting_scripture",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 28:1-14.",
+            "Book mentioned without a clear chapter-level discussion of: Deuteronomy 28:1-14."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 7–10: verified Heiser’s reading of the Nahash crisis as the occasion for the request, the covenant conditions for the king and people, and the warning sign in the unusual wheat-harvest thunder and rain.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Deuteronomy 28:1-14."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.61,
+        "matched_claim_terms": 19,
+        "claim_term_count": 31,
+        "supporting_pages": [
+          [
+            7,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 12:1-25",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "anchor_pages": [
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "reference": "Deuteronomy 17:14-20",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9
+            ],
+            "chapter_pages": [
+              9
+            ],
+            "anchor_pages": [
+              9
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -148876,67 +149829,27 @@
       "episode_id": "nbp-1328186e8738",
       "speaker": "Dr. Michael S. Heiser",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-442-jude-qa-part-1/",
-      "source_locator": "Official transcript, pp. 3–6",
+      "source_locator": "Official transcript, p. 3 and pp. 11–13",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Jude and Second Temple traditions",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Jude and false teaching",
       "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
+        "Heiser presents these as typical New Testament emphases, not a full test for every disputed teaching; he allows for sincere mistakes on difficult questions."
       ],
-      "original_explanation": "The first Jude Q&A considers how the letter can be read practically and how its references to earlier judgment narratives support its warning against false teachers. Heiser discusses Jude’s scriptural examples in their rhetorical role.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "Answering how Jude is practical, Heiser says the letter warns against false teaching and self-serving conduct. In a later question, he says New Testament false teaching typically opposes the gospel or Christology, or promotes immoral conduct; disagreements on less clear matters do not by themselves make someone a false teacher. He considers sincere error possible but says persistent ignorance of central teachings is difficult to excuse.",
+      "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
-          "reference": "Jude 1:5-7"
+          "reference": "Jude 1:3"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Jude 1:11"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.59,
-        "matched_claim_terms": 10,
-        "claim_term_count": 17,
-        "supporting_pages": [
-          [
-            3,
-            6
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Jude 1:5-7",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              6
-            ],
-            "chapter_pages": [
-              6
-            ],
-            "anchor_pages": [
-              6
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected p. 3 and pp. 11–13: verified Heiser’s practical warning about false teaching, his use of Jude 3’s “faith once delivered,” and his distinction between core gospel matters and less clear disputes. He also addresses Balaam and Korah as examples from Jude.",
       "source_locator_before_grounding": "Official transcript, pp. 5–6",
       "automated_grounding_history": [
         {
@@ -149023,67 +149936,117 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.59,
+          "matched_claim_terms": 10,
+          "claim_term_count": 17,
+          "supporting_pages": [
+            [
+              3,
+              6
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 1:5-7",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                6
+              ],
+              "chapter_pages": [
+                6
+              ],
+              "anchor_pages": [
+                6
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected p. 3 and pp. 11–13: verified Heiser’s practical warning about false teaching, his use of Jude 3’s “faith once delivered,” and his distinction between core gospel matters and less clear disputes. He also addresses Balaam and Korah as examples from Jude.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp443-draft-01",
-      "episode_id": "nbp-aa184c6bcb5b",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-443-jude-qa-part-2/",
-      "source_locator": "Official transcript, p. 3",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Jude and Genesis traditions",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The episode compares Jude and 2 Peter in their references to Genesis 6 and the Watchers tradition. Heiser discusses how both letters use inherited Jewish traditions to develop warnings about rebellion and judgment.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Jude 1:6-7"
-        }
-      ],
-      "refinement_status": "locator_resolved_automated",
-      "refinement_notes": "Page-less locator resolved to supporting transcript pages by automated page inspection.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.57,
-        "matched_claim_terms": 8,
-        "claim_term_count": 14,
+        "locator_changed": true,
+        "claim_term_coverage": 0.61,
+        "matched_claim_terms": 20,
+        "claim_term_count": 33,
         "supporting_pages": [
           [
             3,
             3
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            11,
+            13
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Jude 1:6-7",
+            "reference": "Jude 1:3",
             "relationship_type": "primary_passage",
-            "status": "book_mentioned_only",
-            "support_level": "book_mention_only",
-            "explicit_pages": [],
-            "chapter_pages": [],
-            "anchor_pages": []
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
+          },
+          {
+            "reference": "Jude 1:11",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              6
+            ],
+            "chapter_pages": [
+              6
+            ],
+            "anchor_pages": [
+              6
+            ]
           }
         ],
         "speaker_check": {
@@ -149093,11 +150056,43 @@
           ]
         },
         "notes": [
-          "Book mentioned without a clear chapter-level discussion of: Jude 1:6-7.",
-          "Primary passage not explicitly anchored by book/chapter on the cited pages: Jude 1:6-7."
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
-        "human_reviewed": false
-      },
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 3, 6, and 11–13"
+      }
+    },
+    {
+      "id": "nbp443-draft-01",
+      "episode_id": "nbp-aa184c6bcb5b",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-443-jude-qa-part-2/",
+      "source_locator": "Official transcript, pp. 3–4",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Jude, 2 Peter, and Second Temple traditions",
+      "interpretive_qualifications": [
+        "Heiser calls the order of influence between Jude and 2 Peter uncertain and does not identify a particular shared church."
+      ],
+      "original_explanation": "Heiser treats Jude’s and 2 Peter’s use of Genesis 6 and Watcher traditions as drawing on a shared Jewish interpretive framework. He proposes that both letters can invoke the Genesis 6 rebellion as an origin point for evil and harmful teaching. He describes their likely audience broadly as Jewish believers in Jesus under pressure, while leaving the direction of literary influence between the letters unresolved.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Jude 1:6"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "2 Peter 2:4-5"
+        },
+        {
+          "relationship_type": "literary_theological_connection",
+          "reference": "Genesis 6:1-4"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 3–4: verified Heiser’s explanation of the Genesis 6 and Watchers tradition behind the letters’ shared warning, and his qualification that either letter might have influenced the other.",
       "source_locator_before_grounding": "Official transcript, Q&A discussion",
       "automated_grounding_history": [
         {
@@ -149176,72 +150171,111 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: Jude 1:6-7."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.57,
+          "matched_claim_terms": 8,
+          "claim_term_count": 14,
+          "supporting_pages": [
+            [
+              3,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Jude 1:6-7",
+              "relationship_type": "primary_passage",
+              "status": "book_mentioned_only",
+              "support_level": "book_mention_only",
+              "explicit_pages": [],
+              "chapter_pages": [],
+              "anchor_pages": []
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Book mentioned without a clear chapter-level discussion of: Jude 1:6-7.",
+            "Primary passage not explicitly anchored by book/chapter on the cited pages: Jude 1:6-7."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 3–4: verified Heiser’s explanation of the Genesis 6 and Watchers tradition behind the letters’ shared warning, and his qualification that either letter might have influenced the other.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Book mentioned without a clear chapter-level discussion of: Jude 1:6-7."
-      }
-    },
-    {
-      "id": "nbp444-draft-01",
-      "episode_id": "nbp-e223fa1a9b97",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-444-qa-56/",
-      "source_locator": "Official transcript, pp. 2–3",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Genesis and divine names",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The Q&A asks how Abraham can use the name Yahweh in Genesis 22 when Exodus 3 discusses the revelation of God’s name to Moses. Heiser considers the passages’ narrative and theological contexts and the meaning of the naming statement in Exodus.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "Genesis 22:14"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
+        "status": "Requires editorial clarification",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.62,
-        "matched_claim_terms": 10,
-        "claim_term_count": 16,
+        "claim_term_coverage": 0.57,
+        "matched_claim_terms": 16,
+        "claim_term_count": 28,
         "supporting_pages": [
           [
-            2,
-            3
+            3,
+            4
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "Genesis 22:14",
+            "reference": "Jude 1:6",
             "relationship_type": "primary_passage",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "2 Peter 2:4-5",
+            "relationship_type": "comparative_context",
+            "status": "book_mentioned_only",
+            "support_level": "book_mention_only",
+            "explicit_pages": [],
+            "chapter_pages": [],
+            "anchor_pages": []
+          },
+          {
+            "reference": "Genesis 6:1-4",
+            "relationship_type": "literary_theological_connection",
             "status": "chapter_mentioned_in_transcript",
             "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
-              2
+              3,
+              4,
+              11
             ],
             "chapter_pages": [
-              2
+              3,
+              4,
+              11
             ],
             "anchor_pages": [
-              2
+              3,
+              4
             ]
           }
         ],
@@ -149252,10 +150286,39 @@
           ]
         },
         "notes": [
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: 2 Peter 2:4-5.",
+          "Book mentioned without a clear chapter-level discussion of: Jude 1:6, 2 Peter 2:4-5.",
+          "Primary passage not explicitly anchored by book/chapter on the cited pages: Jude 1:6."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp444-draft-01",
+      "episode_id": "nbp-e223fa1a9b97",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-444-qa-56/",
+      "source_locator": "Official transcript, pp. 2–5",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pentateuchal authorship and divine names",
+      "interpretive_qualifications": [
+        "Heiser presents source criticism as one account of the tension, not as a settled conclusion. He says the issue depends partly on one’s view of Pentateuchal authorship and acknowledges an alternative translation."
+      ],
+      "original_explanation": "Heiser corrects the question’s reference to Exodus 3 by identifying Exodus 6:2–3 as the passage that says the patriarchs were not made known to God by the name Yahweh. He explains how source critics use the apparent tension with Genesis 22:14, then states his own position: a Mosaic core with later editorial activity. He also mentions an alternative translation of Exodus 6:3 that would avoid the usual reading of the verse as a first disclosure of the name.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Genesis 22:14"
+        },
+        {
+          "relationship_type": "explicit_cross_reference",
+          "reference": "Exodus 6:2-3"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–5: verified Heiser’s correction from Exodus 3 to Exodus 6:2–3, his account of the JEDP argument, and his stated middle position of Mosaic material with later editing.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -149339,64 +150402,85 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.62,
+          "matched_claim_terms": 10,
+          "claim_term_count": 16,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Genesis 22:14",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                2
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–5: verified Heiser’s correction from Exodus 3 to Exodus 6:2–3, his account of the JEDP argument, and his stated middle position of Mosaic material with later editing.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-      }
-    },
-    {
-      "id": "nbp445-draft-01",
-      "episode_id": "nbp-cd6a686352bc",
-      "speaker": "Dr. Michael S. Heiser",
-      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-445-qa-57/",
-      "source_locator": "Official transcript, pp. 2–3",
-      "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Pauline letters and spiritual beings",
-      "interpretive_qualifications": [
-        "Draft synopsis based on the local episode transcript; it records the discussion and remains subject to scholarly review."
-      ],
-      "original_explanation": "The episode asks whether Paul’s spirit had left his body in 1 Corinthians 5:3–5. Heiser interprets Paul’s language about being present in spirit within the letter’s disciplinary instructions and related Pauline usage.",
-      "scripture_relationship_count": 1,
-      "scripture_relationships": [
-        {
-          "relationship_type": "primary_passage",
-          "reference": "1 Corinthians 5:3-5"
-        }
-      ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
       "automated_grounding": {
-        "status": "Requires editorial clarification",
+        "status": "Source support confirmed by automated inspection",
         "engine_version": "3",
         "checked_at": "2026-12-20",
         "method": "automated transcript page inspection",
         "locator_resolved": true,
         "locator_changed": false,
-        "claim_term_coverage": 0.27,
-        "matched_claim_terms": 4,
-        "claim_term_count": 15,
+        "claim_term_coverage": 0.63,
+        "matched_claim_terms": 19,
+        "claim_term_count": 30,
         "supporting_pages": [
           [
             2,
-            3
+            5
           ]
         ],
         "relationship_checks": [
           {
-            "reference": "1 Corinthians 5:3-5",
+            "reference": "Genesis 22:14",
             "relationship_type": "primary_passage",
-            "status": "explicit_verse_in_transcript",
-            "support_level": "explicit_verse_or_overlapping_range",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
             "explicit_pages": [
               2
             ],
@@ -149405,6 +150489,30 @@
             ],
             "anchor_pages": [
               2
+            ]
+          },
+          {
+            "reference": "Exodus 6:2-3",
+            "relationship_type": "explicit_cross_reference",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "chapter_pages": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "anchor_pages": [
+              2,
+              3,
+              4,
+              5
             ]
           }
         ],
@@ -149415,10 +150523,41 @@
           ]
         },
         "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      },
+      }
+    },
+    {
+      "id": "nbp445-draft-01",
+      "episode_id": "nbp-cd6a686352bc",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-445-qa-57/",
+      "source_locator": "Official transcript, pp. 2–3",
+      "review_status": "draft",
+      "evidence_classification": "secondary_source_interpretation",
+      "research_domain": "Pauline letters and presence in spirit",
+      "interpretive_qualifications": [
+        "Heiser treats the phrase as ordinary figurative speech about solidarity; he does not interpret it as a paranormal event."
+      ],
+      "original_explanation": "Heiser reads Paul’s statement that he is present “in spirit” in 1 Corinthians 5 as an expression of commitment to the congregation, not a claim that Paul’s spirit has left his body. He points to Paul’s stated absence and intention to visit in 1 Corinthians 4 as context, and rejects the questioner’s comparison with Peter’s angel in Acts 12.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Corinthians 5:3-5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Corinthians 4:19-21"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Acts 12:15"
+        }
+      ],
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 2–3: verified that Heiser calls Paul’s wording an expression of fidelity, supports that reading with Paul’s promised visit, and distinguishes it from the Acts 12 episode.",
       "automated_grounding_history": [
         {
           "status": "Requires editorial clarification",
@@ -149503,18 +150642,136 @@
             "Primary passage not explicitly anchored by book/chapter on the cited pages: 1 Corinthians 5:3-5."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Requires editorial clarification",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.27,
+          "matched_claim_terms": 4,
+          "claim_term_count": 15,
+          "supporting_pages": [
+            [
+              2,
+              3
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "1 Corinthians 5:3-5",
+              "relationship_type": "primary_passage",
+              "status": "explicit_verse_in_transcript",
+              "support_level": "explicit_verse_or_overlapping_range",
+              "explicit_pages": [
+                2
+              ],
+              "chapter_pages": [
+                2
+              ],
+              "anchor_pages": [
+                2
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 2–3: verified that Heiser calls Paul’s wording an expression of fidelity, supports that reading with Paul’s promised visit, and distinguishes it from the Acts 12 episode.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.38,
+        "matched_claim_terms": 8,
+        "claim_term_count": 21,
+        "supporting_pages": [
+          [
+            2,
+            3
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Corinthians 5:3-5",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "1 Corinthians 4:19-21",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          },
+          {
+            "reference": "Acts 12:15",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              2
+            ],
+            "chapter_pages": [
+              2
+            ],
+            "anchor_pages": [
+              2
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -156617,70 +157874,33 @@
     {
       "id": "nbp452-draft-01",
       "episode_id": "nbp-b6b3cde97876",
-      "speaker": "Dr. Michael S. Heiser",
+      "speaker": "Dr. Michael S. Heiser and Dr. R. Douglas Geivett",
       "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-452-counterfeit-kingdom/",
-      "source_locator": "Official transcript, pp. 12–13",
+      "source_locator": "Official transcript, p. 2 and pp. 11–13",
       "review_status": "draft",
-      "evidence_classification": "secondary_source_interpretation",
-      "research_domain": "Discernment and spiritual practices",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Prophetic claims and scriptural discernment",
       "interpretive_qualifications": [
-        "Draft synopsis based on local transcript text; claims and cited evidence need human scholarly review."
+        "Heiser distinguishes the New Apostolic Reformation’s claims to broad authority from Pentecostal and charismatic listeners generally; Geivett’s account of Matthew 24 and contemporary failed prophecies should not be attributed solely to Heiser."
       ],
-      "original_explanation": "The conversation about counterfeit spiritual authority discusses Deuteronomy 18’s prohibitions alongside warnings in Deuteronomy 13 and Matthew 24. The speakers compare biblical tests for prophetic claims with contemporary practices they regard as misleading.",
-      "scripture_relationship_count": 1,
+      "original_explanation": "In a discussion with Geivett about claims of new prophecy, Heiser says such claims should be tested against previously revealed Scripture. He points to Paul’s encouragement to search Scripture and to Deuteronomy 13, where a sign or wonder does not validate a message that contradicts God’s word. Geivett invokes Jesus’ warning about false prophets and signs in Matthew 24:24 and discusses contemporary claims; those points are the guest’s framing within the exchange.",
+      "scripture_relationship_count": 3,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
+          "reference": "Deuteronomy 13:1-5"
+        },
+        {
+          "relationship_type": "supporting_scripture",
           "reference": "Deuteronomy 18:9-14"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Matthew 24:24"
         }
       ],
-      "refinement_status": "locator_refined",
-      "refinement_notes": "Source locator refined to the supporting transcript page range using cited Scripture references and claim terms against PDF page boundaries.",
-      "automated_grounding": {
-        "status": "Source support confirmed by automated inspection",
-        "engine_version": "3",
-        "checked_at": "2026-12-20",
-        "method": "automated transcript page inspection",
-        "locator_resolved": true,
-        "locator_changed": false,
-        "claim_term_coverage": 0.33,
-        "matched_claim_terms": 6,
-        "claim_term_count": 18,
-        "supporting_pages": [
-          [
-            12,
-            13
-          ]
-        ],
-        "relationship_checks": [
-          {
-            "reference": "Deuteronomy 18:9-14",
-            "relationship_type": "primary_passage",
-            "status": "chapter_mentioned_in_transcript",
-            "support_level": "explicit_chapter_discussion",
-            "explicit_pages": [
-              12
-            ],
-            "chapter_pages": [
-              12
-            ],
-            "anchor_pages": [
-              12
-            ]
-          }
-        ],
-        "speaker_check": {
-          "status": "consistent_with_transcript",
-          "surnames": [
-            "Heiser"
-          ]
-        },
-        "notes": [
-          "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
-          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
-        ],
-        "human_reviewed": false
-      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected p. 2 and pp. 11–13: verified Heiser’s Deuteronomy 13 test of a prophetic claim and his appeal to Scripture as the authority for checking it; distinguished this from Geivett’s Matthew 24 framing and contemporary examples.",
       "automated_grounding_history": [
         {
           "status": "Source support confirmed by automated inspection",
@@ -156766,18 +157986,143 @@
             "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
           ],
           "human_reviewed": false
+        },
+        {
+          "status": "Source support confirmed by automated inspection",
+          "engine_version": "3",
+          "checked_at": "2026-12-20",
+          "method": "automated transcript page inspection",
+          "locator_resolved": true,
+          "locator_changed": false,
+          "claim_term_coverage": 0.33,
+          "matched_claim_terms": 6,
+          "claim_term_count": 18,
+          "supporting_pages": [
+            [
+              12,
+              13
+            ]
+          ],
+          "relationship_checks": [
+            {
+              "reference": "Deuteronomy 18:9-14",
+              "relationship_type": "primary_passage",
+              "status": "chapter_mentioned_in_transcript",
+              "support_level": "explicit_chapter_discussion",
+              "explicit_pages": [
+                12
+              ],
+              "chapter_pages": [
+                12
+              ],
+              "anchor_pages": [
+                12
+              ]
+            }
+          ],
+          "speaker_check": {
+            "status": "consistent_with_transcript",
+            "surnames": [
+              "Heiser"
+            ]
+          },
+          "notes": [
+            "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful.",
+            "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+          ],
+          "human_reviewed": false
         }
       ],
       "editorial_review_state": {
         "automated_text_matching": "completed",
-        "substantive_ai_assisted_source_inspection": "pending",
-        "substantive_inspection_note": null,
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected p. 2 and pp. 11–13: verified Heiser’s Deuteronomy 13 test of a prophetic claim and his appeal to Scripture as the authority for checking it; distinguished this from Geivett’s Matthew 24 framing and contemporary examples.",
         "human_editorial_approval": "not_reviewed",
         "publication_eligibility_review": "not_changed"
       },
       "editorial_disposition": {
-        "status": "requires_substantive_source_inspection",
-        "reason": "Claim wording and cited page wording overlap partially; confirm the paraphrase is faithful."
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "speaker_review_before": "Dr. Michael S. Heiser",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.66,
+        "matched_claim_terms": 19,
+        "claim_term_count": 29,
+        "supporting_pages": [
+          [
+            2,
+            2
+          ],
+          [
+            11,
+            13
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "Deuteronomy 13:1-5",
+            "relationship_type": "primary_passage",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12
+            ],
+            "chapter_pages": [
+              12
+            ],
+            "anchor_pages": [
+              12
+            ]
+          },
+          {
+            "reference": "Deuteronomy 18:9-14",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12
+            ],
+            "chapter_pages": [
+              12
+            ],
+            "anchor_pages": [
+              12
+            ]
+          },
+          {
+            "reference": "Matthew 24:24",
+            "relationship_type": "comparative_context",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              12
+            ],
+            "chapter_pages": [
+              12
+            ],
+            "anchor_pages": [
+              12
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser",
+            "Geivett"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
       }
     },
     {
@@ -170909,6 +172254,405 @@
         ],
         "human_reviewed": false
       }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 11 and 14",
+      "original_explanation": "Heiser argues that the Masoretic Text’s account of Hannah’s vow omits the abstinence-from-wine detail associated with Nazirite status, while the Septuagint and Dead Sea Scrolls include it. On that textual basis, he considers Samuel a Nazirite, distinguishing this reading from what the Masoretic Text alone states.",
+      "interpretive_qualifications": [
+        "The claim depends on the variant reading in the Septuagint and Dead Sea Scrolls; the abstinence detail is absent from the Masoretic Text."
+      ],
+      "evidence_classification": "textual_observation",
+      "research_domain": "Samuel’s Nazirite status and textual witnesses",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 1:11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Numbers 6:1-21"
+        }
+      ],
+      "id": "nbp447-textual-nazirite-01",
+      "episode_id": "nbp-ec409ab23522",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-447-1-samuel-11-211/",
+      "scripture_relationship_count": 2,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected p. 11 and p. 14: verified Heiser’s comparison of the Masoretic Text with the Septuagint and Dead Sea Scrolls, his reference to Numbers 6, and his conclusion that the added detail supports Samuel’s Nazirite status."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected p. 11 and p. 14: verified Heiser’s comparison of the Masoretic Text with the Septuagint and Dead Sea Scrolls, his reference to Numbers 6, and his conclusion that the added detail supports Samuel’s Nazirite status.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.48,
+        "matched_claim_terms": 10,
+        "claim_term_count": 21,
+        "supporting_pages": [
+          [
+            11,
+            11
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 1:11",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              1,
+              6,
+              8,
+              11,
+              13
+            ],
+            "anchor_pages": [
+              11
+            ]
+          },
+          {
+            "reference": "Numbers 6:1-21",
+            "relationship_type": "supporting_scripture",
+            "status": "chapter_mentioned_in_transcript",
+            "support_level": "explicit_chapter_discussion",
+            "explicit_pages": [
+              11
+            ],
+            "chapter_pages": [
+              11
+            ],
+            "anchor_pages": [
+              11
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, p. 6",
+      "original_explanation": "Heiser generalizes from the oracle against Eli’s house to argue that election is a status that can be withdrawn for apostasy rather than a guarantee of salvation or permanent privilege. He applies this reading to Israel’s election and says it has implications for how election should be understood in the New Testament.",
+      "interpretive_qualifications": [
+        "This is Heiser’s theological extrapolation from the judgment on Eli’s priestly house; the immediate passage concerns that dynasty rather than defining election comprehensively."
+      ],
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Election and covenant status",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 2:30-36"
+        }
+      ],
+      "id": "nbp448-election-revocation-01",
+      "episode_id": "nbp-e673cc215389",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-448-1-samuel-212-36/",
+      "scripture_relationship_count": 1,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected p. 6: verified Heiser’s claim that the Lord revokes the promised status of Eli’s house for apostasy and his broader application of that example to Israel and New Testament election."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected p. 6: verified Heiser’s claim that the Lord revokes the promised status of Eli’s house for apostasy and his broader application of that example to Israel and New Testament election.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": true,
+        "claim_term_coverage": 0.47,
+        "matched_claim_terms": 9,
+        "claim_term_count": 19,
+        "supporting_pages": [
+          [
+            1,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 2:30-36",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              1,
+              2,
+              5,
+              8,
+              12
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "anchor_pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Source locator adjusted to transcript pages that carry the claim and its Scripture relationships.",
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false,
+        "new_source_locator": "Official transcript, pp. 1–2 and 6"
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, p. 10",
+      "original_explanation": "Heiser argues that the wording “his sons were blaspheming themselves” in the Masoretic Text of 1 Samuel 3:13 may reflect a scribal alteration of an earlier reading referring to God. He bases the proposal on the overlapping Hebrew consonants and classifies it with the tiqqun soferim, changes he describes as scribal adjustments to protect or soften references to God.",
+      "interpretive_qualifications": [
+        "Heiser presents this as a textual-critical explanation of the variant and the transcript does not survey the textual witnesses in detail."
+      ],
+      "evidence_classification": "textual_observation",
+      "research_domain": "Hebrew Bible textual criticism",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 3:13"
+        }
+      ],
+      "id": "nbp449-textual-emendation-01",
+      "episode_id": "nbp-9da3e9545679",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-449-1-samuel-3/",
+      "scripture_relationship_count": 1,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected p. 10: verified Heiser’s comparison of the Hebrew consonants behind “themselves” and “God,” and his proposal that the Masoretic reading reflects a protective scribal change."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected p. 10: verified Heiser’s comparison of the Hebrew consonants behind “themselves” and “God,” and his proposal that the Masoretic reading reflects a protective scribal change.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.56,
+        "matched_claim_terms": 14,
+        "claim_term_count": 25,
+        "supporting_pages": [
+          [
+            10,
+            10
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 3:13",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              6,
+              10
+            ],
+            "chapter_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "anchor_pages": [
+              10
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
+    },
+    {
+      "speaker": "Dr. Michael S. Heiser",
+      "source_locator": "Official transcript, pp. 9–13",
+      "original_explanation": "Heiser presents and endorses Aren Maier’s proposal that the Hebrew term opalim refers to male sexual organs rather than tumors or hemorrhoids. He reports that Maier’s interpretation draws on phallic votive objects from Ashkelon and Gath, and suggests that the golden mice may represent damage to crops. Heiser considers this a better explanation of the offerings but says the precise bodily affliction is unknown.",
+      "interpretive_qualifications": [
+        "The identification is Maier’s proposal, which Heiser favors; the transcript notes difficulties with the lexical evidence and does not establish the exact ailment. The crop-damage association for the mice is also proposed rather than certain."
+      ],
+      "evidence_classification": "secondary_source_report_of_evidence",
+      "research_domain": "Philistine archaeology and biblical interpretation",
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "1 Samuel 5:6-12"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 6:4-5"
+        }
+      ],
+      "id": "nbp451-opalim-interpretation-01",
+      "episode_id": "nbp-00e0db7308e7",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-451-1-samuel-5-6/",
+      "scripture_relationship_count": 2,
+      "review_status": "draft",
+      "editorial_review_state": {
+        "automated_text_matching": "completed",
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "substantive_ai_assisted_source_inspection": "completed",
+        "substantive_inspection_note": "Inspected pp. 9–13: verified Heiser’s account of Maier’s proposal, the Ashkelon and Gath votive evidence, Heiser’s preference for the sexual-affliction reading, and his qualification that the precise condition remains unknown."
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "AI-assisted dialogue inspection recorded; human approval remains pending."
+      },
+      "refinement_status": "revised_source_grounded",
+      "refinement_notes": "Inspected pp. 9–13: verified Heiser’s account of Maier’s proposal, the Ashkelon and Gath votive evidence, Heiser’s preference for the sexual-affliction reading, and his qualification that the precise condition remains unknown.",
+      "automated_grounding": {
+        "status": "Source support confirmed by automated inspection",
+        "engine_version": "3",
+        "checked_at": "2026-12-20",
+        "method": "automated transcript page inspection",
+        "locator_resolved": true,
+        "locator_changed": false,
+        "claim_term_coverage": 0.74,
+        "matched_claim_terms": 25,
+        "claim_term_count": 34,
+        "supporting_pages": [
+          [
+            9,
+            13
+          ]
+        ],
+        "relationship_checks": [
+          {
+            "reference": "1 Samuel 5:6-12",
+            "relationship_type": "primary_passage",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              9,
+              11
+            ],
+            "chapter_pages": [
+              1,
+              5,
+              6,
+              9,
+              11
+            ],
+            "anchor_pages": [
+              9,
+              11
+            ]
+          },
+          {
+            "reference": "1 Samuel 6:4-5",
+            "relationship_type": "supporting_scripture",
+            "status": "explicit_verse_in_transcript",
+            "support_level": "explicit_verse_or_overlapping_range",
+            "explicit_pages": [
+              8,
+              9,
+              11
+            ],
+            "chapter_pages": [
+              8,
+              9,
+              11
+            ],
+            "anchor_pages": [
+              9,
+              11
+            ]
+          }
+        ],
+        "speaker_check": {
+          "status": "consistent_with_transcript",
+          "surnames": [
+            "Heiser"
+          ]
+        },
+        "notes": [
+          "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
+        ],
+        "human_reviewed": false
+      }
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -171279,15 +173023,15 @@
       }
     ],
     "status_counts": {
-      "Source support confirmed by automated inspection": 356,
-      "Requires editorial clarification": 142,
+      "Source support confirmed by automated inspection": 363,
+      "Requires editorial clarification": 139,
       "Catalogue-level material": 5,
       "Duplicate or overlapping observation": 1,
       "New observation from substantive transcript inspection": 1
     },
     "human_reviewed": 0,
     "publication_eligible": 0,
-    "processed_observations": 505,
+    "processed_observations": 509,
     "remaining_observations": 0,
     "updated_at": "2026-12-21",
     "completed_at": "2026-12-20",
@@ -172141,10 +173885,42 @@
         ],
         "created_ids": [],
         "updated_at": "2026-12-21"
+      },
+      {
+        "batch": 31,
+        "label": "Autonomous dialogue inspection batch 31",
+        "inspected_ids": [
+          "nbp442-draft-01",
+          "nbp443-draft-01",
+          "nbp444-draft-01",
+          "nbp445-draft-01",
+          "nbp446-draft-01",
+          "nbp447-draft-01",
+          "nbp448-draft-01",
+          "nbp449-draft-01",
+          "nbp450-draft-01",
+          "nbp451-draft-01",
+          "nbp452-draft-01",
+          "nbp454-draft-01",
+          "nbp455-draft-01",
+          "nbp456-draft-01",
+          "nbp457-draft-01",
+          "nbp447-textual-nazirite-01",
+          "nbp448-election-revocation-01",
+          "nbp449-textual-emendation-01",
+          "nbp451-opalim-interpretation-01"
+        ],
+        "created_ids": [
+          "nbp447-textual-nazirite-01",
+          "nbp448-election-revocation-01",
+          "nbp449-textual-emendation-01",
+          "nbp451-opalim-interpretation-01"
+        ],
+        "updated_at": "2026-12-21"
       }
     ],
-    "completed_count": 465,
-    "remaining_pending_count": 40,
+    "completed_count": 484,
+    "remaining_pending_count": 25,
     "updated_at": "2026-12-21"
   }
 }
