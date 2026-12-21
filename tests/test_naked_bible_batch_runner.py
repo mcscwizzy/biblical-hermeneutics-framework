@@ -466,6 +466,16 @@ def test_note_page_parser_ignores_scripture_chapter_and_verse_numbers():
     assert runner._inspection_note_pages(note) == {2, 3}
 
 
+def test_locator_page_parser_stops_before_scripture_references():
+    locator = "Official transcript, pp. 6–7, 10, and 19–20: Revelation 12:6, 14"
+    assert runner.verification.cited_page_numbers(locator) == [6, 7, 10, 19, 20]
+
+
+def test_note_page_parser_reads_supported_multi_range_format_only():
+    note = "Inspected pp. 6–7 and 10: checked Revelation 12:6 and 14."
+    assert runner._inspection_note_pages(note) == {6, 7, 10}
+
+
 def test_consolidation_preserves_ids_review_state_rights_and_public_projection(tmp_path):
     manifest = _manifest()
     text_dir = tmp_path / "text"

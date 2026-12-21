@@ -1,3 +1,5 @@
+import csv
+
 from tools import naked_bible_verification as verification
 
 
@@ -36,6 +38,38 @@ def test_speaker_in_teacher_label_is_verified():
     result = verification.check_speaker(observation, episode, ["Teacher: Dr. Michael S. Heiser", "Dialogue."])
 
     assert result["status"] == "consistent_with_transcript"
+
+
+def test_guest_name_and_initials_label_verify_dialogue_speaker():
+    observation = {"speaker": "Tim Andrews"}
+    pages = ["Podcast title", "Dr. Heiser introduces Tim Andrews.", "TA: My name is Tim Andrews."]
+
+    result = verification.check_speaker(observation, {"title": "Test"}, pages)
+
+    assert result["status"] == "consistent_with_transcript"
+    assert result["dialogue_labels"] == ["TA"]
+
+
+def test_speaker_check_ignores_cited_scholars_in_descriptive_attribution():
+    observation = {
+        "speaker": "Dr. Michael S. Heiser, drawing on Lloyd Bailey and Rachel Elior"
+    }
+    pages = ["Teacher: Dr. Michael S. Heiser", "Heiser discusses the proposal."]
+
+    result = verification.check_speaker(observation, {"title": "Test"}, pages)
+
+    assert result["status"] == "consistent_with_transcript"
+    assert result["surnames"] == ["Heiser"]
+
+
+def test_speaker_check_verifies_multiple_active_speakers():
+    observation = {"speaker": "Holly Pivec, with Dr. Michael S. Heiser"}
+    pages = ["Teacher: Dr. Michael S. Heiser; Guest: Holly Pivec", "Dialogue."]
+
+    result = verification.check_speaker(observation, {"title": "Test"}, pages)
+
+    assert result["status"] == "consistent_with_transcript"
+    assert result["surnames"] == ["Pivec", "Heiser"]
 
 
 def test_book_only_support_prevents_automated_confirmation():
@@ -91,3 +125,21 @@ def test_reverification_reprocesses_old_grounding_once_and_keeps_history(tmp_pat
     assert second["observations"] == 0
     assert record["automated_grounding_history"][0]["status"] == "old"
     assert record["automated_grounding"]["engine_version"] == verification.VERIFICATION_ENGINE_VERSION
+
+
+def test_coverage_expands_cross_chapter_scripture_ranges(tmp_path):
+    manifest = {
+        "episodes": [{"id": "ep-1", "episode_number": 1}],
+        "observations": [{
+            "id": "draft-1", "episode_id": "ep-1", "review_status": "draft",
+            "scripture_relationships": [{
+                "reference": "Genesis 1:1-2:3", "relationship_type": "primary_passage"
+            }],
+        }],
+    }
+
+    verification.regenerate_coverage(manifest, tmp_path)
+
+    with (tmp_path / "draft-coverage-by-chapter.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert [(row["book"], row["chapter"]) for row in rows] == [("Genesis", "1"), ("Genesis", "2")]

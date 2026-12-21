@@ -39,10 +39,15 @@ the separate temporary result file.
    interpretive association must be labeled as such when the speaker does not
    make an explicit textual link.
 5. Set `source_locator` to the precise official transcript page or pages that
-   support the revised explanation and relationships. Use PDF page numbers.
-6. Write a distinct `substantive_inspection_note` for this observation. State
-   which dialogue pages you read and what specific argument, correction, or
-   qualification you verified. Generic notes are not acceptable.
+   support the revised explanation and relationships. Use PDF page numbers and
+   this machine-readable form: `Official transcript, p. 4` or
+   `Official transcript, pp. 4–6 and 9`.
+6. Write a distinct `substantive_inspection_note` for this observation. It must
+   begin with the exact machine-readable form `Inspected p. 4:` or
+   `Inspected pp. 4–6 and 9:`. After the colon, state what specific argument,
+   correction, or qualification you verified. Do not put a Bible reference,
+   timestamp, or explanatory text inside the opening page citation. Cite only
+   pages you actually inspected. Generic notes are not acceptable.
 7. Add an independent observation only when the inspected dialogue contains a
    distinct research claim that merits its own record. Do not split one claim
    into duplicates. New IDs must be unique, descriptive, and tied to one of the
@@ -71,7 +76,7 @@ Return exactly these top-level properties:
       "scripture_relationships": [
         {"relationship_type": "primary_passage", "reference": "Acts 14:8-20"}
       ],
-      "substantive_inspection_note": "Inspected pp. 2–3: ..."
+      "substantive_inspection_note": "Inspected pp. 2–3: verified the dialogue's qualified interpretation and its cited passage."
     }
   ],
   "new_observations": []

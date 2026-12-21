@@ -28,8 +28,8 @@ from framework.canonical_library.scripture import parse_scripture_reference
 
 TEXT_DIR_DEFAULT = Path.home() / "plaisio-source-cache/text"
 COVERAGE_DIR_DEFAULT = ROOT / "docs/narrative-explorer/naked-bible-transcript-audit"
-VERIFICATION_DATE = "2026-12-20"
-VERIFICATION_ENGINE_VERSION = "3"
+VERIFICATION_DATE = "2026-12-21"
+VERIFICATION_ENGINE_VERSION = "4"
 
 STATUS_CONFIRMED = "Source support confirmed by automated inspection"
 STATUS_CLARIFICATION = "Requires editorial clarification"
@@ -63,12 +63,6 @@ conversation discusses
 # Dr. Matt Halsted as guest; the explanations credit both in the argument.
 JOINT_SPEAKER_IDS = {f"nbp{n}-draft-01" for n in range(412, 423)}
 JOINT_SPEAKER = "Dr. Michael S. Heiser and Dr. Matt Halsted"
-
-CATALOGUE_IDS = {
-    "nbp346-draft-01", "nbp376-draft-01", "nbp421-draft-01",
-    "nbp440-draft-01", "nbp453-draft-01",
-}
-OVERLAP_IDS = {"nbp366-draft-01"}
 
 BOOK_ALIASES = {
     "Genesis": "Genesis|Gen", "Exodus": "Exodus|Exod|Ex", "Leviticus": "Leviticus|Lev",
@@ -151,12 +145,22 @@ def dialogue_pages(pages: list[str]) -> list[str]:
 
 def cited_page_numbers(locator: str) -> list[int]:
     result: list[int] = []
-    # Take the page clause after "p."/"pp." up to a parenthesis, semicolon, or URL,
-    # then read every page or page range in it (for example "pp. 11–13 and 15–17").
-    for clause in re.finditer(r"(?:pp?\.\s*)([^();]+)", locator):
-        text = clause.group(1)
-        text = re.split(r"\bapproximately\b|https?://", text)[0]
-        for match in re.finditer(r"(\d+)(?:\s*[–—-]\s*(\d+))?", text):
+    # Parse only the page-number list immediately after p./pp. Do not scan
+    # explanatory text that may follow the citation: it can contain Scripture
+    # chapter and verse numbers (for example, "pp. 7–8: Rev. 12:6, 14").
+    page_token = r"\d+(?:\s*[–—-]\s*\d+)?"
+    citation = re.compile(
+        r"\bpp?\.\s*("
+        + page_token
+        + r"(?:\s*,\s*(?:and\s+)?"
+        + page_token
+        + r"|\s+and\s+"
+        + page_token
+        + r")*)",
+        re.IGNORECASE,
+    )
+    for clause in citation.finditer(locator):
+        for match in re.finditer(r"(\d+)(?:\s*[–—-]\s*(\d+))?", clause.group(1)):
             start = int(match.group(1))
             end = int(match.group(2) or start)
             if end < start:
@@ -288,39 +292,83 @@ def best_windows(page_words: list[set[str]], keywords: set[str], limit: int = 4)
 
 def check_speaker(observation: dict, episode: dict, pages: list[str]) -> dict:
     speaker = observation.get("speaker", "")
-    raw_surnames = [part.split()[-1] for part in re.split(r"\band\b|,", speaker) if part.strip()]
-    surnames = [name for name in raw_surnames if re.sub(r"[^A-Za-z]", "", name)]
+    nicknames = re.findall(r"[“\"']([A-Z][A-Za-z-]+)[”\"']", speaker)
+    # Speaker fields can distinguish a speaker from scholars whose proposals
+    # they present. Check named people before those descriptive clauses, not
+    # every proper name in the entire attribution string.
+    speaker_names = re.sub(r"\([^)]*\)", " ", speaker)
+    speaker_names = re.split(
+        r"\b(?:presenting|drawing on|citing|engaging|reporting|evaluating|"
+        r"quoting|reading|summarizing|responding to|adding|raising|"
+        r"interpreting|discussing)\b",
+        speaker_names,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0]
+    person_pattern = re.compile(
+        r"(?:\b(?:Dr|Professor|Prof)\.?\s+)?"
+        r"([A-Z][A-Za-z'’.-]*(?:\s+(?:[A-Z][A-Za-z'’.-]*|[A-Z]\.|[a-z]{1,3}[A-Z][A-Za-z'’.-]*)){1,2})"
+    )
+    name_parts = []
+    for match in person_pattern.finditer(speaker_names):
+        parts = [re.sub(r"['’]s$", "", part).rstrip(".") for part in match.group(1).split()]
+        if parts:
+            name_parts.append(parts)
+    surnames = [parts[-1] for parts in name_parts]
     header = pages[0] if pages else ""
-    dialogue_labels = " ".join(re.findall(r"(?m)^\s*[A-Z]{1,4}:", "\n".join(pages)))
+    dialogue = "\n".join(pages)
+    label_matches = list(re.finditer(r"(?<![A-Za-z])([A-Z]{1,4}):\s*", dialogue))
+    turns = [(match.group(1), dialogue[match.end():label_matches[index + 1].start()
+                                          if index + 1 < len(label_matches) else len(dialogue)])
+             for index, match in enumerate(label_matches)]
+    label_initials = {label.upper() for label, _ in turns}
     # A name in a later discussion is not evidence that the person is a speaker.
     # Require a transcript header or an explicit Teacher/Guest/Host label.
     labels = re.findall(r"(?i)\b(?:teacher|guest|host|speaker|interviewer)\s*:\s*([^.;]{2,100})", header)
     matched = {}
-    for name in surnames:
-        pieces = [re.sub(r"[^A-Za-z]", "", piece) for piece in re.split(r"[-\s]+", name)]
-        pieces = [piece for piece in pieces if piece]
-        pattern = r"[- ]?".join(re.escape(piece) for piece in pieces)
-        name_rx = r"(?<![A-Za-z])" + pattern + r"(?![A-Za-z])"
-        matched[name] = bool(pattern and (re.search(name_rx, header, re.I) or
-                                           any(re.search(name_rx, label, re.I) for label in labels)))
+    for parts in name_parts:
+        surname = parts[-1]
+        surname_parts = re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?=[A-Z]|$)", parts[-1]) or [parts[-1]]
+        surname_initials = "".join(part[0].upper() for part in surname_parts)
+        candidate_initials = {
+            parts[0][0].upper() + surname_initials,
+            "".join(part[0].upper() for part in parts[:-1]) + surname_initials,
+        }
+        candidate_initials.update(alias[0].upper() + surname_initials for alias in nicknames)
+        def name_pattern(selected_parts: list[str]) -> str:
+            tokens = []
+            for part in selected_parts:
+                chunks = re.findall(r"[A-Za-z]+", part)
+                tokens.append(r"[-\s.]*".join(re.escape(chunk) for chunk in chunks))
+            return r"[-\s.]+".join(tokens)
+
+        patterns = [name_pattern(parts)]
+        if len(parts) > 2:
+            patterns.append(name_pattern([parts[0], parts[-1]]))
+        patterns.extend(name_pattern([alias, parts[-1]]) for alias in nicknames)
+        name_rx = r"(?<![A-Za-z])(?:" + "|".join(patterns) + r")(?![A-Za-z])"
+        role_match = bool(re.search(name_rx, header, re.I) or
+                          any(re.search(name_rx, label, re.I) for label in labels))
+        # Many official transcripts identify guests in the host's introduction
+        # and use initials as their turn labels. Require both the full name in
+        # transcript text and a matching initials label; surname-only mentions
+        # do not verify a speaker.
+        turn_match = bool(candidate_initials & label_initials and re.search(name_rx, dialogue, re.I))
+        matched[surname] = role_match or turn_match
     if matched and all(matched.values()):
         status = "consistent_with_transcript"
     elif matched:
         status = "speaker_name_not_found"
     else:
         status = "speaker_missing"
-    return {"status": status, "surnames": surnames, "header": header[:400], "labels_present": bool(dialogue_labels)}
+    return {"status": status, "surnames": surnames, "header": header[:400],
+            "labels_present": bool(label_initials), "dialogue_labels": sorted(label_initials)}
 
 
 def classify(observation: dict, episode: dict, pages: list[str] | None,
              coverage: float, matched: int, keywords: int, relationship_checks: list[dict],
              resolved: bool, speaker_check: dict, locator_changed: bool) -> tuple[str, list[str]]:
-    oid = observation["id"]
     notes: list[str] = []
-    if oid in OVERLAP_IDS:
-        return STATUS_OVERLAP, ["Overlaps nb366-revelation-daniel-council on the Revelation 4–5 / Daniel 7 courtroom imagery; keep one focused record or state a distinct claim."]
-    if oid in CATALOGUE_IDS:
-        return STATUS_CATALOGUE, ["Explanation remains an episode-level summary rather than a bounded interpretive argument; retained for catalogue-level disposition or later rewrite."]
     if pages is None:
         return STATUS_INVESTIGATE, ["No extracted transcript text is available locally."]
     if not resolved:
@@ -608,9 +656,13 @@ def regenerate_coverage(manifest: dict, output_dir: Path) -> dict:
         match = nb.REFERENCE_RE.fullmatch(reference)
         return match.group(1) if match else None
 
-    def chapter_of(reference: str) -> tuple[str, str] | None:
-        match = re.match(r"^(.*?)\s+(\d+)(?::|$)", reference)
-        return (match.group(1), match.group(2)) if match else None
+    def chapters_of(reference: str) -> list[tuple[str, str]]:
+        parsed = parse_scripture_reference(reference, book_alias_lookup=nb.BOOK_ALIAS_LOOKUP)
+        if parsed is None or parsed.start_chapter is None:
+            return []
+        end_chapter = parsed.end_chapter or parsed.start_chapter
+        return [(parsed.book, str(chapter))
+                for chapter in range(parsed.start_chapter, end_chapter + 1)]
 
     # By book
     book_obs: dict[str, set] = defaultdict(set)
@@ -638,12 +690,11 @@ def regenerate_coverage(manifest: dict, output_dir: Path) -> dict:
     chapter_ranges: dict[tuple[str, str], set] = defaultdict(set)
     for record in drafts:
         for relation in record.get("scripture_relationships", []):
-            parsed = chapter_of(relation.get("reference", ""))
-            if not parsed:
-                continue
-            chapter_obs[parsed].add(record["id"])
-            chapter_rel[parsed] += 1
-            chapter_ranges[parsed].add(relation["reference"])
+            reference = relation.get("reference", "")
+            for chapter in chapters_of(reference):
+                chapter_obs[chapter].add(record["id"])
+                chapter_rel[chapter] += 1
+                chapter_ranges[chapter].add(reference)
     rows = []
     for (book, chapter) in sorted(chapter_obs, key=lambda item: (item[0], int(item[1]))):
         rows.append(["draft", book, chapter, len(chapter_obs[(book, chapter)]),
