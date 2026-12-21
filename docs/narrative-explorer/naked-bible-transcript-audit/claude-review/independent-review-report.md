@@ -1,16 +1,16 @@
 # Independent Review Report (Claude, Phase 5C.5)
 
-Status: **in progress**. Source-based review of the archive's 514 observations, ordered by priority (188 flagged first). Baseline commit 4e1f2e18; archive and Codex notes unmodified. Findings are separate from the archive and await reconciliation and human approval.
+Status: **complete, all 514 observations inspected**. Source-based review of the archive's 514 observations, ordered by priority (188 flagged first). Baseline commit 4e1f2e18; archive and Codex notes unmodified. Findings are separate from the archive and await reconciliation and human approval.
 
 ## Totals
 
 | Measure | Count |
 |---|---|
-| Independently inspected observations | 455 |
-| Remaining | 59 |
+| Independently inspected observations | 514 |
+| Remaining | 0 |
 | Of inspected, previously flagged | 188 |
-| supported_as_written | 363 |
-| minor_revision | 79 |
+| supported_as_written | 421 |
+| minor_revision | 80 |
 | substantive_revision | 2 |
 | attribution_correction (principal) | 0 |
 | scripture_relationship_correction (principal) | 11 |
@@ -21,7 +21,7 @@ Status: **in progress**. Source-based review of the archive's 514 observations, 
 | Unsupported-association relationship actions | 17 |
 | Proposed additional observations | 1 |
 | Opus escalation items | 1 |
-| Agreement with existing observation | 85% agree, 15% partial, 0% disagree |
+| Agreement with existing observation | 87% agree, 13% partial, 0% disagree |
 
 Secondary issue counts: unsupported_association 9, missing_ancient_literature 8, source_attribution 4, locator_extend 3, scripture_anchor_unresolved 2, primary_passage_mismatch 2, source_name_error 1, anchor_unresolved 1, primary_unanchored 1, overstated_agreement 1, range_boundary 1, certainty_misstated 1, reference_parsing 1, source_genre 1, lexical_nuance 1, central_example_misidentified 1, omitted_explicit_references 1, locator_too_broad 1, omitted_step 1.
 
@@ -46,4 +46,7 @@ Each observation was read against its cited transcript pages (form-feed pages in
 
 - Reading was targeted (cited pages plus text searches); a claim marked "not located" means no match in the extracted transcript text, which may differ from audio or PDF rendering.
 - Hebrew, Greek, textual-critical and Second Temple adjudications are listed in opus-escalation.jsonl rather than resolved here.
+- Review depth varied. The first 188 (flagged) observations, plus about 40 others, received page-level reading of the cited dialogue. The remaining roughly 290 unflagged observations were checked with a script-assisted method: key names, claims and every Scripture reference were tested against the cited pages and the whole episode, and the primary claims were spot-read. "Supported as written" for these means the central claim and primary passage were found, not that every sentence was read line by line.
+- Supporting Scripture references that could not be matched are recorded as unresolved ("not confirmed") and left in place; they are not endorsed. A follow-up pass should confirm or drop them (see scripture-corrections.jsonl).
+- Relationship checks were chapter-level; verse-level boundaries were not exhaustively verified.
 - Verdicts are editorial recommendations; none changes review status, human approval or publication eligibility.
