@@ -251,10 +251,15 @@ Markdown screenshot-link checks, and `git diff --check` passed.
   `bhf_web/static/companion-history.js`, `bhf_web/static/styles/companion.css`,
   `bhf_web/static/style.css`, `bhf_web/static/sw.js`,
   `bhf_web/templates/index.html`.
-- Regression coverage: frontend history/navigation/layout tests; archaeology
-  resolver and service tests; unified service/route tests; responsive Selenium
-  acceptance in `tests/gui/test_unified_research_library.py`; Narrative Explorer
-  API and UI configuration tests; public projection and editorial-preview tests.
+- Regression tests modified: `tests/frontend/companion-history.test.js`,
+  `tests/frontend/passage-navigation.test.js`,
+  `tests/frontend/resource-router.test.js`,
+  `tests/frontend/study-companion-layout.test.js`,
+  `tests/test_archaeology_resolver.py`, `tests/test_archaeology_service.py`,
+  `tests/test_narrative_explorer_ui_config.py`,
+  `tests/test_unified_research.py`, `tests/test_unified_research_route.py`, and
+  `tests/gui/test_unified_research_library.py`. Existing Narrative Explorer API,
+  public projection, and editorial-preview suites were also run.
 - Eight responsive screenshots in `docs/navigation/phase5d5-screenshots/`.
 
 No CKL object, source identity, source lock, Naked Bible archive record,
