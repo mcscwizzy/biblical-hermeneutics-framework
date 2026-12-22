@@ -56,7 +56,7 @@ All six reproduce on clean master; introduced by NE-11: **no**. No direct reader
 3. `docs/narrative-explorer/coverage-audit/methodology-validation.json`
 4. `docs/narrative-explorer/ne6/04-map-focus-and-database-validation.md`
 5. `docs/narrative-explorer/ne7/06-performance-and-regressions.md`
-6. `docs/superpowers/plans/2026-09-16-assistant-handoff.md`
+6. `docs/archive/superpowers/plans/2026-09-16-assistant-handoff.md`
 7. `.bhf-data/bhf-commentary-candidates/genesis-g0-evidence-census/genesis-evidence-census.json`
 8. `.bhf-data/bhf-commentary-candidates/genesis-g5b-jacob-esau-return-evidence-expansion/g5b-existing-evidence-audit.json`
 9. `.bhf-data/bhf-commentary-candidates/genesis-g5b-jacob-esau-return-evidence-expansion/g5b-final-ckl-identities.json`
