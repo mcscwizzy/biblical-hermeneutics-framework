@@ -8,7 +8,7 @@
     "narrative_explorer",
     "themes", "timeline", "cross_references", "historical_context",
     "cultural_context", "original_audience", "literary_context", "covenant_context",
-    "understand_passage", "browse_research", "naked_bible", "naked_bible_preview",
+    "understand_passage", "browse_research", "research_trail", "naked_bible", "naked_bible_preview",
   ]);
   const CONTEXT_TOPICS = [
     {id: "historical_context", title: "Historical Context"},
@@ -38,6 +38,7 @@
     let activePassageKey = "";
     let activePlacesLocationsView = null;
     let researchLibrarySession = null;
+    let researchTrailSession = null;
     const explorer = window.BHFNarrativeExplorer;
     const subjectLoader = explorer?.createSubjectLoader?.();
     let narrativeTrail = null;
@@ -93,6 +94,10 @@
       if (resourceId !== "browse_research") {
         researchLibrarySession?.dispose?.();
         researchLibrarySession = null;
+      }
+      if (resourceId !== "research_trail") {
+        researchTrailSession?.dispose?.();
+        researchTrailSession = null;
       }
       const hasRequestedView = isNarrativeExplorer && Object.hasOwn(routeOptions, "view");
       const requestedView = hasRequestedView
@@ -212,6 +217,8 @@
           await renderNakedBiblePassagePreview(selection, requestSequence, controller.signal);
         } else if (resourceId === "browse_research") {
           renderUnifiedResearchLibrary(routeOptions, requestSequence);
+        } else if (resourceId === "research_trail") {
+          renderResearchTrail(routeOptions, requestSequence);
         } else if (routeOptions.mode === "explore") {
           await renderExplore(resourceId, requestSequence, controller.signal);
         } else {
@@ -381,6 +388,8 @@
       narrativeSession?.close?.();
       researchLibrarySession?.dispose?.();
       researchLibrarySession = null;
+      researchTrailSession?.dispose?.();
+      researchTrailSession = null;
       activeResourceId = "";
       activePassageKey = "";
       host.hidden = true;
@@ -1169,6 +1178,23 @@
           mode: "explore",
           label: resourceId === "maps" ? "Biblical Geography" : resourceId === "commentary" ? "Tyndale Study Notes" : "Archaeology",
         }),
+        onOpenTrail: (trail, behavior = {}) => {
+          const trailId = String(trail?.trail_id || "").trim();
+          if (!trailId) return;
+          const preview = behavior.preview === true && window.BHFRuntimeConfig?.editorialPreviewEnabled === true;
+          options.openResource?.("research_trail", {
+            trailId,
+            stepOrder: 1,
+            preview,
+            label: "Research trail",
+            trailReader: {
+              trailId,
+              stepOrder: 1,
+              preview,
+              originMode: window.BHFStudyCompanion?.getState?.().mode === "explore" ? "explore" : "passage",
+            },
+          });
+        },
         onOpenDetail: (record) => {
           const targetId = String(record?.navigation?.target_id || "").trim();
           if (!targetId) return;
@@ -1197,6 +1223,45 @@
       if (requestSequence !== sequence) {
         researchLibrarySession.dispose();
         researchLibrarySession = null;
+      }
+    }
+
+    function renderResearchTrail(routeOptions, requestSequence) {
+      researchTrailSession?.dispose?.();
+      researchTrailSession = null;
+      const reader = window.BHFResearchTrailReader;
+      if (!reader?.create) {
+        renderError(host, "The research trail view could not be loaded.");
+        return;
+      }
+      const trailState = routeOptions?.trailReader || {
+        trailId: routeOptions?.trailId || "",
+        stepOrder: routeOptions?.stepOrder || 1,
+        preview: routeOptions?.preview === true,
+      };
+      host.scrollTop = 0;
+      researchTrailSession = reader.create({
+        host,
+        state: trailState,
+        onStateChange: (next, behavior = {}) => options.onResearchTrailChange?.(next, behavior),
+        onOpenScripture: (reference) => options.openConnectedPassage?.(reference),
+        onReturnToOriginalPassage: (state) => options.returnToOriginPassage?.(state),
+        onReturnToResearch: (state) => {
+          options.openResource?.("browse_research", {
+            mode: state.originMode === "explore" ? "explore" : "passage",
+            researchState: state.returnResearchState || {scope: "trails", preview: state.preview === true},
+            label: "Research library",
+          });
+        },
+        onReturnToPassage: () => options.returnToPassage?.(),
+        renderObservationDetail: (body, detail) => {
+          body.replaceChildren(nakedBibleDetailBody(detail));
+        },
+      });
+      host.setAttribute("aria-busy", "false");
+      if (requestSequence !== sequence) {
+        researchTrailSession?.dispose?.();
+        researchTrailSession = null;
       }
     }
 
@@ -2155,6 +2220,55 @@
       }
     }
 
+    function nakedBibleDetailBody(detail, discoveryRelationship = null) {
+      const title = detail.episode?.title || "Naked Bible Podcast observation";
+      const body = resourceBody(title, detail.editorial_preview ? "Local editorial draft · publication eligibility pending" : "Reviewed research observation");
+      appendDiscoveryRelationship(body, discoveryRelationship);
+      appendDiscoveryField(body, "Observation", detail.original_explanation);
+      appendDiscoveryField(body, "Episode", [
+        detail.episode?.episode_number ? `Episode ${detail.episode.episode_number}` : "",
+        detail.episode?.publication_date || "",
+      ].filter(Boolean).join(" · "));
+      appendDiscoveryField(body, "Speaker", detail.speaker);
+      appendDiscoveryField(body, "Source locator", detail.source_locator);
+      appendDiscoveryField(body, "Evidence classification", detail.evidence_classification?.replaceAll("_", " "));
+      if (detail.editorial_preview) appendDiscoveryField(body, "Verification status", detail.verification_status?.label);
+      (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
+      (detail.competing_interpretations || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional interpretation" : "Competing interpretation", note));
+      (detail.scripture_relationships || []).forEach((relationship, index) => appendDiscoveryField(body, index ? "Additional Scripture relationship" : "Scripture relationship", `${relationship.reference} · ${relationship.relationship_type?.replaceAll("_", " ") || "related context"}`));
+      (detail.comparative_literature || []).forEach((source, index) => appendDiscoveryField(body, index ? "Additional comparative literature" : "Comparative literature", `${source.work}: ${source.relationship}`));
+      (detail.verification_status?.open_tasks || []).forEach((task) => {
+        appendDiscoveryField(body, `Open verification task${task.queue_id ? ` · ${task.queue_id}` : ""}`, task.task || String(task));
+      });
+      if (Array.isArray(detail.draft_research_trails) && detail.draft_research_trails.length) {
+        const trails = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Draft research trail context";
+        trails.append(summary);
+        detail.draft_research_trails.forEach((trail) => {
+          const note = document.createElement("p");
+          note.textContent = [trail.title, `Step ${trail.step_order}`, trail.linking_rationale, ...(trail.caveats || [])].filter(Boolean).join(" · ");
+          trails.append(note);
+        });
+        body.append(trails);
+      }
+      const source = document.createElement("a");
+      source.href = detail.official_source_url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "Open official episode ↗";
+      body.append(source);
+      if (detail.episode?.transcript_url) {
+        const transcript = document.createElement("a");
+        transcript.href = detail.episode.transcript_url;
+        transcript.target = "_blank";
+        transcript.rel = "noopener noreferrer";
+        transcript.textContent = "Open official transcript ↗";
+        body.append(transcript);
+      }
+      return body;
+    }
+
     async function openNakedBibleDetail(observationId, discoveryRelationship = null, detailSource = "") {
       const normalized = String(observationId || "").trim();
       if (!normalized) return;
@@ -2171,52 +2285,7 @@
           : `/api/research/naked-bible/observations/${encodeURIComponent(normalized)}`;
         const detail = await requestJson(endpoint, controller.signal);
         if (requestSequence !== sequence) return;
-        const title = detail.episode?.title || "Naked Bible Podcast observation";
-        const body = resourceBody(title, detail.editorial_preview ? "Local editorial draft · publication eligibility pending" : "Reviewed research observation");
-        appendDiscoveryRelationship(body, discoveryRelationship);
-        appendDiscoveryField(body, "Observation", detail.original_explanation);
-        appendDiscoveryField(body, "Episode", [
-          detail.episode?.episode_number ? `Episode ${detail.episode.episode_number}` : "",
-          detail.episode?.publication_date || "",
-        ].filter(Boolean).join(" · "));
-        appendDiscoveryField(body, "Speaker", detail.speaker);
-        appendDiscoveryField(body, "Source locator", detail.source_locator);
-        appendDiscoveryField(body, "Evidence classification", detail.evidence_classification?.replaceAll("_", " "));
-        if (detail.editorial_preview) appendDiscoveryField(body, "Verification status", detail.verification_status?.label);
-        (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
-        (detail.competing_interpretations || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional interpretation" : "Competing interpretation", note));
-        (detail.scripture_relationships || []).forEach((relationship, index) => appendDiscoveryField(body, index ? "Additional Scripture relationship" : "Scripture relationship", `${relationship.reference} · ${relationship.relationship_type?.replaceAll("_", " ") || "related context"}`));
-        (detail.comparative_literature || []).forEach((source, index) => appendDiscoveryField(body, index ? "Additional comparative literature" : "Comparative literature", `${source.work}: ${source.relationship}`));
-        (detail.verification_status?.open_tasks || []).forEach((task) => {
-          appendDiscoveryField(body, `Open verification task${task.queue_id ? ` · ${task.queue_id}` : ""}`, task.task || String(task));
-        });
-        if (Array.isArray(detail.draft_research_trails) && detail.draft_research_trails.length) {
-          const trails = document.createElement("details");
-          const summary = document.createElement("summary");
-          summary.textContent = "Draft research trail context";
-          trails.append(summary);
-          detail.draft_research_trails.forEach((trail) => {
-            const note = document.createElement("p");
-            note.textContent = [trail.title, `Step ${trail.step_order}`, trail.linking_rationale, ...(trail.caveats || [])].filter(Boolean).join(" · ");
-            trails.append(note);
-          });
-          body.append(trails);
-        }
-        const source = document.createElement("a");
-        source.href = detail.official_source_url;
-        source.target = "_blank";
-        source.rel = "noopener noreferrer";
-        source.textContent = "Open official episode ↗";
-        body.append(source);
-        if (detail.episode?.transcript_url) {
-          const transcript = document.createElement("a");
-          transcript.href = detail.episode.transcript_url;
-          transcript.target = "_blank";
-          transcript.rel = "noopener noreferrer";
-          transcript.textContent = "Open official transcript ↗";
-          body.append(transcript);
-        }
-        commit(body);
+        commit(nakedBibleDetailBody(detail, discoveryRelationship));
       } catch (error) {
         if (error?.name !== "AbortError" && requestSequence === sequence) {
           if (discoveryRelationship) renderDiscoveryFailure(error?.message || "This episode observation could not be loaded.", discoveryRelationship);

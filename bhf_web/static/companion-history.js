@@ -104,8 +104,12 @@
         ? value.contextTopicId
         : "historical_context";
     }
-    if (resource === "browse_research") {
+    if (resource === "browse_research" || resource === "research_trail") {
       snapshot.researchState = normalizeResearchState(value.researchState);
+    }
+    if (resource === "research_trail") {
+      const trailReader = normalizeTrailReader(value.trailReader);
+      if (trailReader) snapshot.trailReader = trailReader;
     }
     if (["canonical", "archaeology", "naked_bible"].includes(resource) && typeof value.detailId === "string") {
       const detailId = historyText(value.detailId, 240);
@@ -236,9 +240,30 @@
     return selection;
   }
 
+  function normalizeTrailReader(value) {
+    if (!value || typeof value !== "object") return null;
+    const trailId = historyText(value.trailId, 160);
+    if (!trailId) return null;
+    const result = {
+      trailId,
+      stepOrder: positiveInteger(value.stepOrder) || 1,
+      preview: value.preview === true,
+      connectedPassage: historyText(value.connectedPassage, 160),
+    };
+    const originSelection = normalizeSelection(value.originSelection);
+    if (originSelection) result.originSelection = originSelection;
+    const originReader = normalizeReaderState(value.originReader);
+    if (originReader) result.originReader = originReader;
+    if (value.originMode === "explore") result.originMode = "explore";
+    if (value.returnResearchState && typeof value.returnResearchState === "object") {
+      result.returnResearchState = normalizeResearchState(value.returnResearchState);
+    }
+    return result;
+  }
+
   function normalizeResearchState(value) {
     if (!value || typeof value !== "object") return {scope: "all"};
-    const scopes = new Set(["all", "passage", "general_research", "hermeneutical_principles"]);
+    const scopes = new Set(["all", "passage", "trails", "general_research", "hermeneutical_principles"]);
     const scope = scopes.has(value.scope) ? value.scope : "all";
     return {
       scope,

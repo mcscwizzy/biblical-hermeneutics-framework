@@ -20,6 +20,7 @@
     let requestSequence = 0;
     let controller = null;
     let payload = null;
+    let trailsAvailable = Boolean(options.trailsAvailable);
     let disposed = false;
 
     const root = document.createElement("section");
@@ -32,7 +33,9 @@
       const heading = document.createElement("header");
       heading.className = "unified-research-header";
       const title = document.createElement("h3");
-      title.textContent = state.scope === "passage" ? `Research linked to ${selection.reference || state.reference || "this passage"}` : "Research library";
+      title.textContent = state.scope === "passage"
+        ? `Research linked to ${selection.reference || state.reference || "this passage"}`
+        : state.scope === "trails" ? "Research Trails" : "Research library";
       heading.append(title);
       if (state.scope === "passage") {
         const back = button(`Return to ${selection.reference || "passage"}`, "unified-research-return");
@@ -52,6 +55,24 @@
           browseButton("Tyndale Study Notes", () => options.onOpenCollection?.("commentary")),
           browseButton("Naked Bible episode catalogue", () => options.onOpenExternal?.("/research/naked-bible")),
         );
+        if (trailsAvailable || state.scope === "trails") {
+          const trailPreview = options.editorialPreviewEnabled === true;
+          browse.append(
+            browseButton(
+              trailPreview ? "Research Trails · local preview" : "Research Trails",
+              () => updateState({
+                scope: "trails",
+                preview: trailPreview,
+                subject: "",
+                source: "",
+                evidence_classification: "",
+                collection: "",
+                cursor: "",
+                previousCursors: [],
+              }),
+            ),
+          );
+        }
         if (options.editorialPreviewEnabled === true) {
           browse.append(
             browseButton("General Research · local preview", () => updateState({scope: "general_research", collection: "general_research", preview: true, cursor: "", previousCursors: []})),
@@ -63,55 +84,59 @@
 
       const form = document.createElement("form");
       form.className = "unified-research-filters";
-      const query = inputField("Search research", "search", state.query || "");
+      const trailScope = state.scope === "trails";
+      const query = inputField(trailScope ? "Search research trails" : "Search research", "search", state.query || "");
       query.input.autocomplete = "off";
-      query.input.setAttribute("aria-label", "Search titles, explanations, references, and sources");
+      query.input.setAttribute("aria-label", trailScope
+        ? "Search trail titles, descriptions, and recorded metadata"
+        : "Search titles, explanations, references, and sources");
       form.append(query.label);
       const reference = inputField("Scripture reference", "text", state.reference || "");
-      reference.input.placeholder = "e.g. Psalm 82:1–8";
+      reference.input.placeholder = trailScope ? "e.g. Psalm 82:1–8" : "e.g. Psalm 82:1–8";
+      reference.input.setAttribute("aria-label", trailScope
+        ? "Filter trails by recorded Scripture anchors"
+        : "Filter research by recorded Scripture reference");
       form.append(reference.label);
-      const subjects = selectField("Subject", "subject", SUBJECTS, state.subject || "", "All subjects");
-      form.append(subjects.label);
-      const sourceOptions = (payload?.facets?.sources || []).map((item) => [item.id, item.label]);
-      const sources = selectField("Source", "source", sourceOptions, state.source || "", "All sources");
-      form.append(sources.label);
-      const evidenceOptions = (payload?.facets?.evidence_classifications || []).map((item) => [item.id, item.label]);
-      const evidence = selectField("Evidence classification", "evidence_classification", evidenceOptions, state.evidence_classification || "", "All classifications");
-      form.append(evidence.label);
-      const submit = button("Search", "unified-research-submit");
+      let subjects = null;
+      let sourceField = null;
+      let evidenceField = null;
+      if (!trailScope) {
+        subjects = selectField("Subject", "subject", SUBJECTS, state.subject || "", "All subjects");
+        form.append(subjects.label);
+        const sourceOptions = (payload?.facets?.sources || []).map((item) => [item.id, item.label]);
+        sourceField = selectField("Source", "source", sourceOptions, state.source || "", "All sources");
+        form.append(sourceField.label);
+        const evidenceOptions = (payload?.facets?.evidence_classifications || []).map((item) => [item.id, item.label]);
+        evidenceField = selectField("Evidence classification", "evidence_classification", evidenceOptions, state.evidence_classification || "", "All classifications");
+        form.append(evidenceField.label);
+      }
+      const submit = button(trailScope ? "Search trails" : "Search", "unified-research-submit");
       submit.type = "submit";
       form.append(submit);
+      const collect = () => ({
+        query: query.input.value.trim(),
+        reference: reference.input.value.trim(),
+        subject: subjects ? subjects.select.value : state.subject || "",
+        source: sourceField ? sourceField.select.value : state.source || "",
+        evidence_classification: evidenceField ? evidenceField.select.value : state.evidence_classification || "",
+        cursor: "",
+        previousCursors: [],
+      });
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        updateState({
-          query: query.input.value.trim(),
-          reference: reference.input.value.trim(),
-          subject: subjects.select.value,
-          source: sources.select.value,
-          evidence_classification: evidence.select.value,
-          cursor: "",
-          previousCursors: [],
-        });
+        updateState(collect());
       });
-      [subjects.select, sources.select, evidence.select].forEach((select) => {
-        select.addEventListener("change", () => {
-          updateState({
-            query: query.input.value.trim(),
-            reference: reference.input.value.trim(),
-            subject: subjects.select.value,
-            source: sources.select.value,
-            evidence_classification: evidence.select.value,
-            cursor: "",
-            previousCursors: [],
-          });
-        });
+      [subjects?.select, sourceField?.select, evidenceField?.select].filter(Boolean).forEach((select) => {
+        select.addEventListener("change", () => updateState(collect()));
       });
       root.append(form);
 
       if (options.editorialPreviewEnabled === true && state.preview) {
         const disclosure = document.createElement("p");
         disclosure.className = "unified-research-preview-disclosure";
-        disclosure.textContent = "Local editorial preview: these Naked Bible observations remain drafts and are not publication eligible.";
+        disclosure.textContent = state.scope === "trails"
+          ? "Local editorial preview: these research trails remain drafts and are not publication eligible."
+          : "Local editorial preview: these Naked Bible observations remain drafts and are not publication eligible.";
         root.append(disclosure);
       }
       const status = document.createElement("p");
@@ -135,7 +160,7 @@
       root.append(pagination);
       const collectionLinks = document.createElement("div");
       collectionLinks.className = "unified-research-footer-links";
-      if (state.scope !== "passage") {
+      if (state.scope !== "passage" && state.scope !== "trails") {
         collectionLinks.append(
           browseButton("Open the Naked Bible Podcast episode catalogue", () => options.onOpenExternal?.("/research/naked-bible")),
           browseButton("Open Archaeology collection", () => options.onOpenCollection?.("archaeology")),
@@ -181,16 +206,22 @@
       controller?.abort();
       controller = new AbortController();
       renderShell();
-      setBusy(true, "Loading research from available sources…");
+      const trailScope = state.scope === "trails";
+      setBusy(true, trailScope ? "Loading research trails…" : "Loading research from available sources…");
       try {
-        const params = new URLSearchParams({scope: state.scope, limit: "20"});
-        for (const key of ["book", "chapter", "verse_start", "verse_end", "reference", "query", "subject", "source", "evidence_classification", "collection", "cursor"]) {
-          const value = key === "query" ? state.query : state[key];
-          if (value !== undefined && value !== null && String(value) !== "") params.set(key === "query" ? "q" : key, String(value));
+        const params = new URLSearchParams(trailScope ? {limit: "50"} : {scope: state.scope, limit: "20"});
+        if (trailScope) {
+          if (state.query) params.set("q", state.query);
+          if (state.reference) params.set("reference", state.reference);
+        } else {
+          for (const key of ["book", "chapter", "verse_start", "verse_end", "reference", "query", "subject", "source", "evidence_classification", "collection", "cursor"]) {
+            const value = key === "query" ? state.query : state[key];
+            if (value !== undefined && value !== null && String(value) !== "") params.set(key === "query" ? "q" : key, String(value));
+          }
+          if (Array.isArray(state.selected_verses) && state.selected_verses.length) params.set("selected_verses", state.selected_verses.join(","));
         }
-        if (Array.isArray(state.selected_verses) && state.selected_verses.length) params.set("selected_verses", state.selected_verses.join(","));
         if (state.preview && options.editorialPreviewEnabled === true) params.set("preview", "true");
-        const response = await fetch(`/api/research/library?${params}`, {
+        const response = await fetch(`${trailScope ? "/api/research/trails" : "/api/research/library"}?${params}`, {
           headers: {Accept: "application/json"},
           cache: "no-store",
           credentials: "same-origin",
@@ -200,7 +231,15 @@
         const nextPayload = await response.json();
         if (sequence !== requestSequence || controller.signal.aborted || disposed) return;
         payload = nextPayload;
-        renderPayload();
+        if (trailScope) {
+          trailsAvailable = nextPayload.available === true;
+          renderTrailPayload();
+        } else {
+          if (payload?.research_trails && typeof payload.research_trails.available === "boolean") {
+            trailsAvailable = payload.research_trails.available;
+          }
+          renderPayload();
+        }
       } catch (error) {
         if (error?.name === "AbortError" || sequence !== requestSequence || disposed) return;
         const status = root.querySelector("[data-research-status]");
@@ -213,6 +252,80 @@
       } finally {
         if (sequence === requestSequence && !disposed) setBusy(false);
       }
+    }
+
+    function renderTrailPayload() {
+      renderShell();
+      const status = root.querySelector("[data-research-status]");
+      const results = root.querySelector("[data-research-results]");
+      const trails = Array.isArray(payload?.trails) ? payload.trails : [];
+      const total = Number(payload?.total || trails.length || 0);
+      if (status) {
+        status.className = "unified-research-status completeness-complete";
+        status.removeAttribute("role");
+        status.textContent = trails.length
+          ? `${total} matching research trail${total === 1 ? "" : "s"}${payload?.has_more ? ` · showing first ${trails.length}` : ""}.`
+          : "No research trails matched these filters. Public research trails appear only when eligible trail records exist.";
+      }
+      root.querySelector("[data-research-source-status]")?.replaceChildren();
+      if (results) {
+        if (!trails.length) {
+          const empty = document.createElement("li");
+          empty.className = "unified-research-empty";
+          empty.textContent = "No research trails are available here.";
+          results.replaceChildren(empty);
+        } else {
+          results.replaceChildren(...trails.map(renderTrailRecord));
+        }
+      }
+      root.querySelector("[data-research-pagination]")?.replaceChildren();
+    }
+
+    function renderTrailRecord(trail) {
+      const item = document.createElement("li");
+      item.className = "unified-research-record unified-research-trail-record";
+      const article = document.createElement("article");
+      const title = document.createElement("h4");
+      title.textContent = trail.title || trail.trail_id || "Research trail";
+      article.append(title);
+      const meta = document.createElement("p");
+      meta.className = "unified-research-meta";
+      const status = trail.review_status || trail.status || "draft";
+      meta.textContent = [
+        status === "draft" ? "Draft" : status,
+        trail.draft_only ? "Local editorial preview · not publication eligible" : "",
+        trail.connection_type ? trail.connection_type.replaceAll("_", " ") : "",
+      ].filter(Boolean).join(" · ");
+      article.append(meta);
+      if (trail.description) {
+        const description = document.createElement("p");
+        description.textContent = trail.description;
+        article.append(description);
+      }
+      const references = Array.isArray(trail.scripture_references) ? trail.scripture_references : [];
+      if (references.length) {
+        const refs = document.createElement("p");
+        refs.className = "unified-research-references";
+        refs.textContent = references.join("; ");
+        article.append(refs);
+      }
+      const counts = document.createElement("p");
+      counts.className = "unified-research-trail-steps-count";
+      const available = Number(trail.available_step_count ?? trail.step_count ?? 0);
+      const totalSteps = Number(trail.step_count ?? available);
+      counts.textContent = `${available} of ${totalSteps} ordered step${totalSteps === 1 ? "" : "s"} available${trail.unavailable_step_count ? ` · ${trail.unavailable_step_count} unavailable` : ""}`;
+      article.append(counts);
+      if (trail.draft_only) {
+        const draft = document.createElement("p");
+        draft.className = "unified-research-draft";
+        draft.textContent = "Local draft · not publication eligible";
+        article.append(draft);
+      }
+      const action = button("Open research trail", "unified-research-detail");
+      action.addEventListener("click", () => options.onOpenTrail?.(trail, {preview: state.preview}));
+      article.append(action);
+      item.append(article);
+      return item;
     }
 
     function renderPayload() {
@@ -359,7 +472,7 @@
   }
 
   function normalizeState(value = {}, selection = {}) {
-    const scope = ["passage", "all", "general_research", "hermeneutical_principles"].includes(value.scope)
+    const scope = ["passage", "all", "trails", "general_research", "hermeneutical_principles"].includes(value.scope)
       ? value.scope : "all";
     const result = {
       scope,

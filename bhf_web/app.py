@@ -72,6 +72,7 @@ from .runtime import load_cors_origins, load_runtime_config
 from .services.companion_context import CompanionContextService
 from .services.ckl_provider import VerifiedCKLProvider
 from .services.narrative_explorer import NarrativeExplorerService
+from .services.research_trails import ResearchTrailService
 from .services.unified_research import UnifiedResearchService
 
 
@@ -595,6 +596,11 @@ def create_app() -> FastAPI:
             study_db_path=str(STUDY_DB_PATH),
             service=narrative_explorer_service,
         )
+    research_trail_service = ResearchTrailService(
+        editorial_preview_enabled=runtime_config["editorialPreviewEnabled"],
+    )
+    web_app.state.research_trail_service = research_trail_service
+    runtime_config["publicResearchTrailsAvailable"] = research_trail_service.availability(preview=False)["available"]
     register_unified_research_routes(
         web_app,
         service=UnifiedResearchService(
@@ -602,6 +608,7 @@ def create_app() -> FastAPI:
             study_db_path=str(STUDY_DB_PATH),
             editorial_preview_enabled=runtime_config["editorialPreviewEnabled"],
         ),
+        trail_service=research_trail_service,
     )
     register_archaeology_routes(web_app, templates=templates)
     register_commentary_routes(web_app, database_path=str(COMMENTARY_DB_PATH))

@@ -30,7 +30,7 @@
     window.BHFTestMode = {{ test_mode|tojson }};
     window.BHFRuntimeConfig = {{ runtime_config|tojson }};
   </script>
-  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=phase5d5">
+  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=phase5d6">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
   {# static_asset('/style.css') }}?v=20260906a #}
@@ -50,19 +50,20 @@
   <script src="{{ static_asset('/companion-context.js') }}?v=20261218discoveryfix1" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20261219research2" defer></script>
   <script src="{{ static_asset('/saved-passage-state.js') }}?v=20260811d" defer></script>
-  <script src="{{ static_asset('/companion-history.js') }}?v=phase5d5" defer></script>
+  <script src="{{ static_asset('/companion-history.js') }}?v=phase5d6" defer></script>
   <script src="{{ static_asset('/companion-viewport.js') }}?v=20260811c" defer></script>
   <script src="{{ static_asset('/companion-sheet.js') }}?v=20260811c" defer></script>
   <script src="{{ static_asset('/narrative-presentation-policy.js') }}?v=20261116ed7b" defer></script>
   {% if runtime_config.narrativeExplorerEnabled %}
     <script src="{{ static_asset('/narrative-explorer.js') }}?v=20261221nav1" defer></script>
   {% endif %}
-  <script src="{{ static_asset('/unified-research-library.js') }}?v=phase5d5" defer></script>
-  <script src="{{ static_asset('/resource-router.js') }}?v=phase5d5" defer></script>
+  <script src="{{ static_asset('/unified-research-library.js') }}?v=phase5d6" defer></script>
+  <script src="{{ static_asset('/research-trail-reader.js') }}?v=phase5d6" defer></script>
+  <script src="{{ static_asset('/resource-router.js') }}?v=phase5d6" defer></script>
   <script src="{{ static_asset('/companion-discoveries.js') }}?v=20261219research2" defer></script>
   <script src="{{ static_asset('/companion-locations.js') }}?v=20261026a" defer></script>
   <script src="{{ static_asset('/companion-places-locations.js') }}?v=20261221nav1" defer></script>
-  <script src="{{ static_asset('/study-companion.js') }}?v=phase5d5" defer></script>
+  <script src="{{ static_asset('/study-companion.js') }}?v=phase5d6" defer></script>
   <script src="{{ static_asset('/commentary.js') }}?v=20261030a" defer></script>
   <script src="{{ static_asset('/pwa.js') }}?v=20260806a" defer></script>
   {% if not test_mode %}
@@ -288,6 +289,14 @@
                 </div>
               </section>
 
+            {% if runtime_config.publicResearchTrailsAvailable or runtime_config.editorialPreviewEnabled %}
+            <section class="companion-section companion-trail-discovery" data-companion-trail-discovery aria-labelledby="companion-trail-discovery-title" hidden>
+              <h4 id="companion-trail-discovery-title">Follow a research trail</h4>
+              <p class="companion-summary-meta" data-companion-trail-discovery-status role="status" aria-live="polite"></p>
+              <div class="companion-trail-choices" data-companion-trail-choices></div>
+              <button type="button" class="secondary companion-trail-view-all" data-companion-trail-view-all hidden>View all matching research trails</button>
+            </section>
+            {% endif %}
             {% if runtime_config.editorialPreviewEnabled %}
             <section class="companion-section companion-editorial-preview" data-companion-editorial-preview aria-labelledby="companion-editorial-preview-title" hidden>
               <h4 id="companion-editorial-preview-title">Naked Bible Podcast · local drafts</h4>

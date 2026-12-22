@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -18,6 +19,70 @@ COLLECTIONS = {
     "general_research": "General Research",
     "hermeneutical_principles": "Hermeneutical Principles",
 }
+_SNAPSHOT_LOCK = threading.RLock()
+_SNAPSHOT_CACHE: tuple[tuple[Any, ...], dict[str, Any]] | None = None
+_TRAILS_ONLY_CACHE: tuple[tuple[Any, ...], list[dict[str, Any]]] | None = None
+
+
+def _file_signature(path: Path) -> tuple[str, int | None, int | None]:
+    try:
+        stat = path.stat()
+    except OSError:
+        return (str(path), None, None)
+    return (str(path), stat.st_mtime_ns, stat.st_size)
+
+
+def load_trails_only() -> list[dict[str, Any]]:
+    """Load only the consolidated trail records without touching draft observations."""
+    global _TRAILS_ONLY_CACHE
+    signature = _file_signature(TRAILS_PATH)
+    with _SNAPSHOT_LOCK:
+        if _TRAILS_ONLY_CACHE and _TRAILS_ONLY_CACHE[0] == signature:
+            return _TRAILS_ONLY_CACHE[1]
+    trails: list[dict[str, Any]] = []
+    if TRAILS_PATH.is_file():
+        trails = [json.loads(line) for line in TRAILS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
+    with _SNAPSHOT_LOCK:
+        _TRAILS_ONLY_CACHE = (signature, trails)
+    return trails
+
+
+def load_preview_snapshot() -> dict[str, Any]:
+    """Load the existing draft archive, trails, and verification queue once per file change."""
+    global _SNAPSHOT_CACHE
+    signature = (
+        _file_signature(ARCHIVE_PATH),
+        _file_signature(TRAILS_PATH),
+        _file_signature(VERIFICATION_PATH),
+    )
+    with _SNAPSHOT_LOCK:
+        if _SNAPSHOT_CACHE and _SNAPSHOT_CACHE[0] == signature:
+            return _SNAPSHOT_CACHE[1]
+    archive = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
+    trails = load_trails_only()
+    verification_tasks: dict[str, list[dict[str, Any]]] = {}
+    if VERIFICATION_PATH.is_file():
+        for line in VERIFICATION_PATH.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            task = json.loads(line)
+            observation_id = task.get("observation_id")
+            if observation_id:
+                verification_tasks.setdefault(observation_id, []).append({
+                    "queue_id": task.get("queue_id") or task.get("unresolved_id"),
+                    "status": task.get("status", "open"),
+                    "task": task.get("publication_or_action_needed") or task.get("reason"),
+                })
+    snapshot = {
+        "archive": archive,
+        "episodes": {episode.get("id"): episode for episode in archive.get("episodes", [])},
+        "trails": trails,
+        "verification_tasks": verification_tasks,
+        "signature": signature,
+    }
+    with _SNAPSHOT_LOCK:
+        _SNAPSHOT_CACHE = (signature, snapshot)
+    return snapshot
 
 
 def editorial_preview_enabled(environ: Mapping[str, str] | None = None) -> bool:
@@ -41,31 +106,23 @@ def editorial_preview_enabled(environ: Mapping[str, str] | None = None) -> bool:
 
 
 def _load_archive() -> dict[str, Any]:
-    return json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
+    return load_preview_snapshot()["archive"]
 
 
 def _load_trails() -> list[dict[str, Any]]:
-    if not TRAILS_PATH.is_file():
-        return []
-    return [json.loads(line) for line in TRAILS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return load_preview_snapshot()["trails"]
 
 
 def _load_verification_tasks() -> dict[str, list[dict[str, Any]]]:
-    if not VERIFICATION_PATH.is_file():
-        return {}
-    tasks: dict[str, list[dict[str, Any]]] = {}
-    for line in VERIFICATION_PATH.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        task = json.loads(line)
-        observation_id = task.get("observation_id")
-        if observation_id:
-            tasks.setdefault(observation_id, []).append({
-                "queue_id": task.get("queue_id") or task.get("unresolved_id"),
-                "status": task.get("status", "open"),
-                "task": task.get("publication_or_action_needed") or task.get("reason"),
-            })
-    return tasks
+    return load_preview_snapshot()["verification_tasks"]
+
+
+def trail_caveats(trail: Mapping[str, Any]) -> list[str]:
+    """Return recorded trail caveats with the existing nbp438 disclosure filter applied."""
+    caveats = list(trail.get("caveats") or [])
+    if any(step.get("observation_id") == "nbp438-draft-01" for step in trail.get("steps", [])):
+        caveats = [caveat for caveat in caveats if "tertullian" not in str(caveat).lower()]
+    return caveats
 
 
 def _trail_details(observation_id: str, trails: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -74,7 +131,7 @@ def _trail_details(observation_id: str, trails: list[dict[str, Any]]) -> list[di
         for step in trail.get("steps", []):
             if step.get("observation_id") != observation_id:
                 continue
-            caveats = trail.get("caveats", [])
+            caveats = list(trail.get("caveats", []))
             if observation_id == "nbp438-draft-01":
                 caveats = [caveat for caveat in caveats if "tertullian" not in caveat.lower()]
             details.append({
@@ -200,12 +257,17 @@ def passage_observations(
 
 
 def observation_detail(observation_id: str) -> dict[str, Any] | None:
-    archive = _load_archive()
-    episodes = {episode.get("id"): episode for episode in archive.get("episodes", [])}
-    trails = _load_trails()
-    verification_tasks = _load_verification_tasks()
+    snapshot = load_preview_snapshot()
+    archive = snapshot["archive"]
     observation = next((item for item in archive.get("observations", []) if item.get("id") == observation_id), None)
     if not observation or observation.get("review_status") != "draft":
         return None
-    episode = episodes.get(observation.get("episode_id"))
-    return _record(observation, episode, trails, verification_tasks) if episode else None
+    return build_observation_record(snapshot, observation)
+
+
+def build_observation_record(snapshot: Mapping[str, Any], observation: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Reuse the existing preview record projection for one original observation."""
+    episode = snapshot["episodes"].get(observation.get("episode_id"))
+    if not episode:
+        return None
+    return _record(dict(observation), episode, snapshot["trails"], snapshot["verification_tasks"])
