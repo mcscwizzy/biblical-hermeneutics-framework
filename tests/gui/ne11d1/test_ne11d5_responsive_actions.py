@@ -86,7 +86,7 @@ def test_overview_actions_and_narrative_entry_fit_at_supported_widths_with_explo
     saved = False
     for width, mobile in VIEWPORTS:
         _set_viewport(driver, width, mobile)
-        metrics = _measure_actions(driver, artifacts_dir, width, expected_count=3)
+        metrics = _measure_actions(driver, artifacts_dir, width, expected_count=4)
         assert metrics["rowScrollWidth"] <= metrics["rowClientWidth"], metrics
         assert metrics["overviewScrollWidth"] <= metrics["overviewClientWidth"], metrics
         assert metrics["documentScrollWidth"] <= metrics["documentClientWidth"], metrics
@@ -99,15 +99,15 @@ def test_overview_actions_and_narrative_entry_fit_at_supported_widths_with_explo
             assert button["height"] >= (44 if width <= 680 else 38), (width, button)
         save_label = "✓ Passage Saved" if saved else "☆ Save Passage"
         assert metrics["labels"] == [
-            "＋ Add Note", save_label, "Compare Translations"
+            "Note", "Highlight", save_label, "Compare Translations"
         ], (width, metrics)
-        _assert_keyboard_order(driver, expected_count=3)
+        _assert_keyboard_order(driver, expected_count=4)
         narrative = _measure_narrative_card(driver)
         assert narrative["insideOverview"] and narrative["insidePanel"], (width, narrative)
         assert narrative["horizontalOverflow"] is False, (width, narrative)
         assert narrative["verticalOverflow"] is False, (width, narrative)
         assert narrative["height"] >= (44 if width <= 680 else 38), (width, narrative)
-        assert narrative["accessibleName"] == "Start here: Explore the narrative for the selected passage"
+        assert narrative["accessibleName"] == "Open Dig Deeper for the selected passage"
 
         if width == 320:
             _exercise_note_and_save_actions(driver, wait)
@@ -134,7 +134,7 @@ def test_overview_actions_fit_at_supported_widths_with_explorer_disabled(
 
     for width, mobile in VIEWPORTS:
         _set_viewport(driver, width, mobile)
-        metrics = _measure_actions(driver, artifacts_dir, width, expected_count=3, flag="off")
+        metrics = _measure_actions(driver, artifacts_dir, width, expected_count=4, flag="off")
         assert metrics["rowScrollWidth"] <= metrics["rowClientWidth"], metrics
         assert metrics["overviewScrollWidth"] <= metrics["overviewClientWidth"], metrics
         assert metrics["documentScrollWidth"] <= metrics["documentClientWidth"], metrics
@@ -144,8 +144,8 @@ def test_overview_actions_fit_at_supported_widths_with_explorer_disabled(
             assert button["verticalTextOverflow"] is False, (width, button)
             assert button["accessibleName"], (width, button)
             assert button["height"] >= (44 if width <= 680 else 38), (width, button)
-        assert metrics["labels"] == ["＋ Add Note", "☆ Save Passage", "Compare Translations"], (width, metrics)
-        _assert_keyboard_order(driver, expected_count=3)
+        assert metrics["labels"] == ["Note", "Highlight", "☆ Save Passage", "Compare Translations"], (width, metrics)
+        _assert_keyboard_order(driver, expected_count=4)
 
 
 def _set_viewport(driver, width, mobile):
@@ -287,7 +287,7 @@ def _measure_narrative_card(driver):
 
 
 def _assert_keyboard_order(driver, expected_count):
-    buttons = driver.find_elements(By.CSS_SELECTOR, ".companion-overview-actions button")
+    buttons = driver.find_element(By.CSS_SELECTOR, ".companion-overview-actions").find_elements(By.CSS_SELECTOR, "button")
     assert len(buttons) == expected_count
     enabled_buttons = [button for button in buttons if button.is_enabled()]
     assert enabled_buttons

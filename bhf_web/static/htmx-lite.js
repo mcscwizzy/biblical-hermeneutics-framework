@@ -79,6 +79,7 @@ let activeReaderTabId = null;
 let readerTabSequence = 0;
 let readerLoadToken = 0;
 let readerNavigationToken = 0;
+let readerNavigationPending = false;
 let readerSpeechState = "idle";
 let readerSpeechSession = 0;
 let readerSpeechVerseIndex = null;
@@ -336,6 +337,11 @@ function renderReaderTabs() {
 }
 
 function saveCurrentReaderTabState() {
+  // Navigation updates the target tab before the new chapter arrives. Do not
+  // overwrite that pending target with the previously loaded chapter.
+  if (readerNavigationPending) {
+    return;
+  }
   const tab = activeReaderTab();
   if (!tab || !currentChapter) {
     return;
@@ -2838,6 +2844,7 @@ async function loadReaderChapter(book, chapter, options = {}) {
     }
   }
   reader.setAttribute("aria-busy", "true");
+  readerNavigationPending = true;
   renderChapter(null);
   try {
     const preloaded = options.data;
@@ -2942,6 +2949,7 @@ async function loadReaderChapter(book, chapter, options = {}) {
   } finally {
     if (requestToken === readerLoadToken) {
       reader.removeAttribute("aria-busy");
+      readerNavigationPending = false;
     }
   }
 }
@@ -3020,11 +3028,18 @@ async function navigateToPassage(book, chapter, verseStart, verseEnd, options = 
     tab.selection = null;
     tab.verse = verseStart ? Number(verseStart) : null;
   }
-  await loadReaderChapter(book, chapter, {
-    translation: options.translation,
-    data: options.data,
-    preserveNavigation: true,
-  });
+  readerNavigationPending = true;
+  try {
+    await loadReaderChapter(book, chapter, {
+      translation: options.translation,
+      data: options.data,
+      preserveNavigation: true,
+    });
+  } finally {
+    if (navigationToken === readerNavigationToken) {
+      readerNavigationPending = false;
+    }
+  }
   if (navigationToken !== readerNavigationToken) {
     return false;
   }
