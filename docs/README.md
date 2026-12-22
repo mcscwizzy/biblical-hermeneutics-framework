@@ -45,6 +45,9 @@ the authoritative reviewed research source.
 - [PLAISIO Phase 5D.5A research performance](navigation/phase5d5a-research-performance.md) —
   measured cold-load causes, CKL SQLite index lifecycle, retrieval optimizations,
   and deployment verification.
+- [PLAISIO Phase 5D.7 release acceptance](navigation/phase5d7-release-acceptance.md) —
+  release-candidate verification, test-infrastructure results, pre-existing
+  failures, and limitations.
 - [Canonical Knowledge Library](canonical_knowledge_library.md) — CKL source,
   authoring, retrieval, and governance.
 - [ED-1A Evidence Depth audit](evidence-depth/ed1a/01-current-inventory.md) —
