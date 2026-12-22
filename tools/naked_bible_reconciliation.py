@@ -41,10 +41,12 @@ def main():
     baseline = json.loads(subprocess.check_output(
         ["git", "show", f"f2e91754:{ARCHIVE}"], cwd=ROOT
     ))
-    expected = json.loads((ROOT / ARCHIVE).read_text(encoding="utf-8"))
+    expected = json.loads(subprocess.check_output(
+        ["git", "show", f"9919ad14:{ARCHIVE}"], cwd=ROOT
+    ))
     if reconcile(baseline) != expected or reconcile(expected) != expected:
-        raise SystemExit("Replay differs from the checked-in draft.")
-    print("Baseline replay and second application match the archive.")
+        raise SystemExit("Replay differs from the Phase 5C.8 draft.")
+    print("Baseline replay and second application match 9919ad14.")
 
 
 if __name__ == "__main__":

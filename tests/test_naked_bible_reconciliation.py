@@ -8,12 +8,13 @@ import pytest
 
 from bhf_web.services.naked_bible import load_archive, public_observations
 from tools import naked_bible_research as nb
+from tools.naked_bible_consolidation import baseline
 from tools.naked_bible_reconciliation import ARCHIVE, AUDIT, DECISIONS, ROOT, reconcile, records
 
 
 @pytest.fixture(scope="module")
 def archive():
-    return json.loads((ROOT / ARCHIVE).read_text())
+    return baseline(json.loads((ROOT / ARCHIVE).read_text()))
 
 
 @pytest.fixture(scope="module")
