@@ -44,6 +44,9 @@
   let discoveryProjectionPendingTarget = null;
   let discoveryProjectionCacheKey = "";
   let discoveryProjectionCache = null;
+  let editorialPreviewController = null;
+  let editorialPreviewPendingKey = "";
+  let editorialPreviewLoadedKey = "";
   let restoringHistorySelection = false;
 
   function compactViewport() {
@@ -339,6 +342,7 @@
   }
 
   function renderPassageDiscovery(record = {}) {
+    void renderEditorialPreview();
     const section = panel.querySelector("[data-companion-passage-discovery]");
     if (!section) return;
     section.hidden = currentMode !== "passage" || !selection?.book || !selection?.chapter;
@@ -492,6 +496,90 @@
     }
     if (emptyActions) emptyActions.hidden = !showCollections;
     if (retryButton) retryButton.hidden = !(failed || unavailable);
+  }
+
+  async function renderEditorialPreview() {
+    const section = panel?.querySelector("[data-companion-editorial-preview]");
+    if (!section) return;
+    section.hidden = currentMode !== "passage" || !selection?.book || !selection?.chapter;
+    if (section.hidden) {
+      editorialPreviewController?.abort();
+      editorialPreviewPendingKey = "";
+      return;
+    }
+    if (runtime.editorialPreviewEnabled !== true) return;
+    const query = new URLSearchParams({book: selection.book, chapter: String(selection.chapter)});
+    if (selection.startVerse) query.set("verse_start", String(selection.startVerse));
+    if (selection.endVerse) query.set("verse_end", String(selection.endVerse));
+    const verseKey = [...new Set((selection.selectedVerses || []).map(Number).filter((value) => value > 0))].sort((a, b) => a - b).join(",");
+    if (verseKey) query.set("selected_verses", verseKey);
+    const key = `${selection.book}|${selection.chapter}|${selection.startVerse || ""}|${selection.endVerse || ""}|${verseKey}`;
+    if (key === editorialPreviewLoadedKey || key === editorialPreviewPendingKey) return;
+    editorialPreviewController?.abort();
+    editorialPreviewController = new AbortController();
+    editorialPreviewPendingKey = key;
+    const list = section.querySelector("ul");
+    const status = section.querySelector("[data-editorial-preview-status]");
+    if (!list || !status) return;
+    status.textContent = "Loading local draft research…";
+    try {
+      const response = await fetch(`/api/research/naked-bible/editorial-preview/passages?${query}`, {
+        headers: {Accept: "application/json"},
+        cache: "no-store",
+        credentials: "same-origin",
+        signal: editorialPreviewController.signal,
+      });
+      if (!response.ok) throw new Error("Local editorial preview unavailable");
+      const payload = await response.json();
+      if (editorialPreviewPendingKey !== key) return;
+      const observations = Array.isArray(payload.observations) ? payload.observations : [];
+      list.replaceChildren(...observations.map((observation) => {
+        const row = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "companion-discovery-entry";
+        button.dataset.companionResource = "naked_bible";
+        button.dataset.companionDetailId = observation.id;
+        const copy = document.createElement("span");
+        copy.className = "companion-discovery-copy";
+        const title = document.createElement("strong");
+        title.textContent = observation.preview_title || observation.id;
+        const meta = document.createElement("p");
+        meta.className = "companion-summary-meta";
+        const anchors = (observation.applicable_passage_anchors || [])
+          .map((anchor) => `${anchor.reference} · ${(anchor.relationship || "related").replaceAll("_", " ")}`);
+        meta.textContent = [`Draft · Episode ${observation.episode?.episode_number ?? "special"}`, observation.speaker, ...anchors].join(" · ");
+        const summary = document.createElement("p");
+        summary.textContent = observation.preview_summary || observation.original_explanation || "Draft research observation.";
+        copy.append(title, meta, summary);
+        const limits = (observation.interpretive_qualifications || []).slice(0, 2);
+        if (limits.length) {
+          const limit = document.createElement("p");
+          limit.className = "companion-discovery-uncertainty";
+          limit.textContent = `Qualification: ${limits.join(" ")}`;
+          copy.append(limit);
+        }
+        const arrow = document.createElement("span");
+        arrow.className = "companion-discovery-chevron";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "→";
+        button.append(copy, arrow);
+        button.setAttribute("aria-label", `Open local draft: ${title.textContent}`);
+        row.append(button);
+        return row;
+      }));
+      status.textContent = observations.length
+        ? `${observations.length} local draft observation${observations.length === 1 ? "" : "s"} · not publication eligible`
+        : "No local draft observations are linked to this selection.";
+      editorialPreviewLoadedKey = key;
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+      if (editorialPreviewPendingKey !== key) return;
+      list.replaceChildren();
+      status.textContent = "Local editorial preview is unavailable right now.";
+    } finally {
+      if (editorialPreviewPendingKey === key) editorialPreviewPendingKey = "";
+    }
   }
 
   function discoverySourceLabel(source) {

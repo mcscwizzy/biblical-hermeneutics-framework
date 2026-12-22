@@ -2090,18 +2090,42 @@
       const requestSequence = sequence;
       controller?.abort();
       controller = new AbortController();
-      renderLoading(host, "Loading reviewed episode research…");
+      renderLoading(host, "Loading episode research…");
       try {
-        const detail = await requestJson(`/api/research/naked-bible/observations/${encodeURIComponent(normalized)}`, controller.signal);
+        let detail;
+        try {
+          detail = await requestJson(`/api/research/naked-bible/editorial-preview/observations/${encodeURIComponent(normalized)}`, controller.signal);
+        } catch (_previewError) {
+          detail = await requestJson(`/api/research/naked-bible/observations/${encodeURIComponent(normalized)}`, controller.signal);
+        }
         if (requestSequence !== sequence) return;
         const title = detail.episode?.title || "Naked Bible Podcast observation";
-        const body = resourceBody(title, "Reviewed research observation");
+        const body = resourceBody(title, detail.editorial_preview ? "Local editorial draft · publication eligibility pending" : "Reviewed research observation");
         appendDiscoveryRelationship(body, discoveryRelationship);
         appendDiscoveryField(body, "Observation", detail.original_explanation);
         appendDiscoveryField(body, "Speaker", detail.speaker);
         appendDiscoveryField(body, "Source locator", detail.source_locator);
         appendDiscoveryField(body, "Evidence classification", detail.evidence_classification?.replaceAll("_", " "));
+        if (detail.editorial_preview) appendDiscoveryField(body, "Verification status", detail.verification_status?.label);
         (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
+        (detail.competing_interpretations || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional interpretation" : "Competing interpretation", note));
+        (detail.scripture_relationships || []).forEach((relationship, index) => appendDiscoveryField(body, index ? "Additional Scripture relationship" : "Scripture relationship", `${relationship.reference} · ${relationship.relationship_type?.replaceAll("_", " ") || "related context"}`));
+        (detail.comparative_literature || []).forEach((source, index) => appendDiscoveryField(body, index ? "Additional comparative literature" : "Comparative literature", `${source.work}: ${source.relationship}`));
+        (detail.verification_status?.open_tasks || []).forEach((task) => {
+          appendDiscoveryField(body, `Open verification task${task.queue_id ? ` · ${task.queue_id}` : ""}`, task.task || String(task));
+        });
+        if (Array.isArray(detail.draft_research_trails) && detail.draft_research_trails.length) {
+          const trails = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "Draft research trail context";
+          trails.append(summary);
+          detail.draft_research_trails.forEach((trail) => {
+            const note = document.createElement("p");
+            note.textContent = [trail.title, `Step ${trail.step_order}`, trail.linking_rationale, ...(trail.caveats || [])].filter(Boolean).join(" · ");
+            trails.append(note);
+          });
+          body.append(trails);
+        }
         const source = document.createElement("a");
         source.href = detail.official_source_url;
         source.target = "_blank";

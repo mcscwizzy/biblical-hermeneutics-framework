@@ -566,7 +566,10 @@ def create_app() -> FastAPI:
             return JSONResponse({"error": str(exc)}, status_code=400)
 
     register_curation_routes(web_app, study_db_path=str(STUDY_DB_PATH), templates=templates)
-    register_naked_bible_routes(web_app)
+    register_naked_bible_routes(
+        web_app,
+        editorial_preview_enabled=runtime_config["editorialPreviewEnabled"],
+    )
     register_canonical_routes(
         web_app,
         study_db_path=str(STUDY_DB_PATH),

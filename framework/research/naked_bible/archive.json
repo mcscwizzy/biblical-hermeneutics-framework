@@ -100098,11 +100098,12 @@
       "evidence_classification": "literary_observation",
       "research_domain": "Israelite institutions and divine council",
       "interpretive_qualifications": [
-        "Heiser distinguishes elders’ participation in decisions and judicial matters from the separate claim that Israelite officials bore the title elohim.",
-        "Heiser disputes the human judges reading. The plural verb in Exodus 22:8 (Hebrew numbering) complicates the issue. The Greek rendering ‘before God’ supports a divine reading without settling the Hebrew referent."
+        "The human-judge reading is traditional but disputed; the plural verb in Exodus 22:8 (Hebrew numbering) complicates the question.",
+        "The Septuagint rendering supports a divine reading in the cited legal context but does not settle every Hebrew use of elohim.",
+        "Heiser’s categorical claim is attributed to him and shown alongside competing readings."
       ],
-      "original_explanation": "Heiser reviews the varied roles of Israel’s elders, including advisory, representative, and judicial functions, and distinguishes them from priests, judges, and other officials. He rejects the claim that the judges appointed in Exodus 18 were called elohim: the passage does not give them that title, and he says no Israelite official is called elohim in the texts under discussion. Judicial responsibility by itself, he argues, does not identify the human officials with the divine-council beings of Psalm 82.",
-      "scripture_relationship_count": 3,
+      "original_explanation": "Heiser argues that Exodus 18 assigns officials judicial duties without calling them elohim and rejects the claim that biblical officials are called by that title. Other interpreters read elohim in Exodus 21:6 and 22:8–9 as human judges or officials; a divine referent is also defended, including from the Greek rendering “before God.” The grammar and translation evidence should be considered passage by passage rather than turned into a universal rule.",
+      "scripture_relationship_count": 5,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
@@ -100115,6 +100116,14 @@
         {
           "relationship_type": "explicit_cross_reference",
           "reference": "Psalms 89:5-7"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Exodus 21:6"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Exodus 22:8-9"
         }
       ],
       "refinement_status": "revised_source_grounded",
@@ -100583,7 +100592,16 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      }
+      },
+      "competing_interpretations": [
+        "Human officials or judges: a traditional interpretation of the legal passages.",
+        "Divine referent: supported by the Greek rendering and argued from the wording and context."
+      ],
+      "phase5d_owner_decisions": [
+        "HD-014"
+      ],
+      "preview_title": "Who are the elohim in the legal passages?",
+      "short_reader_summary": "Heiser argues that Exodus 18 assigns officials judicial duties without calling them elohim and rejects the claim that biblical officials are called by that title."
     },
     {
       "id": "nbp286-draft-01",
@@ -138759,11 +138777,11 @@
       "evidence_classification": "historical_context",
       "research_domain": "Second Temple and rabbinic reception history",
       "interpretive_qualifications": [
-        "Mitchell’s identifications of the biblical motifs and New Testament allusions are interpretive proposals; the cited passages do not all explicitly name Messiah ben Joseph.",
-        "He distinguishes a Jewish tradition of a patrilineal Josephite messiah from a strand identifying the figure as heavenly. He presents the New Testament pattern for Jesus as typological rather than as a claim of patrilineal descent.",
-        "The Barcelona disputant was Nahmanides (Ramban). The transcript names Maimonides, but automated audio analysis suggests ‘ben Nachman’. The acronym needs human listening at 11:07–11:16. 4Q175 lines 21–30 concern a cursed man, not a promised Joshua. The date and tribal interpretation of 4Q372 remain debated. Only Latin supports ‘my son Jesus’ in 4 Ezra 7:28."
+        "Messiah Son of Joseph is presented as Mitchell’s proposal within Jewish messianic interpretation, not as a settled historical conclusion or a claim about Matthew’s or John’s intent.",
+        "The transcript’s printed name appears inconsistent with the audio transcriptions; a person must listen at 11:07–11:16 before assigning the error.",
+        "The cited 4Q175 lines do not describe a hoped-for Joshua. The date and tribal identification proposed for 4Q372 remain interpretive and need manuscript-level review."
       ],
-      "original_explanation": "Mitchell presents Messiah ben Joseph as a Jewish messianic trajectory alongside Davidic expectation. He reads Genesis 49’s Joseph oracle and Deuteronomy 33’s firstborn and wild-ox imagery as a pattern of a Joseph-linked figure who suffers sacrificial death and then triumphs, and traces related interpretations through Second Temple Jewish works and rabbinic literature. He treats Joseph and Joshua imagery as messianic paradigms that can converge with Davidic expectation rather than necessarily describing competing messiahs. Mitchell proposes that John and Stephen evoke Joseph/Joshua patterns in their portrayals of Jesus.",
+      "original_explanation": "Guest David Mitchell proposes a Jewish messianic trajectory associated with Joseph alongside Davidic expectation, reading Genesis 49 and Deuteronomy 33 as part of that proposal. The historical and textual examples require care: the Barcelona disputant was Nahmanides (Ramban), not Maimonides (Rambam), and the official audio at 11:07–11:16 still needs a human listener before the exchange is characterized. The cited lines of 4Q175 describe a curse on a rebuilder and a man of Belial, not a hoped-for Joshua figure. The proposed interpretation of 4Q372 remains debated.",
       "scripture_relationship_count": 9,
       "scripture_relationships": [
         {
@@ -139358,7 +139376,19 @@
           "Book mentioned without a clear chapter-level discussion of: Zechariah 12:10, John 15:1."
         ],
         "human_reviewed": false
-      }
+      },
+      "competing_interpretations": [
+        "The suffering Joseph figure is one proposed messianic trajectory; the episode also distinguishes Davidic expectation and does not establish a single Jewish messianic consensus."
+      ],
+      "verification_tasks": [
+        "Human audio review of episode 386 at 11:07–11:16.",
+        "Keep the identification and dating of 4Q372 qualified pending direct manuscript-edition review."
+      ],
+      "phase5d_owner_decisions": [
+        "HD-009"
+      ],
+      "preview_title": "Mitchell’s Messiah Son of Joseph proposal",
+      "short_reader_summary": "Guest David Mitchell proposes a Jewish messianic trajectory associated with Joseph alongside Davidic expectation, reading Genesis 49 and Deuteronomy 33 as part of that proposal."
     },
     {
       "id": "nbp389-draft-01",
@@ -154425,11 +154455,9 @@
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Jude, 1 Enoch, and canon",
       "interpretive_qualifications": [
-        "Heiser quotes Green’s alternative view that Jude’s language treats the source as authoritative, then rejects the inference that this means it had the status of Old Testament books.",
-        "Heiser’s account of Jewish canon criteria and the history of 1 Enoch’s reception is his argument in the dialogue, not a settled conclusion established there.",
-        "Tertullian defends Enoch in On the Apparel of Women 1.3. A later recantation remains unverified."
+        "Jude’s quotation establishes a literary relationship with 1 Enoch 1:9; the quotation alone does not settle the canonical status of the whole book."
       ],
-      "original_explanation": "Heiser argues that Jude’s use of “prophesied” for Enoch and the quotation formula do not establish 1 Enoch as canonical Scripture. He accepts that Jude treats the source as authoritative and Enoch as a revered prophetic figure, but proposes that Jude quotes 1 Enoch 1:9 because it conveniently combines judgment imagery from Jeremiah, Isaiah, and Zechariah. On this reading, Jude endorses the scriptural content gathered in the quotation without making a claim about the book’s canonical status.",
+      "original_explanation": "Heiser argues that Jude can call Enoch’s words prophecy and quote 1 Enoch 1:9 without thereby deciding whether the entire book belongs to the canon. The quotation and the canonical status of the source are separate questions.",
       "scripture_relationship_count": 7,
       "scripture_relationships": [
         {
@@ -154930,7 +154958,15 @@
         "publication_status": "withheld",
         "explanation": "Heiser compares Jude’s grumbling with wilderness complaints directed against appointed leaders. That echo concerns resistance to authority and leaves the status of Enoch open.",
         "qualifications": []
-      }
+      },
+      "competing_interpretations": [
+        "Readers differ over what Jude’s quotation implies about the authority and canonical status of 1 Enoch."
+      ],
+      "phase5d_owner_decisions": [
+        "HD-018"
+      ],
+      "preview_title": "Jude’s quotation of Enoch",
+      "short_reader_summary": "Heiser argues that Jude can call Enoch’s words prophecy and quote 1 Enoch 1:9 without thereby deciding whether the entire book belongs to the canon."
     },
     {
       "id": "nbp439-draft-01",
@@ -169826,11 +169862,11 @@
       "evidence_classification": "literary_observation",
       "research_domain": "Hebrew Bible prophetic genre and apocalyptic literature",
       "interpretive_qualifications": [
-        "Prophetic books contain both proclamation and prediction; the distinction is a reading aid, not a rigid division.",
-        "Apocalyptic texts should not automatically be treated as literal prediction schedules.",
-        "The transcript names Revelation and Hebrews without chapter numbers; Revelation 9 is retained only as an interpretive association for the locust imagery and needs human editorial review."
+        "The speaker’s “many, perhaps most” wording is a qualified proposal, not a universal rule.",
+        "Christian interpreters differ: some emphasize fulfillment in the church, some expect continuing fulfillment for Israel, and some hold that both communities participate in overlapping or complementary fulfillment.",
+        "Prophetic books contain both proclamation and prediction, and apocalyptic imagery should be read in literary and historical context rather than as a rigid prediction schedule."
       ],
-      "original_explanation": "Heiser distinguishes biblical prophecy from apocalyptic literature. He argues that biblical prophets were primarily covenant enforcers who called Israel, kings, and nations to account; prediction was secondary and mostly concerned the near future, while apocalyptic describes hidden cosmic end-time plans revealed through visions, symbols, and angelic intermediaries. He summarizes Kline and Blomberg's prophecy/apocalyptic chart and their guidelines: honor the genre, let the Bible and New Testament indicate fulfillment, read symbols in the original audience's world, and respect New Testament interpretation of apocalyptic imagery (for example, locusts as invading armies).",
+      "original_explanation": "Heiser distinguishes prophecy from apocalyptic literature and presents genre as a guide to interpretation. He suggests that the New Testament applies promises about Israel or Zion to the church in many, perhaps most, cases, pointing to Hebrews as an example. He limits the claim and does not settle whether promises also have continuing or complementary fulfillment for Israel.",
       "scripture_relationship_count": 1,
       "scripture_relationships": [
         {
@@ -170036,7 +170072,13 @@
           "Book mentioned without a clear chapter-level discussion of: Revelation 9:3."
         ],
         "human_reviewed": false
-      }
+      },
+      "research_collection": "hermeneutical_principles",
+      "phase5d_owner_decisions": [
+        "HD-011"
+      ],
+      "preview_title": "Prophecy, apocalyptic literature, and fulfillment",
+      "short_reader_summary": "Heiser distinguishes prophecy from apocalyptic literature and presents genre as a guide to interpretation."
     },
     {
       "id": "nbp222-draft-01",
@@ -172929,10 +172971,11 @@
       "evidence_classification": "secondary_source_report_of_evidence",
       "research_domain": "Contemporary miracle reports",
       "interpretive_qualifications": [
-        "These are Keener’s reports and argument in the interview; the transcript does not independently verify particular events or survey methods.",
-        "Keener presents his definition as a working definition and notes that no single definition of miracle is universally accepted."
+        "These are Keener’s reports and argument in the interview; this observation does not independently verify events, witnesses, or survey methods.",
+        "Keener presents a working definition of miracle and notes that definitions differ.",
+        "No blanket Acts passage relationship is assigned."
       ],
-      "original_explanation": "Keener argues that contemporary miracle claims should not be dismissed on the premise that there are no credible witnesses. He defines a miracle more narrowly than an answer to prayer: special divine action that evokes awe. He describes drawing on recent reports, including independent eyewitness accounts and surveys, and notes claims from both charismatic and non-charismatic Christians and from non-Western contexts.",
+      "original_explanation": "Craig Keener describes reports of contemporary miracles that prompted his research, including accounts from independent witnesses and varied Christian and non-Western settings. This is general background to Keener’s research program; the interview does not interpret a particular miracle in Acts or support links to every passage in that book.",
       "scripture_relationship_count": 0,
       "scripture_relationships": [],
       "refinement_status": "revised_source_grounded",
@@ -173189,7 +173232,13 @@
         "human_reviewed": false
       },
       "anchor_status": "withheld_no_supported_passage",
-      "publication_status": "withheld"
+      "publication_status": "withheld",
+      "research_collection": "general_research",
+      "phase5d_owner_decisions": [
+        "HD-010"
+      ],
+      "preview_title": "Keener on contemporary miracle reports",
+      "short_reader_summary": "Craig Keener describes reports of contemporary miracles that prompted his research, including accounts from independent witnesses and varied Christian and non-Western settings."
     },
     {
       "id": "nbp430-draft-01",
@@ -180095,16 +180144,24 @@
       "evidence_classification": "historical_context",
       "research_domain": "Pentateuchal law and ancient warfare",
       "interpretive_qualifications": [
-        "The idolatry rationale is Heiser's interpretation. The chapter's own stated reason (Numbers 31:15-16) is narrower: it ties the women to Balaam's counsel and the apostasy at Peor (Numbers 25).",
-        "Numbers 31 counts the surviving girls among the plunder taken in war, and marriage to a captor (compare Deuteronomy 21:10-14) was not consensual. Heiser's point is that the text does not describe sex trafficking, not that the captives' situation was benign.",
-        "Claims that ancient Canaanite or Midianite religion involved ritual sex are debated by specialists."
+        "Numbers 31:15–18 ties the command to Balaam’s counsel and the Peor apostasy; the ritual explanation is a disputed reconstruction, not an established fact.",
+        "Numbers counts the surviving girls among the spoils of war. Explanation of the ancient rationale does not make taking captives morally acceptable or establish their circumstances.",
+        "Claims about ritual sex in ancient religion are disputed by specialists."
       ],
-      "original_explanation": "Heiser calls the command in Numbers 31:17-18 harsh and distasteful, and explains it in two ways. First, killing male children was a common ancient practice for ending a rival line and preventing future armed opposition. Second, he argues that women who were not virgins were excluded because of fear that they had taken part in sexual rites tied to idolatry, a fear with a specific religious meaning for Israel. He rejects the claim that the passage itself describes sex slavery, arguing that the girls who were spared could be married and so gain the protections of Israelite society. He places the law within a theocracy that he regards as designed from the start to be temporary, since the promise to Abraham already looked toward blessing for the nations.",
-      "scripture_relationship_count": 2,
+      "original_explanation": "Heiser calls the command in Numbers 31 harsh and distasteful and reads it against the Israelite apostasy at Peor. He explains the treatment of the captives through the chapter’s reference to Balaam’s counsel and Peor, and offers a disputed reconstruction of ritual sex. Numbers also counts the surviving girls among the spoils of war. This reports the speaker’s historical explanation; it does not morally justify captivity or establish the individual circumstances of the captives.",
+      "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
           "relationship_type": "primary_passage",
           "reference": "Numbers 31:17-18"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Numbers 25:1-18"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Deuteronomy 21:10-14"
         },
         {
           "relationship_type": "interpretive_association",
@@ -180377,7 +180434,12 @@
           "Book mentioned without a clear chapter-level discussion of: Genesis 12:3."
         ],
         "human_reviewed": false
-      }
+      },
+      "phase5d_owner_decisions": [
+        "HD-002"
+      ],
+      "preview_title": "Peor, the captives, and the explanation of Numbers 31",
+      "short_reader_summary": "Heiser calls the command in Numbers 31 harsh and distasteful and reads it against the Israelite apostasy at Peor."
     },
     {
       "id": "nbp097-draft-01",
@@ -187678,10 +187740,10 @@
       "evidence_classification": "language_observation",
       "research_domain": "Romans and Greek lexical interpretation",
       "interpretive_qualifications": [
-        "2 Maccabees 13:6 is cited as comparative Greek literature, not as a canonical Scripture relationship. Heiser presents it as one lexical example and explicitly considers broader usage; the proposed rendering remains an interpretation.",
-        "Heiser cites a related noun in 2 Maccabees 13:6. The verb itself describes temple robbery in 2 Maccabees 9:2. Related forms in 4:39 and 4:42 and the contrast with idols in Romans 2:22 favor taking theft seriously. Acts 19:37 leaves room for a wider meaning."
+        "The comparative usage shifts the balance toward “rob temples” but does not by itself establish what Paul’s audience understood.",
+        "The translation question remains open; Heiser’s preference is attributed rather than adopted as settled."
       ],
-      "original_explanation": "Heiser prefers ‘commit sacrilege’ to ‘rob temples’ in Romans 2:22. Whether Paul means a broad religious offense or specifically theft from temples remains disputed.",
+      "original_explanation": "Does Paul mean “rob temples” or “commit sacrilege” in Romans 2:22? Heiser prefers the broader “commit sacrilege.” The same Greek verb describes Antiochus attempting to rob temples at Persepolis in 2 Maccabees 9:2; the related noun appears in 13:6. That comparative usage favors “rob temples,” while Acts 19:37 shows that a broader accusation was also possible.",
       "scripture_relationship_count": 2,
       "scripture_relationships": [
         {
@@ -187938,7 +188000,30 @@
           "Cited pages contain substantive overlap with the claim and its Scripture relationships; automated check only."
         ],
         "human_reviewed": false
-      }
+      },
+      "competing_interpretations": [
+        "“Rob temples”: supported by the verb’s use in 2 Maccabees 9:2 and related Septuagint occurrences.",
+        "“Commit sacrilege”: Heiser’s preferred broader translation, with Acts 19:37 allowing a wider sense."
+      ],
+      "comparative_literature": [
+        {
+          "work": "2 Maccabees 9:2",
+          "relationship": "The same verb describes attempted temple robbery at Persepolis."
+        },
+        {
+          "work": "2 Maccabees 13:6",
+          "relationship": "Heiser cites a related noun; it is distinct from the verb’s use in 9:2."
+        },
+        {
+          "work": "2 Maccabees 4:39, 42",
+          "relationship": "Related word-family occurrences concern temple theft."
+        }
+      ],
+      "phase5d_owner_decisions": [
+        "HD-015"
+      ],
+      "preview_title": "Does Romans 2:22 mean rob temples or commit sacrilege?",
+      "short_reader_summary": "Does Paul mean “rob temples” or “commit sacrilege” in Romans 2:22? Heiser prefers the broader “commit sacrilege.” The same Greek verb describes Antiochus attempting to rob temples at Persepolis in 2 Maccabees 9:2; the related noun appears in 13:6."
     },
     {
       "id": "nbp312-draft-01",
@@ -190048,10 +190133,10 @@
       "evidence_classification": "theological_interpretation",
       "research_domain": "Inspiration and biblical authority",
       "interpretive_qualifications": [
-        "Heiser limits the analogy with Jesus: he does not say Scripture shares Christ’s ontology or that the Bible is incarnate.",
-        "The connection to John 1 is an interpretive association with the incarnation analogy raised in the question; neither the questioner nor Heiser cites that passage."
+        "The incarnation is an analogy for authorship; Heiser does not identify Scripture with Christ’s ontology or say the Bible is incarnate.",
+        "The analogy is not anchored to John 1:1–18: the transcript does not cite or interpret that passage."
       ],
-      "original_explanation": "Heiser affirms that Scripture is the work of human authors and that God providentially oversees its production, but resists calling an inanimate book “divine,” a term he reserves for living beings. He describes Scripture instead as sacred and as fully acceptable to God, with no errors in its truth propositions. He distinguishes those propositions from the literary means by which authors express them and treats inspiration as a process involving writers and editors.",
+      "original_explanation": "Heiser describes Scripture as involving both human authors and divine providential oversight. He uses the incarnation as an analogy for this combination of divine and human agency in authorship.",
       "scripture_relationship_count": 0,
       "scripture_relationships": [],
       "refinement_status": "revised_source_grounded",
@@ -190253,7 +190338,13 @@
         "human_reviewed": false
       },
       "anchor_status": "withheld_no_supported_passage",
-      "publication_status": "withheld"
+      "publication_status": "withheld",
+      "research_collection": "hermeneutical_principles",
+      "phase5d_owner_decisions": [
+        "HD-012"
+      ],
+      "preview_title": "Divine and human authorship of Scripture",
+      "short_reader_summary": "Heiser describes Scripture as involving both human authors and divine providential oversight."
     },
     {
       "id": "nbp321-draft-01",
@@ -201192,10 +201283,11 @@
       "evidence_classification": "secondary_source_interpretation",
       "research_domain": "Biblical theology and intertextuality",
       "interpretive_qualifications": [
-        "The connections to Genesis 3 and Genesis 6 are Heiser’s theological reading; the interview does not establish them as explicit textual citations in Matthew’s genealogy.",
-        "The guests’ ministry testimony and Heiser’s explanation of the reversal motif are distinct contributions in the dialogue."
+        "The Watchers connection is Heiser’s fictional and theological reception of Matthew, not evidence of the Gospel author’s intent.",
+        "The interview does not explain how each named woman fits the proposed reversal pattern.",
+        "The guests’ ministry testimony and Heiser’s literary explanation are distinct contributions."
       ],
-      "original_explanation": "Heiser frames the interviewees’ ministry testimony through his idea of biblical “reversals”: he describes the crucifixion as reversing evil associated with Genesis 3 and Genesis 6:1–4, then explains how the novel The Portent uses Jesus’ genealogy as a reversal motif. He points to the women in the genealogy as figures whose stories, in his reading, connect with the Genesis 6 episode and the evil that Jesus ultimately undoes. Fern and Audrey describe their experience of recognizing these themes in the novel; the reversal interpretation itself is Heiser’s.",
+      "original_explanation": "Heiser describes how his novel The Portent uses women named in Jesus’ genealogy as a reversal motif associated in his fiction with Genesis 6. This is modern literary reception of Matthew’s genealogy. Matthew names the women but does not connect them to the Watchers in this passage, and the interview does not establish that connection as Matthew’s intent.",
       "scripture_relationship_count": 4,
       "scripture_relationships": [
         {
@@ -201513,7 +201605,16 @@
           "Supporting Scripture relationship not named by book/chapter in the transcript; confirm the association is substantive: Matthew 1:3, Matthew 1:5-6."
         ],
         "human_reviewed": false
-      }
+      },
+      "competing_interpretations": [
+        "Matthew’s genealogy can be read as a genealogy that names women without implying a Watchers connection; that connection belongs to Heiser’s modern fiction."
+      ],
+      "research_collection": "general_research",
+      "phase5d_owner_decisions": [
+        "HD-007"
+      ],
+      "preview_title": "A fictional reversal in Jesus’ genealogy",
+      "short_reader_summary": "Heiser describes how his novel The Portent uses women named in Jesus’ genealogy as a reversal motif associated in his fiction with Genesis 6."
     },
     {
       "id": "nbp128-draft-01",
@@ -231810,10 +231911,11 @@
     {
       "speaker": "Dr. Michael S. Heiser",
       "source_locator": "Official transcript, pp. 5–6",
-      "original_explanation": "Heiser highlights the textual problem in 1 Samuel 13:1. The Hebrew gives no usable age for Saul and an implausibly short reign. The oldest Greek version omits the verse. A few Greek manuscripts give thirty. Some modern translations leave gaps and others supply figures.",
+      "original_explanation": "The Hebrew wording of 1 Samuel 13:1 does not yield a secure age for Saul and gives a difficult reign notice. The Old Greek omits the verse; a few later Greek manuscripts read “thirty.” Modern translations handle the gaps differently, and Acts 13:21 concerns the length of Saul’s rule rather than supplying his accession age.",
       "interpretive_qualifications": [
-        "Heiser’s claim about lacking textual data concerns the uncertain age and reign figures, not the complete absence of 1 Samuel 13:1 from the Hebrew text.",
-        "Heiser reports the textual situation as he understands it and says he is not a textual critic."
+        "Do not assign Saul a definitive age from this verse.",
+        "The sigla for the Greek manuscripts reading “thirty” remain unchecked in the Cambridge apparatus; do not label them Lucianic.",
+        "Translation choices differ: some supply figures and notes, while others leave blanks. The 4Q51 witness contains no part of 1 Samuel 13."
       ],
       "evidence_classification": "textual_observation",
       "research_domain": "Textual criticism and translation of 1 Samuel 13:1",
@@ -231956,7 +232058,18 @@
           "Book mentioned without a clear chapter-level discussion of: Acts 13:21."
         ],
         "human_reviewed": false
-      }
+      },
+      "competing_interpretations": [
+        "Some translations supply “thirty” and a reign length; others leave the missing figures blank or render the difficult Hebrew more literally."
+      ],
+      "verification_tasks": [
+        "Check the Cambridge Greek apparatus and manuscript sigla for the late “thirty” reading (existing us-09 task remains open)."
+      ],
+      "phase5d_owner_decisions": [
+        "HD-019"
+      ],
+      "preview_title": "What can be known about Saul’s age in 1 Samuel 13:1?",
+      "short_reader_summary": "The Hebrew wording of 1 Samuel 13:1 does not yield a secure age for Saul and gives a difficult reign notice."
     },
     {
       "speaker": "Dr. Tim Mackie",
@@ -240681,6 +240794,195 @@
         }
       },
       "scripture_relationship_count": 1
+    },
+    {
+      "id": "nbp160-opus-01",
+      "episode_id": "nbp-9ce01d0b66a9",
+      "speaker": "Dr. Michael S. Heiser (quoting Theodore J. Lewis, Dictionary of Deities and Demons in the Bible)",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-160-qa-21/",
+      "source_locator": "Official transcript, pp. 7, 13–18",
+      "review_status": "draft",
+      "publication_status": "withheld",
+      "evidence_classification": "historical_context",
+      "research_domain": "The intermediate state and ancient afterlife beliefs",
+      "interpretive_qualifications": [
+        "Purgatory concerns purification after death; it is distinct from the broader question of the intermediate state between death and resurrection.",
+        "Whether Luke 16:19–31 describes the afterlife directly or uses familiar imagery in a parable is debated.",
+        "The argument is Heiser’s interpretation. The comparative evidence and claims about offerings to the dead do not establish a single Israelite belief.",
+        "Texts about the silence or inactivity of the dead are not directly addressed by this argument."
+      ],
+      "original_explanation": "Heiser uses Luke 16 and ancient descriptions of the dead to question the claim that the dead are unconscious before resurrection. He points to Isaiah’s scene of the dead greeting Babylon’s king, Samuel’s protest at Endor, and ancient beliefs about burial and offerings. He distinguishes this intermediate state from purgatory; the parable’s literary form and the conclusions drawn from comparative evidence remain open.",
+      "scripture_relationship_count": 9,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Luke 16:19-31"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 14:9-10"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "1 Samuel 28:15"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 18:9-11"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Deuteronomy 26:14"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Psalms 106:28"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Isaiah 57:5-8"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Leviticus 20:6"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Jeremiah 16:5"
+        }
+      ],
+      "refinement_status": "phase5d_editorially_included",
+      "refinement_notes": "Draft inclusion implements the approved owner decision. Publication eligibility and outstanding verification remain unchanged.",
+      "editorial_review_state": {
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "owner_decision": "approved_for_draft_inclusion"
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "Owner decision authorizes draft inclusion only; publication eligibility remains unresolved."
+      },
+      "phase5d_owner_decisions": [
+        "HD-004"
+      ],
+      "competing_interpretations": [
+        "Conscious intermediate state: the proposal discussed by Heiser, drawing on Luke 16 and ancient texts.",
+        "Soul sleep: some interpreters understand death language as unconsciousness until resurrection and appeal to texts this discussion does not address directly."
+      ],
+      "verification_tasks": [
+        "Do not treat the comparative-literature survey as independently verified by this draft; existing review and source checks remain outstanding."
+      ],
+      "related_proposal_ids": [
+        "nbp160-opus-01",
+        "sonnet-160"
+      ],
+      "preview_title": "Are the dead conscious before resurrection?",
+      "short_reader_summary": "Heiser uses Luke 16 and ancient descriptions of the dead to question the claim that the dead are unconscious before resurrection."
+    },
+    {
+      "id": "nbp123-sodom-discussion-01",
+      "episode_id": "nbp-1aec2dda9e3e",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-123-ezekiel-16/",
+      "source_locator": "Official transcript, pp. 20–21",
+      "review_status": "draft",
+      "publication_status": "withheld",
+      "evidence_classification": "theological_interpretation",
+      "research_domain": "Sodom in Ezekiel, Genesis, and Jude",
+      "interpretive_qualifications": [
+        "Ezekiel 16:50 does not specify the act called an abomination.",
+        "Interpreters differ over whether Genesis 19 foregrounds hospitality violation, attempted sexual assault, or both; neither Ezekiel 16 nor Jude 7 alone resolves the relationship.",
+        "This is a separate observation from the episode’s metaphor of Jerusalem in Ezekiel 16."
+      ],
+      "original_explanation": "Heiser discusses Ezekiel 16:49–50 alongside Genesis 19 and Jude 7. He argues that Ezekiel’s list of pride, abundance, neglect of the poor, and an unspecified abomination should not be used to exclude the violence and sexual wrongdoing narrated in Genesis 19. Jude’s phrase “other flesh” contributes a further interpretive question. The passages are related here as the episode’s comparison, not as a settled account of Sodom’s sin.",
+      "scripture_relationship_count": 3,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Ezekiel 16:49-50"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Genesis 19:1-11"
+        },
+        {
+          "relationship_type": "comparative_context",
+          "reference": "Jude 1:7"
+        }
+      ],
+      "refinement_status": "phase5d_editorially_included",
+      "refinement_notes": "Draft inclusion implements the approved owner decision. Publication eligibility and outstanding verification remain unchanged.",
+      "editorial_review_state": {
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "owner_decision": "approved_for_draft_inclusion"
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "Owner decision authorizes draft inclusion only; publication eligibility remains unresolved."
+      },
+      "phase5d_owner_decisions": [
+        "HD-008"
+      ],
+      "competing_interpretations": [
+        "Hospitality violation and violence are central in some readings of Genesis 19.",
+        "Sexual wrongdoing is emphasized in other readings; some interpretations hold that both dimensions are present."
+      ],
+      "preview_title": "Sodom in Ezekiel, Genesis, and Jude",
+      "short_reader_summary": "Heiser discusses Ezekiel 16:49–50 alongside Genesis 19 and Jude 7."
+    },
+    {
+      "id": "nbp031-disc-root-fallacy-timao-epitimao",
+      "episode_id": "nbp-f51068e4dd23",
+      "speaker": "Dr. Michael S. Heiser",
+      "official_source_url": "https://nakedbiblepodcast.com/podcast/naked-bible-031-studying-the-original-languages-of-the-bible-exegetical-fallacies/",
+      "source_locator": "Official transcript, pp. 2–3",
+      "review_status": "draft",
+      "publication_status": "withheld",
+      "evidence_classification": "language_observation",
+      "research_domain": "Biblical languages and exegetical method",
+      "interpretive_qualifications": [
+        "The proposed Greek contrast and the account of the word’s usage still require specialist linguistic verification before publication.",
+        "A word’s morphology and history can inform interpretation but do not determine its meaning in a particular sentence."
+      ],
+      "original_explanation": "Heiser contrasts Greek timaō, “honor,” with epitimaō, “rebuke,” which visibly share a root. The shared form does not make Jesus’ rebuke of an unclean spirit in Mark 1:25 an act of honoring it, nor does it turn the command to honor parents in Matthew 19:19 into a command to rebuke them. He uses the examples to warn against the root fallacy: deciding a word’s meaning from its parts or history instead of its use in context.",
+      "scripture_relationship_count": 2,
+      "scripture_relationships": [
+        {
+          "relationship_type": "primary_passage",
+          "reference": "Mark 1:25-26"
+        },
+        {
+          "relationship_type": "supporting_scripture",
+          "reference": "Matthew 19:19"
+        }
+      ],
+      "refinement_status": "phase5d_editorially_included",
+      "refinement_notes": "Draft inclusion implements the approved owner decision. Publication eligibility and outstanding verification remain unchanged.",
+      "editorial_review_state": {
+        "human_editorial_approval": "not_reviewed",
+        "publication_eligibility_review": "not_changed",
+        "owner_decision": "approved_for_draft_inclusion"
+      },
+      "editorial_disposition": {
+        "status": "retained_draft_pending_human_editorial_approval",
+        "reason": "Owner decision authorizes draft inclusion only; publication eligibility remains unresolved."
+      },
+      "phase5d_owner_decisions": [
+        "HD-020"
+      ],
+      "research_collection": "hermeneutical_principles",
+      "competing_interpretations": [
+        "Contextual usage determines the sense in each passage; shared roots alone do not establish a shared meaning."
+      ],
+      "verification_tasks": [
+        "Specialist verification of timaō and epitimaō forms and the root-fallacy example remains required."
+      ],
+      "related_proposal_ids": [
+        "nbp031-disc-root-fallacy-timao-epitimao"
+      ],
+      "preview_title": "Why a shared root does not settle a word’s meaning",
+      "short_reader_summary": "Heiser contrasts Greek timaō, “honor,” with epitimaō, “rebuke,” which visibly share a root."
     }
   ],
   "source_snapshot_sha256": "9505fc782fd38437c51167569868371a26c1a7bd2fb6d2b344d6b08f69c19453",
@@ -242104,5 +242406,30 @@
     "status": "draft",
     "publication_eligible": 0,
     "scope": "Prior verification and workflow summaries describe Phase 5C.8."
+  },
+  "phase5d": {
+    "status": "editorial_draft_inclusion_implemented_local_preview_only",
+    "owner_decisions": [
+      "HD-002",
+      "HD-004",
+      "HD-007",
+      "HD-008",
+      "HD-009",
+      "HD-010",
+      "HD-011",
+      "HD-012",
+      "HD-014",
+      "HD-015",
+      "HD-018",
+      "HD-019",
+      "HD-020"
+    ],
+    "baseline_observations": 607,
+    "observations": 610,
+    "scripture_relationships": 2351,
+    "verification_tasks_baseline_preserved": 121,
+    "publication_eligibility_changed": false,
+    "public_projection_changed": false,
+    "unrelated_external_literature_and_original_language_data_changed": false
   }
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local editorial preview | Naked Bible research</title>
+  <link rel="stylesheet" href="/static/styles/theme.css?v=20261219nb3">
+  <link rel="stylesheet" href="/static/style.css?v=20261219nb3">
+  <script>(()=>{try{const saved=localStorage.getItem("bhf-theme");const preferred=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved==="dark"||saved==="light"?saved:preferred}catch(_){document.documentElement.dataset.theme="light"}})()</script>
+  <style>
+    body{min-height:100vh;padding:clamp(16px,4vw,44px);background:var(--app-bg);color:var(--page-text)}
+    main{max-width:960px;margin:0 auto;padding:clamp(18px,4vw,36px);border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft)}
+    a{color:var(--accent-text)}
+    .preview-notice{padding:14px 16px;border-radius:12px;background:var(--accent-soft)}
+    .preview-collection{margin-top:28px}
+    .preview-list{display:grid;gap:12px;padding:0;list-style:none}
+    .preview-card{padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface-alt)}
+    .preview-card summary{cursor:pointer;font-weight:650}
+    .preview-meta{margin:.45rem 0;color:var(--muted-text,#686b5c);font-size:.92rem}
+    .preview-detail{margin-top:14px}
+    .preview-detail h4{margin:1rem 0 .35rem}
+    .preview-detail ul{padding-left:1.25rem}
+    .preview-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+    .preview-pill{display:inline-block;padding:3px 8px;border:1px solid var(--border);border-radius:999px;font-size:.8rem}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/research/naked-bible">← Return to the Naked Bible episode catalogue</a>
+    <h1>Local editorial preview</h1>
+    <p class="preview-notice">These are unpublished research drafts enabled for this local server. Inclusion does not mean a draft is approved for publication. Source, rights, and verification requirements remain open.</p>
+    <section class="preview-collection" data-preview-collection="general_research" aria-labelledby="preview-general-title">
+      <h2 id="preview-general-title">General Research</h2>
+      <p>Research observations that do not depend on an invented Scripture relationship.</p>
+      <ul class="preview-list" aria-live="polite"></ul>
+    </section>
+    <section class="preview-collection" data-preview-collection="hermeneutical_principles" aria-labelledby="preview-principles-title">
+      <h2 id="preview-principles-title">Hermeneutical Principles</h2>
+      <p>Learn how context, literary genre and language inform responsible biblical interpretation.</p>
+      <ul class="preview-list" aria-live="polite"></ul>
+    </section>
+  </main>
+  <script src="/static/naked-bible-editorial-preview.js?v=phase5d1" defer></script>
+</body>
+</html>

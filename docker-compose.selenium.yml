@@ -2,6 +2,8 @@ services:
   bhf-web:
     environment:
       BHF_TEST_MODE: "true"
+      BHF_ENVIRONMENT: local
+      BHF_LOCAL_EDITORIAL_PREVIEW: "1"
       BHF_STUDY_DB_PATH: /tmp/bhf-test/study.sqlite
       BHF_WEB_CONFIG_PATH: /tmp/bhf-test/web-config.json
       BHF_MEMORY_ENABLED: "false"

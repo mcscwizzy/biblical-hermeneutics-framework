@@ -200,6 +200,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Editorial preview data and its local-only page must never enter offline caches.
+  if (requestUrl.pathname === "/research/naked-bible/editorial-preview"
+    || requestUrl.pathname.startsWith("/api/research/naked-bible/editorial-preview/")) {
+    event.respondWith(fetch(event.request, {cache: "no-store"}));
+    return;
+  }
+
   if (requestUrl.pathname.startsWith("/api/")) {
     if (isCacheableApiRequest(requestUrl)) {
       const preferNetwork = isRefreshRequest(event.request)
