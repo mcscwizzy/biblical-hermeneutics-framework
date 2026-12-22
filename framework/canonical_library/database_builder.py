@@ -2,14 +2,24 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import logging
 import os
 import sqlite3
 import tempfile
+import threading
+import time
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Iterator, Mapping
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - Windows fallback
+    fcntl = None  # type: ignore[assignment]
 
 from .database_schema import (
     CKL_DATABASE_SCHEMA_VERSION,
@@ -29,12 +39,19 @@ from .scripture import (
 from .schema import CanonicalObject, CanonicalValidationError, validate_library, validate_object
 
 
+LOGGER = logging.getLogger(__name__)
+_PREPARE_LOCKS: dict[str, threading.RLock] = {}
+_PREPARE_LOCKS_LOCK = threading.Lock()
+
+
 @dataclass(frozen=True)
 class BuildDatabaseResult:
     path: Path
     object_count: int
     inventory_fingerprint: str
     database_schema_version: str = CKL_DATABASE_SCHEMA_VERSION
+    reused: bool = False
+    duration_ms: int = 0
 
 
 def build_database(
@@ -43,6 +60,7 @@ def build_database(
 ) -> BuildDatabaseResult:
     """Build a deterministic SQLite database from validated CKL JSON files."""
 
+    started = time.perf_counter()
     root_path = Path(root) if root is not None else Path(__file__).resolve().parent
     output_path = Path(output) if output is not None else Path(".bhf/ckl.sqlite")
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -85,7 +103,103 @@ def build_database(
         path=output_path,
         object_count=len(library.objects_by_id),
         inventory_fingerprint=fingerprint,
+        reused=False,
+        duration_ms=int((time.perf_counter() - started) * 1000),
     )
+
+
+def prepare_database(
+    root: str | Path | None = None,
+    output: str | Path | None = None,
+) -> BuildDatabaseResult:
+    """Reuse a verified current CKL SQLite index or build it atomically.
+
+    Concurrent callers serialize on a lock stored outside the output directory
+    so read-only runtimes never observe sidecar files next to the index.
+    """
+
+    started = time.perf_counter()
+    root_path = Path(root) if root is not None else Path(__file__).resolve().parent
+    output_path = Path(output) if output is not None else Path(".bhf/ckl.sqlite")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with _prepare_lock(output_path):
+        existing = _current_database_result(output_path, root_path)
+        if existing is not None:
+            duration_ms = int((time.perf_counter() - started) * 1000)
+            LOGGER.info(
+                "Reused CKL SQLite index: path=%s objects=%d duration_ms=%d",
+                output_path,
+                existing.object_count,
+                duration_ms,
+            )
+            return BuildDatabaseResult(
+                path=existing.path,
+                object_count=existing.object_count,
+                inventory_fingerprint=existing.inventory_fingerprint,
+                reused=True,
+                duration_ms=duration_ms,
+            )
+        result = build_database(root_path, output_path)
+        duration_ms = int((time.perf_counter() - started) * 1000)
+        LOGGER.info(
+            "Prepared CKL SQLite index: path=%s objects=%d duration_ms=%d",
+            output_path,
+            result.object_count,
+            duration_ms,
+        )
+        return BuildDatabaseResult(
+            path=result.path,
+            object_count=result.object_count,
+            inventory_fingerprint=result.inventory_fingerprint,
+            reused=False,
+            duration_ms=duration_ms,
+        )
+
+
+def _current_database_result(path: Path, root: Path) -> BuildDatabaseResult | None:
+    if not path.is_file():
+        return None
+    try:
+        report = verify_database(
+            path,
+            root=root,
+            compare_fingerprint=False,
+            integrity_mode="quick",
+        )
+        if report.get("source_manifest_fingerprint") != manifest_fingerprint(root):
+            return None
+        if report.get("source_inventory_signature") != inventory_content_signature(root):
+            return None
+        if report.get("inventory_fingerprint") != index_inventory_fingerprint(path, root=root):
+            return None
+    except (OSError, sqlite3.DatabaseError, RuntimeError, ValueError):
+        return None
+    return BuildDatabaseResult(
+        path=path,
+        object_count=int(report["object_count"]),
+        inventory_fingerprint=str(report["inventory_fingerprint"]),
+        reused=True,
+    )
+
+
+@contextmanager
+def _prepare_lock(output_path: Path) -> Iterator[None]:
+    key = output_path.expanduser().resolve(strict=False).as_posix()
+    with _PREPARE_LOCKS_LOCK:
+        thread_lock = _PREPARE_LOCKS.setdefault(key, threading.RLock())
+    with thread_lock:
+        if fcntl is None:  # pragma: no cover - Windows fallback
+            yield
+            return
+        lock_dir = Path(tempfile.gettempdir()) / "bhf-ckl-prepare-locks"
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        lock_name = hashlib.sha256(key.encode("utf-8")).hexdigest() + ".lock"
+        with open(lock_dir / lock_name, "a+", encoding="utf-8") as handle:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
 def verify_database(
@@ -95,12 +209,15 @@ def verify_database(
     compare_fingerprint: bool = True,
     expected_fingerprint: str | None = None,
     mmap_size_bytes: int = 0,
+    integrity_mode: str = "full",
 ) -> dict[str, Any]:
     """Verify database metadata, integrity, counts, indexes, and freshness."""
 
     db_path = Path(path)
     if not db_path.exists():
         raise FileNotFoundError(f"CKL SQLite database not found: {db_path}")
+    if integrity_mode not in {"full", "quick"}:
+        raise ValueError(f"unsupported SQLite integrity mode: {integrity_mode}")
 
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
@@ -127,7 +244,11 @@ def verify_database(
                 f"but version {retrieval_version or '<missing>'} was found. Rebuild the database with: "
                 "python -m framework.canonical_library build-db"
             )
-        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+        if integrity_mode == "quick":
+            rows = conn.execute("PRAGMA quick_check").fetchall()
+            integrity = "ok" if len(rows) == 1 and rows[0][0] == "ok" else "; ".join(str(row[0]) for row in rows)
+        else:
+            integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
         if integrity != "ok":
             raise RuntimeError(f"SQLite integrity check failed: {integrity}")
         foreign_key_errors = conn.execute("PRAGMA foreign_key_check").fetchall()
@@ -163,8 +284,7 @@ def verify_database(
 
         if compare_fingerprint:
             root_path = Path(root) if root is not None else Path(__file__).resolve().parent
-            source_library = CanonicalLibrary(root=root_path).load()
-            source_fingerprint = expected_fingerprint or source_library.inventory_fingerprint()
+            source_fingerprint = expected_fingerprint or source_inventory_fingerprint(root_path)
             if metadata.get("inventory_fingerprint") != source_fingerprint:
                 raise RuntimeError("CKL SQLite database fingerprint does not match the JSON inventory")
             source_manifest_fingerprint = manifest_fingerprint(root_path)
@@ -192,6 +312,43 @@ def verify_database(
         }
     finally:
         conn.close()
+
+
+def index_inventory_fingerprint(path: str | Path, *, root: str | Path | None = None) -> str:
+    """Recompute the canonical inventory fingerprint from stored index payloads.
+
+    The SQLite ``payload_json`` column stores each canonical object in the same
+    canonical JSON form used by :func:`CanonicalLibrary.inventory_fingerprint`.
+    Streaming those payloads verifies the index without reparsing all JSON.
+    """
+
+    db_path = Path(path)
+    root_path = Path(root) if root is not None else Path(__file__).resolve().parent
+    manifest = json.loads((root_path / "manifest.json").read_text(encoding="utf-8"))
+    if not isinstance(manifest, Mapping):
+        raise RuntimeError(f"CKL JSON manifest must contain an object: {root_path / 'manifest.json'}")
+    manifest_json = json.dumps(
+        _stable_manifest_payload(manifest),
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    digest = hashlib.sha256()
+    digest.update(b'{"manifest":')
+    digest.update(manifest_json.encode("utf-8"))
+    digest.update(b',"objects":[')
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        first = True
+        for (payload_json,) in conn.execute("SELECT payload_json FROM canonical_objects ORDER BY id"):
+            if not first:
+                digest.update(b",")
+            first = False
+            digest.update(str(payload_json).encode("utf-8"))
+    finally:
+        conn.close()
+    digest.update(b"]}")
+    return digest.hexdigest()
 
 
 def manifest_fingerprint(root: str | Path | None = None) -> str:

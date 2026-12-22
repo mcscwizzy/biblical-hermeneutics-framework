@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import CanonicalLibrary, CanonicalValidationError
-from .database_builder import build_database, database_info, verify_database
+from .database_builder import build_database, database_info, prepare_database, verify_database
 from .database_migrations import migrate_database
 from .database_schema import DEFAULT_CKL_DATABASE_PATH
 from .public_cache import (
@@ -26,6 +26,13 @@ def build_parser() -> argparse.ArgumentParser:
     build_db = subparsers.add_parser("build-db", help="Build the generated CKL SQLite runtime database")
     build_db.add_argument("--root", help="CKL root containing manifest.json and objects/")
     build_db.add_argument("--output", default=DEFAULT_CKL_DATABASE_PATH, help="SQLite output path")
+
+    prepare_db = subparsers.add_parser(
+        "prepare-db",
+        help="Build or reuse a verified CKL SQLite runtime database",
+    )
+    prepare_db.add_argument("--root", help="CKL root containing manifest.json and objects/")
+    prepare_db.add_argument("--output", default=DEFAULT_CKL_DATABASE_PATH, help="SQLite output path")
 
     verify_db = subparsers.add_parser("verify-db", help="Verify a generated CKL SQLite database")
     verify_db.add_argument("--root", help="CKL root to compare fingerprints against")
@@ -108,6 +115,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Built CKL SQLite database: {result.path}")
             print(f"Object count: {result.object_count}")
             print(f"Inventory fingerprint: {result.inventory_fingerprint}")
+            print(f"Duration: {result.duration_ms} ms")
+            return 0
+        if args.command == "prepare-db":
+            result = prepare_database(args.root, args.output)
+            state = "reused verified" if result.reused else "built"
+            print(f"CKL SQLite database {state}: {result.path}")
+            print(f"Object count: {result.object_count}")
+            print(f"Inventory fingerprint: {result.inventory_fingerprint}")
+            print(f"Duration: {result.duration_ms} ms")
             return 0
         if args.command == "verify-db":
             report = verify_database(

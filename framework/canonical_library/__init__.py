@@ -13,7 +13,14 @@ from .narration import (
     NarrativeRole,
     narrate_context,
 )
-from .database_builder import BuildDatabaseResult, build_database, database_info, verify_database
+from .database_builder import (
+    BuildDatabaseResult,
+    build_database,
+    database_info,
+    index_inventory_fingerprint,
+    prepare_database,
+    verify_database,
+)
 from .database_migrations import migrate_database
 from .database_schema import CKL_DATABASE_SCHEMA_VERSION, CKL_RETRIEVAL_INDEX_VERSION, DEFAULT_CKL_DATABASE_PATH
 from .evidence import RetrievedClaimEvidence, hydrate_claim_sources, rank_claims
@@ -230,6 +237,8 @@ __all__ = [
     "EvidenceGraphEdge",
     "evidence_graph_edges",
     "build_database",
+    "prepare_database",
+    "index_inventory_fingerprint",
     "verify_database",
     "database_info",
     "migrate_database",

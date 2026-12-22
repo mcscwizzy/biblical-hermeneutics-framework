@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import sqlite3
@@ -49,6 +50,10 @@ _FAST_READER_TABLES = frozenset(
 )
 _READY_DATABASES: dict[Path, tuple[int, int]] = {}
 _READY_DATABASES_LOCK = threading.RLock()
+_SCHEMA_READY: dict[Path, tuple[int, int, int, int, int]] = {}
+_SCHEMA_READY_LOCK = threading.RLock()
+_SOURCE_CACHE: dict[Path, tuple[tuple[int, int, int, int, int] | None, dict[str, dict[str, Any] | None]]] = {}
+_SOURCE_CACHE_LOCK = threading.RLock()
 OPENBIBLE_PLACES_PATH = Path(__file__).resolve().parent / "data" / "openbible_places.json"
 BROAD_PERIOD_LABEL = "Broad / uncertain period"
 CANONICAL_PERIOD_LABELS = (
@@ -151,8 +156,16 @@ def require_current_study_database(path: str | Path = DEFAULT_DB_PATH) -> Path:
     """Require an already initialized study database without changing it."""
 
     database_path = Path(path).expanduser().resolve(strict=False)
+    stamp = _schema_file_stamp(database_path)
+    if stamp is not None:
+        with _SCHEMA_READY_LOCK:
+            if _SCHEMA_READY.get(database_path) == stamp:
+                return database_path
     if not _study_database_schema_is_current(database_path):
         raise StudyDataError("current study database required for read-only access")
+    if stamp is not None:
+        with _SCHEMA_READY_LOCK:
+            _SCHEMA_READY[database_path] = stamp
     return database_path
 
 
@@ -162,6 +175,14 @@ def _database_file_signature(path: Path) -> tuple[int, int] | None:
     except FileNotFoundError:
         return None
     return stat.st_dev, stat.st_ino
+
+
+def _schema_file_stamp(path: Path) -> tuple[int, int, int, int, int] | None:
+    try:
+        stat = path.stat()
+    except (FileNotFoundError, OSError):
+        return None
+    return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
 
 
 def _study_database_schema_is_current(path: Path) -> bool:
@@ -697,11 +718,42 @@ def list_sources(path: str | Path = DEFAULT_DB_PATH) -> list[dict[str, Any]]:
 
 
 def get_source(source_id: str, path: str | Path = DEFAULT_DB_PATH) -> dict[str, Any]:
-    return _sources_repo.get_source(
-        source_id,
-        path=path,
-        ensure_schema=_ensure_schema,
-    )
+    database_path = Path(path).expanduser().resolve(strict=False)
+    stamp = _schema_file_stamp(database_path)
+    cache: dict[str, dict[str, Any] | None] | None = None
+    with _SOURCE_CACHE_LOCK:
+        entry = _SOURCE_CACHE.get(database_path)
+        if entry is None or entry[0] != stamp:
+            cache = {}
+            _SOURCE_CACHE[database_path] = (stamp, cache)
+            if len(_SOURCE_CACHE) > 8:
+                oldest = next((key for key in _SOURCE_CACHE if key != database_path), None)
+                if oldest is not None:
+                    _SOURCE_CACHE.pop(oldest, None)
+        else:
+            cache = entry[1]
+        if source_id in cache:
+            cached = cache[source_id]
+            if cached is None:
+                raise StudyDataError("source not found")
+            return copy.deepcopy(cached)
+    try:
+        source = _sources_repo.get_source(
+            source_id,
+            path=path,
+            ensure_schema=_ensure_schema,
+        )
+    except StudyDataError:
+        with _SOURCE_CACHE_LOCK:
+            current = _SOURCE_CACHE.get(database_path)
+            if current is not None and current[0] == stamp:
+                current[1][source_id] = None
+        raise
+    with _SOURCE_CACHE_LOCK:
+        current = _SOURCE_CACHE.get(database_path)
+        if current is not None and current[0] == stamp:
+            current[1][source_id] = copy.deepcopy(source)
+    return source
 
 
 def list_saved_map_studies(book: str | None = None, chapter: int | str | None = None, path: str | Path = DEFAULT_DB_PATH) -> list[dict[str, Any]]:
@@ -861,9 +913,15 @@ def _unique_preserve_order(values: list[str]) -> list[str]:
 
 
 def _ensure_schema(connection: sqlite3.Connection) -> None:
+    database_row = connection.execute("PRAGMA database_list").fetchone()
+    database_path = str(database_row[2]) if database_row else ""
+    database_file = Path(database_path) if database_path else None
+    stamp = _schema_file_stamp(database_file) if database_file is not None else None
+    if stamp is not None:
+        with _SCHEMA_READY_LOCK:
+            if _SCHEMA_READY.get(database_file) == stamp:
+                return
     if int(connection.execute("PRAGMA query_only").fetchone()[0]) == 1:
-        database_row = connection.execute("PRAGMA database_list").fetchone()
-        database_path = str(database_row[2]) if database_row else ""
         require_current_study_database(database_path)
         return
     connection.execute(
@@ -1116,6 +1174,11 @@ def _ensure_schema(connection: sqlite3.Connection) -> None:
     # map-study table was intentionally removed. Recreate the optional table
     # on demand so the API remains compatible with those databases.
     _apply_v15_schema(connection)
+    if database_file is not None and all(version in applied for version in range(1, SCHEMA_VERSION + 1)):
+        post_stamp = _schema_file_stamp(database_file)
+        if post_stamp is not None:
+            with _SCHEMA_READY_LOCK:
+                _SCHEMA_READY[database_file] = post_stamp
 
 
 def _apply_v1_schema(connection: sqlite3.Connection) -> None:

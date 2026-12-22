@@ -13,8 +13,8 @@ from collections.abc import Mapping
 from typing import Any
 
 from bhf_agent.archaeology_service import ArchaeologyService
-from bhf_agent.presentation.references import _BOOK_ALIASES, references_overlap
-from framework.canonical_library.scripture import parse_scripture_references
+from bhf_agent.presentation.references import standard_reference_spans
+from framework.canonical_library.scripture import scripture_reference_overlaps
 
 from ..map_service import get_biblical_place_markers, get_map_routes
 from .naked_bible import passage_observations as public_passage_observations
@@ -71,7 +71,10 @@ class UnifiedResearchService:
         self.study_db_path = study_db_path
         self.editorial_preview_enabled = editorial_preview_enabled
         self._catalogue_lock = threading.RLock()
-        self._canonical_catalogue_cache: tuple[int, list[dict[str, Any]]] | None = None
+        self._canonical_catalogue_cache: tuple[Any, list[dict[str, Any]]] | None = None
+        self._canonical_record_ids: set[int] = set()
+        self._canonical_search_cache: dict[int, str] = {}
+        self._canonical_reference_cache: dict[int, tuple[Any, ...]] = {}
 
     def search(
         self,
@@ -129,8 +132,14 @@ class UnifiedResearchService:
         offset = _decode_cursor(cursor, normalized)
         source_results: dict[str, dict[str, Any]] = {}
         records: list[dict[str, Any]] = []
+        selected_spans = _selected_verse_spans(normalized) if selected else ()
 
-        if scope == "passage":
+        if scope in COLLECTIONS and not preview:
+            source_results["naked_bible_podcast"] = _source_result(
+                "naked_bible_podcast", [], complete=False, unavailable=True,
+                reason="local_editorial_preview_required",
+            )
+        elif scope == "passage":
             try:
                 projection = self.narrative_service.build(
                     normalized["book"],
@@ -156,7 +165,10 @@ class UnifiedResearchService:
                         for item in projection.get("items", [])
                         if str(item.get("domain") or "") == coverage.get("domain")
                     ]
-                    domain_records = [item for item in domain_records if _matches_selected_verses(item, normalized)]
+                    domain_records = [
+                        item for item in domain_records
+                        if _matches_selected_verses(item, normalized, selected_spans=selected_spans)
+                    ]
                     if coverage_status == "complete":
                         archaeology_needs_continuation = False
                         source_results[source_id] = _source_result(
@@ -176,7 +188,7 @@ class UnifiedResearchService:
                 ]
                 domain_records = [
                     item for item in domain_records
-                    if _matches_selected_verses(item, normalized)
+                    if _matches_selected_verses(item, normalized, selected_spans=selected_spans)
                 ]
                 source_results[source_id] = _source_result(
                     source_id,
@@ -213,7 +225,7 @@ class UnifiedResearchService:
                         source_offset += len(raw_page)
                     archaeology_rows = [
                         item for item in archaeology_rows
-                        if _matches_selected_verses(item, normalized)
+                        if _matches_selected_verses(item, normalized, selected_spans=selected_spans)
                     ]
                     source_results["archaeology"] = _source_result(
                         "archaeology", archaeology_rows, complete=not source_has_more,
@@ -337,11 +349,25 @@ class UnifiedResearchService:
                 or (scope == "general_research" and record.get("collection") == "general_research")
             ]
 
-        base_matches = [
-            record for record in records
-            if _matches_reference_filter(record, reference_text)
-            and _matches_text(record, search_text)
-        ]
+        query_spans = standard_reference_spans(search_text) if search_text else ()
+        reference_spans = standard_reference_spans(reference_text) if reference_text else ()
+        base_matches = []
+        for record in records:
+            record_spans = (
+                self._record_reference_spans(record)
+                if (reference_spans or query_spans)
+                else ()
+            )
+            if not _matches_reference_filter(
+                record, reference_text, reference_spans=reference_spans, record_spans=record_spans,
+            ):
+                continue
+            if not _matches_text(
+                record, search_text, query_spans=query_spans,
+                record_spans=record_spans, searchable_lookup=self._searchable_text,
+            ):
+                continue
+            base_matches.append(record)
         facets = _facets(base_matches)
         matches = [
             record for record in base_matches
@@ -403,13 +429,39 @@ class UnifiedResearchService:
         }
 
     def _canonical_records(self, library: Any) -> list[dict[str, Any]]:
-        identity = id(library)
         with self._catalogue_lock:
-            if self._canonical_catalogue_cache and self._canonical_catalogue_cache[0] == identity:
+            if self._canonical_catalogue_cache and self._canonical_catalogue_cache[0] is library:
                 return list(self._canonical_catalogue_cache[1])
             records = _canonical_catalogue(library)
-            self._canonical_catalogue_cache = (identity, records)
+            self._canonical_catalogue_cache = (library, records)
+            self._canonical_record_ids = {id(record) for record in records}
+            self._canonical_search_cache = {}
+            self._canonical_reference_cache = {}
             return list(records)
+
+    def _record_reference_spans(self, record: Mapping[str, Any]) -> tuple[Any, ...]:
+        key = id(record)
+        with self._catalogue_lock:
+            if key in self._canonical_record_ids:
+                cached = self._canonical_reference_cache.get(key)
+                if cached is not None:
+                    return cached
+                spans = _record_reference_spans(record)
+                self._canonical_reference_cache[key] = spans
+                return spans
+        return _record_reference_spans(record)
+
+    def _searchable_text(self, record: Mapping[str, Any]) -> str:
+        key = id(record)
+        with self._catalogue_lock:
+            if key in self._canonical_record_ids:
+                cached = self._canonical_search_cache.get(key)
+                if cached is not None:
+                    return cached
+                text = _searchable_text(record)
+                self._canonical_search_cache[key] = text
+                return text
+        return _searchable_text(record)
 
 
 def _source_result(
@@ -440,8 +492,15 @@ def _source_result(
 
 
 def _canonical_catalogue(library: Any) -> list[dict[str, Any]]:
-    inventory = getattr(library, "objects_by_id", {})
     output: list[dict[str, Any]] = []
+    payload_loader = getattr(library, "iter_canonical_payloads", None)
+    if callable(payload_loader):
+        for data in payload_loader():
+            if not isinstance(data, Mapping):
+                continue
+            _append_canonical_payload(output, library, data)
+        return output
+    inventory = getattr(library, "objects_by_id", {})
     for object_id in sorted(inventory):
         obj = inventory[object_id]
         try:
@@ -453,42 +512,60 @@ def _canonical_catalogue(library: Any) -> list[dict[str, Any]]:
         data = _as_mapping(obj)
         if not data:
             continue
-        parent_id = str(data.get("id") or object_id)
-        parent_refs = _references_from(data.get("scripture_references"))
-        source_values = _as_dict_list(data.get("sources"))
-        output.append(_record(
-            "canonical_knowledge_library", f"ckl:{parent_id}",
-            title=data.get("title") or parent_id,
-            summary=data.get("summary") or data.get("historical_context") or data.get("description") or "",
-            evidence=data.get("type"), references=parent_refs, sources=source_values,
-            subjects=_canonical_subjects(data, data.get("type")),
-            record_kind="object", navigation={"kind": "canonical_object", "target_id": parent_id},
-            review_status=data.get("review_status"), content_status=data.get("content_status"),
-            search_extra=_canonical_search_extra(data),
-        ))
-        for record_kind, entries in (("evidence", data.get("evidence_items", [])), ("claim", data.get("claims", []))):
-            for entry in _as_dict_list(entries):
-                local_id = str(entry.get("id") or "").strip()
-                if not local_id:
-                    continue
-                own_refs = _references_from(entry.get("scripture_references"))
-                refs = own_refs or parent_refs
-                output.append(_record(
-                    "canonical_knowledge_library", f"ckl:{parent_id}#{record_kind}:{local_id}",
-                    title=entry.get("title") or data.get("title") or parent_id,
-                    summary=entry.get("claim") or entry.get("description") or entry.get("note") or entry.get("text") or "",
-                    evidence=entry.get("evidence_type") or entry.get("claim_type"),
-                    references=refs,
-                    sources=_source_values(entry.get("source_ids"), source_values),
-                    subjects=_canonical_subjects(data, entry.get("evidence_type") or entry.get("claim_type")),
-                    record_kind=record_kind,
-                    navigation={"kind": "canonical_object", "target_id": parent_id},
-                    parent_id=parent_id,
-                    relationship_basis="recorded child or parent Scripture relationship",
-                    review_status=entry.get("review_status", data.get("review_status")),
-                    content_status=entry.get("content_status", data.get("content_status")),
-                ))
+        _append_canonical_payload(output, library, data, fallback_id=str(object_id), checked=True)
     return output
+
+
+def _append_canonical_payload(
+    output: list[dict[str, Any]],
+    library: Any,
+    data: Mapping[str, Any],
+    *,
+    fallback_id: str = "",
+    checked: bool = False,
+) -> None:
+    if not data:
+        return
+    if not checked:
+        if data.get("content_status") in {"placeholder", "deprecated"}:
+            return
+        if data.get("review_status") == "rejected":
+            return
+    parent_id = str(data.get("id") or fallback_id)
+    parent_refs = _references_from(data.get("scripture_references"))
+    source_values = _as_dict_list(data.get("sources"))
+    output.append(_record(
+        "canonical_knowledge_library", f"ckl:{parent_id}",
+        title=data.get("title") or parent_id,
+        summary=data.get("summary") or data.get("historical_context") or data.get("description") or "",
+        evidence=data.get("type"), references=parent_refs, sources=source_values,
+        subjects=_canonical_subjects(data, data.get("type")),
+        record_kind="object", navigation={"kind": "canonical_object", "target_id": parent_id},
+        review_status=data.get("review_status"), content_status=data.get("content_status"),
+        search_extra=_canonical_search_extra(data),
+    ))
+    for record_kind, entries in (("evidence", data.get("evidence_items", [])), ("claim", data.get("claims", []))):
+        for entry in _as_dict_list(entries):
+            local_id = str(entry.get("id") or "").strip()
+            if not local_id:
+                continue
+            own_refs = _references_from(entry.get("scripture_references"))
+            refs = own_refs or parent_refs
+            output.append(_record(
+                "canonical_knowledge_library", f"ckl:{parent_id}#{record_kind}:{local_id}",
+                title=entry.get("title") or data.get("title") or parent_id,
+                summary=entry.get("claim") or entry.get("description") or entry.get("note") or entry.get("text") or "",
+                evidence=entry.get("evidence_type") or entry.get("claim_type"),
+                references=refs,
+                sources=_source_values(entry.get("source_ids"), source_values),
+                subjects=_canonical_subjects(data, entry.get("evidence_type") or entry.get("claim_type")),
+                record_kind=record_kind,
+                navigation={"kind": "canonical_object", "target_id": parent_id},
+                parent_id=parent_id,
+                relationship_basis="recorded child or parent Scripture relationship",
+                review_status=entry.get("review_status", data.get("review_status")),
+                content_status=entry.get("content_status", data.get("content_status")),
+            ))
 
 
 def _canonical_subjects(data: Mapping[str, Any], evidence: Any) -> list[str]:
@@ -785,38 +862,98 @@ def _normalize_sources(values: Any) -> list[dict[str, Any]]:
     return result
 
 
-def _matches_selected_verses(record: Mapping[str, Any], query: Mapping[str, Any]) -> bool:
+def _record_reference_spans(record: Mapping[str, Any]) -> tuple[Any, ...]:
+    spans: list[Any] = []
+    for anchor in record.get("references", []):
+        ref = anchor.get("reference") if isinstance(anchor, Mapping) else anchor
+        spans.extend(standard_reference_spans(str(ref or "")))
+    return tuple(spans)
+
+
+def _selected_verse_spans(query: Mapping[str, Any]) -> tuple[Any, ...]:
+    selected = query.get("selected_verses") or ()
+    if not selected:
+        return ()
+    book_chapter = f"{query['book']} {query['chapter']}"
+    spans: list[Any] = []
+    for verse in selected:
+        spans.extend(standard_reference_spans(f"{book_chapter}:{verse}"))
+    return tuple(spans)
+
+
+def _matches_selected_verses(
+    record: Mapping[str, Any],
+    query: Mapping[str, Any],
+    *,
+    selected_spans: tuple[Any, ...] | None = None,
+) -> bool:
     selected = query.get("selected_verses") or ()
     if not selected:
         return True
-    book_chapter = f"{query['book']} {query['chapter']}"
-    for anchor in record.get("references", []):
-        ref = anchor.get("reference") if isinstance(anchor, Mapping) else anchor
-        if any(references_overlap(f"{book_chapter}:{verse}", str(ref or "")) for verse in selected):
-            return True
-    return False
+    spans = selected_spans if selected_spans is not None else _selected_verse_spans(query)
+    if not spans:
+        return False
+    record_spans = _record_reference_spans(record)
+    return any(
+        scripture_reference_overlaps(selected_span, record_span)
+        for selected_span in spans
+        for record_span in record_spans
+    )
 
 
-def _matches_reference_filter(record: Mapping[str, Any], reference: str) -> bool:
+def _matches_reference_filter(
+    record: Mapping[str, Any],
+    reference: str,
+    *,
+    reference_spans: tuple[Any, ...] | None = None,
+    record_spans: tuple[Any, ...] | None = None,
+) -> bool:
     if not reference:
         return True
-    try:
-        parsed = parse_scripture_references(reference, book_alias_lookup=_BOOK_ALIASES)
-    except (TypeError, ValueError):
+    if reference_spans is None:
+        try:
+            reference_spans = standard_reference_spans(reference)
+        except (TypeError, ValueError):
+            return False
+    if not reference_spans:
         return False
-    if not parsed:
-        return False
-    return any(references_overlap(reference, str(anchor.get("reference") or "")) for anchor in record.get("references", []))
+    spans = record_spans if record_spans is not None else _record_reference_spans(record)
+    return any(
+        scripture_reference_overlaps(reference_span, record_span)
+        for reference_span in reference_spans
+        for record_span in spans
+    )
 
 
-def _matches_text(record: Mapping[str, Any], query: str) -> bool:
+def _searchable_text(record: Mapping[str, Any]) -> str:
+    return _text_value({key: value for key, value in record.items() if key not in {"navigation", "draft_only"}}).casefold()
+
+
+def _matches_text(
+    record: Mapping[str, Any],
+    query: str,
+    *,
+    query_spans: tuple[Any, ...] | None = None,
+    record_spans: tuple[Any, ...] | None = None,
+    searchable_lookup: Any = None,
+) -> bool:
     if not query:
         return True
-    parsed = parse_scripture_references(query, book_alias_lookup=_BOOK_ALIASES)
-    if parsed and any(references_overlap(query, str(anchor.get("reference") or "")) for anchor in record.get("references", [])):
-        return True
-    searchable = _text_value({key: value for key, value in record.items() if key not in {"navigation", "draft_only"}}).casefold()
-    return query.casefold() in searchable
+    if query_spans is None:
+        try:
+            query_spans = standard_reference_spans(query)
+        except (TypeError, ValueError):
+            query_spans = ()
+    if query_spans:
+        spans = record_spans if record_spans is not None else _record_reference_spans(record)
+        if any(
+            scripture_reference_overlaps(query_span, record_span)
+            for query_span in query_spans
+            for record_span in spans
+        ):
+            return True
+    text = searchable_lookup(record) if callable(searchable_lookup) else _searchable_text(record)
+    return query.casefold() in text
 
 
 def _facets(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -961,13 +1098,19 @@ def _normalize_filter(value: Any) -> str:
 
 
 def _text_value(value: Any) -> str:
-    if isinstance(value, Mapping):
-        return " ".join(_text_value(entry) for entry in value.values())
-    if isinstance(value, (list, tuple, set)):
-        return " ".join(_text_value(entry) for entry in value)
-    if value is None:
-        return ""
-    return str(value)
+    parts: list[str] = []
+    stack: list[Any] = [value]
+    while stack:
+        entry = stack.pop()
+        if isinstance(entry, Mapping):
+            stack.extend(reversed(list(entry.values())))
+        elif isinstance(entry, (list, tuple, set)):
+            stack.extend(reversed(list(entry)))
+        elif entry is None:
+            parts.append("")
+        else:
+            parts.append(str(entry))
+    return " ".join(parts)
 
 
 __all__ = [

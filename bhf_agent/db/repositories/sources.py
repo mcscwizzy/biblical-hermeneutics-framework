@@ -45,20 +45,31 @@ def get_source(
             "SELECT * FROM sources WHERE id = ?",
             (source_id,),
         ).fetchone()
-    if row is None:
-        raise StudyDataError("source not found")
-    source = source_from_row(row)
-    source["reference_count"] = source_reference_count(
-        source_id,
-        path=path,
-        ensure_schema=ensure_schema,
-    )
-    source["references"] = source_references(
-        source_id,
-        path=path,
-        ensure_schema=ensure_schema,
-    )
+        if row is None:
+            raise StudyDataError("source not found")
+        source = source_from_row(row)
+        references = _source_references_from_connection(connection, source_id)
+    source["reference_count"] = len(references)
+    source["references"] = references
     return source
+
+
+def _source_references_from_connection(connection: Any, source_id: str) -> list[dict[str, Any]]:
+    references: list[dict[str, Any]] = []
+    for table, item_type in _SOURCE_REFERENCE_TABLES:
+        rows = connection.execute(
+            f"SELECT id, name FROM {table} WHERE source_id = ? ORDER BY name",
+            (source_id,),
+        ).fetchall()
+        for row in rows:
+            references.append(
+                {
+                    "item_type": item_type,
+                    "id": row["id"],
+                    "name": row["name"],
+                }
+            )
+    return references
 
 
 def source_from_row(row: Any) -> dict[str, Any]:

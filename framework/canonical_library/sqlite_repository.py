@@ -404,12 +404,14 @@ class SQLiteCanonicalRepository:
         root: str | Path | None = None,
         compare_fingerprint: bool = True,
         mmap_size_bytes: int = 0,
+        integrity_mode: str = "full",
     ) -> dict[str, Any]:
         return verify_database(
             self.path,
             root=root,
             compare_fingerprint=compare_fingerprint,
             mmap_size_bytes=mmap_size_bytes,
+            integrity_mode=integrity_mode,
         )
 
     def book_alias_lookup(self) -> dict[str, str]:
@@ -914,6 +916,14 @@ class SQLiteCanonicalRepository:
             return None
         return validate_object(json.loads(str(row["payload_json"])))
 
+    def iter_object_payloads(self) -> list[dict[str, Any]]:
+        """Return canonical object payload mappings in stable id order."""
+
+        rows = self._conn.execute(
+            "SELECT payload_json FROM canonical_objects ORDER BY id"
+        ).fetchall()
+        return [json.loads(str(row["payload_json"])) for row in rows]
+
     def _objects_for_rows(self, rows: Sequence[sqlite3.Row]) -> list[CanonicalObject]:
         objects: list[CanonicalObject] = []
         for row in rows:
@@ -1069,6 +1079,11 @@ class SQLiteCanonicalLibrary(CanonicalLibrary):
         }
         self._loaded = True
         self._book_alias_lookup = repository.book_alias_lookup()
+
+    def iter_canonical_payloads(self) -> list[dict[str, Any]]:
+        """Return canonical object payloads directly from the verified index."""
+
+        return self.repository.iter_object_payloads()
 
     def close(self) -> None:
         """Close the SQLite repository backing this compatibility facade."""

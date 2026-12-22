@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Sequence
 
-from .database_builder import build_database, verify_database
+from .database_builder import prepare_database, verify_database
 
 
 def package_source_root() -> Path:
@@ -36,7 +36,7 @@ def build_vercel_ckl_index(
     if output.name == "ckl.sqlite" and ".bhf" in output.parts:
         raise ValueError("the Vercel CKL build cannot use a local .bhf database path")
 
-    build_database(source, output)
+    prepare_database(source, output)
     report = verify_database(output, root=source, compare_fingerprint=True)
     report["path"] = str(output)
     report["source_root"] = str(source)

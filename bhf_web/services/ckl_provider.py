@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 import threading
 from concurrent.futures import Future
 from dataclasses import dataclass
@@ -11,8 +12,8 @@ from typing import Any, Callable
 
 from framework.canonical_library import CKLRepositoryConfig
 from framework.canonical_library.database_builder import (
+    index_inventory_fingerprint,
     manifest_fingerprint,
-    source_inventory_fingerprint,
 )
 from framework.canonical_library.json_repository import JsonCanonicalRepository
 from framework.canonical_library.repository import (
@@ -44,7 +45,6 @@ class _SourceIdentity:
     json_root: Path
     database_path: Path | None
     inventory_signature: str
-    inventory_fingerprint: str
     manifest_fingerprint: str
     database_signature: _FileSignature
     vercel_runtime: bool
@@ -72,8 +72,6 @@ class VerifiedCKLProvider:
         self._inflight: dict[_ProviderKey, Future[Any]] = {}
         self._source_signatures: dict[_SourceSignatureKey, str] = {}
         self._source_signature_inflight: dict[_SourceSignatureKey, Future[str]] = {}
-        self._source_fingerprints: dict[_SourceSignatureKey, str] = {}
-        self._source_fingerprint_inflight: dict[_SourceSignatureKey, Future[str]] = {}
         self._initialization_waiters = 0
         self._closed = False
         self._metrics = {
@@ -88,6 +86,8 @@ class VerifiedCKLProvider:
             "source_content_signature_computations": 0,
             "source_inventory_fingerprint_computations": 0,
             "inventory_fingerprint_comparisons": 0,
+            "index_integrity_failures": 0,
+            "json_fallbacks": 0,
         }
 
     @staticmethod
@@ -192,7 +192,6 @@ class VerifiedCKLProvider:
             libraries = list(self._verified.values())
             self._verified.clear()
             self._source_signatures.clear()
-            self._source_fingerprints.clear()
             self._condition.notify_all()
         for library in libraries:
             _close_library(library)
@@ -232,20 +231,12 @@ class VerifiedCKLProvider:
             source_file_signature,
             source_manifest,
         )
-        source_fingerprint = ""
-        if backend == "sqlite" and database_signature is not None:
-            source_fingerprint = self._source_inventory_fingerprint(
-                json_root,
-                source_file_signature,
-                source_manifest,
-            )
 
         key: _ProviderKey = (
             backend,
             json_root.as_posix(),
             source_file_signature,
             source_signature,
-            source_fingerprint,
             source_manifest,
             database_path.as_posix() if database_path else None,
             database_signature,
@@ -259,7 +250,6 @@ class VerifiedCKLProvider:
             json_root=json_root,
             database_path=database_path,
             inventory_signature=source_signature,
-            inventory_fingerprint=source_fingerprint,
             manifest_fingerprint=source_manifest,
             database_signature=database_signature,
             vercel_runtime=is_vercel_runtime(),
@@ -286,26 +276,48 @@ class VerifiedCKLProvider:
                     "the deployment build must generate and bundle it"
                 )
             if stale_policy == "fallback_to_json":
-                return self._load_json_fallback(identity.json_root)
+                return self._load_json_fallback(identity.json_root, reason="sqlite_index_missing")
             raise FileNotFoundError("canonical repository is unavailable")
 
         self._increment("repository_constructions")
         repository = None
         try:
-            with diagnostic_stage("ckl_sqlite_repository_construction"):
-                repository = SQLiteCanonicalRepository(
+            try:
+                with diagnostic_stage("ckl_sqlite_repository_construction"):
+                    repository = SQLiteCanonicalRepository(
+                        path,
+                        read_only=True,
+                        cache_size=config.cache_size,
+                    )
+                self._increment("index_integrity_verifications")
+                with diagnostic_stage("ckl_index_integrity_verification"):
+                    verify_mmap_size = min(path.stat().st_size, _MAX_VERIFY_MMAP_SIZE_BYTES)
+                    repository.verify(
+                        root=identity.json_root,
+                        compare_fingerprint=False,
+                        mmap_size_bytes=verify_mmap_size,
+                        integrity_mode="quick",
+                    )
+            except (OSError, sqlite3.DatabaseError, RuntimeError) as exc:
+                if repository is not None:
+                    repository.close()
+                    repository = None
+                self._increment("index_integrity_failures")
+                LOGGER.error(
+                    "CKL SQLite index verification failed: path=%s error=%s",
                     path,
-                    read_only=True,
-                    cache_size=config.cache_size,
+                    exc,
                 )
-            self._increment("index_integrity_verifications")
-            with diagnostic_stage("ckl_index_integrity_verification"):
-                verify_mmap_size = min(path.stat().st_size, _MAX_VERIFY_MMAP_SIZE_BYTES)
-                repository.verify(
-                    root=identity.json_root,
-                    compare_fingerprint=False,
-                    mmap_size_bytes=verify_mmap_size,
-                )
+                if identity.vercel_runtime:
+                    raise RuntimeError(
+                        f"Vercel CKL SQLite index failed verification: {exc}"
+                    ) from exc
+                if stale_policy == "fallback_to_json":
+                    return self._load_json_fallback(
+                        identity.json_root,
+                        reason=f"sqlite_index_unverifiable: {exc}",
+                    )
+                raise RuntimeError(f"canonical repository is corrupt: {exc}") from exc
 
             metadata = repository.metadata
             self._increment("source_manifest_validations")
@@ -336,9 +348,14 @@ class VerifiedCKLProvider:
 
             self._increment("source_inventory_verifications")
             with diagnostic_stage("ckl_inventory_fingerprint_verification"):
+                self._increment("source_inventory_fingerprint_computations")
                 self._increment("inventory_fingerprint_comparisons")
+                recomputed_inventory_fingerprint = index_inventory_fingerprint(
+                    path,
+                    root=identity.json_root,
+                )
                 inventory_fingerprint_stale = (
-                    recorded_inventory_fingerprint != identity.inventory_fingerprint
+                    recorded_inventory_fingerprint != recomputed_inventory_fingerprint
                 )
                 recorded_source_signature = metadata.get("source_inventory_signature", "")
                 source_stale = (
@@ -357,10 +374,17 @@ class VerifiedCKLProvider:
                     raise RuntimeError(
                         "Vercel CKL index is stale relative to the packaged JSON source inventory"
                     )
+                LOGGER.warning(
+                    "CKL SQLite index is stale: path=%s manifest_stale=%s source_stale=%s fingerprint_stale=%s",
+                    path,
+                    manifest_stale,
+                    source_stale,
+                    inventory_fingerprint_stale,
+                )
                 repository.close()
                 repository = None
                 if stale_policy == "fallback_to_json":
-                    return self._load_json_fallback(identity.json_root)
+                    return self._load_json_fallback(identity.json_root, reason="sqlite_index_stale")
                 raise RuntimeError("canonical repository is stale")
 
             with diagnostic_stage("ckl_repository_readiness"):
@@ -371,8 +395,14 @@ class VerifiedCKLProvider:
                 repository.close()
             raise
 
-    def _load_json_fallback(self, json_root: Path) -> Any:
+    def _load_json_fallback(self, json_root: Path, *, reason: str = "explicit_policy") -> Any:
         self._increment("repository_constructions")
+        self._increment("json_fallbacks")
+        LOGGER.warning(
+            "CKL provider is falling back to the authoritative JSON library: root=%s reason=%s",
+            json_root,
+            reason,
+        )
         with diagnostic_stage("ckl_explicit_json_fallback"):
             repository = JsonCanonicalRepository(root=json_root)
         self._increment("source_inventory_verifications")
@@ -423,48 +453,6 @@ class VerifiedCKLProvider:
             future.set_result(signature)
             self._condition.notify_all()
         return signature
-
-    def _source_inventory_fingerprint(
-        self,
-        root: Path,
-        file_signature: str,
-        manifest_fingerprint_value: str,
-    ) -> str:
-        key = (root.as_posix(), file_signature, manifest_fingerprint_value)
-        with self._condition:
-            cached = self._source_fingerprints.get(key)
-            if cached is not None:
-                return cached
-            future = self._source_fingerprint_inflight.get(key)
-            if future is None:
-                future = Future()
-                self._source_fingerprint_inflight[key] = future
-                initialize = True
-            else:
-                initialize = False
-
-        if not initialize:
-            with diagnostic_stage("ckl_source_inventory_fingerprint_wait"):
-                return future.result()
-
-        try:
-            with diagnostic_stage("ckl_source_inventory_fingerprint_computation"):
-                fingerprint = source_inventory_fingerprint(root)
-        except BaseException as exc:
-            with self._condition:
-                self._source_fingerprint_inflight.pop(key, None)
-                future.set_exception(exc)
-                self._condition.notify_all()
-            raise
-
-        with self._condition:
-            self._source_fingerprint_inflight.pop(key, None)
-            if not self._closed:
-                self._source_fingerprints[key] = fingerprint
-            self._metrics["source_inventory_fingerprint_computations"] += 1
-            future.set_result(fingerprint)
-            self._condition.notify_all()
-        return fingerprint
 
 
 def _close_library(library: Any) -> None:
