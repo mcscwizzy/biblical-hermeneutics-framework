@@ -126,9 +126,13 @@ test("service worker precaches the explorer module and updates the shell while r
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/styles/reader.css"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/reader-gesture.js?v=20261219passagenav1"), true);
-  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=20261219brand1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/style.css?v=phase5d6"), true);
   assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-study-panels.js?v=20261219personalstudy1"), true);
-  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-lite.js?v=20261219brand1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/htmx-lite.js?v=20261221nav1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/research-trail-reader.js?v=phase5d6"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/styles/utilities.css?v=20261221nav1"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/study-companion.js?v=phase5d6"), true);
+  assert.equal(worker.cacheAssets.get(CURRENT_STATIC_CACHE)?.has("/static/study-companion.js?v=phase5d5"), false);
 
   let activatePromise;
   worker.listeners.get("activate")({

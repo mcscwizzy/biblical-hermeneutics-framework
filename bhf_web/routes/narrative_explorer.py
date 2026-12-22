@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Query
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
-from starlette.concurrency import run_in_threadpool
 
 from ..cold_start_diagnostics import diagnostic_stage
 from ..services.narrative_explorer import (

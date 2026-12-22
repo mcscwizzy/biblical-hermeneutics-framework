@@ -260,7 +260,18 @@ def test_vercel_config_runs_source_build_and_includes_ckl_and_tyndale_runtime_in
     assert set(patterns) == {
         "framework/canonical_library/**",
         "framework/commentary/data/tyndale.sqlite",
+        "bhf_web/data/naked_bible_public.json",
     }
+    public_catalogue = repository_root / "bhf_web/data/naked_bible_public.json"
+    assert public_catalogue.is_file()
+    public_payload = json.loads(public_catalogue.read_text(encoding="utf-8"))
+    assert public_payload.get("episodes")
+    assert not [
+        observation
+        for observation in public_payload.get("observations", [])
+        if observation.get("review_status") == "reviewed"
+        and observation.get("publication_status") == "eligible"
+    ]
     assert ".bhf-data/**" in ignore_patterns
     assert ".env*" in ignore_patterns
     assert "local.config.json" in ignore_patterns

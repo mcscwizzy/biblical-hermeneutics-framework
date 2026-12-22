@@ -9,8 +9,8 @@ from functools import lru_cache
 from typing import Any
 
 from fastapi import FastAPI, Query, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
-from starlette.concurrency import run_in_threadpool
 
 from bhf_agent.ckl import build_canonical_context, load_canonical_library
 from bhf_agent.archaeology_service import ArchaeologyService

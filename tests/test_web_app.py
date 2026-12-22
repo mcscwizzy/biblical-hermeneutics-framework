@@ -1325,7 +1325,7 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=20261221nav1"', response["body"])
+        self.assertIn('href="/static/style.css?v=phase5d6"', response["body"])
         self.assertIn('src="/static/htmx-lite.js?v=20261221nav1"', response["body"])
         self.assertIn('src="/static/htmx-study-panels.js?v=20261219personalstudy1"', response["body"])
         self.assertIn('src="/static/reader-gesture.js?v=20261219passagenav1"', response["body"])
@@ -1338,9 +1338,11 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('src="/static/companion-context.js?v=20261218discoveryfix1"', response["body"])
         self.assertIn('src="/static/companion-context-controller.js?v=20261219research2"', response["body"])
         self.assertIn('src="/static/companion-discoveries.js?v=20261219research2"', response["body"])
-        self.assertIn('src="/static/resource-router.js?v=20261221nav1"', response["body"])
-        self.assertIn('src="/static/companion-history.js?v=20261221nav1"', response["body"])
-        self.assertIn('src="/static/study-companion.js?v=20261221nav1"', response["body"])
+        self.assertIn('src="/static/resource-router.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/companion-history.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/study-companion.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/unified-research-library.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/research-trail-reader.js?v=phase5d6"', response["body"])
         self.assertIn('href="/static/vendor/leaflet/leaflet.css"', response["body"])
         self.assertNotIn("http://bhf.thewalkerclan.synology.me/static/", response["body"])
 
@@ -1396,9 +1398,11 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('/static/reader-navigation.js', service_worker["body"])
         self.assertIn('/static/reader-navigation.js?v=20261219passagenav1', service_worker["body"])
         self.assertIn('/static/reader-selection.js', service_worker["body"])
-        self.assertIn('/static/style.css?v=20261219brand1', service_worker["body"])
+        self.assertIn('/static/style.css?v=phase5d6', service_worker["body"])
+        self.assertIn('/static/styles/companion.css?v=phase5d6', service_worker["body"])
+        self.assertIn('/static/research-trail-reader.js?v=phase5d6', service_worker["body"])
         self.assertIn('/static/htmx-study-panels.js?v=20261219personalstudy1', service_worker["body"])
-        self.assertIn('/static/htmx-lite.js?v=20261219brand1', service_worker["body"])
+        self.assertIn('/static/htmx-lite.js?v=20261221nav1', service_worker["body"])
         self.assertIn('/static/companion-context.js', service_worker["body"])
         self.assertIn('/static/companion-context-controller.js', service_worker["body"])
         self.assertIn('/static/saved-passage-state.js', service_worker["body"])
@@ -1437,6 +1441,36 @@ class WebAppTests(unittest.TestCase):
         self.assertIn("translations", offline_data["client_stores"])
         self.assertIn("/api/translations/{translation_id}/offline-data", offline_data["packs"][0]["routes"])
         self.assertIn("/static/vendor/leaflet/leaflet.js", offline_data["packs"][0]["assets"])
+
+    def test_service_worker_precache_matches_current_shell_assets(self):
+        index_html = Path("bhf_web/templates/index.html").read_text(encoding="utf-8")
+        offline_html = Path("bhf_web/templates/offline.html").read_text(encoding="utf-8")
+        style_css = Path("bhf_web/static/style.css").read_text(encoding="utf-8")
+        service_worker = Path("bhf_web/static/sw.js").read_text(encoding="utf-8")
+
+        versioned = set()
+        for source in (index_html, offline_html):
+            active = re.sub(r"\{#.*?#\}", "", re.sub(r"<!--.*?-->", "", source, flags=re.S), flags=re.S)
+            versioned.update(re.findall(r"static_asset\('(/[^']+)'\) \}\}\?v=([^\"']+)", active))
+        versioned.update(re.findall(r'@import url\("\.(/styles/[^"?]+)\?v=([^"\']+)"\);', style_css))
+        versioned.update({
+            ("/icons/icon-192.png", "20261219brand1"),
+            ("/icons/icon-512.png", "20261219brand1"),
+            ("/icons/maskable.png", "20261219brand1"),
+        })
+        for path, version in sorted(versioned):
+            self.assertIn(f'"/static{path}?v={version}"', service_worker)
+
+        self.assertIn('const CACHE_VERSION = "v72"', service_worker)
+        for obsolete in (
+            "phase5d5",
+            "/static/style.css?v=20261221nav1",
+            "/static/style.css?v=20261219brand1",
+            "/static/htmx-lite.js?v=20261219brand1",
+            "/static/study-companion.js?v=20261221nav1",
+            "/static/styles/companion.css?v=20261221nav1",
+        ):
+            self.assertNotIn(obsolete, service_worker)
 
     def test_installed_translation_offline_data_loads(self):
         response = asgi_request("GET", "/api/translations/asv/offline-data")

@@ -1,6 +1,7 @@
 """Integrity of the frozen Phase 5C.8 draft and its review joins."""
 
 import json
+import subprocess
 from collections import Counter
 from copy import deepcopy
 
@@ -12,9 +13,22 @@ from tools.naked_bible_consolidation import baseline
 from tools.naked_bible_reconciliation import ARCHIVE, AUDIT, DECISIONS, ROOT, reconcile, records
 
 
+# The reconciliation ledger describes the frozen Phase 5C.8 draft (519
+# observations). Phase 5C.10 and Phase 5D later changed the live archive, so
+# historical replay reads the Phase 5C.10 consolidation checkpoint.
+HISTORICAL_CHECKPOINT = "862448f9"
+
+
+def historical_archive():
+    return json.loads(subprocess.check_output(
+        ["git", "show", f"{HISTORICAL_CHECKPOINT}:{ARCHIVE.as_posix()}"],
+        cwd=ROOT,
+    ))
+
+
 @pytest.fixture(scope="module")
 def archive():
-    return baseline(json.loads((ROOT / ARCHIVE).read_text()))
+    return baseline(historical_archive())
 
 
 @pytest.fixture(scope="module")
@@ -27,6 +41,9 @@ def test_replay_and_public_boundary(archive, drafts):
     ids = {x["observation_id"] for x in prior["observations"]}
     assert len(ids) == 514 and ids < drafts.keys()
     assert len(drafts) == 519
+    current = json.loads((ROOT / ARCHIVE).read_text())
+    assert len(current["observations"]) == 610
+    assert public_observations(current) == []
     assert reconcile(archive) == archive
     assert nb.validate(archive) == []
     assert public_observations(archive) == []
