@@ -56,7 +56,7 @@ def test_mobile_selection_opens_accessible_companion_states(driver, wait, base_u
           .map((item) => item.label);
         """
     )
-    assert dock_labels == ["Bible", "Explore", "My Study", "More"]
+    assert dock_labels == ["Bible", "My Study", "Explore", "More"]
 
     driver.find_element(By.CSS_SELECTOR, '#chapter-reader .reader-pane.is-active [data-verse="1"] .verse-text').click()
     wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "peek")
@@ -196,7 +196,7 @@ def test_desktop_companion_is_docked_and_routes_resource_details(driver, wait, b
     assert driver.find_element(By.CSS_SELECTOR, "[data-companion-overview]").is_displayed()
     assert driver.find_element(By.CSS_SELECTOR, "#chapter-reader").is_displayed()
     assert not driver.find_elements(By.CSS_SELECTOR, '[data-testid="app-dock-ask"]')
-    assert not driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-archaeology"]').is_displayed()
+    assert not driver.find_elements(By.CSS_SELECTOR, '[data-testid="app-dock-archaeology"]')
 
     metrics = driver.execute_script(
         """
@@ -242,15 +242,24 @@ def test_desktop_companion_is_docked_and_routes_resource_details(driver, wait, b
     canonical_link = wait.until(
         EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-companion-resource-host] [data-companion-resource="canonical"]'))
     )
+    assert canonical_link.get_attribute("data-companion-resource-mode") == "explore"
     canonical_link.click()
-    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host] h3").text == "Canonical Knowledge")
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().resource === 'canonical';"
+    ))
+    host = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]")
+    canonical_heading = WebDriverWait(driver, 90).until(lambda browser: next((heading for heading in browser.find_elements(
+        By.CSS_SELECTOR, "[data-companion-resource-host] h3"
+    ) if heading.text == "Canonical Knowledge"), False))
+    assert canonical_heading.is_displayed()
+    assert host.get_attribute("aria-busy") == "false"
     back = driver.find_element(By.CSS_SELECTOR, "[data-companion-back]")
     assert back.is_displayed()
     assert back.get_attribute("tabindex") != "-1"
     assert driver.find_element(By.CSS_SELECTOR, "#chapter-reader").is_displayed()
 
     back.click()
-    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, '[data-companion-resource-host] h3').text == "Browse research sources")
+    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, '[data-companion-resource-host] h3').text == "Research library")
     driver.find_element(By.CSS_SELECTOR, "[data-companion-back]").click()
     wait.until(lambda _driver: "is-resource-detail" not in _driver.find_element(By.CSS_SELECTOR, ".study-companion").get_attribute("class"))
     assert driver.find_element(By.CSS_SELECTOR, "[data-companion-overview]").is_displayed()
@@ -1083,7 +1092,20 @@ def test_word_study_choice_updates_and_restores_shared_selection(driver, wait, b
 
 def test_my_study_consolidates_personal_material(driver, wait, base_url):
     driver.set_window_size(390, 844)
-    HomePage(driver, wait, base_url).open().wait_loaded()
+    page = HomePage(driver, wait, base_url).open().wait_loaded()
+    driver.execute_script(
+        """
+        const updatedAt = new Date().toISOString();
+        localStorage.setItem("bhf-recent-passages", JSON.stringify({
+          version: 1,
+          updatedAt,
+          passages: [{book: "Psalms", chapter: 82, verseStart: 1, verseEnd: 1,
+            selectedVerses: [1], reference: "Psalms 82:1", updatedAt}],
+        }));
+        """
+    )
+    driver.refresh()
+    page.wait_loaded()
 
     driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-notes"]').click()
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
@@ -1095,8 +1117,19 @@ def test_my_study_consolidates_personal_material(driver, wait, base_url):
         for tab in driver.find_elements(By.CSS_SELECTOR, "[data-workspace-tab]")
         if tab.is_displayed()
     ]
-    assert visible_tabs == ["Notes", "Highlights", "Saved"]
+    assert visible_tabs == ["Notes", "Highlights", "Saved", "Recent passages"]
     assert driver.find_element(By.CSS_SELECTOR, '[data-testid="new-note-panel-button"]').is_displayed()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="recent-tab"]').click()
+    wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "#workspace-pane-recent"
+    ).is_displayed())
+    recent = driver.find_element(
+        By.CSS_SELECTOR, "#workspace-pane-recent [data-recent-passages]"
+    )
+    assert recent.is_displayed()
+    assert [item.text for item in recent.find_elements(
+        By.CSS_SELECTOR, "[data-recent-passage]"
+    )] == ["Psalms 82:1"]
 
 
 def test_tyndale_companion_tab_remains_independent_and_follows_chapter_and_selection(driver, wait, base_url):

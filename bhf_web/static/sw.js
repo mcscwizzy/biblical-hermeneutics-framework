@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v69";
+const CACHE_VERSION = "v70";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -16,6 +16,14 @@ const SHELL_ASSETS = [
 ];
 
 const STATIC_ASSETS = [
+  "/static/style.css?v=20261221nav1",
+  "/static/styles/companion.css?v=20261221nav1",
+  "/static/styles/utilities.css?v=20261221nav1",
+  "/static/htmx-lite.js?v=20261221nav1",
+  "/static/companion-history.js?v=20261221nav1",
+  "/static/resource-router.js?v=20261221nav1",
+  "/static/study-companion.js?v=20261221nav1",
+  "/static/companion-places-locations.js?v=20261221nav1",
   "/static/style.css?v=20261219brand1",
   "/static/styles/theme.css?v=20261219brand1",
   "/static/styles/layout.css?v=20261219brand1",
@@ -28,7 +36,7 @@ const STATIC_ASSETS = [
   "/static/offline/db.js?v=20261219brand1",
   "/static/study-vault.js?v=20261219brand1",
   "/static/htmx-lite.js?v=20261219brand1",
-  "/static/narrative-explorer.js?v=20261219research1",
+  "/static/narrative-explorer.js?v=20261221nav1",
   "/static/companion-discoveries.js?v=20261219research1",
   "/static/study-companion.js?v=20261219research1",
   "/static/companion-discoveries.js?v=20261219research2",

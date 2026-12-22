@@ -255,6 +255,39 @@ test("Companion history preserves the basis of an authored evidence relationship
   }
 });
 
+
+test("history serializes Naked Bible draft detail source, exact selection, reader tab, and avoids duplicate entries", async () => {
+  const {controller, browserHistory, restore} = loadHistoryController();
+  const selection = {
+    book: "Genesis", chapter: 6, startVerse: 1, endVerse: 4,
+    selectedVerses: [1, 4], selectedText: "Selected verses", translation: "asv",
+    reference: "Genesis 6:1, 4",
+  };
+  const detail = {
+    state: "study", mode: "passage", resource: "naked_bible", detailId: "draft-1",
+    detailSource: "editorial_preview", selection,
+    reader: {tabId: "reader-tab-2", verse: 4, verseOffset: 0.37},
+  };
+  try {
+    const history = controller.create();
+    history.initialize(detail);
+    assert.equal(history.push(detail), false);
+    assert.equal(history.current().detailId, "draft-1");
+    assert.equal(history.current().detailSource, "editorial_preview");
+    assert.deepEqual(history.current().selection.selectedVerses, [1, 4]);
+    assert.deepEqual(history.current().reader, {tabId: "reader-tab-2", verse: 4, verseOffset: 0.37});
+    assert.equal(history.push({...detail, detailId: "draft-2"}), true);
+    assert.equal(history.current().detailId, "draft-2");
+    browserHistory.back();
+    await new Promise((resolve) => setImmediate(resolve));
+      assert.equal(history.current().detailId, "draft-1");
+      assert.equal(history.current().detailSource, "editorial_preview");
+      assert.equal(browserHistory.state.bhfStudyCompanion.detailId, "draft-1");
+  } finally {
+    restore();
+  }
+});
+
 test("Narrative Explorer history preserves known views and rejects invalid categories", () => {
   const {controller, restore} = loadHistoryController();
   const history = controller.create();

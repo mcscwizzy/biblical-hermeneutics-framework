@@ -21,6 +21,7 @@
 
   function create(options = {}) {
     let applying = false;
+    let applySequence = 0;
 
     window.addEventListener("popstate", handlePopState);
 
@@ -30,7 +31,10 @@
 
     function push(snapshot) {
       if (applying) return;
-      window.history.pushState(mergedState(snapshot), "", window.location.href);
+      const normalized = normalize(snapshot);
+      if (!normalized || snapshotSignature(normalized) === snapshotSignature(current())) return false;
+      window.history.pushState(mergedState(normalized), "", window.location.href);
+      return true;
     }
 
     function replace(snapshot) {
@@ -64,9 +68,11 @@
     function handlePopState(event) {
       const snapshot = normalize(event.state?.[STATE_KEY]);
       if (!snapshot) return;
+      const requestSequence = ++applySequence;
       applying = true;
-      Promise.resolve(options.apply?.(snapshot)).finally(() => {
-        applying = false;
+      const isCurrent = () => requestSequence === applySequence;
+      Promise.resolve(options.apply?.(snapshot, {isCurrent})).finally(() => {
+        if (isCurrent()) applying = false;
       });
     }
 
@@ -89,6 +95,7 @@
       mode: value.mode === "explore" ? "explore" : "passage",
       resource,
       selection: normalizeSelection(value.selection),
+      reader: normalizeReaderState(value.reader),
       trail: normalizeTrail(value.trail),
       narrativeView: normalizeNarrativeView(value.narrativeView),
     };
@@ -97,13 +104,32 @@
         ? value.contextTopicId
         : "historical_context";
     }
-    if (["canonical", "archaeology"].includes(resource) && typeof value.detailId === "string") {
+    if (["canonical", "archaeology", "naked_bible"].includes(resource) && typeof value.detailId === "string") {
       const detailId = historyText(value.detailId, 240);
       if (detailId) snapshot.detailId = detailId;
       const discoveryRelationship = normalizeDiscoveryRelationship(value.discoveryRelationship);
       if (discoveryRelationship) snapshot.discoveryRelationship = discoveryRelationship;
+      if (resource === "naked_bible" && value.detailSource === "editorial_preview") {
+        snapshot.detailSource = "editorial_preview";
+      }
     }
     return snapshot;
+  }
+
+  function normalizeReaderState(value) {
+    if (!value || typeof value !== "object") return null;
+    const tabId = historyText(value.tabId, 100);
+    const verse = positiveInteger(value.verse);
+    const offset = Number(value.verseOffset);
+    const result = {};
+    if (tabId) result.tabId = tabId;
+    if (verse) result.verse = verse;
+    if (Number.isFinite(offset)) result.verseOffset = Math.min(0.9, Math.max(0.1, offset));
+    return Object.keys(result).length ? result : null;
+  }
+
+  function snapshotSignature(value) {
+    return value ? JSON.stringify(normalize(value)) : "";
   }
 
   function normalizeDiscoveryRelationship(value) {

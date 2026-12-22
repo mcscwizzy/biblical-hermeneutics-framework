@@ -131,7 +131,10 @@ function fixture(options = {}) {
   let router;
   let currentContextRecord = options.contextRecord || {key: "", status: "ready", context: null};
   const window = {
-    BHFRuntimeConfig: {narrativeExplorerEnabled: options.enabled !== false},
+    BHFRuntimeConfig: {
+      narrativeExplorerEnabled: options.enabled !== false,
+      editorialPreviewEnabled: options.editorialPreviewEnabled === true,
+    },
     BHFApi: options.api || {
       async requestJson(url) {
         records.apiRequests = [...(records.apiRequests || []), url];
@@ -485,13 +488,13 @@ test("secondary research browsing keeps CKL, Maps, archaeology, and passage rese
   assert.equal(value.records.viewChanges.at(-1)[1].push, true);
   const text = renderedText(value.host.content);
   [
-    "Open Canonical Knowledge",
-    "Open Maps Explorer",
-    "Browse All Archaeology",
+    "Open canonical research records",
+    "Open Biblical Geography & Maps",
+    "Archaeology & Ancient History",
     "Open Cross References",
     "Open Timeline",
     "Archaeology for this Passage",
-    "Open Places & Locations",
+    "Open Biblical Geography",
   ].forEach((label) => assert.match(text, new RegExp(label.replaceAll("&", "&"))));
   assert.equal(value.records.sessions.length, sessionCount);
 
@@ -1042,6 +1045,74 @@ test("a second rapid activation wins when the first response arrives last", asyn
   assert.equal(value.records.rendered.at(-1).selectedRouteId, secondRoute.id);
 });
 
+test("Naked Bible detail uses the public endpoint unless local editorial preview is explicitly enabled and requested", async () => {
+  const makeDetail = (editorialPreview = false) => ({
+    id: "nbp-observation-1",
+    original_explanation: "A qualified observation.",
+    speaker: "Michael Heiser",
+    source_locator: "Official transcript, pp. 3–4",
+    official_source_url: "https://nakedbiblepodcast.com/episode/",
+    episode: {episode_number: 42, publication_date: "2019-01-01", title: "Episode 42"},
+    editorial_preview: editorialPreview,
+    verification_status: {label: "Draft · verification pending", open_tasks: []},
+    interpretive_qualifications: ["The identification remains uncertain."],
+    competing_interpretations: ["Another interpretation is possible."],
+    scripture_relationships: [{reference: "Genesis 6:1–4", relationship_type: "possible_association"}],
+  });
+  for (const scenario of [
+    {enabled: false, source: "editorial_preview", expected: "/api/research/naked-bible/observations/nbp-observation-1"},
+    {enabled: true, source: "", expected: "/api/research/naked-bible/observations/nbp-observation-1"},
+    {enabled: true, source: "editorial_preview", expected: "/api/research/naked-bible/editorial-preview/observations/nbp-observation-1"},
+  ]) {
+    const calls = [];
+    const value = fixture({
+      editorialPreviewEnabled: scenario.enabled,
+      api: {async requestJson(url) {
+        calls.push(url);
+        return makeDetail(scenario.source === "editorial_preview" && scenario.enabled);
+      }},
+    });
+    await value.router.open("naked_bible", {detailId: "nbp-observation-1", detailSource: scenario.source});
+    assert.deepEqual(calls, [scenario.expected]);
+    assert.match(renderedText(value.host.content), /Episode 42 · 2019-01-01/);
+    assert.match(renderedText(value.host.content), /Official transcript, pp\. 3–4/);
+    assert.match(renderedText(value.host.content), /Another interpretation is possible/);
+  }
+});
+
+
+test("the complete local Naked Bible passage view retains every returned draft and groups only by recorded domain", async () => {
+  const observations = Array.from({length: 7}, (_value, index) => ({
+    id: `draft-${index + 1}`,
+    preview_title: `Draft ${index + 1}`,
+    preview_summary: `Summary ${index + 1}`,
+    research_domain: index % 2 ? "textual_observation" : "historical_context",
+    episode: {episode_number: index + 1},
+    speaker: "Named speaker",
+    source_locator: `Transcript, p. ${index + 1}`,
+    applicable_passage_anchors: [{reference: "Genesis 6:1", relationship: "direct"}],
+    interpretive_qualifications: ["A qualification remains visible."],
+  }));
+  const calls = [];
+  const value = fixture({
+    editorialPreviewEnabled: true,
+    api: {async requestJson(url) { calls.push(url); return {observations}; }},
+  });
+  value.setSelection({book: "Genesis", chapter: 6, startVerse: 1, endVerse: 4,
+    selectedVerses: [1, 4], reference: "Genesis 6:1, 4"});
+  await value.router.open("naked_bible_preview");
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /selected_verses=1%2C4/);
+  const buttons = nodesWithin(value.host.content).filter((node) => node.dataset?.companionDetailId);
+  assert.equal(buttons.length, 7);
+  assert.equal(new Set(buttons.map((button) => button.dataset.companionDetailId)).size, 7);
+  assert.ok(buttons.every((button) => button.dataset.companionDetailSource === "editorial_preview"));
+  assert.match(renderedText(value.host.content), /textual_observation/);
+  assert.match(renderedText(value.host.content), /historical_context/);
+  assert.match(renderedText(value.host.content), /A qualification remains visible/);
+  assert.match(renderedText(value.host.content), /Transcript, p\. 7/);
+});
+
 test("opening a different resource cancels delayed verification", async () => {
   let resolveProjection;
   const value = fixture({loadProjection: () => new Promise((resolve) => { resolveProjection = resolve; })});
@@ -1224,7 +1295,7 @@ test("full archaeology browsing stays on the general catalog and offers passage 
   await value.router.open("archaeology", {mode: "explore"});
 
   assert.match(requests[0], /^\/api\/archaeology\?limit=12&include_media=false$/);
-  assert.match(renderedText(value.host.content), /Browse All Archaeology/);
+  assert.match(renderedText(value.host.content), /Archaeology & Ancient History/);
   assert.match(renderedText(value.host.content), /75 records available in the full catalog\./);
   assert.match(renderedText(value.host.content), /Catalog Record/);
   assert.doesNotMatch(renderedText(value.host.content), /No archaeology is linked/);

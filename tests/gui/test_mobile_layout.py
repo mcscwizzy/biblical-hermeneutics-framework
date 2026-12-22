@@ -293,7 +293,7 @@ def test_app_dock_uses_labeled_groups(driver, wait, base_url, width, height):
         """,
         dock,
     )
-    assert visible_labels == ["Bible", "Explore", "My Study", "More"]
+    assert visible_labels == ["Bible", "My Study", "Explore", "More"]
 
     if width < 900:
         scroll_metrics = driver.execute_script(

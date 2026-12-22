@@ -154,14 +154,9 @@ body.companion-sheet-full {
     border-left: 0;
   }
 
-  .app-dock-group:nth-of-type(1) { order: 1; }
-  .app-dock-group:nth-of-type(3) { order: 2; }
-  .app-dock-group:nth-of-type(2) { order: 3; }
-  .app-dock-group:nth-of-type(4) { order: 4; }
-
   .app-dock-item,
   .app-dock-utility {
-    min-height: 38px;
+    min-height: 44px;
   }
 
   .reader-page > .header {
@@ -1627,7 +1622,9 @@ body.companion-sheet-full {
 
 .companion-overview-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-bottom: 20px;
 }
@@ -1639,6 +1636,74 @@ body.companion-sheet-full {
 
 .companion-overview-actions button {
   min-height: 38px;
+}
+
+.companion-study-notes > [data-companion-resource],
+.companion-editorial-preview > [data-editorial-preview-browse] {
+  margin-top: 10px;
+}
+
+.companion-dig-deeper-subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.companion-dig-deeper-subjects button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  color: var(--page-text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.companion-dig-deeper-subjects button:hover,
+.companion-dig-deeper-subjects button:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.companion-dig-deeper-subjects button:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.companion-resource-list {
+  display: grid;
+  gap: 8px;
+}
+
+.companion-explore-catalogue > h4 {
+  margin: 18px 0 9px;
+  font-size: 0.9rem;
+}
+
+.companion-naked-bible-subject + .companion-naked-bible-subject {
+  margin-top: 22px;
+}
+
+.companion-naked-bible-subject h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.companion-naked-bible-subject ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.companion-naked-bible-subject .companion-discovery-entry {
+  width: 100%;
+  min-height: 44px;
 }
 
 [data-companion-action="save"][data-saved="true"] {
@@ -2645,7 +2710,6 @@ body.companion-sheet-full {
 
   body[data-app-section="ask"] .reader-column,
   body[data-app-section="notes"] .reader-column,
-  body[data-app-section="studies"] .reader-column,
   body[data-app-section="explore"] .reader-column,
   body.reader-mode[data-app-section] .reader-column {
     display: block;
@@ -2915,11 +2979,6 @@ body.companion-sheet-full {
     display: none;
   }
 
-  .app-dock-group:nth-of-type(1) { order: 1; }
-  .app-dock-group:nth-of-type(3) { order: 2; }
-  .app-dock-group:nth-of-type(2) { order: 3; }
-  .app-dock-group:nth-of-type(4) { order: 4; }
-
   .app-dock-item,
   .app-dock-utility {
     display: grid;
@@ -2990,14 +3049,8 @@ body.companion-sheet-full {
 }
 
 @media (max-width: 680px) {
-  .companion-primary-research {
+  .companion-dig-deeper-subjects {
     grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
-  }
-
-  .companion-primary-research .companion-narrative-card {
-    min-height: 66px;
-    padding: 10px 12px;
   }
 
   .companion-context-topic-panel {

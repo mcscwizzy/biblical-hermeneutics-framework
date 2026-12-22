@@ -25,6 +25,7 @@
   let currentMode = "passage";
   let currentResource = null;
   let currentDetailId = "";
+  let currentDetailSource = "";
   let currentDiscoveryRelationship = null;
   let selection = null;
   let contextController = null;
@@ -45,6 +46,7 @@
   let discoveryProjectionCacheKey = "";
   let discoveryProjectionCache = null;
   let editorialPreviewController = null;
+  let editorialPreviewRequestSequence = 0;
   let editorialPreviewPendingKey = "";
   let editorialPreviewLoadedKey = "";
   let restoringHistorySelection = false;
@@ -116,7 +118,7 @@
         if (historyController?.current()?.resource !== "narrative_explorer") {
           historyController?.push(historySnapshot());
         }
-        ensureResourceVisible("narrative_explorer", {label: "Explore the Narrative"}, {
+        ensureResourceVisible("narrative_explorer", {label: "Biblical Narrative"}, {
           focus: false,
           preserveResourceRouter: true,
         });
@@ -140,7 +142,7 @@
     contextController = window.BHFCompanionContextController?.create?.({
       onLoading: () => {
         if (currentMode !== "passage") return;
-        if (!currentResource) renderPassageDiscovery({status: "loading"});
+        renderPassageDiscovery({status: "loading"});
         if (currentResource === "narrative_explorer"
           && resourceRouter?.getNarrativeView?.().kind === "understand_passage") {
           resourceRouter.refreshContextView?.({suppressFocus: true});
@@ -456,8 +458,8 @@
     const partial = !failed && !unavailable && discovery?.status === "partial";
     const hasLinkedRecords = records.length > 0;
     const additionalResearchNote = window.BHFRuntimeConfig?.narrativeExplorerEnabled === true
-      ? "Additional research may be available in Explore the Narrative."
-      : "Additional research may be available in the research collections.";
+      ? "Additional research may be available under Biblical Narrative."
+      : "Additional research may be available in the research library.";
     if (loading) {
       status.textContent = "Looking for reviewed research linked to this passage…";
     } else if (failed) {
@@ -494,7 +496,8 @@
         : "";
       guidance.hidden = !showCollections;
     }
-    if (emptyActions) emptyActions.hidden = !showCollections;
+    const hasGeneralResearchAction = window.BHFRuntimeConfig?.narrativeExplorerEnabled === true && !offline;
+    if (emptyActions) emptyActions.hidden = !showCollections || !(hasGeneralResearchAction || failed || unavailable);
     if (retryButton) retryButton.hidden = !(failed || unavailable);
   }
 
@@ -503,7 +506,9 @@
     if (!section) return;
     section.hidden = currentMode !== "passage" || !selection?.book || !selection?.chapter;
     if (section.hidden) {
+      editorialPreviewRequestSequence += 1;
       editorialPreviewController?.abort();
+      editorialPreviewController = null;
       editorialPreviewPendingKey = "";
       return;
     }
@@ -515,70 +520,56 @@
     if (verseKey) query.set("selected_verses", verseKey);
     const key = `${selection.book}|${selection.chapter}|${selection.startVerse || ""}|${selection.endVerse || ""}|${verseKey}`;
     if (key === editorialPreviewLoadedKey || key === editorialPreviewPendingKey) return;
+    const requestSequence = ++editorialPreviewRequestSequence;
     editorialPreviewController?.abort();
-    editorialPreviewController = new AbortController();
+    const requestController = new AbortController();
+    editorialPreviewController = requestController;
     editorialPreviewPendingKey = key;
     const list = section.querySelector("ul");
     const status = section.querySelector("[data-editorial-preview-status]");
+    const browse = section.querySelector("[data-editorial-preview-browse]");
     if (!list || !status) return;
+    list.replaceChildren();
+    if (browse) {
+      browse.hidden = true;
+      browse.textContent = "";
+    }
     status.textContent = "Loading local draft research…";
     try {
       const response = await fetch(`/api/research/naked-bible/editorial-preview/passages?${query}`, {
         headers: {Accept: "application/json"},
         cache: "no-store",
         credentials: "same-origin",
-        signal: editorialPreviewController.signal,
+        signal: requestController.signal,
       });
       if (!response.ok) throw new Error("Local editorial preview unavailable");
       const payload = await response.json();
-      if (editorialPreviewPendingKey !== key) return;
+      if (requestSequence !== editorialPreviewRequestSequence
+        || requestController.signal.aborted
+        || editorialPreviewPendingKey !== key) return;
       const observations = Array.isArray(payload.observations) ? payload.observations : [];
-      list.replaceChildren(...observations.map((observation) => {
-        const row = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "companion-discovery-entry";
-        button.dataset.companionResource = "naked_bible";
-        button.dataset.companionDetailId = observation.id;
-        const copy = document.createElement("span");
-        copy.className = "companion-discovery-copy";
-        const title = document.createElement("strong");
-        title.textContent = observation.preview_title || observation.id;
-        const meta = document.createElement("p");
-        meta.className = "companion-summary-meta";
-        const anchors = (observation.applicable_passage_anchors || [])
-          .map((anchor) => `${anchor.reference} · ${(anchor.relationship || "related").replaceAll("_", " ")}`);
-        meta.textContent = [`Draft · Episode ${observation.episode?.episode_number ?? "special"}`, observation.speaker, ...anchors].join(" · ");
-        const summary = document.createElement("p");
-        summary.textContent = observation.preview_summary || observation.original_explanation || "Draft research observation.";
-        copy.append(title, meta, summary);
-        const limits = (observation.interpretive_qualifications || []).slice(0, 2);
-        if (limits.length) {
-          const limit = document.createElement("p");
-          limit.className = "companion-discovery-uncertainty";
-          limit.textContent = `Qualification: ${limits.join(" ")}`;
-          copy.append(limit);
-        }
-        const arrow = document.createElement("span");
-        arrow.className = "companion-discovery-chevron";
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "→";
-        button.append(copy, arrow);
-        button.setAttribute("aria-label", `Open local draft: ${title.textContent}`);
-        row.append(button);
-        return row;
-      }));
+      list.replaceChildren();
       status.textContent = observations.length
-        ? `${observations.length} local draft observation${observations.length === 1 ? "" : "s"} · not publication eligible`
+        ? `${observations.length} Naked Bible Podcast draft observation${observations.length === 1 ? "" : "s"} linked to this passage · local preview only`
         : "No local draft observations are linked to this selection.";
+      if (browse && observations.length) {
+        browse.hidden = false;
+        browse.dataset.companionResource = "naked_bible_preview";
+        browse.dataset.companionResourceLabel = "Naked Bible draft observations";
+        browse.textContent = `Browse all ${observations.length} draft observation${observations.length === 1 ? "" : "s"} linked to this passage`;
+      }
       editorialPreviewLoadedKey = key;
     } catch (error) {
-      if (error?.name === "AbortError") return;
-      if (editorialPreviewPendingKey !== key) return;
+      if (error?.name === "AbortError" || requestSequence !== editorialPreviewRequestSequence
+        || editorialPreviewPendingKey !== key) return;
       list.replaceChildren();
+      if (browse) browse.hidden = true;
       status.textContent = "Local editorial preview is unavailable right now.";
     } finally {
-      if (editorialPreviewPendingKey === key) editorialPreviewPendingKey = "";
+      if (requestSequence === editorialPreviewRequestSequence && editorialPreviewPendingKey === key) {
+        editorialPreviewPendingKey = "";
+        editorialPreviewController = null;
+      }
     }
   }
 
@@ -659,13 +650,32 @@
   function renderExploreOverview() {
     renderPassageDiscovery();
     if (exploreCatalogue) exploreCatalogue.hidden = false;
-    const engine = window.BHFStudyRecommendations;
-    const ids = ["archaeology", "people", "themes", "timeline", "commentary", "canonical"];
-    const resources = ids.map((id) => ({id, ...engine.resources[id]})).filter((item) => item.label);
-    panel.querySelector("[data-companion-recommended]")?.replaceChildren(...resources.slice(0, 4).map(resourceCard));
-    panel.querySelector("[data-companion-deeper]")?.replaceChildren(...resources.slice(4).map(resourceCard));
-    setText("[data-companion-recommendation-reason]", "Browse the research collections independently of a selected passage.");
-    setText("[data-companion-resource-count]", `${resources.length} research collections`);
+    const subjects = [
+      ["biblical_narrative", "Biblical Narrative", "Narrative connections and context across Scripture."],
+      ["archaeology_ancient_history", "Archaeology & Ancient History", "Material evidence and ancient settings."],
+      ["biblical_geography", "Biblical Geography", "Places, routes, and the geography of Scripture."],
+      ["divine_council_cosmic_geography", "Divine Council & Cosmic Geography", "Recorded relationships involving divine beings and sacred space."],
+      ["themes_biblical_connections", "Themes & Biblical Connections", "Themes and relationships across biblical texts."],
+      ["people_events_relationships", "People, Events & Relationships", "People, events, and their recorded connections."],
+    ].map(([categoryId, label, description]) => ({
+      id: "narrative_explorer", categoryId, label, description, icon: "◇",
+    }));
+    const collections = [
+      {id: "archaeology", label: "Archaeology & Ancient History", description: "Browse archaeological records and ancient-history resources.", icon: "▥"},
+      {id: "maps", mode: "explore", label: "Biblical Geography & Maps", description: "Open maps, places, and journeys.", icon: "⌖"},
+      {id: "commentary", mode: "explore", label: "Tyndale Study Notes", description: "Read the full attributed Tyndale notes.", icon: "▤"},
+      {id: "browse_research", label: "Research collections", description: "Open cross references, timelines, and available research libraries.", icon: "↗"},
+      {href: "/research/naked-bible", label: "Naked Bible Podcast catalogue", description: "Browse episodes and contributors.", icon: "◉"},
+      ...(runtime.editorialPreviewEnabled === true ? [{
+        href: "/research/naked-bible/editorial-preview",
+        label: "General Research & Hermeneutical Principles",
+        description: "Local editorial preview · unpublished research.",
+        icon: "◇",
+      }] : []),
+    ];
+    panel.querySelector("[data-companion-recommended]")?.replaceChildren(...subjects.map(resourceRow));
+    panel.querySelector("[data-companion-deeper]")?.replaceChildren(...collections.map(resourceRow));
+    setText("[data-companion-resource-count]", `${subjects.length} subjects · ${collections.length} collections and tools`);
     panel.querySelector("[data-companion-entities-section]")?.setAttribute("hidden", "");
   }
 
@@ -840,10 +850,17 @@
   }
 
   function resourceCard(resource) {
-    const button = document.createElement("button");
-    button.type = "button";
+    const isLink = Boolean(resource.href);
+    const button = document.createElement(isLink ? "a" : "button");
+    if (isLink) button.href = resource.href;
+    else button.type = "button";
     button.className = "companion-resource-card";
-    button.dataset.companionResource = resource.id;
+    if (!isLink) {
+      button.dataset.companionResource = resource.id;
+      button.dataset.companionResourceLabel = resource.label;
+      if (resource.mode) button.dataset.companionResourceMode = resource.mode;
+      if (resource.categoryId) button.dataset.companionCategory = resource.categoryId;
+    }
     const icon = document.createElement("span");
     icon.className = "companion-resource-icon";
     icon.setAttribute("aria-hidden", "true");
@@ -886,6 +903,7 @@
     resourceRouter?.close?.();
     currentResource = null;
     currentDetailId = "";
+    currentDetailSource = "";
     currentDiscoveryRelationship = null;
     delete shell.dataset.companionResource;
     currentMode = options.mode || currentMode || "passage";
@@ -895,7 +913,7 @@
     panel.querySelector("[data-companion-back]").hidden = true;
     if (currentMode === "explore") {
       setText("[data-companion-reference]", "Explore collections");
-      setText("[data-companion-selected-text]", "Browse people, places, themes, maps, archaeology, commentary, and canonical knowledge.");
+      setText("[data-companion-selected-text]", "Browse research by subject and source.");
       renderExploreOverview();
     } else {
       renderSelectionContext();
@@ -945,16 +963,21 @@
     }
     const engine = window.BHFStudyRecommendations;
     const resource = requestedResourceId === "narrative_explorer"
-      ? {label: options.label || "Explore the Narrative"}
+      ? {label: options.label || "Biblical Narrative"}
       : requestedResourceId === "places_locations"
-        ? {label: options.label || "Places & Locations"}
+        ? {label: options.label || "Biblical Geography"}
       : engine?.resources?.[requestedResourceId]
       || engine?.resources?.[resourceId]
       || {label: options.label || "Study Resource"};
     if (!(resourceId === "narrative_explorer" && currentResource === resourceId)) {
       ensureResourceVisible(resourceId, resource, {state: options.state});
     }
-    currentDetailId = ["canonical", "archaeology"].includes(resourceId) ? options.detailId || "" : "";
+    currentDetailId = ["canonical", "archaeology", "naked_bible"].includes(resourceId) ? options.detailId || "" : "";
+    currentDetailSource = resourceId === "naked_bible"
+      && options.detailSource === "editorial_preview"
+      && runtime.editorialPreviewEnabled === true
+      ? "editorial_preview"
+      : "";
     currentDiscoveryRelationship = currentDetailId && options.discoveryRelationship
       && typeof options.discoveryRelationship === "object"
       ? options.discoveryRelationship
@@ -962,6 +985,7 @@
     const previous = historyController?.current?.();
     if (options.history !== false && (previous?.resource !== resourceId
       || (previous?.detailId || "") !== currentDetailId
+      || (previous?.detailSource || "") !== currentDetailSource
       || discoveryRelationshipSignature(previous?.discoveryRelationship)
         !== discoveryRelationshipSignature(currentDiscoveryRelationship))) {
       historyController?.push(historySnapshot());
@@ -976,6 +1000,7 @@
       ...(options.contextTopicId ? {contextTopicId: options.contextTopicId} : {}),
       trigger: options.trigger,
       ...(currentDetailId ? {detailId: currentDetailId} : {}),
+      ...(currentDetailSource ? {detailSource: currentDetailSource} : {}),
       ...(currentDiscoveryRelationship ? {discoveryRelationship: currentDiscoveryRelationship} : {}),
     });
     if (opened) {
@@ -1071,6 +1096,7 @@
     const resolved = resource || engine?.resources?.[resourceId] || {label: "Study Resource"};
     currentResource = resourceId;
     currentDetailId = "";
+    currentDetailSource = "";
     currentDiscoveryRelationship = null;
     if (!options.preserveResourceRouter) resourceRouter?.close?.();
     shell.dataset.companionResource = resourceId;
@@ -1110,7 +1136,9 @@
       openResource(resource.dataset.companionResource, {
         trigger: resource,
         label: resource.dataset.companionResourceLabel,
+        mode: resource.dataset.companionResourceMode,
         detailId: resource.dataset.companionDetailId,
+        detailSource: resource.dataset.companionDetailSource,
         ...(discoveryRelationship ? {discoveryRelationship} : {}),
         ...(categoryId ? {narrativeView: {kind: "category", categoryId}} : {}),
       });
@@ -1147,6 +1175,8 @@
     if (action === "note") {
       await window.BHFStudyActions?.perform?.("note");
       showPersonalResource("note", "Note");
+    } else if (action === "highlight") {
+      await window.BHFStudyActions?.perform?.("highlight");
     } else if (action === "save") {
       const button = panel.querySelector('[data-companion-action="save"]');
       if (
@@ -1191,6 +1221,7 @@
     } else if (section === "notes") {
       currentResource = "my-study";
       currentDetailId = "";
+      currentDetailSource = "";
       shell.dataset.companionResource = "my-study";
       shell.classList.add("is-resource-detail");
       overview.hidden = true;
@@ -1205,7 +1236,7 @@
   }
 
   function handleWorkspaceTabChanged(event) {
-    if (!shell || !event.detail?.tabId || !["ask", "lexicon", "context", "commentary", "notes", "highlights", "saved", "maps"].includes(event.detail.tabId)) return;
+    if (!shell || !event.detail?.tabId || !["ask", "lexicon", "context", "commentary", "notes", "highlights", "saved", "recent", "maps"].includes(event.detail.tabId)) return;
     if (!currentResource) return;
     panel.querySelector("[data-companion-resource-host]")?.setAttribute("hidden", "");
     shell.classList.remove("is-native-resource");
@@ -1256,10 +1287,15 @@
     historyController?.backFromResource(() => showOverview({history: false}));
   }
 
-  async function applyHistoryState(snapshot) {
+  async function applyHistoryState(snapshot, applyOptions = {}) {
     currentMode = snapshot.mode;
+    if (snapshot.reader?.tabId) {
+      await window.BHFReader?.selectTab?.(snapshot.reader.tabId);
+      if (applyOptions.isCurrent?.() === false) return;
+    }
     if (snapshot.selection && !(snapshot.resource === "narrative_explorer" && snapshot.trail)) {
       await restoreHistorySelection(snapshot.selection);
+      if (applyOptions.isCurrent?.() === false) return;
     }
     if (snapshot.resource) {
       await openResource(snapshot.resource, {
@@ -1270,16 +1306,21 @@
         narrativeView: snapshot.narrativeView,
         contextTopicId: snapshot.contextTopicId,
         detailId: snapshot.detailId,
+        detailSource: snapshot.detailSource,
         discoveryRelationship: snapshot.discoveryRelationship,
       });
+      if (applyOptions.isCurrent?.() === false) return;
+      window.BHFReader?.restoreReadingPosition?.(snapshot.reader || {});
       return;
     }
+    if (applyOptions.isCurrent?.() === false) return;
     showOverview({
       history: false,
       mode: snapshot.mode,
       state: snapshot.state,
       reload: false,
     });
+    window.BHFReader?.restoreReadingPosition?.(snapshot.reader || {});
   }
 
   function historySnapshot() {
@@ -1288,6 +1329,7 @@
       mode: currentMode,
       resource: currentResource,
       ...(currentResource && currentDetailId ? {detailId: currentDetailId} : {}),
+      ...(currentResource && currentDetailId && currentDetailSource ? {detailSource: currentDetailSource} : {}),
       ...(currentResource && currentDetailId && currentDiscoveryRelationship
         ? {discoveryRelationship: currentDiscoveryRelationship}
         : {}),
@@ -1302,6 +1344,7 @@
         selectedWord: selection.selectedWord || null,
         reference: selection.reference || "",
       } : null,
+      reader: window.BHFReader?.getNavigationState?.() || null,
       trail: currentResource === "narrative_explorer" ? resourceRouter?.getNarrativeTrail?.() || null : null,
       ...(currentResource === "narrative_explorer"
         ? {narrativeView: resourceRouter?.getNarrativeView?.() || {kind: "overview"}}
@@ -1319,7 +1362,12 @@
       : [];
     const start = Number(value.startVerse || value.verseStart || verses[0] || 0) || 0;
     const end = Number(value.endVerse || value.verseEnd || verses[verses.length - 1] || start) || 0;
-    return JSON.stringify([String(value.book), Number(value.chapter), start, end, verses]);
+    return JSON.stringify([
+      String(value.book), Number(value.chapter), start, end, verses,
+      String(value.translation || "").trim().toLowerCase(),
+      String(value.selectedText || value.text || ""),
+      value.selectedWord && typeof value.selectedWord === "object" ? value.selectedWord : null,
+    ]);
   }
 
   function discoveryRelationshipSignature(value) {
@@ -1382,19 +1430,20 @@
     const verses = Array.isArray(target.selectedVerses) ? target.selectedVerses : [];
     restoringHistorySelection = true;
     try {
-      await navigate(
+      const navigated = await navigate(
         target.book,
         Number(target.chapter),
         target.startVerse || null,
         target.endVerse || target.startVerse || null,
         {
+          preserveNavigation: true,
           translation: target.translation || "",
           selectedVerses: verses,
           selectedText: target.selectedText || "",
           selectedWord: target.selectedWord || null,
         },
       );
-      return true;
+      return navigated !== false;
     } catch (_error) {
       return false;
     } finally {

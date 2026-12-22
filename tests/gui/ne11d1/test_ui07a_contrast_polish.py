@@ -403,8 +403,8 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
 
         explorer = views["narrative_explorer"]
         representative[theme] = {
-            "dig_deeper_title": select(views["dig_deeper"], lambda text: text == "Explore the Narrative"),
-            "dig_deeper_description": select(views["dig_deeper"], lambda text: text.startswith("Follow connections across")),
+            "dig_deeper_title": select(views["dig_deeper"], lambda text: text == "Biblical Narrative"),
+            "dig_deeper_description": select(views["dig_deeper"], lambda text: text.startswith("Explore passage connections")),
             "follow_button": select(explorer, lambda text: text == "Follow a Connection"),
             "topic_title": select(explorer, lambda text: text == "Biblical Narrative"),
             "topic_description": select(explorer, lambda text: text.startswith("Story, structure, and literary observations.")),

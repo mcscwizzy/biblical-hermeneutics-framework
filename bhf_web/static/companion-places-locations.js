@@ -17,7 +17,7 @@
 
     const heading = document.createElement("h3");
     heading.className = "companion-places-locations-title";
-    heading.textContent = "Places & Locations";
+    heading.textContent = "Biblical Geography";
     const reference = document.createElement("p");
     reference.className = "companion-places-locations-reference";
     reference.textContent = context.reference || options.selection?.reference || "Selected passage";

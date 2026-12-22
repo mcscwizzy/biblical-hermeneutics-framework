@@ -50,7 +50,7 @@ def test_disabled_flag_keeps_the_ordinary_reader_without_retired_commentary(monk
     assert "BHF Context" not in response.text
     assert "data-bhf-commentary-card" not in response.text
     assert "bhf-commentary-card.js" not in response.text
-    assert "Tyndale Companion" in response.text
+    assert "Tyndale Study Notes" in response.text
     assert 'data-workspace-tab="notes"' in response.text
     assert 'data-workspace-tab="highlights"' in response.text
     assert any(route.path == "/api/narrative-explorer/v1/passages/{book}/{chapter}" for route in app.routes)
@@ -64,13 +64,13 @@ def test_enabled_flag_exposes_only_the_passage_companion_entry(monkeypatch):
 
     assert response.status_code == 200
     assert 'data-companion-resource="narrative_explorer"' in response.text
-    assert 'data-companion-resource-label="Explore the Narrative"' in response.text
+    assert 'data-companion-resource-label="Biblical Narrative"' in response.text
     assert re.search(r'data-companion-explore-catalogue[^>]*\bhidden\b', response.text)
     assert "/narrative-presentation-policy.js?v=20261116ed7b" in response.text
-    assert "/narrative-explorer.js?v=20261219research1" in response.text
+    assert "/narrative-explorer.js?v=20261221nav1" in response.text
     assert "/companion-discoveries.js?v=20261219research2" in response.text
     assert "/companion-context-controller.js?v=20261219research2" in response.text
-    assert "/study-companion.js?v=20261219research2" in response.text
+    assert "/study-companion.js?v=20261221nav1" in response.text
     assert "BHF Context" not in response.text
     assert 'aria-label="Tyndale Study Notes"' in response.text
     assert '"narrativeExplorerEnabled": true' in response.text

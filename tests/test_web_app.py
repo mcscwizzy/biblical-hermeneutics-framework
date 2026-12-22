@@ -1233,7 +1233,7 @@ class WebAppTests(unittest.TestCase):
         self.assertNotIn("reader-context-menu", response["body"])
         self.assertNotIn("data-context-action", response["body"])
         self.assertNotIn('data-passage-action="more"', response["body"])
-        self.assertIn('data-companion-route="maps"', response["body"])
+        self.assertIn('data-workspace-tab="maps"', response["body"])
         self.assertIn("map-panel", response["body"])
         self.assertNotIn("workspace-tab-journey", response["body"])
         self.assertNotIn("workspace-pane-journey", response["body"])
@@ -1258,13 +1258,17 @@ class WebAppTests(unittest.TestCase):
         self.assertIn("app-dock", response["body"])
         self.assertIn("app-dock-bible", response["body"])
         self.assertIn("app-dock-notes", response["body"])
-        self.assertIn("app-dock-studies", response["body"])
         self.assertIn("app-dock-explore", response["body"])
-        self.assertIn("app-dock-archaeology", response["body"])
+        self.assertNotIn("app-dock-studies", response["body"])
+        self.assertNotIn("app-dock-archaeology", response["body"])
         self.assertNotIn("explore-archaeology", response["body"])
         self.assertLess(
+            response["body"].index("app-dock-bible"),
+            response["body"].index("app-dock-notes"),
+        )
+        self.assertLess(
+            response["body"].index("app-dock-notes"),
             response["body"].index("app-dock-explore"),
-            response["body"].index("app-dock-archaeology"),
         )
         self.assertIn('data-testid="app-dock-notes" aria-pressed="false" aria-label="My Study"', response["body"])
         self.assertIn("data-study-companion", response["body"])
@@ -1321,8 +1325,8 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=20261219brand1"', response["body"])
-        self.assertIn('src="/static/htmx-lite.js?v=20261219brand1"', response["body"])
+        self.assertIn('href="/static/style.css?v=20261221nav1"', response["body"])
+        self.assertIn('src="/static/htmx-lite.js?v=20261221nav1"', response["body"])
         self.assertIn('src="/static/htmx-study-panels.js?v=20261219personalstudy1"', response["body"])
         self.assertIn('src="/static/reader-gesture.js?v=20261219passagenav1"', response["body"])
         self.assertIn('src="/static/reader-navigation.js?v=20261219passagenav1"', response["body"])
@@ -1334,9 +1338,9 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('src="/static/companion-context.js?v=20261218discoveryfix1"', response["body"])
         self.assertIn('src="/static/companion-context-controller.js?v=20261219research2"', response["body"])
         self.assertIn('src="/static/companion-discoveries.js?v=20261219research2"', response["body"])
-        self.assertIn('src="/static/resource-router.js?v=20261219historyrestore1"', response["body"])
-        self.assertIn('src="/static/companion-history.js?v=20261218historystatus1"', response["body"])
-        self.assertIn('src="/static/study-companion.js?v=20261219research2"', response["body"])
+        self.assertIn('src="/static/resource-router.js?v=20261221nav1"', response["body"])
+        self.assertIn('src="/static/companion-history.js?v=20261221nav1"', response["body"])
+        self.assertIn('src="/static/study-companion.js?v=20261221nav1"', response["body"])
         self.assertIn('href="/static/vendor/leaflet/leaflet.css"', response["body"])
         self.assertNotIn("http://bhf.thewalkerclan.synology.me/static/", response["body"])
 

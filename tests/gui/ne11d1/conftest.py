@@ -44,6 +44,8 @@ def base_url():
     original_test_mode = web_settings.TEST_MODE
     original_ckl_root = os.environ.get("BHF_CKL_ROOT")
     original_explorer_flag = os.environ.get("BHF_NARRATIVE_EXPLORER_ENABLED")
+    original_preview_flag = os.environ.get("BHF_LOCAL_EDITORIAL_PREVIEW")
+    original_environment = os.environ.get("BHF_ENVIRONMENT")
 
     temporary = tempfile.TemporaryDirectory(prefix="ne11d1-browser-")
     root = Path(temporary.name)
@@ -57,6 +59,8 @@ def base_url():
     )
     os.environ["BHF_CKL_ROOT"] = str(canonical_root)
     os.environ["BHF_NARRATIVE_EXPLORER_ENABLED"] = "1"
+    os.environ["BHF_LOCAL_EDITORIAL_PREVIEW"] = "1"
+    os.environ["BHF_ENVIRONMENT"] = "local"
     web_settings.STUDY_DB_PATH = study_db_path
     web_settings.WEB_CONFIG_PATH = web_config_path
     web_settings.TEST_MODE = True
@@ -98,6 +102,14 @@ def base_url():
         os.environ.pop("BHF_NARRATIVE_EXPLORER_ENABLED", None)
     else:
         os.environ["BHF_NARRATIVE_EXPLORER_ENABLED"] = original_explorer_flag
+    if original_preview_flag is None:
+        os.environ.pop("BHF_LOCAL_EDITORIAL_PREVIEW", None)
+    else:
+        os.environ["BHF_LOCAL_EDITORIAL_PREVIEW"] = original_preview_flag
+    if original_environment is None:
+        os.environ.pop("BHF_ENVIRONMENT", None)
+    else:
+        os.environ["BHF_ENVIRONMENT"] = original_environment
     web_settings.STUDY_DB_PATH = original_db_path
     web_settings.WEB_CONFIG_PATH = original_web_config
     web_settings.TEST_MODE = original_test_mode

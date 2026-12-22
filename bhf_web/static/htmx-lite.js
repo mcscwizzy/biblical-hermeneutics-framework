@@ -891,23 +891,29 @@ function recordRecentPassage(book, chapter, verseStart = null, verseEnd = null, 
 }
 
 function renderRecentPassages() {
-  const host = document.querySelector("[data-recent-passages]");
-  const list = host?.querySelector("[data-recent-passages-list]");
-  if (!host || !list) {
-    return;
-  }
-  list.replaceChildren();
-  host.hidden = recentPassages.length === 0;
-  for (const entry of recentPassages) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "reader-recent-item";
-    button.dataset.recentPassage = "true";
-    button.dataset.reference = entry.reference;
-    button.textContent = entry.reference;
-    button.title = `Read ${entry.reference}`;
-    button.setAttribute("aria-label", `Open recent passage ${entry.reference}`);
-    list.appendChild(button);
+  const emptyStates = typeof document.querySelectorAll === "function"
+    ? Array.from(document.querySelectorAll("[data-recent-passages-empty]"))
+    : [];
+  emptyStates.forEach((state) => { state.hidden = recentPassages.length > 0; });
+  const hosts = typeof document.querySelectorAll === "function"
+    ? Array.from(document.querySelectorAll("[data-recent-passages]"))
+    : [document.querySelector("[data-recent-passages]")].filter(Boolean);
+  for (const host of hosts) {
+    const list = host.querySelector("[data-recent-passages-list]");
+    if (!list) continue;
+    list.replaceChildren();
+    host.hidden = recentPassages.length === 0;
+    for (const entry of recentPassages) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "reader-recent-item";
+      button.dataset.recentPassage = "true";
+      button.dataset.reference = entry.reference;
+      button.textContent = entry.reference;
+      button.title = `Read ${entry.reference}`;
+      button.setAttribute("aria-label", `Open recent passage ${entry.reference}`);
+      list.appendChild(button);
+    }
   }
 }
 
@@ -1140,8 +1146,10 @@ async function initializeReader() {
   reader.addEventListener("click", handleTranslationSelectorClick);
   document.addEventListener("click", handleChapterNavigationClick);
   const searchForm = document.querySelector("[data-bible-search]");
-  const recentPassagesHost = document.querySelector("[data-recent-passages]");
-  if (recentPassagesHost) {
+  const recentPassagesHosts = typeof document.querySelectorAll === "function"
+    ? Array.from(document.querySelectorAll("[data-recent-passages]"))
+    : [document.querySelector("[data-recent-passages]")].filter(Boolean);
+  for (const recentPassagesHost of recentPassagesHosts) {
     recentPassagesHost.addEventListener("click", handleRecentPassageClick);
   }
   const searchResultsBody = document.querySelector(
@@ -1292,6 +1300,26 @@ function initializeWorkspaceBridge() {
     navigateFromReference,
     openPassageReference,
     getStudySelection: () => window.BHFStudySelection?.getState?.() || null,
+    getNavigationState: () => {
+      saveCurrentReaderTabState();
+      const tab = activeReaderTab();
+      return tab ? {tabId: tab.id, verse: tab.verse || null, verseOffset: tab.verseOffset ?? null} : null;
+    },
+    selectTab: async (tabId) => {
+      const normalized = String(tabId || "");
+      if (!normalized || activeReaderTabId === normalized) return Boolean(activeReaderTab());
+      return await selectReaderTab(normalized, {preserveNavigation: true});
+    },
+    restoreReadingPosition: (state = {}) => {
+      const tab = activeReaderTab();
+      const verse = Number(state.verse || 0);
+      if (!tab || !Number.isInteger(verse) || verse < 1) return false;
+      const offset = Number(state.verseOffset);
+      tab.verse = verse;
+      tab.verseOffset = Number.isFinite(offset) ? Math.min(0.9, Math.max(0.1, offset)) : 0.5;
+      persistReaderTabs();
+      return scrollToVerseWithOffset(tab.verse, tab.verseOffset, "auto");
+    },
     loadChapterData: loadReaderChapterData,
   };
   window.BHFStudyActions = {
@@ -1452,10 +1480,7 @@ function appSectionFromWorkspaceTab(tabId) {
   if (tabId === "ask" || tabId === "lexicon" || tabId === "context") {
     return "ask";
   }
-  if (tabId === "notes" || tabId === "highlights") {
-    return "notes";
-  }
-  if (tabId === "saved") {
+  if (["notes", "highlights", "saved", "recent"].includes(tabId)) {
     return "notes";
   }
   if (tabId === "maps" || tabId === "journey") {
@@ -1481,14 +1506,12 @@ function appSectionToWorkspaceTab(sectionId) {
     if (
       currentWorkspaceTab === "notes" ||
       currentWorkspaceTab === "highlights" ||
-      currentWorkspaceTab === "saved"
+      currentWorkspaceTab === "saved" ||
+      currentWorkspaceTab === "recent"
     ) {
       return currentWorkspaceTab;
     }
     return lastNotesWorkspaceTab || "notes";
-  }
-  if (normalized === "studies") {
-    return "saved";
   }
   if (normalized === "explore") {
     const currentWorkspaceTab = getCurrentWorkspaceTab();
@@ -1505,7 +1528,7 @@ function rememberWorkspaceSubtab(tabId) {
     lastExploreWorkspaceTab = tabId;
   } else if (tabId === "ask" || tabId === "lexicon" || tabId === "context") {
     lastAskWorkspaceTab = tabId;
-  } else if (tabId === "notes" || tabId === "highlights" || tabId === "saved") {
+  } else if (tabId === "notes" || tabId === "highlights" || tabId === "saved" || tabId === "recent") {
     lastNotesWorkspaceTab = tabId;
   } else if (tabId === "maps" || tabId === "journey") {
     lastExploreWorkspaceTab = tabId;
@@ -1521,10 +1544,11 @@ function getCurrentWorkspaceTab() {
 
 function normalizeAppSection(sectionId) {
   const normalized = String(sectionId || "bible").toLowerCase();
+  if (normalized === "studies") return "notes";
   if (normalized === "maps" || normalized === "journey") {
     return "explore";
   }
-  if (["bible", "ask", "notes", "studies", "explore"].includes(normalized)) {
+  if (["bible", "ask", "notes", "explore"].includes(normalized)) {
     return normalized;
   }
   return "bible";
@@ -2455,6 +2479,10 @@ function initializeReaderControlsSheet() {
 
   sheet.addEventListener("close", () => {
     document.body.classList.remove("reader-controls-sheet-open");
+    triggers.forEach((trigger) => {
+      trigger.classList.remove("is-active");
+      trigger.setAttribute("aria-pressed", "false");
+    });
     if (readerControlsTrigger?.isConnected) {
       readerControlsTrigger.focus();
     }
@@ -2472,11 +2500,22 @@ function openReaderControlsSheet(trigger) {
     return;
   }
   document.body.classList.add("reader-controls-sheet-open");
+  triggersForOpenReaderControlsSheet().forEach((candidate) => {
+    const active = candidate === readerControlsTrigger;
+    candidate.classList.toggle("is-active", active);
+    candidate.setAttribute("aria-pressed", String(active));
+  });
   if (typeof sheet.showModal === "function") {
     sheet.showModal();
   } else {
     sheet.setAttribute("open", "");
   }
+}
+
+function triggersForOpenReaderControlsSheet() {
+  return typeof document.querySelectorAll === "function"
+    ? Array.from(document.querySelectorAll("[data-reader-controls-trigger]"))
+    : [document.querySelector("[data-reader-controls-trigger]")].filter(Boolean);
 }
 
 function closeReaderControlsSheet() {
@@ -2505,7 +2544,7 @@ function workspaceTabsForSection(sectionId) {
     return ["ask", "lexicon", "context"];
   }
   if (normalized === "notes") {
-    return ["notes", "highlights", "saved"];
+    return ["notes", "highlights", "saved", "recent"];
   }
   if (normalized === "studies") {
     return ["saved"];

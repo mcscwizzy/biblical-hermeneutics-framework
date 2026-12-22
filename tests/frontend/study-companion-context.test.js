@@ -69,7 +69,10 @@ function loadCompanion(options = {}) {
   let narrativeView = {kind: "overview"};
   let historyApply = null;
   const window = {
-    BHFRuntimeConfig: {narrativeExplorerEnabled: options.narrativeExplorerEnabled !== false},
+    BHFRuntimeConfig: {
+      narrativeExplorerEnabled: options.narrativeExplorerEnabled !== false,
+      editorialPreviewEnabled: options.editorialPreviewEnabled === true,
+    },
     BHFReaderPresentationPolicy: policy,
     matchMedia: () => ({matches: false}),
     addEventListener() {},
@@ -235,6 +238,52 @@ test("Companion history snapshots include the reader passage and restore it on b
   assert.equal(navigations[0][2], 1);
   assert.equal(navigations[0][3], 6);
   assert.deepEqual(navigations[0][4].selectedVerses, [1, 2, 3, 4, 5, 6]);
+});
+
+
+test("translation-only selection changes and reader history preserve exact verses, tab identity, and scroll position", async () => {
+  const navigations = [];
+  const selectedTabs = [];
+  const restoredPositions = [];
+  const readerSelection = {
+    book: "Genesis", chapter: 6, startVerse: 1, endVerse: 4, selectedVerses: [1, 4],
+    selectedText: "Two nonconsecutive verses", translation: "web", reference: "Genesis 6:1, 4",
+  };
+  const fixture = loadCompanion({
+    selection: readerSelection,
+    editorialPreviewEnabled: true,
+    reader: {
+      getNavigationState: () => ({tabId: "reader-tab-2", verse: 4, verseOffset: 0.37}),
+      async selectTab(tabId) { selectedTabs.push(tabId); },
+      restoreReadingPosition(state) { restoredPositions.push(state); },
+      async navigateToPassage(...args) { navigations.push(args); },
+    },
+  });
+  fixture.select(readerSelection);
+  const before = fixture.historyCalls.length;
+  fixture.select({...readerSelection, translation: "asv"});
+  assert.ok(fixture.historyCalls.length > before);
+  assert.equal(fixture.historyCalls.at(-1).snapshot.selection.reference, "Genesis 6:1, 4");
+  assert.deepEqual(fixture.historyCalls.at(-1).snapshot.selection.selectedVerses, [1, 4]);
+  assert.equal(fixture.historyCalls.at(-1).snapshot.selection.translation, "asv");
+  assert.deepEqual(fixture.historyCalls.at(-1).snapshot.reader,
+    {tabId: "reader-tab-2", verse: 4, verseOffset: 0.37});
+  fixture.select(readerSelection);
+
+  const target = {
+    state: "study", mode: "passage", resource: "naked_bible", detailId: "draft-42",
+    detailSource: "editorial_preview",
+    selection: {...readerSelection, translation: "asv"},
+    reader: {tabId: "reader-tab-2", verse: 4, verseOffset: 0.37},
+  };
+  await fixture.applyHistory(target);
+  assert.deepEqual(selectedTabs, ["reader-tab-2"]);
+  assert.deepEqual(navigations[0].slice(0, 4), ["Genesis", 6, 1, 4]);
+  assert.equal(navigations[0][4].translation, "asv");
+  assert.deepEqual(navigations[0][4].selectedVerses, [1, 4]);
+  assert.equal(fixture.routerCalls.at(-1)[0], "naked_bible");
+  assert.equal(fixture.routerCalls.at(-1)[1].detailSource, "editorial_preview");
+  assert.deepEqual(restoredPositions, [target.reader]);
 });
 
 test("Narrative Explorer focused view changes are included in Companion history snapshots", async () => {
@@ -711,7 +760,7 @@ test("records returned but not eligible for featured discovery are stated withou
   assert.equal(fixture.discoveryList.children.length, 0);
   assert.equal(
     fixture.discoveryStatus.textContent,
-    "No featured discoveries are available for this selection. Additional research may be available in Explore the Narrative.",
+    "No featured discoveries are available for this selection. Additional research may be available under Biblical Narrative.",
   );
   assert.match(fixture.discoveryGuidance.textContent, /not filtered to Psalms 82/);
   assert.equal(fixture.discoveryActions.hidden, false);
@@ -739,7 +788,7 @@ test("cached empty and partial responses are identified as research available on
   }});
   assert.equal(
     fixture.discoveryStatus.textContent,
-    "No featured discoveries are available for this selection in the research available on this device. Additional research may be available in Explore the Narrative.",
+    "No featured discoveries are available for this selection in the research available on this device. Additional research may be available under Biblical Narrative.",
   );
 });
 
@@ -975,6 +1024,62 @@ test("late companion responses cannot publish discoveries for a previous selecti
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(ready.length, 1);
   assert.equal(controller.getRecord().context.passage_discovery.records.length, 0);
+});
+
+
+test("rapid A to B to A passage changes keep only the latest request and retry state", async () => {
+  const requests = [];
+  const loading = [];
+  const ready = [];
+  const errors = [];
+  const window = {
+    setTimeout,
+    clearTimeout,
+    BHFCompanionContext: {
+      requestKey: selection => `${selection.book}:${selection.chapter}:${selection.startVerse || 0}`,
+      load: (selection, {signal}) => new Promise((resolve, reject) => requests.push({selection, signal, resolve, reject})),
+    },
+  };
+  vm.runInNewContext(fs.readFileSync("bhf_web/static/companion-context-controller.js", "utf8"), {window, AbortController});
+  const controller = window.BHFCompanionContextController.create({
+    delay: 0,
+    onLoading: record => loading.push(record.key),
+    onReady: context => ready.push(context.id),
+    onError: message => errors.push(message),
+  });
+  const a = {book: "Genesis", chapter: 1, startVerse: 1, reference: "Genesis 1:1"};
+  const b = {book: "Exodus", chapter: 3, startVerse: 1, reference: "Exodus 3:1"};
+  controller.setSelection(a);
+  await new Promise(resolve => setTimeout(resolve, 1));
+  controller.setSelection(b);
+  await new Promise(resolve => setTimeout(resolve, 1));
+  controller.setSelection(a);
+  await new Promise(resolve => setTimeout(resolve, 1));
+  assert.equal(requests.length, 3);
+  assert.equal(requests[0].signal.aborted, true);
+  assert.equal(requests[1].signal.aborted, true);
+  requests[2].resolve({id: "latest-A", passage_discovery: {records: []}});
+  requests[0].resolve({id: "stale-A", passage_discovery: {records: [{id: "old"}]}});
+  requests[1].resolve({id: "stale-B", passage_discovery: {records: [{id: "wrong"}]}});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(ready, ["latest-A"]);
+  assert.equal(controller.getRecord().context.id, "latest-A");
+  assert.deepEqual(loading, ["Genesis:1:1", "Exodus:3:1", "Genesis:1:1"]);
+
+  controller.invalidate(undefined, {load: true, refresh: true});
+  await new Promise(resolve => setTimeout(resolve, 1));
+  requests[3].reject(new Error("temporary failure"));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(controller.getRecord().status, "error");
+  assert.equal(controller.getRecord().context, null);
+  assert.deepEqual(errors, ["temporary failure"]);
+
+  controller.invalidate(undefined, {load: true, refresh: true});
+  await new Promise(resolve => setTimeout(resolve, 1));
+  requests[4].resolve({id: "retry-A", passage_discovery: {records: []}});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(controller.getRecord().status, "ready");
+  assert.equal(controller.getRecord().context.id, "retry-A");
 });
 
 
