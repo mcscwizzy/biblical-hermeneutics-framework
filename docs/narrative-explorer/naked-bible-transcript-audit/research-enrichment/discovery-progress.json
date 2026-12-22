@@ -1,0 +1,180 @@
+{
+ "phase": "5C.9",
+ "branch": "plaisio-research-enrichment",
+ "baseline_commit": "f2e91754",
+ "updated_at": "2026-12-21",
+ "last_episode_surveyed": 479,
+ "coverage_status_counts": {
+  "partially_inspected": 471,
+  "no_usable_transcript": 8
+ },
+ "artifact_counts": {
+  "proposed_observations": 115,
+  "existing_observation_enrichments": 41,
+  "proposed_scripture_relationships": 586,
+  "external_literature_connections": 111,
+  "original_language_insights": 84,
+  "external_verification_queue": 107,
+  "rejected_duplicates": 57,
+  "proposed_research_trails": 11,
+  "existing_trail_enrichments": 9
+ },
+ "new_chapters_represented": {
+  "Genesis": [
+   7,
+   8,
+   30
+  ],
+  "Exodus": [
+   29,
+   40
+  ],
+  "Leviticus": [
+   22
+  ],
+  "Numbers": [
+   4,
+   12,
+   17,
+   19
+  ],
+  "Deuteronomy": [
+   8,
+   20,
+   21
+  ],
+  "Joshua": [
+   6
+  ],
+  "Judges": [
+   6,
+   9,
+   10,
+   14,
+   16
+  ],
+  "Ruth": [
+   2
+  ],
+  "1 Samuel": [
+   10
+  ],
+  "2 Samuel": [
+   6,
+   23
+  ],
+  "1 Kings": [
+   7,
+   11
+  ],
+  "2 Kings": [
+   2,
+   3,
+   22,
+   23
+  ],
+  "2 Chronicles": [
+   3,
+   4,
+   33
+  ],
+  "Ezra": [
+   4
+  ],
+  "Nehemiah": [
+   6,
+   9
+  ],
+  "Job": [
+   6,
+   9,
+   10,
+   28
+  ],
+  "Psalms": [
+   8,
+   18,
+   19,
+   22,
+   34,
+   37,
+   74,
+   84,
+   93,
+   97,
+   125,
+   130,
+   139
+  ],
+  "Isaiah": [
+   2,
+   3,
+   8,
+   25,
+   28,
+   29,
+   30,
+   31,
+   41,
+   43,
+   46,
+   48,
+   55,
+   60,
+   64
+  ],
+  "Jeremiah": [
+   10
+  ],
+  "Daniel": [
+   11
+  ],
+  "Hosea": [
+   13,
+   14
+  ],
+  "Amos": [
+   7
+  ],
+  "Zephaniah": [
+   3
+  ],
+  "Malachi": [
+   4
+  ],
+  "Matthew": [
+   8,
+   17,
+   27
+  ],
+  "Mark": [
+   3,
+   5,
+   9
+  ],
+  "Luke": [
+   3,
+   18,
+   19
+  ],
+  "John": [
+   8,
+   9,
+   21
+  ],
+  "Galatians": [
+   4,
+   5
+  ],
+  "1 Peter": [
+   5
+  ],
+  "Revelation": [
+   18
+  ]
+ },
+ "validation_errors": [],
+ "method": "Locally ranked passages (scholarly-term and reference density, weighted away from existing locators) read by the reviewer, then targeted reading of candidate arguments. Whole transcripts were not read unless marked comprehensively_inspected.",
+ "survey_complete": true,
+ "resume": "The survey reached every available transcript. A later pass can deepen coverage by reading pages that are absent from pages_with_text_read in transcript-coverage.jsonl."
+}
