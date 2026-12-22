@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from difflib import SequenceMatcher
+from functools import lru_cache
 from typing import Any, Mapping, Sequence
 
 from ..normalization import normalize_text
@@ -84,6 +85,11 @@ DIRECT_CONTEXT_FIELDS = {
 }
 
 
+@lru_cache(maxsize=8192)
+def _normalized_text(value: str) -> str:
+    return normalize_text(value)
+
+
 def score_indexed_entry(
     analysis: QueryAnalysis,
     entry: Any,
@@ -101,8 +107,8 @@ def score_indexed_entry(
     category = str(getattr(entry, "category", getattr(entry, "type", "")) or "").strip()
     theme_terms = set(getattr(entry, "theme_terms", []) or [])
     fact_terms = set(getattr(entry, "fact_terms", []) or [])
-    high_signal_text = normalize_text(str(getattr(entry, "high_signal_text", "") or ""))
-    searchable_text = high_signal_text or normalize_text(str(getattr(entry, "search_text", "") or ""))
+    high_signal_text = _normalized_text(str(getattr(entry, "high_signal_text", "") or ""))
+    searchable_text = high_signal_text or _normalized_text(str(getattr(entry, "search_text", "") or ""))
     scripture_spans = list(getattr(entry, "scripture_spans", []) or [])
     field_terms: Mapping[str, set[str]] = getattr(entry, "field_terms", {}) or {}
     related_entries = set(getattr(entry, "related_entries", []) or [])
@@ -190,6 +196,7 @@ def score_indexed_entry(
         field_terms=field_terms,
         importance=int(getattr(entry, "importance", 0) or 0),
     )
+    coherence, coherent_terms, coherent_source = coherent_evidence_match(analysis, entry)
     if keyword_overlap:
         keyword_quality = _field_quality_multiplier(keyword_fields)
         direct_keyword_fields = {"id", "title", "aliases", "scripture_references"} | DIRECT_CONTEXT_FIELDS
@@ -197,7 +204,6 @@ def score_indexed_entry(
         value = KEYWORD_MATCH_WEIGHT * keyword_score * keyword_quality
         if not direct_keyword_hit:
             value *= 0.6
-        coherence = coherent_evidence_coverage(analysis, entry)
         add_signal(
             "keyword_match",
             value,
@@ -209,8 +215,6 @@ def score_indexed_entry(
                 else None
             ),
         )
-
-    coherence, coherent_terms, coherent_source = coherent_evidence_match(analysis, entry)
     if coherence >= MIN_COHERENT_EVIDENCE_COVERAGE and coherent_terms:
         coherent_value = min(
             MAX_COHERENT_EVIDENCE_SIGNAL,
@@ -328,15 +332,12 @@ def coherent_evidence_match(
     best_terms: set[str] = set()
     for source_field, source_id, group_terms in groups:
         matched = query_terms.intersection(group_terms)
-        progressive_matches = {
-            term
-            for term in query_terms - matched
-            if any(
-                _query_matches_progressive_form(term, evidence_term)
-                for evidence_term in group_terms
-            )
-        }
-        matched.update(progressive_matches)
+        unmatched = query_terms - matched
+        if unmatched:
+            for evidence_term in group_terms:
+                base = _progressive_base(evidence_term)
+                if base is not None and base in unmatched:
+                    matched.add(base)
         if len(matched) > len(best_terms):
             best_source = (source_field, source_id, group_terms)
             best_terms = matched
@@ -352,15 +353,22 @@ def coherent_evidence_match(
     )
 
 
-def _query_matches_progressive_form(query_term: str, evidence_term: str) -> bool:
-    """Match a simple ``-ing`` form to its base within one coherent unit."""
+@lru_cache(maxsize=16384)
+def _progressive_base(evidence_term: str) -> str | None:
+    """Return the simple base for an ``-ing`` form, if one exists."""
 
     if not evidence_term.endswith("ing") or len(evidence_term) <= 7:
-        return False
+        return None
     base = evidence_term[:-3]
     if len(base) > 4 and base[-1] == base[-2]:
         base = base[:-1]
-    return query_term == base
+    return base
+
+
+def _query_matches_progressive_form(query_term: str, evidence_term: str) -> bool:
+    """Match a simple ``-ing`` form to its base within one coherent unit."""
+
+    return query_term == _progressive_base(evidence_term)
 
 
 def _field_quality_multiplier(fields: Sequence[str]) -> float:
