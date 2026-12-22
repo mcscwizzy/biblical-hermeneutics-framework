@@ -7,11 +7,12 @@ from bhf_agent.study_db import create_archaeology_media, initialize_database
 pytest.importorskip("fastapi")
 
 from bhf_web.offline import build_offline_pack
+from tests.support.study_db import initialized_database
 
 
 def test_archaeology_offline_pack_excludes_unknown_rights(tmp_path) -> None:
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
     create_archaeology_media(
         {
             "id": "allowed-offline-media",

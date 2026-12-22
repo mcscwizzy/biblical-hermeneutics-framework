@@ -6,11 +6,12 @@ from bhf_agent.archaeology_service import ArchaeologyService
 from bhf_agent.archaeology_validation import validate_cross_domain_archaeology_relationships
 from bhf_agent.ckl import load_canonical_library
 from bhf_agent.study_db import initialize_database
+from tests.support.study_db import initialized_database
 
 
 def test_archaeology_service_browses_and_resolves_cross_domain_links(tmp_path) -> None:
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
     service = ArchaeologyService(database)
 
     records = service.search("Pilate", biblical_book="Matthew")
@@ -37,7 +38,7 @@ def test_archaeology_service_browses_and_resolves_cross_domain_links(tmp_path) -
 
 def test_cross_domain_archaeology_links_validate_against_ckl(tmp_path) -> None:
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
     validate_cross_domain_archaeology_relationships(
         load_canonical_library().objects_by_id.values(), path=database
     )

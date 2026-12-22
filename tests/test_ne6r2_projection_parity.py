@@ -10,9 +10,9 @@ from fastapi.responses import JSONResponse
 
 from bhf_agent.presentation.narrative_explorer import DomainLookup
 from bhf_web.services.narrative_explorer import NarrativeExplorerService
-from framework.canonical_library import CanonicalLibrary
-from framework.canonical_library.database_builder import build_database, verify_database
+from framework.canonical_library.database_builder import verify_database
 from framework.canonical_library.sqlite_repository import SQLiteCanonicalLibrary
+from tests.support.ckl import prepared_ckl_index, shared_canonical_library
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -135,10 +135,9 @@ def _empty_archaeology_lookup(**_request: Any) -> DomainLookup:
 @pytest.fixture(scope="module")
 def projection_sources(tmp_path_factory: pytest.TempPathFactory):
     work_dir = tmp_path_factory.mktemp("ne6r2-parity")
-    index_path = work_dir / "ckl.sqlite"
-    build_database(CKL_ROOT, index_path)
+    index_path = prepared_ckl_index(CKL_ROOT)
     index_report = verify_database(index_path, root=CKL_ROOT)
-    json_library = CanonicalLibrary(root=CKL_ROOT).load()
+    json_library = shared_canonical_library(CKL_ROOT)
     sqlite_library = SQLiteCanonicalLibrary.from_path(index_path, root=CKL_ROOT)
     json_service = NarrativeExplorerService(
         study_db_path=work_dir / "unused-study.sqlite",

@@ -24,6 +24,34 @@ map, translation, storage, CKL schema/retrieval/content, CLI, and Docker Compose
 coverage. Tests should use deterministic adapters and fixtures rather than live
 provider calls.
 
+## Test data fixtures and tiers
+
+Reuse the shared helpers in `tests/support/ckl.py` and
+`tests/support/study_db.py` (or the session fixtures in `tests/conftest.py`) for
+read-only CKL and routine study database tests. They prepare the verified CKL
+index once per source fingerprint and copy a clean study database template per
+test, keeping every test isolated. Fresh database generation, migrations,
+corruption, stale-index, and concurrency tests must keep using the real
+initialization/build APIs directly. See
+[Test infrastructure performance](../docs/testing/test-infrastructure-performance.md)
+for the fixture architecture, invalidation rules, measured timings, and full
+command list.
+
+- **Fast development:** `node --test tests/frontend/*.test.js` plus focused
+  unit/validation tests such as `python -m pytest -q tests/test_reference_detection.py
+  tests/test_response_validation.py tests/test_test_infrastructure_support.py`.
+- **Integration:** `python -m pytest -q tests/canonical_library
+  tests/test_ne6r2_projection_parity.py tests/test_narrative_explorer_api.py
+  tests/test_archaeology_resolver.py tests/test_notes.py`.
+- **Browser acceptance:** run ordered gates sequentially, then the full suite:
+  `python -m pytest -q -s tests/gui/ne11d1/test_connectivity_smoke.py`,
+  `python -m pytest -q -s tests/gui/ne11d1/test_ed5_mobile_acceptance.py`, and
+  `python -m pytest -q tests/gui -m "not slow"`. Do not use xdist for GUI tests.
+- **Release verification:** full non-GUI Python regression with controlled xdist
+  (`python -m pytest -q -n 2 --dist loadfile --ignore=tests/gui`), frontend tests,
+  framework validation, CKL integrity/parity, research archive validation,
+  packaging, installed-wheel smoke, and Docker/build checks where available.
+
 ## Structural framework validation
 
 `tools/validate.py` checks module frontmatter, file/id/type agreement, required

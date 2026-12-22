@@ -4,11 +4,12 @@ from bhf_agent.archaeology_expansion import ARCHAEOLOGY_ITEMS as EXPANSION_ITEMS
 from bhf_agent.archaeology_resolver import resolve_archaeology_evidence
 from bhf_agent.archaeology_service import ArchaeologyService
 from bhf_agent.study_db import initialize_database, list_archaeology_items
+from tests.support.study_db import initialized_database
 
 
 def test_curated_archaeology_corpus_has_cross_period_depth_and_required_evidence(tmp_path) -> None:
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
     items = list_archaeology_items(path=database)
 
     assert len(items) >= 70
@@ -30,7 +31,7 @@ def test_curated_archaeology_corpus_has_cross_period_depth_and_required_evidence
 
 def test_major_passage_clusters_surface_multiple_specific_evidence_records(tmp_path) -> None:
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
 
     clusters = {
         ("2 Kings", 18): {"lachish-siege-ramp", "lachish-destruction-level"},
@@ -48,7 +49,7 @@ def test_major_passage_clusters_surface_multiple_specific_evidence_records(tmp_p
 
 def test_expansion_preserves_visible_uncertainty_and_reviewed_media_rights(tmp_path) -> None:
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
     items = list_archaeology_items(path=database)
 
     disputed = {
@@ -72,7 +73,7 @@ def test_expansion_preserves_visible_uncertainty_and_reviewed_media_rights(tmp_p
 
 def test_browse_exposes_full_corpus_and_existing_filters_at_75_records(tmp_path) -> None:
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
     service = ArchaeologyService(database)
 
     assert len(service.browse()) >= 75

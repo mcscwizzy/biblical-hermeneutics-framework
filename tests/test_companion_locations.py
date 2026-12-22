@@ -13,6 +13,7 @@ import httpx
 from fastapi import FastAPI
 
 from bhf_agent.study_db import initialize_database, list_passage_location_summaries
+from tests.support.study_db import initialized_database
 from bhf_web.services.companion_locations import select_ckl_locations
 from bhf_web.services.companion_context import CompanionContextService
 from bhf_web.routes.study import register_study_routes
@@ -223,7 +224,7 @@ class MapLocationRepositoryTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.database = Path(self.temporary.name) / "study.sqlite"
-        initialize_database(self.database)
+        initialized_database(self.database)
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -400,7 +401,7 @@ class CompanionLocationServiceTests(unittest.TestCase):
     def test_context_exposes_initial_locations_outside_compact_map_summaries(self):
         with tempfile.TemporaryDirectory() as temporary:
             database = Path(temporary) / "study.sqlite"
-            initialize_database(database)
+            initialized_database(database)
             service = _service(database, [
                 _ckl_place("canaan", "Canaan", "Genesis 12:5-9"),
                 _ckl_place("shechem", "Shechem", "Genesis 12:6-7"),
@@ -428,7 +429,7 @@ class CompanionLocationServiceTests(unittest.TestCase):
     def test_view_all_exceeds_the_legacy_twelve_map_summary_limit(self):
         with tempfile.TemporaryDirectory() as temporary:
             database = Path(temporary) / "study.sqlite"
-            initialize_database(database)
+            initialized_database(database)
             service = _service(database)
             first = service.locations_page(book="Genesis", chapter=14, limit=5)
             rest = service.locations_page(
@@ -455,7 +456,7 @@ class CompanionLocationServiceTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temporary:
             database = Path(temporary) / "study.sqlite"
-            initialize_database(database)
+            initialized_database(database)
             service = _service(database, objects)
 
             first = service.locations_page(book="Acts", chapter=27, limit=5)
@@ -482,7 +483,7 @@ class CompanionLocationsRouteTests(unittest.TestCase):
     def test_route_paginates_bounded_pages_and_rejects_negative_cursor(self):
         with tempfile.TemporaryDirectory() as temporary:
             database = Path(temporary) / "study.sqlite"
-            initialize_database(database)
+            initialized_database(database)
             service = _service(database)
             app = FastAPI()
             register_study_routes(

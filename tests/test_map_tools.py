@@ -13,13 +13,14 @@ from bhf_agent.map_tools import (
 )
 from bhf_agent.models import QuestionContext, ReferenceContext
 from bhf_agent.study_db import initialize_database
+from tests.support.study_db import initialized_database
 
 
 class MapToolTests(unittest.TestCase):
     def setUp(self):
         self.tmpdir = tempfile.TemporaryDirectory()
         self.path = Path(self.tmpdir.name) / "study.sqlite"
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
     def tearDown(self):
         self.tmpdir.cleanup()

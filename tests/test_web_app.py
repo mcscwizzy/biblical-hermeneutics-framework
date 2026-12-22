@@ -26,6 +26,7 @@ from bhf_agent.models import (
 from bhf_agent.study_db import get_source, initialize_database, list_sources
 from bhf_agent.runtime_paths import resolve_runtime_data_paths
 from bhf_web.runtime import load_cors_origins, load_runtime_config
+from tests.support.study_db import initialized_database
 
 try:
     from bhf_web.app import app, create_app
@@ -835,8 +836,11 @@ class WebAssetTests(unittest.TestCase):
         self.assertIn("focusRouteId", map_script)
         self.assertNotIn("data-companion-land-section", index_html)
         self.assertNotIn("Did You Know?", index_html)
-        self.assertIn('data-companion-resource="places_locations"', index_html)
-        self.assertIn("Places &amp; Locations", index_html)
+        self.assertNotIn('data-companion-resource="places_locations"', index_html)
+        companion_router = Path("bhf_web/static/resource-router.js").read_text(encoding="utf-8")
+        companion_support = Path("bhf_web/static/study-companion.js").read_text(encoding="utf-8")
+        self.assertIn('"places_locations"', companion_support)
+        self.assertIn('"places_locations"', companion_router)
         self.assertNotIn("data-companion-significance-section", index_html)
         discoveries_script = Path("bhf_web/static/companion-discoveries.js").read_text(encoding="utf-8")
         self.assertIn('"walk_the_land"', discoveries_script)
@@ -1013,7 +1017,8 @@ class WebAssetTests(unittest.TestCase):
         self.assertNotIn("Map3DPanel.js", index_html)
         self.assertNotIn("workspace-tab-journey", index_html)
         self.assertNotIn("workspace-pane-journey", index_html)
-        self.assertIn('data-companion-route="maps"', index_html)
+        self.assertIn("data-companion-route", Path("bhf_web/static/study-companion.js").read_text(encoding="utf-8"))
+        self.assertIn('"maps"', Path("bhf_web/static/resource-router.js").read_text(encoding="utf-8"))
         self.assertIn("data-map-search-query", index_html)
         self.assertIn("data-map-search-kind", index_html)
         self.assertIn("data-map-search-submit", index_html)
@@ -1091,7 +1096,7 @@ class WebAssetTests(unittest.TestCase):
         self.assertIn(".canonical-context-details", style)
         self.assertIn(".answer-canonical-context", style)
         self.assertIn(".scripture-link", style)
-        self.assertIn(".scripture-link.canonical-detail-item {\n  border-color: #b8cfe1;\n  background: #fff;\n  color: var(--page-text);", style)
+        self.assertIn(".scripture-link.canonical-detail-item {\n  border-color: var(--border-strong);\n  background: var(--surface);\n  color: var(--page-text);", style)
         self.assertIn('html[data-theme="dark"] .scripture-link.canonical-detail-item {\n  border-color: var(--border-strong);', style)
         self.assertIn(".canonical-note-links", style)
         self.assertIn(".word-study-facts", style)
@@ -1132,7 +1137,7 @@ class SourceRegistryTests(unittest.TestCase):
     def test_sources_are_seeded_and_resolve_attribution(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "study.sqlite"
-            initialize_database(db_path)
+            initialized_database(db_path)
             sources = list_sources(path=db_path)
 
             self.assertGreaterEqual(len(sources), 1)
@@ -1633,7 +1638,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_maps_offline_pack_includes_base_map_responses(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/api/offline/packs/maps", test_app=test_app)
@@ -1648,7 +1653,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_sources_offline_pack_includes_source_responses(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/api/offline/packs/sources", test_app=test_app)
@@ -1663,7 +1668,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_archaeology_offline_pack_contains_text_and_only_allowed_media(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/api/offline/packs/archaeology", test_app=test_app)
@@ -1678,7 +1683,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_get_curation_page_returns_200(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/curation", test_app=test_app)
@@ -1690,7 +1695,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_curation_record_crud_and_bundle_import(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 create = asgi_request(
@@ -2144,7 +2149,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_places_for_passage_route_exposes_explicit_related_passage_mode(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
             with patch(
@@ -2374,7 +2379,7 @@ class WebAppTests(unittest.TestCase):
     def test_map_studies_route_creates_lists_and_deletes(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "study.sqlite"
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 create_response = asgi_request(

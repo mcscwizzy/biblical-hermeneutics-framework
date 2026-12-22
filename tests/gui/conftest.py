@@ -11,7 +11,8 @@ from pathlib import Path
 import pytest
 import requests
 
-from bhf_agent.study_db import initialize_database
+from tests.support.study_db import initialized_database
+from tests.support.ckl import prepared_ckl_index
 from bhf_web import settings as web_settings
 from tests.canonical_library.helpers import make_object, write_library
 from tests.gui.network import gui_test_server_endpoint
@@ -66,6 +67,7 @@ def base_url() -> str:
     original_web_config = web_settings.WEB_CONFIG_PATH
     original_test_mode = web_settings.TEST_MODE
     original_ckl_root = os.environ.get("BHF_CKL_ROOT")
+    original_ckl_database_path = os.environ.get("BHF_CKL_DATABASE_PATH")
     original_explorer_flag = os.environ.get("BHF_NARRATIVE_EXPLORER_ENABLED")
 
     temp_dir = tempfile.TemporaryDirectory()
@@ -86,11 +88,12 @@ def base_url() -> str:
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
     )
     os.environ["BHF_CKL_ROOT"] = str(canonical_root)
+    os.environ["BHF_CKL_DATABASE_PATH"] = str(prepared_ckl_index())
 
     web_settings.STUDY_DB_PATH = db_path
     web_settings.WEB_CONFIG_PATH = config_path
     web_settings.TEST_MODE = True
-    initialize_database(db_path)
+    initialized_database(db_path)
 
     import bhf_agent.ckl as ckl_module
     from bhf_web.routes import canonical as canonical_routes
@@ -138,6 +141,10 @@ def base_url() -> str:
         os.environ.pop("BHF_CKL_ROOT", None)
     else:
         os.environ["BHF_CKL_ROOT"] = original_ckl_root
+    if original_ckl_database_path is None:
+        os.environ.pop("BHF_CKL_DATABASE_PATH", None)
+    else:
+        os.environ["BHF_CKL_DATABASE_PATH"] = original_ckl_database_path
     if original_explorer_flag is None:
         os.environ.pop("BHF_NARRATIVE_EXPLORER_ENABLED", None)
     else:
@@ -152,7 +159,9 @@ def ne11d1_base_url(base_url: str) -> str:
     """Serve an enabled Narrative Explorer app on its own stable URL."""
 
     original_explorer_flag = os.environ.get("BHF_NARRATIVE_EXPLORER_ENABLED")
+    original_ckl_database_path = os.environ.get("BHF_CKL_DATABASE_PATH")
     os.environ["BHF_NARRATIVE_EXPLORER_ENABLED"] = "1"
+    os.environ["BHF_CKL_DATABASE_PATH"] = str(prepared_ckl_index())
     try:
         import bhf_web.app as app_module
 
@@ -162,6 +171,10 @@ def ne11d1_base_url(base_url: str) -> str:
             os.environ.pop("BHF_NARRATIVE_EXPLORER_ENABLED", None)
         else:
             os.environ["BHF_NARRATIVE_EXPLORER_ENABLED"] = original_explorer_flag
+        if original_ckl_database_path is None:
+            os.environ.pop("BHF_CKL_DATABASE_PATH", None)
+        else:
+            os.environ["BHF_CKL_DATABASE_PATH"] = original_ckl_database_path
 
     port = _free_port()
     bind_host, enabled_base_url = gui_test_server_endpoint(port)
@@ -195,6 +208,7 @@ def canonical_editor_base_url() -> str:
     original_web_config = web_settings.WEB_CONFIG_PATH
     original_test_mode = web_settings.TEST_MODE
     original_ckl_root = os.environ.get("BHF_CKL_ROOT")
+    original_ckl_database_path = os.environ.get("BHF_CKL_DATABASE_PATH")
     temp_dir = tempfile.TemporaryDirectory()
     temp_root = Path(temp_dir.name)
     db_path = temp_root / "study.sqlite"
@@ -221,7 +235,8 @@ def canonical_editor_base_url() -> str:
     web_settings.WEB_CONFIG_PATH = config_path
     web_settings.TEST_MODE = True
     os.environ["BHF_CKL_ROOT"] = str(canonical_root)
-    initialize_database(db_path)
+    os.environ.pop("BHF_CKL_DATABASE_PATH", None)
+    initialized_database(db_path)
 
     import bhf_agent.ckl as ckl_module
     from bhf_web.routes import canonical as canonical_routes
@@ -257,6 +272,10 @@ def canonical_editor_base_url() -> str:
             os.environ.pop("BHF_CKL_ROOT", None)
         else:
             os.environ["BHF_CKL_ROOT"] = original_ckl_root
+        if original_ckl_database_path is None:
+            os.environ.pop("BHF_CKL_DATABASE_PATH", None)
+        else:
+            os.environ["BHF_CKL_DATABASE_PATH"] = original_ckl_database_path
         web_settings.STUDY_DB_PATH = original_db_path
         web_settings.WEB_CONFIG_PATH = original_web_config
         web_settings.TEST_MODE = original_test_mode

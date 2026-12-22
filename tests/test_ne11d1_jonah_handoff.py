@@ -11,6 +11,7 @@ from bhf_agent.presentation import (
 from bhf_agent.study_db import initialize_database
 from bhf_web.routes.study import register_study_routes
 from bhf_web.services.companion_context import CompanionContextService
+from tests.support.study_db import initialized_database
 
 
 def _service(tmp_path, *, presentation_engine=None):
@@ -96,7 +97,7 @@ def test_ckl_backed_companion_api_cites_jonah_reception_on_visible_discovery(tmp
 
 def test_ckl_backed_cached_companion_packet_cites_the_same_support_record(tmp_path):
     study_db_path = tmp_path / "study.sqlite"
-    initialize_database(study_db_path)
+    initialized_database(study_db_path)
     cache = SQLitePresentationCache(tmp_path / "presentation-cache.sqlite")
     engine = PresentationEngine(cache=cache)
     service = _service(tmp_path, presentation_engine=engine)
@@ -165,7 +166,7 @@ def test_ckl_backed_cached_companion_packet_cites_the_same_support_record(tmp_pa
 
 def test_ckl_backed_unrelated_passages_keep_their_uncached_card_evidence(tmp_path):
     study_db_path = tmp_path / "study.sqlite"
-    initialize_database(study_db_path)
+    initialized_database(study_db_path)
     service = _service(tmp_path)
     passages = (
         ("Genesis", 1, 1, 5),

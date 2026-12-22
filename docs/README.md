@@ -77,6 +77,8 @@ the authoritative reviewed research source.
 
 - [Tooling reference](../tools/README.md).
 - [Testing guide](../tests/README.md).
+- [Test infrastructure performance](testing/test-infrastructure-performance.md) —
+  fixture reuse, artifact invalidation, tiers, and measured improvements.
 - [Examples and sample configurations](../examples/README.md).
 - [Compile the lexicon](compile-lexicon.md).
 - [Contributing guide](../CONTRIBUTING.md) and [style guide](style-guide.md).

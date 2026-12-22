@@ -47,9 +47,9 @@ def _keep_direct_asgi_loop_waking() -> None:
 
 @pytest.fixture(scope="module")
 def ckl_library():
-    from framework.canonical_library.loader import CanonicalLibrary
+    from tests.support.ckl import shared_canonical_library
 
-    return CanonicalLibrary(root=CKL_ROOT).load()
+    return shared_canonical_library(CKL_ROOT)
 
 
 class _CanonicalLibrary:

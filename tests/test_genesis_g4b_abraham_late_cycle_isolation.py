@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from framework.canonical_library.loader import CanonicalLibrary
+from tests.support.ckl import shared_canonical_library
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ _LIBRARY = None
 def _library():
     global _LIBRARY
     if _LIBRARY is None:
-        _LIBRARY = CanonicalLibrary(root=CKL_ROOT).load()
+        _LIBRARY = shared_canonical_library(CKL_ROOT)
     return _LIBRARY
 
 
