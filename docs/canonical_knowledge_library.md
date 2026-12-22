@@ -50,14 +50,17 @@ changing imported content or redistribution policy.
 
 Application startup must not download or parse raw lexical source files.
 
-Build and verify:
+Prepare, build, and verify:
 
 ```bash
-python -m framework.canonical_library build-db --output .bhf/ckl.sqlite
+python -m framework.canonical_library prepare-db --output .bhf/ckl.sqlite
 python -m framework.canonical_library verify-db --database .bhf/ckl.sqlite
 python -m framework.canonical_library db-info --database .bhf/ckl.sqlite
 python -m framework.canonical_library migrate-db --database .bhf/ckl.sqlite
 ```
+
+`prepare-db` reuses a verified current index and otherwise rebuilds atomically
+from JSON. Use `build-db` only when a forced full rebuild is intended.
 
 Lexical onboarding and smoke checks:
 
@@ -121,14 +124,22 @@ BHF_CKL_STALE_DATABASE_POLICY=error
 Stale database policies:
 
 - `error`: fail with a rebuild message when SQLite does not match JSON.
-- `rebuild`: rebuild from JSON when missing or stale.
-- `fallback_to_json`: use the JSON loader when SQLite is missing or stale.
+- `rebuild`: rebuild from JSON when missing or stale outside the shared
+  provider; the verified provider never builds during initialization.
+- `fallback_to_json`: use the JSON loader when SQLite is missing, stale,
+  corrupt, or unverifiable, with an explicit warning and fallback metric.
 - `ignore`: open SQLite without comparing to JSON.
 
-Production should use `error` after building the database during deployment or
-container image creation. Development may use `fallback_to_json` or `rebuild`.
+Production should use `error` after preparing the database during deployment
+or container image creation. Development may use `fallback_to_json`.
 
-Docker builds the database during image creation:
+Prepare the index before local source startup or wheel startup:
+
+```bash
+python -m framework.canonical_library prepare-db --output .bhf/ckl.sqlite
+```
+
+Docker builds and verifies the database during image creation:
 
 ```bash
 docker build .

@@ -42,6 +42,9 @@ the authoritative reviewed research source.
 - [PLAISIO Phase 5B eligibility report](narrative-explorer/plaisio-phase5b-eligibility-report.md) —
   read-only reason report for the sparse Psalm 82, John 1:1–5, and
   Revelation 1 discovery records.
+- [PLAISIO Phase 5D.5A research performance](navigation/phase5d5a-research-performance.md) —
+  measured cold-load causes, CKL SQLite index lifecycle, retrieval optimizations,
+  and deployment verification.
 - [Canonical Knowledge Library](canonical_knowledge_library.md) — CKL source,
   authoring, retrieval, and governance.
 - [ED-1A Evidence Depth audit](evidence-depth/ed1a/01-current-inventory.md) —
