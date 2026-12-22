@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from unittest.mock import patch
 
 import pytest
 
@@ -28,6 +29,32 @@ def test_exact_scripture_links_are_ranked_and_bounded(tmp_path) -> None:
     assert result["archaeological_items"][0]["biblical_relationship"] == "direct_context"
     assert result["archaeological_items"][0]["coordinates"]["latitude"] is not None
     assert len(result["archaeological_items"]) <= 8
+
+
+def test_passage_resolver_offsets_preserve_all_matches_without_gaps(tmp_path) -> None:
+    items = [
+        {
+            "id": f"item-{index:03d}", "name": f"Item {index:03d}",
+            "confidence_rank": index % 3,
+            "scripture_links": [{
+                "book": "Psalm", "chapter": 82, "verse_start": 1, "verse_end": 8,
+                "relationship_type": "historical_context", "notes": "Recorded relationship",
+            }],
+        }
+        for index in range(123)
+    ]
+    with patch("bhf_agent.archaeology_resolver.list_archaeology_sites", return_value=[]), patch(
+        "bhf_agent.archaeology_resolver.list_archaeology_items", return_value=items
+    ):
+        first = resolve_archaeology_evidence(book="Psalm", chapter=82, path=tmp_path / "unused.sqlite", limit=100)
+        second = resolve_archaeology_evidence(book="Psalm", chapter=82, path=tmp_path / "unused.sqlite", limit=100, offset=100)
+
+    identities = [item["id"] for item in [*first["archaeological_items"], *second["archaeological_items"]]]
+    assert len(first["archaeological_items"]) == 100
+    assert first["total_match_count"] == second["total_match_count"] == 123
+    assert first["has_more"] is True
+    assert second["has_more"] is False
+    assert len(identities) == len(set(identities)) == 123
 
 
 def test_passage_cards_expose_only_the_recorded_links_that_match_the_selected_range(tmp_path) -> None:

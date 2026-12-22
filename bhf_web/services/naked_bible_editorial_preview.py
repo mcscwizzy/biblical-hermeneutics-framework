@@ -147,6 +147,22 @@ def collection_observations(collection_id: str) -> list[dict[str, Any]]:
     return records
 
 
+def preview_observations() -> list[dict[str, Any]]:
+    """Return all draft observations for an explicitly enabled local preview."""
+    archive = _load_archive()
+    episodes = {episode.get("id"): episode for episode in archive.get("episodes", [])}
+    trails = _load_trails()
+    verification_tasks = _load_verification_tasks()
+    records = []
+    for observation in archive.get("observations", []):
+        if observation.get("review_status") != "draft":
+            continue
+        episode = episodes.get(observation.get("episode_id"))
+        if episode:
+            records.append(_record(observation, episode, trails, verification_tasks))
+    return records
+
+
 def passage_observations(
     book: str,
     chapter: int,

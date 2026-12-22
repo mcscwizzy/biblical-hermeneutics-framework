@@ -104,6 +104,9 @@
         ? value.contextTopicId
         : "historical_context";
     }
+    if (resource === "browse_research") {
+      snapshot.researchState = normalizeResearchState(value.researchState);
+    }
     if (["canonical", "archaeology", "naked_bible"].includes(resource) && typeof value.detailId === "string") {
       const detailId = historyText(value.detailId, 240);
       if (detailId) snapshot.detailId = detailId;
@@ -231,6 +234,33 @@
       selection.selectedWord = null;
     }
     return selection;
+  }
+
+  function normalizeResearchState(value) {
+    if (!value || typeof value !== "object") return {scope: "all"};
+    const scopes = new Set(["all", "passage", "general_research", "hermeneutical_principles"]);
+    const scope = scopes.has(value.scope) ? value.scope : "all";
+    return {
+      scope,
+      book: historyText(value.book, 80),
+      chapter: positiveInteger(value.chapter) || null,
+      verse_start: positiveInteger(value.verse_start) || null,
+      verse_end: positiveInteger(value.verse_end) || null,
+      selected_verses: Array.isArray(value.selected_verses)
+        ? [...new Set(value.selected_verses.map(positiveInteger).filter(Boolean))].slice(0, 200)
+        : [],
+      reference: historyText(value.reference, 160),
+      query: historyText(value.query, 200),
+      subject: historyText(value.subject, 80),
+      source: historyText(value.source, 80),
+      evidence_classification: historyText(value.evidence_classification, 100),
+      collection: historyText(value.collection, 80),
+      preview: value.preview === true,
+      cursor: historyText(value.cursor, 240),
+      previousCursors: Array.isArray(value.previousCursors)
+        ? value.previousCursors.map((cursor) => historyText(cursor, 240)).slice(-30)
+        : [],
+    };
   }
 
   function normalizeRelationship(value) {

@@ -36,7 +36,7 @@ function projection(overrides = {}) {
 }
 
 function fixture(options = {}) {
-  const records = {trailChanges: [], viewChanges: [], handoffs: [], rendered: [], sessions: [], geographyRenders: [], geographyReady: []};
+  const records = {trailChanges: [], viewChanges: [], handoffs: [], rendered: [], sessions: [], geographyRenders: [], geographyReady: [], resourceOpens: []};
   let selection = {
     book: "Jonah",
     chapter: 1,
@@ -143,6 +143,7 @@ function fixture(options = {}) {
       },
     },
     BHFNarrativeExplorer: explorer,
+    BHFUnifiedResearchLibrary: options.unifiedResearchLibrary,
     BHFCompanionContext: {
       requestKey(value) {
         return [value?.book, value?.chapter, value?.startVerse || 0, value?.endVerse || 0].join("|");
@@ -195,6 +196,7 @@ function fixture(options = {}) {
     onNarrativeTrailChange: (...args) => records.trailChanges.push(args),
     onNarrativeViewChange: (...args) => records.viewChanges.push(args),
     onPlacesLocationsRendered: (...args) => records.geographyReady.push(args),
+    openResource: (...args) => records.resourceOpens.push(args),
     backNarrativeView: () => options.backNarrativeView?.() ?? false,
   });
   return {
@@ -1078,6 +1080,34 @@ test("Naked Bible detail uses the public endpoint unless local editorial preview
     assert.match(renderedText(value.host.content), /Official transcript, pp\. 3–4/);
     assert.match(renderedText(value.host.content), /Another interpretation is possible/);
   }
+});
+
+test("unified research details reuse source detail routes and focus geography records", async () => {
+  let libraryOptions;
+  const value = fixture({unifiedResearchLibrary: {
+    create(options) {
+      libraryOptions = options;
+      return {dispose() {}};
+    },
+  }});
+  assert.equal(await value.router.open("browse_research", {researchState: {scope: "all"}}), true);
+
+  libraryOptions.onOpenDetail({
+    source_id: "biblical_geography",
+    navigation: {kind: "map_route", target_id: "exodus-route"},
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(value.records.resourceOpens)), [["maps", {
+    mode: "explore",
+    mapFocus: {kind: "route", targetId: "exodus-route", acknowledgeFocus: true},
+  }]]);
+
+  libraryOptions.onOpenDetail({
+    source_id: "naked_bible_podcast",
+    draft_only: true,
+    navigation: {target_id: "nbp-observation-1"},
+  });
+  assert.equal(value.records.resourceOpens.at(-1)[0], "naked_bible");
+  assert.equal(value.records.resourceOpens.at(-1)[1].detailSource, "editorial_preview");
 });
 
 

@@ -64,6 +64,7 @@ from .routes.archaeology import register_archaeology_routes
 from .routes.commentary import register_commentary_routes
 from .routes.narrative_explorer import register_narrative_explorer_routes
 from .routes.naked_bible import register_naked_bible_routes
+from .routes.unified_research import register_unified_research_routes
 from .routes.retired_commentary import router as retired_commentary_router
 from .routes.study import register_study_routes
 from .offline import build_offline_manifest, build_offline_pack
@@ -71,6 +72,7 @@ from .runtime import load_cors_origins, load_runtime_config
 from .services.companion_context import CompanionContextService
 from .services.ckl_provider import VerifiedCKLProvider
 from .services.narrative_explorer import NarrativeExplorerService
+from .services.unified_research import UnifiedResearchService
 
 
 record_import_completion("fastapi_module_import")
@@ -593,6 +595,14 @@ def create_app() -> FastAPI:
             study_db_path=str(STUDY_DB_PATH),
             service=narrative_explorer_service,
         )
+    register_unified_research_routes(
+        web_app,
+        service=UnifiedResearchService(
+            narrative_service=narrative_explorer_service,
+            study_db_path=str(STUDY_DB_PATH),
+            editorial_preview_enabled=runtime_config["editorialPreviewEnabled"],
+        ),
+    )
     register_archaeology_routes(web_app, templates=templates)
     register_commentary_routes(web_app, database_path=str(COMMENTARY_DB_PATH))
     companion_context_service = CompanionContextService(

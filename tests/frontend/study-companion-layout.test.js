@@ -81,7 +81,7 @@ test("Tyndale card styles wrap note text and keep native disclosures free of nes
 });
 
 
-test("Dig Deeper presents six research subjects and Explore exposes available collections", () => {
+test("Dig Deeper presents six Narrative Explorer subjects and Explore exposes library subjects", () => {
   const overview = sectionWithAttribute(template, "data-companion-overview");
   const deeper = sectionWithAttribute(template, "data-companion-dig-deeper");
   const subjects = /<nav\b[^>]*aria-label="Dig Deeper subjects"[^>]*>[\s\S]*?<\/nav>/.exec(deeper)?.[0] || "";
@@ -100,8 +100,14 @@ test("Dig Deeper presents six research subjects and Explore exposes available co
   assert.match(deeper, /\{% if runtime_config\.narrativeExplorerEnabled %\}[\s\S]*?data-testid="companion-narrative-explorer"[\s\S]*?\{% endif %\}/);
   assert.match(overview, /data-companion-explore-catalogue[^>]*hidden/);
   const companionScript = fs.readFileSync(path.resolve(__dirname, "../../bhf_web/static/study-companion.js"), "utf8");
+  const researchLibrary = fs.readFileSync(path.resolve(__dirname, "../../bhf_web/static/unified-research-library.js"), "utf8");
   const resourceRouter = fs.readFileSync(path.resolve(__dirname, "../../bhf_web/static/resource-router.js"), "utf8");
-  for (const label of ["Archaeology & Ancient History", "Biblical Geography & Maps", "Tyndale Study Notes", "Naked Bible Podcast catalogue"]) assert.ok(companionScript.includes(label));
+  for (const label of ["Archaeology & Ancient History", "Biblical Geography", "Tyndale Study Notes", "Naked Bible Podcast episode catalogue"]) {
+    assert.ok(`${companionScript}\n${researchLibrary}`.includes(label));
+  }
+  assert.match(companionScript, /\["language_text", "Language & Text"/);
+  assert.match(researchLibrary, /episode catalogue entries do not imply a research observation/);
+  assert.match(researchLibrary, /request failed; matching records may be missing/);
   assert.match(resourceRouter, /librariesHeading\.textContent = "Collections and tools"/);
   assert.match(companionScript, /General Research & Hermeneutical Principles/);
 });

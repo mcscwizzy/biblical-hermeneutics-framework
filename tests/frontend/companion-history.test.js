@@ -178,6 +178,43 @@ test("Companion Back and Forward restore every source-resolution status", async 
   }
 });
 
+
+test("Companion Back and Forward restore unified research filters, exact verses, and page cursor", async () => {
+  const {controller, browserHistory, restore} = loadHistoryController();
+  const applied = [];
+  const history = controller.create({apply: async (snapshot) => applied.push(snapshot)});
+  const selection = {
+    book: "Exodus", chapter: 21, startVerse: 2, endVerse: 5, selectedVerses: [2, 5],
+    selectedText: "Selected verses", translation: "web", reference: "Exodus 21:2,5",
+  };
+  const overview = {
+    scope: "passage", book: "Exodus", chapter: 21, verse_start: 2, verse_end: 5,
+    selected_verses: [2, 5], reference: "", query: "", subject: "", source: "",
+    evidence_classification: "", collection: "", preview: false, cursor: "", previousCursors: [],
+  };
+  const filteredPage = {
+    ...overview,
+    query: "covenant", subject: "language_text", source: "canonical_knowledge_library",
+    evidence_classification: "textual_witness", cursor: "cursor-page-2", previousCursors: [""],
+  };
+  try {
+    history.initialize({state: "study", mode: "passage", resource: null, selection});
+    history.push({state: "study", mode: "passage", resource: "browse_research", selection, researchState: overview});
+    history.push({state: "study", mode: "passage", resource: "browse_research", selection, researchState: filteredPage});
+    assert.deepEqual(history.current().researchState, filteredPage);
+    history.backFromResource();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepEqual(history.current().researchState, overview);
+    browserHistory.forward();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepEqual(history.current().researchState, filteredPage);
+    assert.equal(applied.length, 2);
+  } finally {
+    history.destroy();
+    restore();
+  }
+});
+
 test("Narrative Explorer history allowlists contextual topics and the research sources view", () => {
   const {controller, restore} = loadHistoryController();
   const history = controller.create();

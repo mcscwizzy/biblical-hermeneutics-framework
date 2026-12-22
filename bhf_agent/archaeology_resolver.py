@@ -114,6 +114,7 @@ def resolve_archaeology_evidence(
     passage_text: str | None = None,
     path: str | Path = DEFAULT_DB_PATH,
     limit: int = DEFAULT_MAX_RESULTS,
+    offset: int = 0,
     context_limit: int = DEFAULT_MAX_CONTEXT_RESULTS,
 ) -> dict[str, Any]:
     """Return a bounded evidence packet with recorded Scripture-link overlap.
@@ -156,6 +157,7 @@ def resolve_archaeology_evidence(
         if relationship_rank:
             ranked[item["id"]] = (relationship_rank, "scripture")
 
+    total_match_count = len(ranked)
     ordered_items = sorted(
         (item for item in items if item["id"] in ranked),
         key=lambda item: (
@@ -164,7 +166,9 @@ def resolve_archaeology_evidence(
             item["name"],
             item["id"],
         ),
-    )[: max(1, min(int(limit), 25))]
+    )
+    bounded_offset = max(0, int(offset))
+    ordered_items = ordered_items[bounded_offset:bounded_offset + max(1, min(int(limit), 100))]
     cards = [
         _evidence_card(
             item,
@@ -213,6 +217,9 @@ def resolve_archaeology_evidence(
         "citations": [card["source"] for card in cards if card.get("source")],
         "media_metadata": [media for card in cards for media in card.get("media", [])],
         "match_count": len(cards),
+        "total_match_count": total_match_count,
+        "returned_count": len(cards),
+        "has_more": total_match_count > bounded_offset + len(cards),
         "context_match_count": len(context_cards),
         "empty_state": not cards,
         "empty_reason": empty_reason,

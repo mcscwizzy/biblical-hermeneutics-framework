@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from unittest.mock import patch
+
 from bhf_agent.archaeology_service import ArchaeologyService
 from bhf_agent.archaeology_validation import validate_cross_domain_archaeology_relationships
 from bhf_agent.ckl import load_canonical_library
@@ -39,3 +41,25 @@ def test_cross_domain_archaeology_links_validate_against_ckl(tmp_path) -> None:
     validate_cross_domain_archaeology_relationships(
         load_canonical_library().objects_by_id.values(), path=database
     )
+
+
+def test_archaeology_search_offset_pages_the_full_catalog_deterministically(tmp_path) -> None:
+    service = ArchaeologyService(tmp_path / "study.sqlite")
+    items = [
+        {
+            "id": f"record-{index:03d}", "name": f"Record {index:03d}", "item_type": "inscription",
+            "period": "Iron Age", "why_it_matters": "Catalog item", "site_id": "",
+            "scripture_links": [{"book": "Psalm", "chapter": 82, "verse_start": 1, "verse_end": 8}], "media": [],
+        }
+        for index in range(123)
+    ]
+    with patch("bhf_agent.archaeology_service.list_archaeology_sites", return_value=[]), patch(
+        "bhf_agent.archaeology_service.list_archaeology_items", return_value=items
+    ):
+        first = service.search(limit=100, offset=0, include_media=False)
+        second = service.search(limit=100, offset=100, include_media=False)
+
+    identities = [record["id"] for record in [*first, *second]]
+    assert len(first) == 100
+    assert len(second) == 23
+    assert identities == [f"record-{index:03d}" for index in range(123)]

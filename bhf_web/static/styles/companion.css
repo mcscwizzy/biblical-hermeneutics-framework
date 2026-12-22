@@ -3114,3 +3114,214 @@ body.companion-sheet-full {
     animation: none;
   }
 }
+
+.unified-research-library {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+.unified-research-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.unified-research-header h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.unified-research-collections,
+.unified-research-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.unified-research-catalogue-note {
+  margin: 6px 0 0;
+  color: var(--muted-text);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.unified-research-collection-link,
+.unified-research-return,
+.unified-research-submit,
+.unified-research-detail,
+.unified-research-pagination button {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--page-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.unified-research-collection-link:hover,
+.unified-research-return:hover,
+.unified-research-submit:hover,
+.unified-research-detail:hover,
+.unified-research-pagination button:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.unified-research-filters {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) repeat(4, minmax(130px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-alt);
+}
+
+.unified-research-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted-text);
+  font-size: 0.86rem;
+}
+
+.unified-research-field input,
+.unified-research-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 9px;
+  background: var(--surface);
+  color: var(--page-text);
+  font: inherit;
+}
+
+.unified-research-status,
+.unified-research-source-status,
+.unified-research-preview-disclosure {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  color: var(--muted-text);
+}
+
+.unified-research-status.is-error,
+.unified-research-source-status {
+  border: 1px solid color-mix(in srgb, var(--warning, #a14b12) 45%, var(--border));
+}
+
+.unified-research-source-status h4 {
+  margin: 0 0 6px;
+  color: var(--page-text);
+}
+
+.unified-research-source-status ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.unified-research-results {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unified-research-record,
+.unified-research-empty {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+}
+
+.unified-research-record h4 {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.unified-research-record p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.unified-research-meta,
+.unified-research-references,
+.unified-research-draft,
+.unified-research-general-scope {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.unified-research-draft {
+  color: var(--warning-text, var(--muted-text));
+  font-weight: 650;
+}
+
+.unified-research-detail {
+  margin-top: 5px;
+}
+
+.unified-research-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted-text);
+}
+
+.companion-view-all-research {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .unified-research-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .unified-research-filters .unified-research-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .unified-research-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .unified-research-header {
+    display: grid;
+  }
+
+  .unified-research-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .unified-research-filters .unified-research-field:first-child,
+  .unified-research-submit {
+    grid-column: auto;
+  }
+
+  .unified-research-collection-link,
+  .unified-research-return {
+    max-width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}

@@ -96,7 +96,8 @@ def register_naked_bible_routes(app: FastAPI, *, editorial_preview_enabled: bool
             return JSONResponse({"error": "not_found"}, status_code=404)
         return JSONResponse({key: observation.get(key) for key in (
             "id", "speaker", "official_source_url", "source_locator", "original_explanation",
-            "interpretive_qualifications", "evidence_classification", "research_domain", "scripture_relationships")}
+            "interpretive_qualifications", "evidence_classification", "research_domain", "scripture_relationships",
+            "competing_interpretations", "comparative_literature", "verification_status")}
             | {"episode": {key: observation["episode"].get(key) for key in (
                 "episode_number", "title", "publication_date", "contributors", "episode_url", "transcript_url")}})
 

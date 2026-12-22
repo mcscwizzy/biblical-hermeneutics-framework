@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v70";
+const CACHE_VERSION = "v71";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -16,6 +16,12 @@ const SHELL_ASSETS = [
 ];
 
 const STATIC_ASSETS = [
+  "/static/style.css?v=phase5d5",
+  "/static/styles/companion.css?v=phase5d5",
+  "/static/unified-research-library.js?v=phase5d5",
+  "/static/companion-history.js?v=phase5d5",
+  "/static/resource-router.js?v=phase5d5",
+  "/static/study-companion.js?v=phase5d5",
   "/static/style.css?v=20261221nav1",
   "/static/styles/companion.css?v=20261221nav1",
   "/static/styles/utilities.css?v=20261221nav1",
@@ -210,7 +216,8 @@ self.addEventListener("fetch", (event) => {
 
   // Editorial preview data and its local-only page must never enter offline caches.
   if (requestUrl.pathname === "/research/naked-bible/editorial-preview"
-    || requestUrl.pathname.startsWith("/api/research/naked-bible/editorial-preview/")) {
+    || requestUrl.pathname.startsWith("/api/research/naked-bible/editorial-preview/")
+    || requestUrl.pathname === "/api/research/library") {
     event.respondWith(fetch(event.request, {cache: "no-store"}));
     return;
   }

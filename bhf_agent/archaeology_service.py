@@ -78,6 +78,7 @@ class ArchaeologyService:
         confidence: str | None = None,
         relationship: str | None = None,
         limit: int = 100,
+        offset: int = 0,
         include_media: bool = True,
     ) -> list[dict[str, Any]]:
         """Search independently browsable archaeology records with simple filters."""
@@ -88,6 +89,8 @@ class ArchaeologyService:
         normalized_book = str(biblical_book or "").strip().casefold()
         normalized_confidence = str(confidence or "").strip().casefold()
         normalized_relationship = str(relationship or "").strip().casefold()
+        bounded_offset = max(0, int(offset))
+        bounded_limit = max(1, min(int(limit), 100))
         sites = {
             record["id"]: record
             for record in list_archaeology_sites(path=self.path, include_details=False)
@@ -127,9 +130,8 @@ class ArchaeologyService:
             if normalized_relationship and not any(normalized_relationship == str(link.get("relationship_type") or "").casefold() for link in links):
                 continue
             results.append(self._card(item, site_record, include_media=include_media))
-            if len(results) >= max(1, min(int(limit), 100)):
-                break
-        return results
+        results.sort(key=lambda record: str(record.get("id") or ""))
+        return results[bounded_offset:bounded_offset + bounded_limit]
 
     def browse(self, **filters: Any) -> list[dict[str, Any]]:
         return self.search(**filters)
