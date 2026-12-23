@@ -9,15 +9,19 @@ The Canonical Knowledge Library is the authoritative research source.
 
 Public research interfaces distinguish three different states:
 
-- **Reviewed CKL scholarship** — CKL records and reviewed curation data with
-  their source identity and provenance.
-- **Public beta research** — audited Naked Bible Podcast observations with
-  `review_status: "draft"` and `publication_status: "public_beta"`. They are
-  labeled as not formally reviewed scholarship and disclose that transcript
-  reuse permission is not verified.
-- **Catalogue-only episodes** — episode metadata with no published research.
-  A catalogue entry does not imply that an episode has been researched or that
-  a research observation exists.
+- **CKL scholarship** — CKL records and curated relationship data with their
+  source identity and provenance. The interface shows each record's recorded
+  review state: `approved` or `reviewed` records are labeled reviewed CKL
+  scholarship, while `in_review` and `unreviewed` records are shown with those
+  states rather than being described as formally reviewed.
+- **AI-assisted public beta research** — audited Naked Bible Podcast
+  observations with `review_status: "draft"` and
+  `publication_status: "public_beta"`. They are labeled as AI-assisted
+  observations drafted from the episode, not formally reviewed scholarship, and
+  disclose that transcript reuse permission is not verified.
+- **Catalogue-only episodes** — episode metadata with no public research
+  observations. A catalogue entry does not imply that an episode has been
+  researched or that a research observation exists.
 
 The Naked Bible public beta currently exposes 334 observations from 306
 episodes and 14 trails (52 of 134 recorded trail steps available). The formal

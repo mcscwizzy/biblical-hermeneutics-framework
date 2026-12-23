@@ -90,10 +90,11 @@ Be patient and responsive to review feedback — the bar is high on purpose.
 ## Documentation changes
 
 Verify relative Markdown links and documented commands after editing docs.
-Keep public research labels accurate: reviewed CKL scholarship, public beta
-research observations (not formally reviewed scholarship), and catalogue-only
-podcast episodes are different states. Do not publish withheld research
-observations or revise scholarly claims without evidence and editorial review.
+Keep public research labels accurate: CKL scholarship with its recorded review
+state, AI-assisted public beta research observations (not formally reviewed
+scholarship), and catalogue-only podcast episodes are different states. Do not
+publish withheld research observations or revise scholarly claims without
+evidence and editorial review.
 
 ## Release and packaging changes
 

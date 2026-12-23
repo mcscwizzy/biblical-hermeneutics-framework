@@ -50,8 +50,9 @@ runtime; the application does not edit them.
 - **Naked Bible Podcast public research beta:** a separate audited public
   artifact and read-only service projection for the episode catalogue, public
   beta observations, and trails. Its labels distinguish catalogue-only entries,
-  reviewed CKL scholarship, and public beta observations that are not formally
-  reviewed scholarship. The archive is not a second CKL.
+  CKL scholarship with its recorded review state, and AI-assisted public beta
+  observations that are not formally reviewed scholarship. The archive is not a
+  second CKL.
 - **Private study and offline:** notes, highlights, saved studies, PWA assets,
   service-worker caching, and IndexedDB data remain separate from canonical
   research data.
@@ -68,9 +69,9 @@ by `tools/naked_bible_public_beta.py`. The committed artifact
 `publication_status: "public_beta"` for each observation and records
 `transcript_reuse_not_verified`. The formally reviewed-only projection
 `bhf_web/data/naked_bible_public.json` remains separate and unchanged. Public
-routes label reviewed CKL records separately from public beta observations and
-catalogue-only episodes. Service-worker bypass rules keep research detail and
-trail responses out of the HTTP cache.
+routes label CKL records with their recorded review state separately from
+AI-assisted public beta observations and catalogue-only episodes. Service-worker
+bypass rules keep research detail and trail responses out of the HTTP cache.
 
 ## Packaging and deployment
 

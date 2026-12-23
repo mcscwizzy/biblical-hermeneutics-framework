@@ -31,7 +31,8 @@ denomination or a doctrinal conclusion.
   trails with visible step counts and disclosures.
 - **Naked Bible Podcast research** — browse the episode catalogue and public
   beta research observations, with clear labels that separate catalogue-only
-  entries, reviewed scholarship, and public beta research (see below).
+  entries, reviewed scholarship, CKL review state, and AI-assisted public beta
+  research (see below).
 - **Personal study** — keep notes, highlights, saved studies, and map studies
   in the current browser profile, and back them up with the encrypted study
   vault or device-recovery export.
@@ -61,15 +62,18 @@ does not revise scholarship, review decisions, or rights metadata.
 | Formally reviewed public observations | 0 |
 
 - The episode catalogue lists 479 Naked Bible episodes. A **catalogue entry
-  does not imply research**: catalogue-only episodes are labeled as not yet
-  reviewed.
-- **Public beta observations** are independently written and labeled as not
-  formally reviewed scholarship. They keep `review_status: "draft"` and
+  does not imply research**: catalogue-only episodes are labeled `Catalogue
+  only · no public research observations`.
+- **Public beta observations** are AI-assisted drafts written from the episode
+  and labeled as AI-assisted public beta research, not formally reviewed
+  scholarship. They keep `review_status: "draft"` and
   `publication_status: "public_beta"`.
-- **Reviewed CKL scholarship** remains the authoritative research source. The
-  formal reviewed-only Naked Bible projection currently contains 0 reviewed
-  observations; reviewed research is labeled as reviewed research where it
-  appears.
+- **CKL scholarship** remains the authoritative research source. The interface
+  shows each record's recorded review state: `approved` or `reviewed` records
+  are labeled reviewed CKL scholarship, while `in_review` and `unreviewed`
+  records are shown with those states. The formal reviewed-only Naked Bible
+  projection currently contains 0 reviewed observations; reviewed research is
+  labeled as reviewed research where it appears.
 - Transcript reuse permission is not verified (`transcript_reuse_not_verified`),
   episode redistribution rights remain `unknown`, and raw transcripts are not
   included in the public beta artifact.

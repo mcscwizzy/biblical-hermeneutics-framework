@@ -121,8 +121,8 @@ Public beta research from the Naked Bible Podcast is bundled with the
 application and included in the deployment. The service worker does not use
 HTTP caching for research library, trail, or public observation detail routes,
 so those responses stay current when the device is online. Public beta
-observations are labeled as not formally reviewed scholarship, and transcript
-reuse permission is not verified.
+observations are labeled as AI-assisted public beta research, not formally
+reviewed scholarship, and transcript reuse permission is not verified.
 
 ## Manage offline storage
 
