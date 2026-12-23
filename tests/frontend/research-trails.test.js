@@ -431,6 +431,108 @@ test("unified research library lists trails with recorded metadata and opens a t
   session.dispose();
 });
 
+test("public beta trail reader and library label beta status, disclosure, and partial trail availability", async () => {
+  const document = installDocument();
+  const requests = deferredFetch();
+  global.fetch = requests.fetch;
+  const reader = require("../../bhf_web/static/research-trail-reader.js");
+  const host = document.createElement("div");
+  const session = reader.create({
+    host,
+    state: {trailId: "trail-beta", stepOrder: 1, preview: false},
+    renderObservationDetail: (body, detail) => {
+      const text = document.createElement("p");
+      text.textContent = `${detail.publication_status} · ${detail.beta_disclosure}`;
+      body.append(text);
+    },
+  });
+  assert.equal(requests.requests[0].url, "/api/research/trails/trail-beta");
+  respond(requests.requests[0], trailDetail({
+    trail_id: "trail-beta", status: "public_beta", review_status: "draft", draft_only: false, preview: false,
+    beta_disclosure: "Public beta research trail: not formally reviewed scholarship.",
+    available_step_count: 2, unavailable_step_count: 1,
+    steps: [
+      {order: 1, observation_id: "obs-beta", linking_rationale: "Reason.", relationship_type: "direct", step_status: "available"},
+    ],
+  }));
+  await flush();
+  assert.equal(requests.requests[1].url, "/api/research/trails/trail-beta/steps/1");
+  const betaStep = stepPayload(1, {
+    trail_status: "public_beta", step_count: 3,
+    observation: {...observation("obs-beta"), publication_status: "public_beta", review_status: "draft", content_status: "public_beta", beta_disclosure: "Public beta research: not formally reviewed scholarship."},
+  });
+  betaStep.trail_id = "trail-beta";
+  respond(requests.requests[1], betaStep);
+  await flush();
+  const section = host.children[0];
+  assert.match(nodeText(section), /2 of 3 available in public beta/);
+  assert.match(nodeText(section), /Public beta · not formally reviewed scholarship/);
+  assert.match(nodeText(section), /Public beta research trail: not formally reviewed scholarship\./);
+  assert.match(nodeText(section), /public_beta · Public beta research: not formally reviewed scholarship\./);
+  assert.doesNotMatch(nodeText(section), /Local editorial preview/);
+  session.dispose?.();
+
+  const requests2 = deferredFetch();
+  global.fetch = requests2.fetch;
+  const library = require("../../bhf_web/static/unified-research-library.js");
+  const libraryHost = document.createElement("div");
+  const librarySession = library.create({host: libraryHost, state: {scope: "trails", preview: false}, editorialPreviewEnabled: false, trailsAvailable: true});
+  assert.equal(requests2.requests[0].url, "/api/research/trails?limit=50");
+  respond(requests2.requests[0], {
+    available: true, total: 1, returned_count: 1, has_more: false,
+    trails: [{
+      trail_id: "trail-beta", title: "Beta trail", description: "Beta trail description.",
+      status: "public_beta", review_status: "draft", publication_status: "public_beta", draft_only: false,
+      beta_disclosure: "Public beta research trail: not formally reviewed scholarship.",
+      connection_type: "thematic", scripture_references: ["Psalm 82:1"],
+      step_count: 3, available_step_count: 2, unavailable_step_count: 1,
+    }],
+  });
+  await flush();
+  const libraryText = nodeText(libraryHost.children[0]);
+  assert.match(libraryText, /Public beta research trails: not formally reviewed scholarship/);
+  assert.match(libraryText, /Public beta · not formally reviewed scholarship/);
+  assert.match(libraryText, /Public beta research trail: not formally reviewed scholarship\./);
+  assert.match(libraryText, /2 of 3 ordered steps available · 1 unavailable/);
+  librarySession.dispose();
+});
+
+
+test("unified research library labels public beta records with qualifications and source links", async () => {
+  const document = installDocument();
+  const requests = deferredFetch();
+  global.fetch = requests.fetch;
+  const library = require("../../bhf_web/static/unified-research-library.js");
+  const host = document.createElement("div");
+  const session = library.create({host, state: {scope: "all"}, editorialPreviewEnabled: false, trailsAvailable: true});
+  respond(requests.requests[0], {
+    completeness: "complete", total_matching_records: 1, known_matching_records: 1,
+    sources: [], facets: {subjects: [], sources: [], evidence_classifications: []},
+    pagination: {limit: 20, returned_count: 1, has_more: false, next_cursor: null},
+    research_trails: {available: true, count: 14, preview_only: false},
+    results: [{
+      id: "obs-beta", source_id: "naked_bible_podcast", source_label: "Naked Bible Podcast",
+      title: "Episode title", summary: "Independently written explanation.", subject_labels: [],
+      qualifications: ["A recorded qualification."],
+      source_metadata: {competing_interpretations: ["A recorded competing interpretation."]},
+      content_status: "public_beta", review_status: "draft", public_beta: true,
+      beta_disclosure: "Public beta research: not formally reviewed scholarship.",
+      sources: [{author: "Dr. Michael Heiser", title: "Episode", url: "https://nakedbiblepodcast.com/episode/", locator: "Transcript p. 2"}],
+      references: [{reference: "Psalm 82:1", relationship: "primary_passage"}],
+      navigation: {kind: "naked_bible_observation", target_id: "obs-beta"},
+    }],
+  });
+  await flush();
+  const text = nodeText(host.children[0]);
+  assert.match(text, /Independently written explanation\./);
+  assert.match(text, /Public beta research · not formally reviewed scholarship\. Public beta research: not formally reviewed scholarship\./);
+  assert.match(text, /Interpretive qualifications: A recorded qualification\./);
+  assert.match(text, /Competing interpretations: A recorded competing interpretation\./);
+  assert.match(text, /Open official source/);
+  session.dispose();
+});
+
+
 test("unified research library hides the trails navigation when unavailable and normalizes trail state", async () => {
   const library = require("../../bhf_web/static/unified-research-library.js");
   const normalized = library.normalizeState({scope: "trails", preview: true, reference: "Psalm 82:1"}, {book: "Psalm", chapter: 82});
@@ -535,6 +637,7 @@ test("companion and router wire the trail reader, history, passage return, and p
   assert.match(librarySource, /onOpenTrail\?\.\(trail, \{preview: state\.preview\}\)/);
   assert.match(serviceWorkerSource, /requestUrl\.pathname === "\/api\/research\/trails"/);
   assert.match(serviceWorkerSource, /requestUrl\.pathname\.startsWith\("\/api\/research\/trails\/"\)/);
+  assert.match(serviceWorkerSource, /requestUrl\.pathname\.startsWith\("\/api\/research\/naked-bible\/observations\/"\)/);
   assert.match(serviceWorkerSource, /\/static\/research-trail-reader\.js\?v=phase5d6/);
   assert.match(templateSource, /research-trail-reader\.js/);
   assert.match(templateSource, /runtime_config\.publicResearchTrailsAvailable or runtime_config\.editorialPreviewEnabled/);

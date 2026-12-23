@@ -215,6 +215,7 @@ self.addEventListener("fetch", (event) => {
   // Editorial preview data and its local-only page must never enter offline caches.
   if (requestUrl.pathname === "/research/naked-bible/editorial-preview"
     || requestUrl.pathname.startsWith("/api/research/naked-bible/editorial-preview/")
+    || requestUrl.pathname.startsWith("/api/research/naked-bible/observations/")
     || requestUrl.pathname === "/api/research/trails"
     || requestUrl.pathname.startsWith("/api/research/trails/")
     || requestUrl.pathname === "/api/research/library") {

@@ -277,7 +277,7 @@ def test_public_projection_and_preview_fail_closed_without_draft_leaks():
     before = _hashes()
 
     assert preview.availability(preview=True) == {"available": True, "count": 20, "preview_only": True}
-    assert public.availability(preview=False) == {"available": False, "count": 0, "preview_only": False}
+    assert public.availability(preview=False) == {"available": True, "count": 14, "preview_only": False}
     try:
         public.list_trails(preview=True)
         raise AssertionError("production preview list must fail closed")
@@ -290,13 +290,29 @@ def test_public_projection_and_preview_fail_closed_without_draft_leaks():
         pass
 
     public_list = public.list_trails()
-    assert public_list["total"] == 0
-    assert public_list["trails"] == []
-    assert public_list["available"] is False
-    assert "Deuteronomy 32 and the allotted nations" not in json.dumps(public_list)
-    assert "opus-trail-01-deuteronomy32-worldview" not in json.dumps(public_list)
-    assert public.trail_detail("opus-trail-01-deuteronomy32-worldview") is None
-    assert public.trail_step("opus-trail-01-deuteronomy32-worldview", 1) is None
+    assert public_list["total"] == 14
+    assert public_list["available"] is True
+    assert all(item["status"] == "public_beta" and item["review_status"] == "draft" for item in public_list["trails"])
+    assert "discovery-trail-01-greek-bible-of-the-apostles" not in json.dumps(public_list)
+    assert public.trail_detail("discovery-trail-01-greek-bible-of-the-apostles") is None
+    assert public.trail_step("discovery-trail-01-greek-bible-of-the-apostles", 1) is None
+
+    detail = public.trail_detail("opus-trail-02-two-powers-angel-of-yahweh")
+    assert detail is not None
+    assert detail["status"] == "public_beta"
+    assert detail["review_status"] == "draft"
+    assert detail["step_count"] == 15
+    assert detail["available_step_count"] == 8
+    assert detail["unavailable_step_count"] == 7
+    assert "draft" not in {step.get("step_status") for step in detail["steps"]}
+    assert all(step["observation_id"] in {row["id"] for row in json.loads((ROOT / "bhf_web/data/naked_bible_public_beta.json").read_text())["observations"]} for step in detail["steps"])
+    step = public.trail_step("opus-trail-02-two-powers-angel-of-yahweh", detail["steps"][0]["order"])
+    assert step is not None
+    assert step["step"]["step_status"] == "available"
+    assert step["step"]["observation"]["publication_status"] == "public_beta"
+    assert step["step"]["observation"]["review_status"] == "draft"
+    assert step["public_beta"] is True
+    assert "nbp438-draft-01" not in json.dumps(detail)
 
     archive = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
     assert len(archive["observations"]) == 610
@@ -385,9 +401,10 @@ def test_route_contract_preview_gate_no_store_and_validation():
         assert client.get("/api/research/trails/opus-trail-01-deuteronomy32-worldview/steps/1", params={"preview": "true"}).status_code == 404
         public_list = client.get("/api/research/trails")
         assert public_list.status_code == 200
-        assert public_list.json()["total"] == 0
-        assert "Deuteronomy 32" not in public_list.text
-        assert client.get("/api/research/trails/opus-trail-01-deuteronomy32-worldview").status_code == 404
+        assert public_list.json()["total"] == 14
+        assert all(item["status"] == "public_beta" for item in public_list.json()["trails"])
+        assert "discovery-trail-01-greek-bible-of-the-apostles" not in public_list.text
+        assert client.get("/api/research/trails/discovery-trail-01-greek-bible-of-the-apostles").status_code == 404
         library = client.get("/api/research/library")
         assert library.status_code == 200
-        assert library.json()["research_trails"] == {"available": False, "count": 0, "preview_only": False}
+        assert library.json()["research_trails"] == {"available": True, "count": 14, "preview_only": False}

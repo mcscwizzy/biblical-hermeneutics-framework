@@ -460,9 +460,12 @@
         && item.evidence_category && (item.caution || item.curation?.uncertainty);
       const archaeology = item.domain === "archaeology" && resource === "archaeology"
         && tier === "available_on_demand" && item.evidence_category && item.caution;
+      const reviewedNakedBible = item.review_status === "reviewed" && item.content_status === "publication_eligible";
+      const publicBetaNakedBible = item.review_status === "draft" && item.content_status === "public_beta"
+        && item.publication_status === "public_beta" && Boolean(item.beta_disclosure);
       const nakedBible = item.domain === "naked_bible" && resource === "naked_bible"
-        && item.record_kind === "research_observation" && item.review_status === "reviewed"
-        && item.content_status === "publication_eligible" && item.evidence_category;
+        && item.record_kind === "research_observation" && item.evidence_category
+        && (reviewedNakedBible || publicBetaNakedBible);
       if (!featured && !curated && !archaeology && !nakedBible) return;
 
       const summary = featured?.notice || item.summary;
@@ -695,6 +698,7 @@
     add(caution);
     add(item?.curation?.uncertainty);
     add(discoveryDisputeNote(item));
+    add(item?.beta_disclosure);
     return notes.join(" ");
   }
 

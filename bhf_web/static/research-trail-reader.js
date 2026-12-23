@@ -284,15 +284,21 @@
       title.textContent = detail?.title || state.trailId;
       description.textContent = detail?.description || "";
       description.hidden = !detail?.description;
+      const publicBeta = detail?.status === "public_beta";
       const metaParts = [];
       if (detail?.connection_type) metaParts.push(detail.connection_type.replaceAll("_", " "));
       if (detail?.step_count) metaParts.push(`${detail.step_count} ordered step${detail.step_count === 1 ? "" : "s"}`);
-      if (detail?.status) metaParts.push(detail.status === "draft" ? "Draft · not publication eligible" : detail.status);
+      if (publicBeta && detail?.available_step_count !== undefined && detail?.available_step_count !== null) {
+        metaParts.push(`${detail.available_step_count} of ${detail.step_count} available in public beta`);
+      }
+      if (detail?.status) metaParts.push(detail.status === "draft" ? "Draft · not publication eligible" : publicBeta ? "Public beta · not formally reviewed scholarship" : detail.status);
       if (state.preview) metaParts.push("Local editorial preview");
       meta.textContent = metaParts.join(" · ");
       status.textContent = state.preview
         ? "Local editorial preview: these research trails remain drafts and are not publication eligible."
-        : "";
+        : publicBeta
+          ? detail?.beta_disclosure || "Public beta research trail: not formally reviewed scholarship. Only eligible public beta observations are shown."
+          : "";
       status.classList.remove("is-error");
       status.removeAttribute("role");
       renderHeaderActions();

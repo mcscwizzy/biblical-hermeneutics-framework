@@ -2222,8 +2222,15 @@
 
     function nakedBibleDetailBody(detail, discoveryRelationship = null) {
       const title = detail.episode?.title || "Naked Bible Podcast observation";
-      const body = resourceBody(title, detail.editorial_preview ? "Local editorial draft · publication eligibility pending" : "Reviewed research observation");
+      const publicBeta = detail.publication_status === "public_beta" || detail.content_status === "public_beta";
+      const subtitle = detail.editorial_preview
+        ? "Local editorial draft · publication eligibility pending"
+        : publicBeta
+          ? "Public beta research · not formally reviewed scholarship"
+          : "Reviewed research observation";
+      const body = resourceBody(title, subtitle);
       appendDiscoveryRelationship(body, discoveryRelationship);
+      if (publicBeta) appendDiscoveryField(body, "Public beta disclosure", detail.beta_disclosure || "Public beta research. Not formally reviewed scholarship. Transcript reuse permission is not verified.");
       appendDiscoveryField(body, "Observation", detail.original_explanation);
       appendDiscoveryField(body, "Episode", [
         detail.episode?.episode_number ? `Episode ${detail.episode.episode_number}` : "",
@@ -2232,7 +2239,7 @@
       appendDiscoveryField(body, "Speaker", detail.speaker);
       appendDiscoveryField(body, "Source locator", detail.source_locator);
       appendDiscoveryField(body, "Evidence classification", detail.evidence_classification?.replaceAll("_", " "));
-      if (detail.editorial_preview) appendDiscoveryField(body, "Verification status", detail.verification_status?.label);
+      if (detail.editorial_preview || publicBeta) appendDiscoveryField(body, "Verification status", detail.verification_status?.label);
       (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
       (detail.competing_interpretations || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional interpretation" : "Competing interpretation", note));
       (detail.scripture_relationships || []).forEach((relationship, index) => appendDiscoveryField(body, index ? "Additional Scripture relationship" : "Scripture relationship", `${relationship.reference} · ${relationship.relationship_type?.replaceAll("_", " ") || "related context"}`));

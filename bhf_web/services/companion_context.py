@@ -316,8 +316,6 @@ class CompanionContextService:
             lambda: passage_observations(reference, selected),
             fallback=None,
         )
-        if canonical_discoveries is not None and naked_bible_discoveries is not None:
-            canonical_discoveries.extend(naked_bible_discoveries)
         return {
             "reference": reference,
             "scope": "passage" if start is not None else "chapter",
@@ -332,6 +330,7 @@ class CompanionContextService:
                 ),
                 "records": [
                     *(canonical_discoveries or []),
+                    *(naked_bible_discoveries or []),
                     *_archaeology_discovery_records(
                         canonical_book, chapter_number, archaeology or [], selected, reference
                     ),

@@ -709,10 +709,11 @@ def _from_naked_bible(item: Mapping[str, Any], *, editorial: bool) -> dict[str, 
     evidence = item.get("evidence_classification") or item.get("evidence_category")
     subjects = _naked_bible_subjects(item, evidence)
     scope = item.get("preview_collection") or item.get("research_collection") or ""
-    return _record(
+    public_beta = str(item.get("publication_status") or "").strip().casefold() == "public_beta" and not editorial
+    record = _record(
         "naked_bible_podcast", str(item.get("id") or ""),
         title=item.get("preview_title") or episode.get("title") or item.get("research_domain") or "Naked Bible Podcast observation",
-        summary=item.get("original_explanation") or item.get("preview_summary") or item.get("short_reader_summary") or "",
+        summary=item.get("original_explanation") or item.get("preview_summary") or item.get("short_reader_summary") or item.get("summary") or "",
         evidence=evidence,
         references=references,
         sources=[{
@@ -727,7 +728,7 @@ def _from_naked_bible(item: Mapping[str, Any], *, editorial: bool) -> dict[str, 
         navigation={"kind": "naked_bible_observation", "target_id": str(item.get("id") or "")},
         relationship_basis="recorded Scripture relationship" if references else "general research without a supported passage anchor",
         review_status=item.get("review_status"),
-        content_status="draft" if editorial else item.get("publication_status", "publication_eligible"),
+        content_status="draft" if editorial else ("public_beta" if public_beta else item.get("content_status") or item.get("publication_status") or "publication_eligible"),
         qualifications=item.get("interpretive_qualifications", []),
         source_metadata={
             "speaker": item.get("speaker"),
@@ -744,24 +745,35 @@ def _from_naked_bible(item: Mapping[str, Any], *, editorial: bool) -> dict[str, 
         draft_only=editorial,
         raw_domain=item.get("research_domain"),
     )
+    if public_beta:
+        record["public_beta"] = True
+        record["publication_status"] = "public_beta"
+        record["beta_disclosure"] = item.get("beta_disclosure") or ""
+    return record
 
 
 def _naked_bible_subjects(item: Mapping[str, Any], evidence: Any) -> list[str]:
     domain = str(item.get("research_domain") or "").casefold()
     evidence_type = str(evidence or "").casefold().replace("-", "_")
     mappings = (
-        ("language_text", _LANGUAGE_TYPES, ("hebrew", "greek", "linguistic", "grammatical", "translation", "manuscript", "textual criticism")),
-        ("divine_council_cosmic_geography", set(), ("divine council", "cosmic geography", "heavenly assembly", "sons of god", "cosmology")),
-        ("archaeology_ancient_history", {"historical_observation", "archaeological_observation", "material_evidence"}, ("archaeology", "ancient history", "historical context", "inscription", "material culture")),
+        ("language_text", _LANGUAGE_TYPES, ("hebrew", "greek", "linguistic", "grammatical", "translation", "manuscript", "textual criticism", "language")),
+        ("divine_council_cosmic_geography", set(), ("divine council", "divine-council", "divine plurality", "cosmic geography", "heavenly assembly", "sons of god", "cosmology", "angelology", "angel of yahweh", "watchers")),
+        ("archaeology_ancient_history", {"historical_observation", "archaeological_observation", "material_evidence", "historical_context"}, ("archaeology", "ancient history", "historical context", "inscription", "material culture", "iconography", "second temple", "ancient near east", "ancient physiology", "ancient recordkeeping", "archaeological")),
         ("biblical_geography", set(), ("biblical geography", "geographical", "geography", "place identification", "route")),
-        ("biblical_narrative", {"literary_observation", "narrative_observation"}, ("narrative", "literary", "intertextual", "old testament reuse", "quotation")),
-        ("themes_biblical_connections", set(), ("theme", "thematic", "covenant", "biblical connection", "typology", "reception")),
-        ("people_events_relationships", set(), ("people and events", "historical people", "relationships", "event chronology")),
+        ("biblical_narrative", {"literary_observation", "narrative_observation"}, ("narrative", "literary", "intertextual", "old testament reuse", "quotation", "pentateuchal", "case law", "prophetic", "poetry", "apocalyptic", "vision", "genre", "levitical", "ritual", "holiness code", "priestly")),
+        ("themes_biblical_connections", set(), ("theme", "thematic", "covenant", "biblical connection", "typology", "reception", "theology", "theological", "eschatology", "motif", "resurrection", "sacred space", "purity", "sacrifice", "atonement", "food laws", "ethics", "conscience", "baptism", "christology", "anthropology", "mortality", "messianic")),
+        ("people_events_relationships", set(), ("people and events", "historical people", "relationships", "event chronology", "pauline", "paul", "acts", "chronology", "israel", "pentecost", "gentile", "ezekiel", "daniel", "second temple judaism", "abrahamic")),
     )
-    return list(dict.fromkeys(
+    subjects = list(dict.fromkeys(
         subject_id for subject_id, evidence_types, phrases in mappings
         if evidence_type in evidence_types or any(phrase in domain for phrase in phrases)
     ))
+    if not subjects:
+        if evidence_type == "historical_context":
+            subjects.append("archaeology_ancient_history")
+        elif evidence_type in {"secondary_source_interpretation", "theological_interpretation", "secondary_source_report_of_evidence", "other"}:
+            subjects.append("themes_biblical_connections")
+    return subjects
 
 
 def _record(

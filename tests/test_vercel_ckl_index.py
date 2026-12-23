@@ -261,6 +261,7 @@ def test_vercel_config_runs_source_build_and_includes_ckl_and_tyndale_runtime_in
         "framework/canonical_library/**",
         "framework/commentary/data/tyndale.sqlite",
         "bhf_web/data/naked_bible_public.json",
+        "bhf_web/data/naked_bible_public_beta.json",
     }
     public_catalogue = repository_root / "bhf_web/data/naked_bible_public.json"
     assert public_catalogue.is_file()
@@ -272,6 +273,14 @@ def test_vercel_config_runs_source_build_and_includes_ckl_and_tyndale_runtime_in
         if observation.get("review_status") == "reviewed"
         and observation.get("publication_status") == "eligible"
     ]
+    public_beta = repository_root / "bhf_web/data/naked_bible_public_beta.json"
+    assert public_beta.is_file()
+    beta_payload = json.loads(public_beta.read_text(encoding="utf-8"))
+    assert beta_payload["publication"]["status"] == "public_beta"
+    assert beta_payload["publication"]["transcript_content_included"] is False
+    assert beta_payload["observations"]
+    assert all(observation["review_status"] == "draft" for observation in beta_payload["observations"])
+    assert all(observation["publication_status"] == "public_beta" for observation in beta_payload["observations"])
     assert ".bhf-data/**" in ignore_patterns
     assert ".env*" in ignore_patterns
     assert "local.config.json" in ignore_patterns

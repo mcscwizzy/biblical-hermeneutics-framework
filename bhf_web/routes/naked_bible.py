@@ -80,14 +80,26 @@ def register_naked_bible_routes(app: FastAPI, *, editorial_preview_enabled: bool
         rows = [item for item in episodes if (not term or term in item.get("title", "").casefold()
                                                or term in str(item.get("episode_number", "")))
                 and (not person or any(person in name.casefold() for name in item.get("contributors", []) + item.get("speakers", [])))]
-        public_ids = {item["episode_id"] for item in public_observations()}
+        public_records = public_observations()
+        reviewed_ids = {item["episode_id"] for item in public_records
+                        if item.get("review_status") == "reviewed" and item.get("publication_status") == "eligible"}
+        beta_ids = {item["episode_id"] for item in public_records
+                    if item.get("publication_status") == "public_beta"}
+
+        def catalogue_status(episode_id: str) -> str:
+            if episode_id in reviewed_ids:
+                return "reviewed_research_available"
+            if episode_id in beta_ids:
+                return "public_beta_research_available"
+            return "catalogue_only"
+
         records = [{key: item.get(key) for key in (
             "id", "episode_number", "title", "duration", "publication_date", "contributors", "speakers",
             "episode_url", "transcript_url", "metadata_verification_status")}
-            | {"catalogue_status": "reviewed_research_available" if item["id"] in public_ids else "catalogue_only"}
+            | {"catalogue_status": catalogue_status(item["id"])}
             for item in rows[offset:offset + limit]]
         return JSONResponse({"total": len(rows), "offset": offset, "limit": limit, "episodes": records,
-                             "collection_status": "catalogue", "research_status": "Only separately reviewed and publication eligible observations appear in passage research."})
+                             "collection_status": "catalogue", "research_status": "Passage research includes separately reviewed, publication-eligible observations and public beta research. Public beta observations are not formally reviewed scholarship; transcript reuse permission is not verified."})
 
     @app.get("/api/research/naked-bible/observations/{observation_id}", response_class=JSONResponse)
     async def naked_bible_observation(observation_id: str) -> JSONResponse:
@@ -97,10 +109,13 @@ def register_naked_bible_routes(app: FastAPI, *, editorial_preview_enabled: bool
         return JSONResponse({key: observation.get(key) for key in (
             "id", "speaker", "official_source_url", "source_locator", "original_explanation",
             "interpretive_qualifications", "evidence_classification", "research_domain", "scripture_relationships",
-            "competing_interpretations", "comparative_literature", "verification_status")}
+            "competing_interpretations", "comparative_literature", "verification_status",
+            "review_status", "publication_status", "content_status", "beta_disclosure",
+            "short_reader_summary", "preview_title")}
             | {"episode": {key: observation["episode"].get(key) for key in (
-                "episode_number", "title", "publication_date", "contributors", "episode_url", "transcript_url")}})
+                "episode_number", "title", "publication_date", "contributors", "speakers",
+                "episode_url", "transcript_url")}})
 
     @app.get("/research/naked-bible", response_class=HTMLResponse)
     async def naked_bible_page() -> HTMLResponse:
-        return HTMLResponse("""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naked Bible Podcast | Research Collection</title><link rel="stylesheet" href="/static/styles/theme.css?v=20261219brand1"><link rel="stylesheet" href="/static/style.css?v=phase5d6"><script>(()=>{try{const saved=localStorage.getItem("bhf-theme");const preferred=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved==="dark"||saved==="light"?saved:preferred}catch(_){document.documentElement.dataset.theme="light"}})()</script><style>body{min-height:100vh;padding:clamp(18px,4vw,48px);background:var(--app-bg);color:var(--page-text)}main{max-width:900px;margin:0 auto;padding:clamp(20px,4vw,40px);border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft)}h1{margin-top:1.2rem}a{color:var(--accent-text)}.notice{padding:14px;border-radius:12px;background:var(--accent-soft)}form{display:flex;flex-wrap:wrap;gap:16px}label{display:grid;gap:6px}input,select{min-height:42px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--page-text)}#episodes{display:grid;gap:12px;padding-left:24px}#episodes li{padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-alt)}</style></head><body><main><a href="/" id="return-scripture">← Return to Scripture</a><h1>Naked Bible Podcast</h1><p class="notice">Episode catalogue. A catalogue entry does not mean the episode has been researched. Passage research shows only separately reviewed, publication eligible observations.</p><form id="filters"><label>Search episodes <input id="search" type="search" placeholder="Title or episode number"></label><label>Contributor <select id="contributor"><option value="">All contributors</option></select></label></form><p id="count" role="status"></p><ol id="episodes" aria-live="polite"></ol></main><script>document.getElementById("return-scripture").addEventListener("click",event=>{if(history.length>1){event.preventDefault();history.back()}})</script><script src="/static/naked-bible-catalog.js?v=20261219nb3" defer></script></body></html>""")
+        return HTMLResponse("""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naked Bible Podcast | Research Collection</title><link rel="stylesheet" href="/static/styles/theme.css?v=20261219brand1"><link rel="stylesheet" href="/static/style.css?v=phase5d6"><script>(()=>{try{const saved=localStorage.getItem("bhf-theme");const preferred=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved==="dark"||saved==="light"?saved:preferred}catch(_){document.documentElement.dataset.theme="light"}})()</script><style>body{min-height:100vh;padding:clamp(18px,4vw,48px);background:var(--app-bg);color:var(--page-text)}main{max-width:900px;margin:0 auto;padding:clamp(20px,4vw,40px);border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft)}h1{margin-top:1.2rem}a{color:var(--accent-text)}.notice{padding:14px;border-radius:12px;background:var(--accent-soft)}form{display:flex;flex-wrap:wrap;gap:16px}label{display:grid;gap:6px}input,select{min-height:42px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--page-text)}#episodes{display:grid;gap:12px;padding-left:24px}#episodes li{padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-alt)}</style></head><body><main><a href="/" id="return-scripture">← Return to Scripture</a><h1>Naked Bible Podcast</h1><p class="notice">Episode catalogue. A catalogue entry does not mean the episode has been researched. Passage research includes separately reviewed, publication-eligible observations and public beta research. Public beta observations are not formally reviewed scholarship, and transcript reuse permission is not verified.</p><form id="filters"><label>Search episodes <input id="search" type="search" placeholder="Title or episode number"></label><label>Contributor <select id="contributor"><option value="">All contributors</option></select></label></form><p id="count" role="status"></p><ol id="episodes" aria-live="polite"></ol></main><script>document.getElementById("return-scripture").addEventListener("click",event=>{if(history.length>1){event.preventDefault();history.back()}})</script><script src="/static/naked-bible-catalog.js?v=20261219nb3" defer></script></body></html>""")

@@ -1082,6 +1082,35 @@ test("Naked Bible detail uses the public endpoint unless local editorial preview
   }
 });
 
+test("Naked Bible public beta detail shows beta status, disclosure, and preserved interpretations", async () => {
+  const value = fixture({
+    api: {async requestJson() {
+      return {
+        id: "nb-beta", publication_status: "public_beta", content_status: "public_beta", review_status: "draft",
+        beta_disclosure: "Public beta research: not formally reviewed scholarship.",
+        original_explanation: "A qualified public beta explanation.", speaker: "Dr. Michael Heiser",
+        source_locator: "Official transcript, pp. 3–4",
+        official_source_url: "https://nakedbiblepodcast.com/episode/",
+        episode: {episode_number: 249, publication_date: "2020-01-01", title: "Episode 249"},
+        verification_status: {label: "Public beta · not formally reviewed scholarship", open_tasks: []},
+        interpretive_qualifications: ["The identification remains uncertain."],
+        competing_interpretations: ["Another interpretation is possible."],
+        scripture_relationships: [{reference: "Psalms 82", relationship_type: "primary_passage"}],
+      };
+    }},
+  });
+  await value.router.open("naked_bible", {detailId: "nb-beta", detailSource: "public"});
+  const text = renderedText(value.host.content);
+  assert.match(text, /Public beta research · not formally reviewed scholarship/);
+  assert.match(text, /Public beta disclosure/);
+  assert.match(text, /A qualified public beta explanation\./);
+  assert.match(text, /Competing interpretation/);
+  assert.match(text, /Another interpretation is possible\./);
+  assert.match(text, /The identification remains uncertain\./);
+  assert.match(text, /Open official episode/);
+});
+
+
 test("unified research details reuse source detail routes and focus geography records", async () => {
   let libraryOptions;
   const value = fixture({unifiedResearchLibrary: {

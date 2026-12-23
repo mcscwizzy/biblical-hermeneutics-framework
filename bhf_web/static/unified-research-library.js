@@ -138,6 +138,11 @@
           ? "Local editorial preview: these research trails remain drafts and are not publication eligible."
           : "Local editorial preview: these Naked Bible observations remain drafts and are not publication eligible.";
         root.append(disclosure);
+      } else if (state.scope === "trails") {
+        const disclosure = document.createElement("p");
+        disclosure.className = "unified-research-preview-disclosure";
+        disclosure.textContent = "Public beta research trails: not formally reviewed scholarship. Only eligible public beta observations are shown; recorded steps outside the beta remain withheld pending review. Transcript reuse permission is not verified.";
+        root.append(disclosure);
       }
       const status = document.createElement("p");
       status.className = "unified-research-status";
@@ -172,7 +177,7 @@
       if (state.scope !== "passage") {
         const catalogueNote = document.createElement("p");
         catalogueNote.className = "unified-research-catalogue-note";
-        catalogueNote.textContent = "Naked Bible episode catalogue entries do not imply a research observation; passage research includes only separately reviewed, publication-eligible observations.";
+        catalogueNote.textContent = "Naked Bible episode catalogue entries do not imply a research observation; passage research includes separately reviewed, publication-eligible observations and clearly labeled public beta research (not formally reviewed scholarship).";
         root.append(catalogueNote);
       }
     }
@@ -291,8 +296,9 @@
       const meta = document.createElement("p");
       meta.className = "unified-research-meta";
       const status = trail.review_status || trail.status || "draft";
+      const publicBeta = trail.status === "public_beta" || trail.publication_status === "public_beta";
       meta.textContent = [
-        status === "draft" ? "Draft" : status,
+        publicBeta ? "Public beta · not formally reviewed scholarship" : status === "draft" ? "Draft" : status,
         trail.draft_only ? "Local editorial preview · not publication eligible" : "",
         trail.connection_type ? trail.connection_type.replaceAll("_", " ") : "",
       ].filter(Boolean).join(" · ");
@@ -320,6 +326,11 @@
         draft.className = "unified-research-draft";
         draft.textContent = "Local draft · not publication eligible";
         article.append(draft);
+      } else if (publicBeta) {
+        const beta = document.createElement("p");
+        beta.className = "unified-research-draft";
+        beta.textContent = trail.beta_disclosure || "Public beta research trail · not formally reviewed scholarship.";
+        article.append(beta);
       }
       const action = button("Open research trail", "unified-research-detail");
       action.addEventListener("click", () => options.onOpenTrail?.(trail, {preview: state.preview}));
@@ -398,6 +409,28 @@
         summary.textContent = record.summary;
         article.append(summary);
       }
+      const qualifications = Array.isArray(record.qualifications) ? record.qualifications : [];
+      if (qualifications.length) {
+        const note = document.createElement("p");
+        note.className = "unified-research-qualifications";
+        note.textContent = `Interpretive qualifications: ${qualifications.join(" ")}`;
+        article.append(note);
+      }
+      const metadata = record.source_metadata || {};
+      const competing = Array.isArray(metadata.competing_interpretations) ? metadata.competing_interpretations : [];
+      if (competing.length) {
+        const note = document.createElement("p");
+        note.className = "unified-research-qualifications";
+        note.textContent = `Competing interpretations: ${competing.join(" ")}`;
+        article.append(note);
+      }
+      const literature = Array.isArray(metadata.comparative_literature) ? metadata.comparative_literature : [];
+      if (literature.length) {
+        const note = document.createElement("p");
+        note.className = "unified-research-qualifications";
+        note.textContent = `Comparative literature: ${literature.map((source) => [source?.work, source?.relationship].filter(Boolean).join(" — ")).filter(Boolean).join("; ")}`;
+        article.append(note);
+      }
       if (record.references?.length) {
         const references = document.createElement("p");
         references.className = "unified-research-references";
@@ -414,6 +447,20 @@
         draft.className = "unified-research-draft";
         draft.textContent = "Local draft · not publication eligible";
         article.append(draft);
+      } else if (record.public_beta || record.content_status === "public_beta") {
+        const beta = document.createElement("p");
+        beta.className = "unified-research-draft";
+        beta.textContent = `Public beta research · not formally reviewed scholarship. ${record.beta_disclosure || "Transcript reuse permission is not verified."}`;
+        article.append(beta);
+      }
+      const sourceLink = (record.sources || []).find((source) => source?.url);
+      if (sourceLink) {
+        const link = document.createElement("a");
+        link.href = sourceLink.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open official source ↗";
+        article.append(link);
       }
       const action = button("Open complete research detail", "unified-research-detail");
       action.addEventListener("click", () => options.onOpenDetail?.(record));

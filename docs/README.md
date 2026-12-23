@@ -81,6 +81,8 @@ the authoritative reviewed research source.
   completed final verification, test-only corrections, Linux-versus-macOS
   comparison, remaining limitations, and release readiness verdict.
 - [Naked Bible research rights and retrieval](naked-bible-research-rights-and-retrieval.md).
+- [Naked Bible public research beta release report](narrative-explorer/naked-bible-transcript-audit/public-beta/public-beta-release-report.md) —
+  public beta counts, excluded observations, remaining limitations, and verification.
 
 ### Evidence depth records
 

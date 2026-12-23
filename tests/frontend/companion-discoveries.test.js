@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 
 const discoveries = require("../../bhf_web/static/companion-discoveries.js");
 
-test("passage ranking admits only reviewed, publication eligible Naked Bible observations", () => {
+test("passage ranking admits reviewed and explicitly labeled public beta Naked Bible observations", () => {
   const eligible = {
     id: "obs-1", domain: "naked_bible", record_kind: "research_observation",
     review_status: "reviewed", content_status: "publication_eligible",
@@ -11,9 +11,15 @@ test("passage ranking admits only reviewed, publication eligible Naked Bible obs
     navigation: {kind: "naked_bible_observation", target_id: "obs-1"},
     applicable_passage_anchors: [{reference: "Psalms 82", relationship_scope: "full_chapter"}],
   };
-  const draft = {...eligible, id: "obs-draft", review_status: "draft", navigation: {kind: "naked_bible_observation", target_id: "obs-draft"}};
-  const ranked = discoveries.rankPassageDiscoveries([eligible, draft], {reference: "Psalms 82:6", book: "Psalms", chapter: 82, selectedVerses: [6]}, {});
-  assert.deepEqual(ranked.map(({resource, targetId}) => [resource, targetId]), [["naked_bible", "obs-1"]]);
+  const draft = {...eligible, id: "obs-draft", review_status: "draft", content_status: "draft", publication_status: "public_beta", navigation: {kind: "naked_bible_observation", target_id: "obs-draft"}};
+  const unlabeledBeta = {...eligible, id: "obs-unlabeled", review_status: "draft", content_status: "public_beta", navigation: {kind: "naked_bible_observation", target_id: "obs-unlabeled"}};
+  const beta = {
+    ...eligible, id: "obs-beta", review_status: "draft", content_status: "public_beta", publication_status: "public_beta",
+    human_review_required: true, beta_disclosure: "Public beta research: not formally reviewed scholarship.",
+    navigation: {kind: "naked_bible_observation", target_id: "obs-beta"},
+  };
+  const ranked = discoveries.rankPassageDiscoveries([eligible, draft, unlabeledBeta, beta], {reference: "Psalms 82:6", book: "Psalms", chapter: 82, selectedVerses: [6]}, {});
+  assert.deepEqual(ranked.map(({resource, targetId}) => [resource, targetId]), [["naked_bible", "obs-1"], ["naked_bible", "obs-beta"]]);
 });
 
 

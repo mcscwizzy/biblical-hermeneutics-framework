@@ -56,6 +56,12 @@ def _projection(items, *, archaeology_status="complete", map_status="complete"):
     }
 
 
+@pytest.fixture(autouse=True)
+def _isolate_synthetic_sources_from_packaged_public_beta(monkeypatch):
+    monkeypatch.setattr("bhf_web.services.unified_research.public_passage_observations", lambda *args, **kwargs: [])
+    monkeypatch.setattr("bhf_web.services.unified_research.public_observations", lambda *args, **kwargs: [])
+
+
 def _service(items, **projection_options):
     return UnifiedResearchService(
         narrative_service=FakeNarrativeService(_projection(items, **projection_options)),
