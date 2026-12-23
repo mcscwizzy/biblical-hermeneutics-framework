@@ -45,10 +45,20 @@ def _open_narrative_explorer(driver, wait):
         panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
         state = panel.get_attribute("data-companion-state")
         if state == "peek":
-            driver.find_element(
+            peek = driver.find_element(
                 By.CSS_SELECTOR,
                 '.companion-peek[data-companion-state-control="study"]',
-            ).click()
+            )
+            wait.until(lambda page: page.execute_script(
+                """
+                const peek = arguments[0];
+                const rect = peek.getBoundingClientRect();
+                const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                return hit === peek || Boolean(hit && peek.contains(hit));
+                """,
+                peek,
+            ))
+            peek.click()
             wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "study")
         elif state == "closed":
             driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()

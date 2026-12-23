@@ -32,7 +32,21 @@ except ImportError:  # pragma: no cover - local browser/dependency availability
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY_DB = RUNTIME_DATA_PATHS.study_db_path.resolve()
-GECKODRIVER = Path.home() / ".cache/selenium/geckodriver/linux64/0.37.1/geckodriver"
+
+
+def _resolve_geckodriver() -> Path | None:
+    configured = os.environ.get("BHF_GECKODRIVER", "").strip()
+    if configured:
+        path = Path(configured).expanduser()
+        return path if path.is_file() else None
+    found = shutil.which("geckodriver")
+    if found:
+        return Path(found)
+    legacy = Path.home() / ".cache/selenium/geckodriver/linux64/0.37.1/geckodriver"
+    return legacy if legacy.is_file() else None
+
+
+GECKODRIVER = _resolve_geckodriver()
 NE6V_PLACE_ID = "ne6v_synthetic_place_001"
 NE6V_ROUTE_ID = "ne6v_synthetic_route_001"
 
@@ -289,7 +303,7 @@ def _read_http_body(url: str) -> tuple[bytes, dict[str, object]]:
 
 
 @unittest.skipUnless(
-    webdriver is not None and shutil.which("firefox") and GECKODRIVER.is_file(),
+    webdriver is not None and shutil.which("firefox") and GECKODRIVER is not None,
     "Firefox, geckodriver, selenium, uvicorn, and the web dependencies are required.",
 )
 class NE6FirefoxIntegrationTests(unittest.TestCase):
@@ -1495,6 +1509,13 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         self.open_home(390, 844, query="ne6-mobile=1")
         driver.find_element(By.CSS_SELECTOR, '#chapter-reader [data-verse="1"] [data-verse-select]').click()
         self.wait.until(lambda browser: browser.find_element(By.ID, "study-panel").get_attribute("data-companion-state") == "peek")
+        self.wait.until(lambda browser: browser.execute_script("""
+            const peek = document.querySelector('.companion-peek');
+            if (!peek) return false;
+            const rect = peek.getBoundingClientRect();
+            const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            return hit === peek || Boolean(hit && peek.contains(hit));
+        """))
         driver.find_element(By.CSS_SELECTOR, ".companion-peek").click()
         self.wait.until(lambda browser: browser.find_element(By.ID, "study-panel").get_attribute("data-companion-state") == "study")
         driver.find_element(By.CSS_SELECTOR, '[data-companion-state-control="full"]').click()

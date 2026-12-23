@@ -896,6 +896,21 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "g2-doedens-sons-god",
             "remain disputed",
         )
+        inspect_record(
+            "biblical_narrative",
+            "ckl:genesis-flood-postflood-context#evidence:g6-nephilim-and-mighty-men",
+            "Scholarly interpretation",
+            "g2-doedens-sons-god",
+            "does not unambiguously state",
+        )
+        inspect_record(
+            "archaeology_ancient_history",
+            "ckl:genesis-flood-postflood-context#evidence:g6-second-temple-watchers-reception",
+            "Later reception",
+            "g2-1-enoch-6",
+            "later interpretation rather than adding details",
+            "it does not establish Genesis's original meaning",
+        )
 
         start_new_journey()
 

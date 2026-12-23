@@ -1019,13 +1019,11 @@ def test_companion_context_cache_refreshes_after_explicit_invalidation(driver, w
 def test_explore_canonical_entity_detail_stays_native(driver, wait, base_url):
     driver.set_window_size(390, 844)
     page = HomePage(driver, wait, base_url).open().wait_loaded()
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
-    search_all = wait.until(EC.element_to_be_clickable((
-        By.XPATH,
-        "//*[@data-companion-explore-catalogue]//button[.//strong[normalize-space()='Search all research']]",
-    )))
-    driver.execute_script("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", search_all)
-    search_all.click()
+    page.click('[data-testid="app-dock-explore"]')
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().mode === 'explore';"
+    ))
+    page.click('[data-companion-explore-catalogue] [data-companion-deeper] button[data-companion-resource="browse_research"]')
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
     from selenium.webdriver.support.ui import Select
     wait.until(EC.presence_of_element_located((
@@ -1034,11 +1032,7 @@ def test_explore_canonical_entity_detail_stays_native(driver, wait, base_url):
     )))
     select = driver.find_element(By.CSS_SELECTOR, '[data-companion-resource-host] select[name="source"]')
     Select(select).select_by_value("canonical_knowledge_library")
-    detail = wait.until(EC.element_to_be_clickable((
-        By.CSS_SELECTOR,
-        "[data-companion-resource-host] .unified-research-record .unified-research-detail",
-    )))
-    detail.click()
+    page.click("[data-companion-resource-host] .unified-research-record .unified-research-detail")
     host = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]")
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] h3")))
     wait.until(lambda _driver: _driver.execute_script(

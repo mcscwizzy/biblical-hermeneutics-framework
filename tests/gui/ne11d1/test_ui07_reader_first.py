@@ -251,11 +251,15 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-understand-passage]")))
     assert "Passage: Jonah 1:16." in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
     driver.forward()
-    wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[data-context-topic-id='historical_context']").get_attribute("aria-pressed") == "true")
+    wait.until(lambda browser: browser.execute_script(
+        "return document.querySelector(\"[data-context-topic-id='historical_context']\")?.getAttribute('aria-pressed') === 'true';"
+    ))
     wait.until(lambda browser: browser.execute_script(
         "return window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
     ))
-    assert "Passage: Jonah 1:17." in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
+    wait.until(lambda browser: "Passage: Jonah 1:17." in browser.find_element(
+        By.CSS_SELECTOR, "[data-context-topic-panel]"
+    ).text)
     wait.until(lambda browser: browser.execute_script(
         "const button = document.querySelector(\"[data-context-topic-id='original_audience']\"); "
         "if (!button || button.disabled) return false; "

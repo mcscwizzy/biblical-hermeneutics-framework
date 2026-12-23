@@ -39,9 +39,33 @@ def _open_passage_library(driver, wait, base_url: str) -> None:
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
     wait.until(lambda _browser: panel.get_attribute("data-companion-state") in {"peek", "study"})
     if panel.get_attribute("data-companion-state") == "peek":
-        wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '.companion-peek[data-companion-state-control="study"]'))).click()
+        peek = wait.until(EC.presence_of_element_located((
+            By.CSS_SELECTOR, '.companion-peek[data-companion-state-control="study"]',
+        )))
+        wait.until(lambda browser: browser.execute_script(
+            """
+            const peek = arguments[0];
+            const rect = peek.getBoundingClientRect();
+            const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            return hit === peek || Boolean(hit && peek.contains(hit));
+            """,
+            peek,
+        ))
+        peek.click()
         wait.until(lambda _browser: panel.get_attribute("data-companion-state") == "study")
-    wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-companion-view-all-research]"))).click()
+    wait.until(lambda browser: browser.execute_script(
+        """
+        const panel = document.querySelector('[data-study-companion]');
+        if (!panel || panel.getAnimations().some(animation => animation.playState === 'running')) return false;
+        const button = document.querySelector('[data-companion-view-all-research]');
+        if (!button || !button.isConnected || button.disabled) return false;
+        button.scrollIntoView({block: 'center', inline: 'nearest'});
+        const rect = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return Boolean(hit && (hit === button || button.contains(hit)));
+        """
+    ))
+    driver.find_element(By.CSS_SELECTOR, "[data-companion-view-all-research]").click()
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".unified-research-library")))
     wait.until(lambda browser: browser.find_element(
         By.CSS_SELECTOR, ".unified-research-library"

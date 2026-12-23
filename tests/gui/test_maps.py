@@ -34,13 +34,7 @@ def test_browse_research_opens_visible_maps_workspace(driver, wait, base_url):
     wait.until(lambda _driver: _driver.execute_script(
         "return window.BHFStudyCompanion.getState().mode === 'explore';"
     ))
-    search_all = wait.until(
-        EC.element_to_be_clickable((
-            By.XPATH,
-            "//*[@data-companion-deeper]//button[.//strong[normalize-space()='Search all research']]",
-        ))
-    )
-    search_all.click()
+    page.click('[data-companion-deeper] button[data-companion-resource="browse_research"]')
     wait.until(
         EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"))
     )

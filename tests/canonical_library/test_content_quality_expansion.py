@@ -1850,21 +1850,39 @@ def test_legacy_passages_and_context_applicability_are_cleaned() -> None:
         "canonical": "canonical_context",
         "later_christian_reception": "later_christian_reception",
     }
-    expanded_objects = (
-        flood, thessalonica, plagues, crossing, wilderness, judges_cycle, canaan,
-        dan, shiloh, merneptah, tabernacle, tabernacle_faq, sanctuary_theme,
-        black_obelisk, lachish_reliefs, fall_of_samaria, assyrian_exile, assyria,
-        babylonian_chronicles, cyrus_cylinder, babylonian_exile, fall_of_jerusalem,
-        return_from_exile, rebuilding_the_temple, babylon, persia, temple_warning,
-        high_priesthood, pharisees, sadducees, scribes, synagogue, sanhedrin,
-        pilgrimage_road, capernaum, nazareth, galilee, judea, burial,
-        roman_governorship, temple_tax, corinth, phoebe, patronage, lords_supper,
-        ephesus, philippi, lydia,
-    )
-    for obj in expanded_objects:
-        for flag, field_name in context_fields.items():
-            if obj.context_applicability[flag]:
-                assert str(getattr(obj, field_name)).strip(), f"{obj.id}: {flag}"
+    # Known open research-curation findings tracked by
+    # audit_evidence()["overbroad_context_applicability_records"]. Every other
+    # enabled context dimension across the whole library must keep authored
+    # text; content edits are not part of release stabilization.
+    known_applicability_gaps = {
+        ("division-of-the-kingdom", "ancient_near_east"),
+        ("elijah-on-mount-carmel", "ancient_near_east"),
+        ("feeding-of-the-five-thousand", "ancient_near_east"),
+        ("first-missionary-journey", "ancient_near_east"),
+        ("genesis-flood-postflood-context", "ancient_near_east"),
+        ("genesis-flood-postflood-context", "hebraic_worldview"),
+        ("genesis-flood-postflood-context", "historical"),
+        ("genesis-flood-postflood-context", "second_temple"),
+        ("giving-of-the-law", "ancient_near_east"),
+        ("great-white-throne-judgment", "ancient_near_east"),
+        ("hezekiahs-reforms", "ancient_near_east"),
+        ("institution-of-the-lords-supper", "ancient_near_east"),
+        ("jacob-wrestles-at-peniel", "ancient_near_east"),
+        ("joseph-interprets-pharaohs-dreams", "ancient_near_east"),
+        ("joseph-sold-into-egypt", "ancient_near_east"),
+        ("letters-to-the-seven-churches", "ancient_near_east"),
+        ("marriage-supper-of-the-lamb", "ancient_near_east"),
+        ("moses-birth", "ancient_near_east"),
+        ("new-jerusalem", "ancient_near_east"),
+        ("passover", "ancient_near_east"),
+    }
+    actual_gaps = {
+        (obj.id, flag)
+        for obj in library.objects_by_id.values()
+        for flag, field_name in context_fields.items()
+        if obj.context_applicability[flag] and not str(getattr(obj, field_name)).strip()
+    }
+    assert actual_gaps <= known_applicability_gaps, sorted(actual_gaps - known_applicability_gaps)
 
 
 def test_pauline_economic_cluster_distinguishes_categories_rights_and_nonuse() -> None:

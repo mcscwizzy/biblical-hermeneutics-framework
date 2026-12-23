@@ -216,7 +216,9 @@ def test_typed_scripture_source_uses_exact_locked_locator(result: dict[str, obje
     assert any(source["locator"] == "Numbers 18:20, 23-24" and source["id"] in payload["evidence_item"]["source_ids"] for source in payload["source_records"])
 
 
-def test_original_twenty_payload_hashes_are_unchanged() -> None:
+def test_original_pilot_snapshot_payload_hashes_match_frozen_artifact() -> None:
+    # The frozen hashes guard the untouched pilot snapshot. Current builder
+    # output normalizes source support keys, so it is not compared here.
     frozen = json.loads((ROOT / "tests/fixtures/canonical_library/geography_original_20_payload_hashes.json").read_text())
     snapshot = json.loads(PILOT_SNAPSHOT_PATH.read_text())
     assert snapshot["queue_id"] == "ckl-geography-pilot-candidates"

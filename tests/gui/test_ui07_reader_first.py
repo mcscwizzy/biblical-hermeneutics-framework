@@ -85,11 +85,7 @@ def test_feature_disabled_overview_keeps_compact_context_and_source_fallback(dri
         "return window.BHFStudyCompanion.getState().mode === 'explore' "
         "&& window.BHFStudyCompanion.getState().resource === null;"
     ))
-    search_all = research_wait.until(EC.element_to_be_clickable((
-        By.XPATH,
-        "//*[@data-companion-explore-catalogue]//button[.//strong[normalize-space()='Search all research']]",
-    )))
-    search_all.click()
+    page.click('[data-companion-explore-catalogue] [data-companion-deeper] button[data-companion-resource="browse_research"]')
     library = research_wait.until(EC.visibility_of_element_located((
         By.CSS_SELECTOR,
         "[data-companion-resource-host] .unified-research-library",

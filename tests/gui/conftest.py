@@ -23,6 +23,16 @@ DEFAULT_BASE_URL = "http://127.0.0.1:8080"
 DEFAULT_WAIT_SECONDS = 20
 
 
+@pytest.fixture(autouse=True)
+def restore_reader_default_translation():
+    """Keep tests that switch translations from leaking the server default."""
+    original = translation_settings.get_default_reader_translation()
+    try:
+        yield
+    finally:
+        translation_settings.save_reader_settings({"default_translation": original})
+
+
 def _free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", 0))

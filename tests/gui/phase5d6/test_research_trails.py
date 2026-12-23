@@ -87,6 +87,18 @@ def _open_research_trails_library(driver, wait, base_url: str) -> None:
         item for item in page.find_elements(By.CSS_SELECTOR, "[data-companion-deeper] button")
         if "Research Trails" in item.text and item.is_displayed()
     ), False))
+    wait.until(lambda page: page.execute_script(
+        """
+        const button = arguments[0];
+        const panel = document.querySelector('[data-study-companion]');
+        if (!panel || panel.getAnimations().some(animation => animation.playState === 'running')) return false;
+        button.scrollIntoView({block: 'center', inline: 'nearest'});
+        const rect = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return Boolean(hit && (hit === button || button.contains(hit)));
+        """,
+        button,
+    ))
     button.click()
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".unified-research-library")))
     wait.until(lambda page: page.find_element(

@@ -37,16 +37,22 @@ def test_pwa_reader_search_context_and_sync_status_work_offline(driver, wait, ba
         wait.until(lambda _driver: len(_driver.find_elements(By.CSS_SELECTOR, "#reader-search-results .search-result-card")) > 0)
 
         page = WorkspacePage(driver, wait, base_url)
-        driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
-        wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-companion-resource="canonical"]'))).click()
-        wait.until(lambda _driver: len(_driver.find_elements(
-            By.CSS_SELECTOR,
-            "[data-companion-resource-host] .companion-summary-card",
-        )) > 0)
-        assert "Canonical Knowledge" in driver.find_element(
-            By.CSS_SELECTOR,
-            "[data-companion-resource-host]",
-        ).text
+        page.click('[data-testid="app-dock-explore"]')
+        wait.until(lambda _driver: _driver.execute_script(
+            "return window.BHFStudyCompanion?.getState?.().mode === 'explore';"
+        ))
+        catalogue = wait.until(EC.visibility_of_element_located((
+            By.CSS_SELECTOR, "[data-companion-explore-catalogue]",
+        )))
+        assert "Research library" in catalogue.text
+        subject_cards = [
+            card for card in catalogue.find_elements(
+                By.CSS_SELECTOR, "[data-companion-recommended] [data-companion-resource]"
+            )
+            if card.is_displayed()
+        ]
+        assert subject_cards
+        assert all(card.text.strip() for card in subject_cards)
 
         page.open_reader_settings()
         assert driver.find_element(By.CSS_SELECTOR, '[data-testid="pwa-install"]').is_displayed()

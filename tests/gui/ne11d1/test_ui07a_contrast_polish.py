@@ -138,6 +138,20 @@ def _capture(driver, name):
     assert driver.save_screenshot(str(path))
 
 
+def _settle_companion_layout(driver, wait):
+    driver.execute_async_script(
+        """
+        const done = arguments[arguments.length - 1];
+        requestAnimationFrame(() => requestAnimationFrame(() => done(true)));
+        """
+    )
+    wait.until(lambda browser: browser.execute_script(
+        "const panel=document.querySelector('[data-study-companion]'); "
+        "return Boolean(panel) && panel.getAnimations()"
+        ".every(animation => animation.playState !== 'running');"
+    ))
+
+
 def _open_responsive_companion(driver, wait, page):
     peek = driver.find_element(By.CSS_SELECTOR, '.companion-peek[data-companion-state-control="study"]')
     if peek.is_displayed():
@@ -145,6 +159,7 @@ def _open_responsive_companion(driver, wait, page):
         wait.until(lambda browser: browser.find_element(
             By.CSS_SELECTOR, "[data-study-companion]"
         ).get_attribute("data-companion-state") == "study")
+    _settle_companion_layout(driver, wait)
     wait.until(lambda browser: browser.execute_script(
         "return Array.from(document.querySelectorAll('[data-companion-dig-deeper] .companion-narrative-card, "
         "[data-companion-dig-deeper] .companion-dig-deeper-subjects button'))"
@@ -471,6 +486,7 @@ def test_ui07a_cards_fit_desktop_tablet_and_chrome_mobile(driver, ne11d1_base_ur
                 driver.execute_cdp_cmd("Emulation.clearDeviceMetricsOverride", {})
                 driver.set_window_size(width, 1400)
             wait.until(lambda browser: browser.execute_script("return window.innerWidth") == width)
+            _settle_companion_layout(driver, wait)
             if width <= 900:
                 _open_responsive_companion(driver, wait, page)
             overview = driver.execute_script(
