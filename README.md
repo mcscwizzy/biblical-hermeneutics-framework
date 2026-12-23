@@ -159,8 +159,8 @@ checksum-pinned inputs. The first build downloads lexical sources and takes
 longer; later builds can reuse Docker's cache.
 
 ```bash
-git clone https://github.com/mcscwizzy/biblical-hermeneutics-framework.git
-cd biblical-hermeneutics-framework
+git clone https://github.com/mcscwizzy/plaisio.git
+cd plaisio
 cp .env.example .env
 docker compose up -d --build
 ```
@@ -172,8 +172,8 @@ persistent data, updates, and uninstallation.
 ## Run from source
 
 ```bash
-git clone https://github.com/mcscwizzy/biblical-hermeneutics-framework.git
-cd biblical-hermeneutics-framework
+git clone https://github.com/mcscwizzy/plaisio.git
+cd plaisio
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -197,7 +197,7 @@ last. It does not prescribe a denomination or doctrinal conclusion. Read the
 
 Report application bugs, incorrect Scripture associations, source attribution
 concerns, and research inaccuracies through
-[GitHub Issues](https://github.com/mcscwizzy/biblical-hermeneutics-framework/issues).
+[GitHub Issues](https://github.com/mcscwizzy/plaisio/issues).
 Use the issue templates so each report includes the page, passage, or record,
 what happened, and any supporting source. Framework module corrections require
 a source. See [CONTRIBUTING.md](CONTRIBUTING.md) and the

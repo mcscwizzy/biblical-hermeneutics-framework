@@ -16,7 +16,7 @@ FEEDBACK_TEMPLATES = (
     "research-inaccuracy.yml",
 )
 ISSUE_TEMPLATE_BASE = (
-    "https://github.com/mcscwizzy/biblical-hermeneutics-framework/issues/new?template="
+    "https://github.com/mcscwizzy/plaisio/issues/new?template="
 )
 
 
