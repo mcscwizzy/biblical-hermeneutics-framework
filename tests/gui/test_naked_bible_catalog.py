@@ -58,7 +58,7 @@ def test_naked_bible_catalog_acceptance(driver, wait, base_url, width, height, m
     assert "Did Israelites View Their Judges as Gods?" in episode.text
     assert "2018-12-02" in episode.text
     assert "Dr. Michael S. Heiser" in episode.text
-    assert "Catalogue entry · research not yet reviewed" in episode.text
+    assert "Public beta research available · not formally reviewed scholarship" in episode.text
 
     source_links = episode.find_elements(By.CSS_SELECTOR, "a")
     assert [(link.text, link.get_attribute("href")) for link in source_links] == [

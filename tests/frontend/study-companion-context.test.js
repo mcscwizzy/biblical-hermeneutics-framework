@@ -646,7 +646,7 @@ test("passage discovery clears prior cards through loading, sparse results, and 
   assert.equal(fixture.discoveryList.children.length, 0);
   assert.match(fixture.discoveryStatus.textContent, /Looking/);
   fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
-  assert.match(fixture.discoveryStatus.textContent, /No reviewed research is linked/);
+  assert.match(fixture.discoveryStatus.textContent, /No research is linked/);
   fixture.contextOptions.onReady({passage_discovery: {status: "partial", records: []}});
   assert.match(fixture.discoveryStatus.textContent, /Some research sources/);
   fixture.contextOptions.onError("Network error");
@@ -702,12 +702,12 @@ test("sparse, offline, failure, and loading discovery states stay distinct and o
   };
 
   fixture.contextOptions.onLoading();
-  assert.match(fixture.discoveryStatus.textContent, /Looking for reviewed research/);
+  assert.match(fixture.discoveryStatus.textContent, /Looking for research/);
   assert.equal(fixture.discoveryGuidance.hidden, true);
   assert.equal(fixture.discoveryActions.hidden, true);
 
   fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: []}});
-  assert.equal(fixture.discoveryStatus.textContent, "No reviewed research is linked to Isaiah 53 yet.");
+  assert.equal(fixture.discoveryStatus.textContent, "No research is linked to Isaiah 53 yet.");
   assert.equal(fixture.discoveryGuidance.hidden, false);
   assert.match(fixture.discoveryGuidance.textContent, /general; they are not filtered to Isaiah 53/);
   assert.equal(fixture.discoveryActions.hidden, false);
@@ -719,7 +719,7 @@ test("sparse, offline, failure, and loading discovery states stay distinct and o
 
   fixture.window.navigator = {onLine: false};
   fixture.contextOptions.onError("offline");
-  assert.equal(fixture.discoveryStatus.textContent, "Research is not available on this device for Isaiah 53. Connect to load reviewed research.");
+  assert.equal(fixture.discoveryStatus.textContent, "Research is not available on this device for Isaiah 53. Connect to load research.");
   assert.equal(fixture.discoveryRetry.hidden, false);
   assert.equal(fixture.discoveryActions.hidden, false);
 
@@ -780,7 +780,7 @@ test("cached empty and partial responses are identified as research available on
   fixture.contextOptions.onReady({offline: true, passage_discovery: {status: "complete", records: []}});
   assert.equal(
     fixture.discoveryStatus.textContent,
-    "No reviewed research for Isaiah 53 is available on this device yet.",
+    "No research for Isaiah 53 is available on this device yet.",
   );
   fixture.contextOptions.onReady({offline: true, passage_discovery: {
     status: "complete",

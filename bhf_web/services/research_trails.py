@@ -162,6 +162,9 @@ class ResearchTrailService:
             "unavailable_step_count": summary["unavailable_step_count"],
             "draft_only": summary["draft_only"],
             "preview": bool(preview),
+            **({"publication_status": summary["publication_status"]} if summary.get("publication_status") else {}),
+            **({"public_beta": True} if summary.get("public_beta") else {}),
+            **({"beta_disclosure": summary["beta_disclosure"]} if summary.get("beta_disclosure") else {}),
             "caveats": trail_caveats(trail),
             "deferred_steps": [dict(item) for item in trail.get("deferred_steps") or [] if isinstance(item, Mapping)],
             "anchors": [
@@ -197,16 +200,26 @@ class ResearchTrailService:
         resolved, unavailable_reason = self._resolve_observation(
             snapshot, str(step.get("observation_id") or ""), preview=preview,
         )
+        trail_status = str(trail.get("status") or "draft")
+        recorded_step_count = trail.get("recorded_step_count")
+        try:
+            total_steps = int(recorded_step_count) if recorded_step_count else len(steps)
+        except (TypeError, ValueError):
+            total_steps = len(steps)
         return {
             "schema_version": SCHEMA_VERSION,
             "source_id": SOURCE_ID,
             "source_label": SOURCE_LABEL,
             "trail_id": normalized,
             "trail_title": trail.get("title") or normalized,
-            "trail_status": str(trail.get("status") or "draft"),
-            "draft_only": bool(preview and str(trail.get("status") or "").casefold() == "draft"),
+            "trail_status": trail_status,
+            "review_status": str(trail.get("review_status") or trail_status or "draft"),
+            "publication_status": str(trail.get("publication_status") or ""),
+            "draft_only": bool(preview and trail_status.casefold() == "draft"),
             "preview": bool(preview),
-            "step_count": len(steps),
+            **({"public_beta": True} if trail_status.casefold() == "public_beta" else {}),
+            **({"beta_disclosure": trail.get("beta_disclosure")} if trail.get("beta_disclosure") else {}),
+            "step_count": total_steps,
             "step": {
                 "order": requested_order,
                 "observation_id": str(step.get("observation_id") or ""),
@@ -234,15 +247,16 @@ class ResearchTrailService:
             return snapshot
         if preview:
             return load_preview_snapshot()
-        trails = load_trails_only()
-        signature = ("public", id(trails), tuple(sorted(self._public_ids())))
+        trails = naked_bible_service.public_trails()
+        signature = ("public", naked_bible_service.public_beta_signature(), tuple(sorted(self._public_ids())))
         with self._public_snapshot_lock:
             if self._public_snapshot_cache and self._public_snapshot_cache[0] == signature:
                 return self._public_snapshot_cache[1]
         public_records = self._public_observation_records()
+        catalogue = naked_bible_service.load_archive()
         snapshot = {
             "archive": {"observations": list(public_records.values())},
-            "episodes": {},
+            "episodes": {item.get("id"): item for item in catalogue.get("episodes", []) if item.get("id")},
             "trails": trails,
             "verification_tasks": {},
             "signature": signature,
@@ -261,11 +275,7 @@ class ResearchTrailService:
 
     def _public_ids(self) -> set[str]:
         if self._public_observation_provider is naked_bible_service.public_observations:
-            try:
-                stat = naked_bible_service.ARCHIVE_PATH.stat()
-                signature: Any = (str(naked_bible_service.ARCHIVE_PATH), stat.st_mtime_ns, stat.st_size)
-            except OSError:
-                signature = (str(naked_bible_service.ARCHIVE_PATH), None, None)
+            signature: Any = naked_bible_service.public_beta_signature()
             with self._public_ids_lock:
                 cached = self._public_ids_cache
             if cached is not None and cached[0] == signature:
@@ -364,25 +374,38 @@ class ResearchTrailService:
                 })
             anchors = trail.get("anchors") if isinstance(trail.get("anchors"), Mapping) else {}
             references = sorted({str(reference).strip() for reference in anchors if str(reference).strip()})
-            summaries.append({
+            status = str(trail.get("status") or "draft")
+            recorded_step_count = trail.get("recorded_step_count")
+            try:
+                total_steps = int(recorded_step_count) if recorded_step_count else len(steps)
+            except (TypeError, ValueError):
+                total_steps = len(steps)
+            summary = {
                 "schema_version": SCHEMA_VERSION,
                 "source_id": SOURCE_ID,
                 "source_label": SOURCE_LABEL,
                 "trail_id": trail_id,
                 "title": str(trail.get("title") or trail_id),
                 "description": str(trail.get("description") or ""),
-                "status": str(trail.get("status") or "draft"),
-                "review_status": str(trail.get("status") or "draft"),
+                "status": status,
+                "review_status": str(trail.get("review_status") or status or "draft"),
                 "connection_type": str(trail.get("connection_type") or ""),
                 "facets": [str(value) for value in trail.get("facets") or []],
                 "scripture_references": references,
-                "step_count": len(steps),
+                "step_count": total_steps,
                 "available_step_count": available_count,
-                "unavailable_step_count": len(steps) - available_count,
-                "draft_only": bool(preview and str(trail.get("status") or "").casefold() == "draft"),
+                "unavailable_step_count": max(0, total_steps - available_count),
+                "draft_only": bool(preview and status.casefold() == "draft"),
                 "preview": bool(preview),
                 "steps": steps,
-            })
+            }
+            if trail.get("publication_status"):
+                summary["publication_status"] = str(trail.get("publication_status"))
+            if status.casefold() == "public_beta":
+                summary["public_beta"] = True
+            if trail.get("beta_disclosure"):
+                summary["beta_disclosure"] = str(trail.get("beta_disclosure"))
+            summaries.append(summary)
         summaries.sort(key=lambda item: item["trail_id"])
         by_id = {item["trail_id"]: item for item in summaries}
         with self._lock:
@@ -418,7 +441,13 @@ def _public_source_record(record: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _trail_is_public(trail: Mapping[str, Any], public_observation_ids: set[str]) -> bool:
-    if str(trail.get("status") or "").strip().casefold() != "published":
+    status = str(trail.get("status") or "").strip().casefold()
+    if status not in {"published", "public_beta"}:
+        return False
+    if status == "public_beta" and (
+        str(trail.get("publication_status") or "").strip().casefold() != "public_beta"
+        or str(trail.get("review_status") or "").strip().casefold() != "draft"
+    ):
         return False
     steps = _ordered_steps(trail)
     if not steps:

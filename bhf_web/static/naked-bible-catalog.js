@@ -5,6 +5,11 @@
   const count = document.querySelector("#count");
   let episodes = [];
   const text = (tag, value) => { const node = document.createElement(tag); node.textContent = value || ""; return node; };
+  const statusLabel = (status) => {
+    if (status === "reviewed_research_available") return "Reviewed research available";
+    if (status === "public_beta_research_available") return "Public beta research available · not formally reviewed scholarship";
+    return "Catalogue entry · research not yet reviewed";
+  };
   const render = () => {
     const term = search.value.trim().toLocaleLowerCase();
     const person = contributor.value;
@@ -21,7 +26,7 @@
       if (episode.episode_url) { const a = text("a", "Official episode"); a.href = episode.episode_url; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(a); }
       if (episode.transcript_url) { const a = text("a", "Official transcript"); a.href = episode.transcript_url; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(" · ", a); }
       row.append(links);
-      row.append(text("p", episode.catalogue_status === "reviewed_research_available" ? "Reviewed research available" : "Catalogue entry · research not yet reviewed"));
+      row.append(text("p", statusLabel(episode.catalogue_status)));
       return row;
     }));
   };

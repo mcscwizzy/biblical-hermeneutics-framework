@@ -243,7 +243,10 @@ class CompanionContextServiceTests(unittest.TestCase):
 
         with patch.object(library, "retrieve_by_scripture_reference", side_effect=RuntimeError("unavailable")):
             unavailable = service.build(book="Isaiah", chapter=6, verse_start=1, verse_end=8)["passage_discovery"]
-        self.assertEqual(unavailable, {"status": "partial", "records": []})
+        self.assertEqual(unavailable["status"], "partial")
+        self.assertTrue(unavailable["records"])
+        self.assertTrue(all(record["domain"] == "naked_bible" for record in unavailable["records"]))
+        self.assertTrue(all(record["publication_status"] == "public_beta" for record in unavailable["records"]))
 
     @patch("bhf_web.services.companion_context.list_passage_map_summaries", return_value={"places": [], "routes": []})
     @patch("bhf_web.services.companion_context.list_archaeology_passage_summaries")

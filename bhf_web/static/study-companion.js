@@ -483,7 +483,10 @@
       const meta = document.createElement("p");
       meta.className = "companion-summary-meta";
       const scopeLabel = window.BHFCompanionDiscoveries?.discoveryScopeLabel?.(anchor) || "Scripture relationship";
-      const metaParts = [...new Set([evidenceLabel, relationshipLabel, scopeLabel].filter(Boolean))];
+      const metaParts = [...new Set([
+        item.content_status === "public_beta" ? "Public beta · not formally reviewed" : "",
+        evidenceLabel, relationshipLabel, scopeLabel,
+      ].filter(Boolean))];
       meta.textContent = `${metaParts.join(" · ")} · ${anchor.reference}`;
       const text = document.createElement("p");
       text.textContent = summary;
@@ -518,15 +521,15 @@
       ? "Additional research may be available under Biblical Narrative."
       : "Additional research may be available in the research library.";
     if (loading) {
-      status.textContent = "Looking for reviewed research linked to this passage…";
+      status.textContent = "Looking for research linked to this passage…";
     } else if (failed) {
       status.textContent = offline
-        ? `Research is not available on this device for ${reference}. Connect to load reviewed research.`
+        ? `Research is not available on this device for ${reference}. Connect to load research.`
         : "Research is unavailable right now because it could not be loaded.";
     } else if (unavailable) {
       status.textContent = offline
-        ? `Reviewed research for ${reference} is not available on this device right now.`
-        : `Reviewed research for ${reference} is unavailable right now.`;
+        ? `Research for ${reference} is not available on this device right now.`
+        : `Research for ${reference} is unavailable right now.`;
     } else if (partial) {
       status.textContent = offline
         ? "Research available on this device has partial coverage for this passage. Results may be incomplete."
@@ -538,8 +541,8 @@
           : `No featured discoveries are available for this selection. ${additionalResearchNote}`;
       } else {
         status.textContent = offline
-          ? `No reviewed research for ${reference} is available on this device yet.`
-          : `No reviewed research is linked to ${reference} yet.`;
+          ? `No research for ${reference} is available on this device yet.`
+          : `No research is linked to ${reference} yet.`;
       }
     } else if (offline) {
       status.textContent = "Showing research available on this device.";
@@ -698,9 +701,10 @@
       }
       const total = Number(payload.total ?? trails.length);
       section.hidden = false;
+      const publicBetaTrails = trails.some((trail) => trail.status === "public_beta");
       status.textContent = previewEnabled
         ? `This passage appears in ${total} draft research trail${total === 1 ? "" : "s"} · local preview.`
-        : `This passage appears in ${total} research trail${total === 1 ? "" : "s"}.`;
+        : `This passage appears in ${total} public beta research trail${total === 1 ? "" : "s"}${publicBetaTrails ? " · not formally reviewed scholarship" : ""}.`;
       const choices = trails.slice(0, 3).map((trail) => {
         const choice = document.createElement("button");
         choice.type = "button";
@@ -716,7 +720,10 @@
         const meta = document.createElement("span");
         const available = Number(trail.available_step_count ?? trail.step_count ?? 0);
         const steps = Number(trail.step_count ?? available);
-        meta.textContent = `${available} of ${steps} ordered step${steps === 1 ? "" : "s"} available · ${trail.review_status || trail.status || "draft"}`;
+        const trailStatus = trail.status === "public_beta"
+          ? "public beta · not formally reviewed scholarship"
+          : trail.review_status || trail.status || "draft";
+        meta.textContent = `${available} of ${steps} ordered step${steps === 1 ? "" : "s"} available · ${trailStatus}`;
         choice.append(title, meta);
         return choice;
       });
@@ -851,10 +858,10 @@
       ...(editorialTrails || publicTrails ? [{
         id: "browse_research",
         mode: "explore",
-        label: editorialTrails ? "Research Trails · local preview" : "Research Trails",
+        label: editorialTrails ? "Research Trails · local preview" : "Research Trails · public beta",
         description: editorialTrails
           ? "Browse draft research trails in the local editorial preview."
-          : "Browse published research trails.",
+          : "Browse public beta research trails. Not formally reviewed scholarship; only eligible observations are shown.",
         researchState: {scope: "trails", preview: editorialTrails},
         icon: "❖",
       }] : []),
