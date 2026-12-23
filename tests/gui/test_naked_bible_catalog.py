@@ -27,11 +27,19 @@ def test_naked_bible_catalog_acceptance(driver, wait, base_url, width, height, m
     )
     selected_number = selected_verse.get_attribute("data-verse")
     selected_verse.find_element(By.CSS_SELECTOR, ".verse-text").click()
-    driver.find_element(By.CSS_SELECTOR, '[data-passage-action="explore"]').click()
-    wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-companion-resource="browse_research"]'))).click()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().mode === 'explore';"
+    ))
+    search_all = wait.until(EC.element_to_be_clickable((
+        By.XPATH,
+        "//*[@data-companion-explore-catalogue]//button[.//strong[normalize-space()='Search all research']]",
+    )))
+    search_all.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
     catalogue_link = wait.until(EC.element_to_be_clickable((
-        By.CSS_SELECTOR,
-        '[data-companion-resource-host] a[href="/research/naked-bible"]',
+        By.XPATH,
+        "//*[contains(@class, 'unified-research-collections')]//button[normalize-space()='Naked Bible episode catalogue']",
     )))
     catalogue_link.click()
 

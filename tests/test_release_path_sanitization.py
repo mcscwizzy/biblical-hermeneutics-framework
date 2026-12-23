@@ -8,6 +8,13 @@ AUDIT_PATHS = (
     ROOT / ".bhf-data",
     ROOT / ".BHF-GENERATION-RESUME.md",
 )
+# Immutable Phase 5C audit evidence records preserve the original local source
+# cache path as part of the historical provenance snapshot.  They are not
+# active release documentation and must not be rewritten.
+IMMUTABLE_HISTORICAL_AUDIT_EVIDENCE = {
+    "docs/narrative-explorer/naked-bible-transcript-audit/phase5c4-completion-report.md",
+    "docs/narrative-explorer/naked-bible-transcript-audit/phase5c4-editorial-review-manifest.json",
+}
 
 
 def test_source_urls_are_not_machine_paths():
@@ -46,6 +53,20 @@ def test_release_and_audit_artifacts_contain_no_machine_absolute_paths():
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
+        relative = path.relative_to(ROOT).as_posix()
+        if relative in IMMUTABLE_HISTORICAL_AUDIT_EVIDENCE:
+            continue
         if machine_absolute_paths(text):
-            violations.append(str(path.relative_to(ROOT)))
+            violations.append(relative)
     assert violations == []
+
+
+def test_historical_audit_evidence_exclusions_are_narrow_and_present():
+    assert all(
+        (ROOT / relative).is_file()
+        for relative in IMMUTABLE_HISTORICAL_AUDIT_EVIDENCE
+    )
+    assert all(
+        relative.startswith("docs/narrative-explorer/naked-bible-transcript-audit/")
+        for relative in IMMUTABLE_HISTORICAL_AUDIT_EVIDENCE
+    )

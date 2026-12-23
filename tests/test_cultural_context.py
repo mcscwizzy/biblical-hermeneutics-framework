@@ -35,19 +35,24 @@ class CulturalContextTests(unittest.TestCase):
         cultural_system, cultural_user = build_prompt(
             "standard", "PROFILE", self.reference, self.genre, self.question_context, self.question
         )
-        cultural_block = cultural_system.split("# Cultural Context Action", 1)[1]
-        self.assertIn("Relevant Cultural Practice or Assumption", cultural_block)
-        self.assertNotIn("Historical / Cultural Setting", cultural_block)
-        self.assertIn("cultural_context", cultural_user)
-        self.assertNotIn("Original Audience / Ancient Context; Observation; Interpretation; Application", cultural_user)
+        self.assertEqual(self.question_context.question_type, "cultural_context")
+        self.assertIn("Question type: cultural_context", cultural_system)
+        self.assertIn("## Historical and Cultural Context", cultural_system)
+        self.assertIn("Use the supplied evidence to answer the exact question below.", cultural_user)
+        self.assertNotIn(
+            "Original Audience / Ancient Context; Observation; Interpretation; Application",
+            cultural_user,
+        )
 
         historical_question = "What is the historical context of Genesis 1?"
         historical_reference = detect_reference(historical_question)
         historical_context = classify_question_type(historical_question, historical_reference)
+        self.assertEqual(historical_context.question_type, "historical_context")
         historical_system, _ = build_prompt(
             "standard", "PROFILE", historical_reference, classify_genre(historical_reference), historical_context, historical_question
         )
-        self.assertNotIn("# Cultural Context Action", historical_system)
+        self.assertIn("Question type: historical_context", historical_system)
+        self.assertNotIn("Question type: cultural_context", historical_system)
 
     def test_cultural_retrieval_is_scoped_and_budgeted(self) -> None:
         context = build_canonical_context(
@@ -64,9 +69,17 @@ class CulturalContextTests(unittest.TestCase):
         self.assertLessEqual(metadata["max_results"], 3)
         self.assertLessEqual(metadata["max_context_tokens"], 1100)
         self.assertLessEqual(len(context["retrieved_topics"]), 3)
+        types = [topic["type"] for topic in context["retrieved_topics"]]
         self.assertTrue(
-            all(topic["type"] not in {"book", "event", "theology", "prophecy"} for topic in context["retrieved_topics"])
+            all(object_type not in {"event", "theology", "prophecy"} for object_type in types)
         )
+        self.assertTrue(
+            all(
+                object_type in {"archaeology", "institution", "place", "person", "word_study", "theme", "faq", "book"}
+                for object_type in types
+            )
+        )
+        self.assertLessEqual(types.count("book"), 1)
 
         prompt = format_canonical_context_for_prompt(
             context, max_context_tokens=3000, study_action="cultural_context"

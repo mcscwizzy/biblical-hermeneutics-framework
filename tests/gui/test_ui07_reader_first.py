@@ -65,27 +65,78 @@ def test_feature_disabled_overview_keeps_compact_context_and_source_fallback(dri
     assert metrics["overview"] <= metrics["width"]
 
     page.click('[data-companion-resource="browse_research"]')
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-research-sources-view")))
-    sources = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]")
-    assert "Open canonical research records" in sources.text
-    assert "Open Biblical Geography & Maps" in sources.text
-    assert "Archaeology & Ancient History" in sources.text
-    assert "Open Cross References" in sources.text
-    assert "Open Timeline" in sources.text
-    assert "Archaeology for this Passage" in sources.text
-    assert "Open Biblical Geography" in sources.text
-    set_viewport(driver, 1440, 1000, True)
-    sources.find_element(By.XPATH, ".//button[normalize-space()='Archaeology for this Passage']").click()
-    research_wait.until(lambda _driver: "Archaeology for this Passage" in _driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]").text)
-    assert "No archaeology is linked to John 1:1" in driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]").text
+    library = wait.until(EC.visibility_of_element_located((
+        By.CSS_SELECTOR,
+        "[data-companion-resource-host] .unified-research-library",
+    )))
+    assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research linked to John 1:1"
+    assert library.find_element(By.CSS_SELECTOR, ".unified-research-return").text == "Return to John 1:1"
+    assert not library.find_elements(By.CSS_SELECTOR, ".unified-research-collections")
+    assert library.find_element(By.CSS_SELECTOR, 'select[name="subject"]').is_displayed()
+    library_metrics = driver.execute_script(
+        "return {width: innerWidth, body: document.documentElement.scrollWidth, "
+        "host: document.querySelector('[data-companion-resource-host]').scrollWidth};"
+    )
+    assert library_metrics["width"] == 390
+    assert library_metrics["body"] <= library_metrics["width"]
+    assert library_metrics["host"] <= library_metrics["width"]
+    page.click('[data-testid="app-dock-explore"]')
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().mode === 'explore' "
+        "&& window.BHFStudyCompanion.getState().resource === null;"
+    ))
+    search_all = research_wait.until(EC.element_to_be_clickable((
+        By.XPATH,
+        "//*[@data-companion-explore-catalogue]//button[.//strong[normalize-space()='Search all research']]",
+    )))
+    search_all.click()
+    library = research_wait.until(EC.visibility_of_element_located((
+        By.CSS_SELECTOR,
+        "[data-companion-resource-host] .unified-research-library",
+    )))
+    assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research library"
+    collection_labels = [
+        button.text
+        for button in library.find_elements(
+            By.CSS_SELECTOR, ".unified-research-collections .unified-research-collection-link"
+        )
+    ]
+    for label in (
+        "All research",
+        "Archaeology collection",
+        "Biblical Geography",
+        "Tyndale Study Notes",
+        "Naked Bible episode catalogue",
+    ):
+        assert label in collection_labels, collection_labels
+    set_viewport(driver, 1440, 1000, False)
+    library.find_element(
+        By.XPATH, ".//button[normalize-space()='Archaeology collection']"
+    ).click()
+    research_wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] h3"
+    ).text == "Archaeology & Ancient History")
+    research_wait.until(lambda _driver: "Archaeology for this Passage" in _driver.find_element(
+        By.CSS_SELECTOR, ".companion-archaeology-navigation"
+    ).text)
+    driver.find_element(
+        By.XPATH, "//button[normalize-space()='Archaeology for this Passage']"
+    ).click()
+    research_wait.until(lambda _driver: "No archaeology is linked to John 1:1" in _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host]"
+    ).text)
     driver.find_element(
         By.CSS_SELECTOR,
         ".companion-archaeology-navigation button[aria-current='true'] + button",
     ).click()
-    research_wait.until(lambda _driver: "Archaeology & Ancient History" in _driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]").text)
+    research_wait.until(lambda _driver: "Archaeology & Ancient History" in _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host]"
+    ).text)
     set_viewport(driver, 390, 844, True)
     driver.find_element(By.XPATH, "//button[normalize-space()='Archaeology for this Passage']").click()
-    research_wait.until(lambda _driver: "No archaeology is linked to John 1:1" in _driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]").text)
+    research_wait.until(lambda _driver: "No archaeology is linked to John 1:1" in _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host]"
+    ).text)
     navigation_metrics = driver.execute_script(
         "return {width: innerWidth, body: document.documentElement.scrollWidth, nav: document.querySelector('.companion-archaeology-navigation').scrollWidth};"
     )
@@ -152,12 +203,14 @@ def test_feature_disabled_context_fallback_explains_offline_lookup(driver, wait,
         )
         assert browse.is_displayed()
         browse.click()
-        sources = wait.until(EC.visibility_of_element_located((
+        library = wait.until(EC.visibility_of_element_located((
             By.CSS_SELECTOR,
-            "[data-companion-resource-host] .companion-research-sources-view",
+            "[data-companion-resource-host] .unified-research-library",
         )))
-        assert "Open canonical research records" in sources.text
-        assert "Archaeology & Ancient History" in sources.text
+        assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research linked to John 1:2"
+        assert library.find_element(By.CSS_SELECTOR, ".unified-research-return").text == "Return to John 1:2"
+        assert not library.find_elements(By.CSS_SELECTOR, ".unified-research-collections")
+        assert library.find_element(By.CSS_SELECTOR, 'select[name="subject"]').is_displayed()
     finally:
         driver.execute_cdp_cmd("Network.emulateNetworkConditions", {
             "offline": False,

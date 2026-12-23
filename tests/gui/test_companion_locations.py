@@ -72,12 +72,7 @@ def test_mobile_locations_support_keyboard_actions_pagination_and_chapter_change
         "const context = window.BHFStudyCompanion.getContextRecord(); "
         "return context?.status === 'ready' && context.key === window.BHFCompanionContext.requestKey(selection);"
     ))
-    driver.find_element(By.CSS_SELECTOR, '[data-passage-action="explore"]').click()
-    wait.until(lambda _driver: _driver.find_element(
-        By.CSS_SELECTOR,
-        "[data-companion-primary-research]",
-    ).is_displayed())
-    driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]').click()
+    driver.execute_script("window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});")
     wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, ".companion-places-locations").is_displayed())
     section = wait.until(lambda _driver: _driver.find_element(
         By.CSS_SELECTOR,
@@ -132,12 +127,7 @@ def test_mobile_locations_support_keyboard_actions_pagination_and_chapter_change
         "const context = window.BHFStudyCompanion.getContextRecord(); "
         "return context?.status === 'ready' && context.key === window.BHFCompanionContext.requestKey(selection);"
     ))
-    driver.find_element(By.CSS_SELECTOR, '[data-passage-action="explore"]').click()
-    wait.until(lambda _driver: _driver.find_element(
-        By.CSS_SELECTOR,
-        "[data-companion-primary-research]",
-    ).is_displayed())
-    driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]').click()
+    driver.execute_script("window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});")
     wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, ".companion-places-locations-reference").text == "Genesis 13:1")
     wait.until(lambda _driver: _driver.execute_script(
         "const section = document.querySelector('[data-companion-locations-section]'); "

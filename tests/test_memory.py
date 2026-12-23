@@ -74,7 +74,7 @@ class MemoryTests(unittest.TestCase):
             data = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(data["session_id"], "lesson-1")
             self.assertEqual(len(data["turns"]), 1)
-            self.assertEqual(data["turns"][0]["answer_mode"], "study")
+            self.assertEqual(data["turns"][0]["answer_mode"], "unified")
             self.assertTrue(result.model_metadata["memory_enabled"])
             self.assertEqual(result.model_metadata["memory_turns_saved"], 1)
 

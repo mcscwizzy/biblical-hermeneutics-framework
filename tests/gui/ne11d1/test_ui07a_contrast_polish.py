@@ -146,7 +146,8 @@ def _open_responsive_companion(driver, wait, page):
             By.CSS_SELECTOR, "[data-study-companion]"
         ).get_attribute("data-companion-state") == "study")
     wait.until(lambda browser: browser.execute_script(
-        "return Array.from(document.querySelectorAll('[data-companion-primary-research] .companion-narrative-card'))"
+        "return Array.from(document.querySelectorAll('[data-companion-dig-deeper] .companion-narrative-card, "
+        "[data-companion-dig-deeper] .companion-dig-deeper-subjects button'))"
         ".every(button => button.getBoundingClientRect().width > 0);"
     ))
 
@@ -221,12 +222,12 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
             "dig_deeper": _contrast_report(driver, dig_deeper_selectors),
         }
         surfaces[theme] = driver.execute_script(
-            "return Array.from(document.querySelectorAll('.companion-primary-research .companion-narrative-card'))"
+            "return Array.from(document.querySelectorAll('.companion-dig-deeper-entry .companion-narrative-card'))"
             ".map(button => { const s=getComputedStyle(button); return {color:s.color,background:s.backgroundColor,"
             "border:s.borderColor,icon:getComputedStyle(button.querySelector('.companion-narrative-card-icon')).color,"
             "arrow:getComputedStyle(button.querySelector('.companion-narrative-card-arrow')).color}; });"
         )
-        cards = driver.find_elements(By.CSS_SELECTOR, ".companion-primary-research .companion-narrative-card")
+        cards = driver.find_elements(By.CSS_SELECTOR, ".companion-dig-deeper-entry .companion-narrative-card")
         for card in cards:
             ActionChains(driver).move_to_element(card).perform()
             hovered = _contrast_report(driver, dig_deeper_selectors)
@@ -235,10 +236,11 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
         driver.execute_script("arguments[0].focus();", cards[0])
         cards[0].send_keys(Keys.TAB)
         focused_card = driver.execute_script(
-            "return {element:document.activeElement, visible:document.activeElement.matches(':focus-visible'), "
+            "return {category:document.activeElement.dataset.companionCategory || '', "
+            "visible:document.activeElement.matches(':focus-visible'), "
             "width:getComputedStyle(document.activeElement).outlineWidth};"
         )
-        assert driver.execute_script("return document.activeElement === arguments[0];", cards[1]), focused_card
+        assert focused_card["category"] == "biblical_narrative", focused_card
         assert focused_card["visible"] and focused_card["width"] == "3px", focused_card
         focus_state = _active_focus_state(driver)
         assert focus_state["contrast"] >= 3, focus_state
@@ -253,13 +255,13 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
                     ),
                     "matched_rules": _matched_declarations(driver, ".narrative-explorer-entry"),
                 },
-                "places_card": {
+                "subject_button": {
                     "computed": driver.execute_script(
-                        "const e=document.querySelector('.companion-places-locations-entry'); "
+                        "const e=document.querySelector('.companion-dig-deeper-subjects button'); "
                         "const s=getComputedStyle(e); return {color:s.color, background:s.backgroundColor, "
                         "border:s.borderColor, opacity:s.opacity};"
                     ),
-                    "matched_rules": _matched_declarations(driver, ".companion-places-locations-entry"),
+                    "matched_rules": _matched_declarations(driver, ".companion-dig-deeper-subjects button"),
                 },
             }
 
@@ -384,7 +386,7 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
             "return window.BHFStudyCompanion.getState().resource === null "
             "&& window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
         ))
-        wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-primary-research .companion-narrative-card")))
+        wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-dig-deeper-entry .companion-narrative-card")))
 
     print("UI-07A rendered minimum contrast:", json.dumps({
         theme: round(min(
@@ -440,12 +442,10 @@ def test_ui07a_dark_and_light_cards_meet_rendered_text_contrast(driver, ne11d1_b
     }
     assert all(not entries for entries in failing.values()), json.dumps(failing, indent=2)
     for theme, cards in surfaces.items():
-        assert len(cards) == 2, (theme, cards)
-        primary, secondary = cards
-        assert primary["color"] == secondary["color"], (theme, cards)
-        assert primary["icon"] == secondary["icon"] and primary["arrow"] == secondary["arrow"], (theme, cards)
-        assert primary["background"] != secondary["background"], (theme, cards)
-        assert primary["border"] != secondary["border"], (theme, cards)
+        assert len(cards) == 1, (theme, cards)
+        card = cards[0]
+        assert card["color"] and card["background"] and card["border"], (theme, cards)
+        assert card["icon"] == card["arrow"], (theme, cards)
 
 
 def test_ui07a_cards_fit_desktop_tablet_and_chrome_mobile(driver, ne11d1_base_url):
@@ -475,17 +475,19 @@ def test_ui07a_cards_fit_desktop_tablet_and_chrome_mobile(driver, ne11d1_base_ur
                 _open_responsive_companion(driver, wait, page)
             overview = driver.execute_script(
                 """
-                const grid=document.querySelector('[data-companion-primary-research]');
-                const buttons=Array.from(grid.querySelectorAll('.companion-narrative-card'));
-                const rects=buttons.map(button=>button.getBoundingClientRect());
+                const grid=document.querySelector('.companion-dig-deeper-subjects');
+                const narrative=document.querySelector('.companion-dig-deeper-entry .companion-narrative-card');
+                const subjects=Array.from(grid.querySelectorAll('button'));
+                const buttons=[narrative, ...subjects].filter(Boolean);
+                const rects=subjects.map(button=>button.getBoundingClientRect());
                 const host=document.querySelector('[data-companion-resource-host]');
                 return {
                   width:innerWidth,
                   columns:getComputedStyle(grid).gridTemplateColumns,
-                  twoColumns:rects.length===2 && Math.abs(rects[0].top-rects[1].top)<2,
-                  stacked:rects.length===2 && rects[1].top>=rects[0].bottom-1,
-                  cardWidths:rects.map(rect=>Math.round(rect.width)),
-                  cardBounds:rects.map(rect=>({left:rect.left,right:rect.right,bottom:rect.bottom})),
+                  twoColumns:rects.length===6 && Math.abs(rects[0].top-rects[1].top)<2,
+                  stacked:rects.length===6 && rects[1].top>=rects[0].bottom-1,
+                  cardWidths:buttons.map(button=>Math.round(button.getBoundingClientRect().width)),
+                  cardBounds:buttons.map(button=>{const rect=button.getBoundingClientRect(); return {left:rect.left,right:rect.right,bottom:rect.bottom};}),
                   pageOverflow:document.documentElement.scrollWidth-innerWidth,
                   hostOverflow:host ? host.scrollWidth-host.clientWidth : 0,
                   descriptionClipped:buttons.some(button=>Array.from(button.querySelectorAll('strong,small')).some(text=>text.scrollHeight>text.clientHeight+1)),
@@ -493,7 +495,8 @@ def test_ui07a_cards_fit_desktop_tablet_and_chrome_mobile(driver, ne11d1_base_ur
                 """
             )
             measurements[f"{theme}-{width}-overview"] = overview
-            assert overview["width"] == width and len(overview["cardWidths"]) == 2, overview
+            assert overview["width"] == width and len(overview["cardWidths"]) == 7, overview
+            assert all(card_width > 0 for card_width in overview["cardWidths"]), overview
             assert overview["pageOverflow"] <= 1 and overview["hostOverflow"] <= 1, overview
             assert not overview["descriptionClipped"], overview
             if width == 390:
@@ -501,7 +504,6 @@ def test_ui07a_cards_fit_desktop_tablet_and_chrome_mobile(driver, ne11d1_base_ur
                 _capture(driver, f"after-{theme}-dig-deeper-mobile-390.png")
             else:
                 assert overview["twoColumns"], overview
-                assert overview["cardWidths"][0] > 0, overview
 
             page.click('[data-testid="companion-narrative-explorer"]')
             wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card"))
@@ -536,6 +538,6 @@ def test_ui07a_cards_fit_desktop_tablet_and_chrome_mobile(driver, ne11d1_base_ur
             else:
                 assert categories["oneColumn"], categories
             driver.find_element(By.CSS_SELECTOR, ".companion-back").click()
-            wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, "[data-companion-primary-research]"))
+            wait.until(lambda browser: browser.find_elements(By.CSS_SELECTOR, "[data-companion-dig-deeper]"))
 
     print("UI-07A responsive measurements:", json.dumps(measurements, indent=2))

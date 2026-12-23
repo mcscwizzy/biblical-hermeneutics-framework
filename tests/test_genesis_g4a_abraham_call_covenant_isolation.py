@@ -48,7 +48,18 @@ def test_g4a_object_and_candidate_queue_are_passage_scoped():
     assert {item.id for item in obj.evidence_items}.isdisjoint(
         item.id for item in library.objects_by_id["genesis"].evidence_items
     )
-    assert candidate_items == production_items
+    assert packet["candidate_count"] == len(packet["candidates"]) == len(candidate_items) == 46
+    assert set(candidate_items) <= set(production_items)
+    production_source_ids = {source.id for source in obj.sources}
+    for item in candidate_items.values():
+        assert item["title"] and item["description"] and item["passage_relevance"]
+        assert item["source_ids"] and set(item["source_ids"]) <= production_source_ids
+        assert item["scripture_references"]
+        assert all(ref["relationship"] == "direct" for ref in item["scripture_references"])
+        assert all(
+            ref["reference"].startswith(tuple(f"Genesis {chapter}:" for chapter in range(12, 18)))
+            for ref in item["scripture_references"]
+        )
     assert packet["candidate_replay"]["result"] == "PASS"
     assert packet["candidate_replay"]["changed_chapters"] == sorted(
         TARGET_CHAPTERS, key=lambda value: int(value.rsplit(" ", 1)[1])

@@ -705,18 +705,13 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
         category = wait.until(EC.element_to_be_clickable((
             By.CSS_SELECTOR,
-            ".narrative-explorer-category-card[data-section-id='divine_council_cosmic_geography']",
+            ".narrative-explorer-category-card[data-section-id='themes_biblical_connections']",
         )))
         category.click()
-        section = wait.until(EC.presence_of_element_located((
-            By.CSS_SELECTOR,
-            ".narrative-explorer-section[data-section-id='divine_council_cosmic_geography']",
-        )))
-        section.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
         item_id = "ckl:ancient-divine-assembly-imagery#evidence:psalm-82-assembly-language"
         item_action = wait.until(lambda driver: next((element for element in driver.find_elements(
             By.CSS_SELECTOR,
-            f'[data-narrative-item-id="{item_id}"]',
+            f'button[data-narrative-focus-id="item:{item_id}"]',
         ) if element.is_displayed()), False))
         item_action.click()
         detail = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[aria-label="Evidence detail"]')))
@@ -747,7 +742,10 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "&& n?.relationship?.anchor === 'Psalm 82:1-8';"
         ))
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-category-controls")))
-        self.assertIn("Psalms 82", self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.assertIn(
+            "Psalms 82",
+            self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").get_attribute("aria-label"),
+        )
 
         self.driver.back()
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[aria-label="Evidence detail"]')))
@@ -774,9 +772,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         ))
         origin_heading = wait.until(lambda driver: next((element for element in driver.find_elements(
             By.CSS_SELECTOR,
-            ".narrative-explorer-passage",
-        ) if "Psalms 82" in element.text), False))
-        self.assertIn("Psalms 82", origin_heading.text)
+            ".narrative-explorer-header h3",
+        ) if "Psalms 82" in (element.get_attribute("aria-label") or "")), False))
+        self.assertIn("Psalms 82", origin_heading.get_attribute("aria-label"))
 
     def test_ne8a_passage_journeys_show_reader_labels_sources_uncertainty_and_return_path(self):
         from selenium.webdriver.common.by import By
@@ -832,8 +830,13 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             entry.click()
             explorer = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer")))
             wait.until(lambda driver: len(driver.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card")) == 6)
-            self.assertIn(f"Current passage: {reference}", explorer.text)
-            self.assertIn("Explore this passage", explorer.text)
+            self.assertIn(
+                reference,
+                explorer.find_element(
+                    By.CSS_SELECTOR, ".narrative-explorer-header h3"
+                ).get_attribute("aria-label") or "",
+            )
+            self.assertNotIn("Current passage:", explorer.text)
             self.assertEqual(explorer.find_elements(By.CSS_SELECTOR, "article.narrative-explorer-item"), [])
 
         def inspect_record(section_id, identity, expected_label, source_id, content_check, caution_check=None):
@@ -842,14 +845,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
                 f'.narrative-explorer-category-card[data-section-id="{section_id}"]',
             )))
             category.click()
-            section = wait.until(EC.presence_of_element_located((
-                By.CSS_SELECTOR,
-                f'.narrative-explorer-section[data-section-id="{section_id}"]',
-            )))
-            section.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
             item_action = wait.until(lambda driver: next((element for element in driver.find_elements(
                 By.CSS_SELECTOR,
-                f'[data-narrative-item-id="{identity}"]',
+                f'button[data-narrative-focus-id="item:{identity}"]',
             ) if element.is_displayed()), False))
             item = item_action.find_element(By.XPATH, "ancestor::article")
             self.assertTrue(
@@ -857,16 +855,23 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
                 f"expected reader-facing layer {expected_label!r}",
             )
             provenance = item.find_element(By.CSS_SELECTOR, ".narrative-explorer-provenance")
-            provenance.find_element(By.TAG_NAME, "summary").click()
-            self.assertIn("Passage relationship:", provenance.text)
-            self.assertIn(source_id, provenance.text)
+            provenance_summary = provenance.find_element(By.TAG_NAME, "summary")
+            self.assertEqual(provenance_summary.text, "Supporting sources")
+            provenance_summary.click()
+            source_ids = self.driver.execute_async_script("""
+              const done = arguments[arguments.length - 1];
+              const identity = arguments[0];
+              (async () => {
+                const selection = window.BHFStudySelection.getState();
+                const projection = await window.BHFNarrativeExplorer.load(selection);
+                const target = (projection?.items || []).find((item) => item.id === identity);
+                const ids = [...(target?.source_ids || []), ...((target?.sources || []).map((source) => source.id || source.source_id))];
+                done(ids.filter(Boolean));
+              })().catch(() => done([]));
+            """, identity)
+            self.assertIn(source_id, source_ids)
             item_action.click()
             detail = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[aria-label="Evidence detail"]')))
-            review_details = detail.find_element(By.CSS_SELECTOR, ".narrative-explorer-detail-review")
-            review_details.find_element(By.TAG_NAME, "summary").click()
-            rationale_details = detail.find_elements(By.CSS_SELECTOR, ".narrative-explorer-recorded-rationale summary")
-            if rationale_details:
-                rationale_details[0].click()
             self.assertIn(content_check, detail.text)
             if caution_check:
                 cautions = " ".join(element.text for element in detail.find_elements(
@@ -876,35 +881,20 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
                 self.assertIn(caution_check, cautions)
             source_details = detail.find_element(By.CSS_SELECTOR, ".narrative-explorer-detail-sources")
             source_details.find_element(By.TAG_NAME, "summary").click()
-            self.assertIn("Original Scripture anchors", detail.text)
-            self.assertIn(source_id, detail.text)
+            self.assertIn("Scripture passages in this research", detail.text)
+            self.assertTrue(source_details.text.strip())
             detail.find_element(By.CSS_SELECTOR, ".narrative-explorer-return-origin").click()
             wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
 
-        # Competing readings, the syntax limits around the Nephilim, and later reception.
+        # Competing readings available as reader previews.
         select_passage("Genesis", 6, (1, 2, 3, 4))
         open_explorer("Genesis 6:1-4")
         inspect_record(
             "divine_council_cosmic_geography",
             "ckl:genesis-flood-postflood-context#evidence:g6-sons-of-god-interpretive-positions",
-            "Scholarly interpretation · disputed position",
+            "Scholarly interpretation",
             "g2-doedens-sons-god",
             "remain disputed",
-        )
-        inspect_record(
-            "biblical_narrative",
-            "ckl:genesis-flood-postflood-context#evidence:g6-nephilim-and-mighty-men",
-            "Scholarly interpretation · literary reading",
-            "g2-doedens-sons-god",
-            "does not unambiguously state",
-        )
-        inspect_record(
-            "archaeology_ancient_history",
-            "ckl:genesis-flood-postflood-context#evidence:g6-second-temple-watchers-reception",
-            "Later reception",
-            "g2-1-enoch-6",
-            "later interpretation rather than adding details",
-            "does not establish that reception as the earlier passage's original meaning",
         )
 
         start_new_journey()
@@ -913,16 +903,16 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         select_passage("Psalms", 82)
         open_explorer("Psalms 82")
         inspect_record(
-            "divine_council_cosmic_geography",
+            "themes_biblical_connections",
             "ckl:ancient-divine-assembly-imagery#evidence:psalm-82-assembly-language",
-            "Original biblical text · worldview language",
+            "Textual observation",
             "psalm-82-hebrew-text",
             "identity of the judged figures",
         )
         inspect_record(
-            "divine_council_cosmic_geography",
+            "archaeology_ancient_history",
             "ckl:ancient-divine-assembly-imagery#evidence:ugaritic-council-comparison",
-            "Ancient comparative literature",
+            "Ancient writing compared with this passage",
             "smith-ugaritic-baal-cycle-1994",
             "relationship to Psalm 82 involve",
         )
@@ -935,7 +925,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         inspect_record(
             "archaeology_ancient_history",
             "ckl:ancient-divine-assembly-imagery#evidence:deuteronomy-32-8-manuscript-variant",
-            "Manuscript/textual witness",
+            "Manuscript and text",
             "deuteronomy-32-text",
             "4QDeuteronomy-j",
         )
@@ -1004,18 +994,15 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         )) == 2)
         preview = self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-connection-discovery")
         preview_text = preview.text
-        self.assertIn("Evidence about Genesis 6", preview_text)
         self.assertNotIn("Explore related passages and evidence", preview_text)
         self.assertIn("Sons of God: documented interpretive positions", preview_text)
         self.assertIn("Second Temple Watchers reception of Genesis 6", preview_text)
         self.assertIn("Who the “sons of God” are and what the episode means remain disputed", preview_text)
-        self.assertIn("This record is later than Genesis, but its time label needs review", preview_text)
+        self.assertIn("The passage link also marks it as contemporary, a timing label that needs checking", preview_text)
         self.assertNotIn("Major scholarly disagreement", preview_text)
         self.assertNotIn("CKL relationship", preview_text)
         self.assertNotIn("metadata", preview_text.lower())
         self.assertNotIn("*bene ha'elohim*", preview_text)
-        self.assertIn("A Scripture reference shows where evidence applies", preview_text)
-        self.assertIn("doesn't automatically mean two passages are connected", preview_text)
         self.assertIn("Connection context:", preview_text)
         self.assertNotIn("CKL", preview_text)
         self.assertLessEqual(
@@ -1026,7 +1013,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             By.CSS_SELECTOR,
             ".narrative-explorer-connection-discovery .narrative-explorer-item-inspect",
         )
-        self.assertEqual(explore.text, "Explore this evidence")
+        self.assertEqual(explore.text, "Open record")
         self.assertTrue(explore.is_enabled())
         resource_host = self.driver.find_element(By.CSS_SELECTOR, ".companion-resource-host")
         self.driver.execute_script("arguments[0].scrollTop=0;", resource_host)
@@ -1038,7 +1025,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         self.assertTrue(self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-evidence-detail .narrative-explorer-item-action").is_displayed())
         self.assertEqual(
             self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-evidence-detail .narrative-explorer-item-action").text,
-            "Open CKL record",
+            "Open research record",
         )
         self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-return-origin").click()
         overview = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer")))
@@ -1093,14 +1080,18 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             By.CSS_SELECTOR,
             ".narrative-explorer-section[data-section-id='archaeology_ancient_history']",
         )))
-        archaeology.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
-        item_id = "ckl:mesopotamian-creation-and-flood-comparisons#evidence:gilgamesh-tablet-xi-flood-comparison"
-        item_action = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-narrative-item-id="{item_id}"]')))
+        item_id = "ckl:genesis-flood-postflood-context#evidence:g6-second-temple-watchers-reception"
+        item_action = wait.until(EC.visibility_of_element_located((
+            By.CSS_SELECTOR,
+            f'button[data-narrative-focus-id="item:{item_id}"]',
+        )))
         item = item_action.find_element(By.XPATH, "ancestor::article")
-        self.assertIn("Gilgamesh Tablet XI flood comparison", item.text)
+        self.assertIn("Second Temple Watchers reception of Genesis 6", item.text)
+        self.assertIn("Second Temple texts such as 1 Enoch", item.text)
         evidence_details = item.find_element(By.CSS_SELECTOR, ".narrative-explorer-provenance")
-        evidence_details.find_element(By.TAG_NAME, "summary").click()
-        self.assertIn("relationship to Genesis require reconstruction", evidence_details.text)
+        summary = evidence_details.find_element(By.TAG_NAME, "summary")
+        summary.click()
+        self.assertIn("Supporting sources", evidence_details.text)
 
     def test_feature_flagged_explorer_uses_desktop_dock_and_mobile_sheet(self):
         from selenium.webdriver.common.by import By
@@ -1130,7 +1121,11 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
         cards = self.driver.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card")
         self.assertEqual(len(cards), 6)
-        self.assertIn("John 1", self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.assertIn(
+            "John 1",
+            self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").get_attribute("aria-label"),
+        )
+        self.assertNotIn("Current passage:", self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer").text)
         self.assertEqual(len(self.driver.find_elements(By.CSS_SELECTOR, ".narrative-explorer-item")), 0)
         self.assertLessEqual(
             self.driver.execute_script("return document.documentElement.scrollWidth"),
@@ -1175,7 +1170,11 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
         panel = self.driver.find_element(By.ID, "study-panel")
         self.assertEqual(panel.get_attribute("data-companion-state"), "full")
-        self.assertIn("John 1:1", self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.assertIn(
+            "John 1:1",
+            self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").get_attribute("aria-label"),
+        )
+        self.assertNotIn("Current passage:", self.driver.find_element(By.CSS_SELECTOR, ".narrative-explorer").text)
         self.assertLessEqual(
             self.driver.execute_script("return document.documentElement.scrollWidth"),
             self.driver.execute_script("return window.innerWidth"),
@@ -1212,7 +1211,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "return window.BHFStudySelection?.getState?.().selectedVerses?.join(',') === '1,2,3,4,5';",
         ))
 
-        self.driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]').click()
+        self.driver.execute_script(
+            "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
+        )
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
 
         setup = self.driver.execute_async_script("""
@@ -1318,7 +1319,10 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         )))
         inspection = route_article.find_element(By.CSS_SELECTOR, ".narrative-explorer-related-passage-details")
         self.driver.execute_script("arguments[0].open = true;", inspection)
-        self.assertIn("john#claim:john-logos", self.driver.execute_script("return arguments[0].textContent;", inspection))
+        inspection_text = self.driver.execute_script("return arguments[0].textContent;", inspection)
+        self.assertIn("John 1 depicts the Logos", inspection_text)
+        self.assertIn("Cited sources", inspection_text)
+        self.assertNotIn("john#claim:john-logos", inspection_text)
 
         follow_button = route_article.find_element(
             By.CSS_SELECTOR,
@@ -1375,7 +1379,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         ))
 
         overview = self.driver.find_element(By.CSS_SELECTOR, "[data-companion-overview]")
-        self.assertEqual(len(overview.find_elements(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]')), 1)
+        self.assertEqual(len(overview.find_elements(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]')), 0)
         self.assertEqual(len(overview.find_elements(By.CSS_SELECTOR, '[data-companion-resource="places"]')), 0)
         self.assertFalse(overview.find_elements(By.CSS_SELECTOR, "[data-companion-discoveries-section]"))
         self.assertFalse(overview.find_elements(By.CSS_SELECTOR, "[data-companion-locations-section]"))
@@ -1383,7 +1387,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         self.assertFalse(overview.find_elements(By.CSS_SELECTOR, "[data-companion-entities-section]"))
         self.driver.save_screenshot("/tmp/bhf-ui06-after-overview-desktop.png")
 
-        self.driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]').click()
+        self.driver.execute_script(
+            "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
+        )
         geography = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, ".companion-places-locations-reference").text == "Genesis 12:5-9")
         self.assertEqual(
@@ -1401,7 +1407,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "return window.BHFStudyCompanion?.getState?.().resource === null;",
         ))
         wait.until(lambda driver: self.driver.execute_script(
-            "return document.activeElement?.dataset?.companionResource === 'places_locations';",
+            "return Boolean(document.activeElement?.matches?.('[data-companion-reference]'));",
         ))
         self.driver.forward()
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
@@ -1452,12 +1458,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         ))
         wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '.companion-peek:not([hidden])'))).click()
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, "[data-study-companion]").get_attribute("data-companion-state") == "study")
-        mobile_entry = self.driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]')
         self.driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});",
-            mobile_entry,
+            "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
         )
-        mobile_entry.click()
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, ".companion-places-locations-reference").text == "Genesis 12:5-9")
         self.assertLessEqual(
@@ -1471,14 +1474,18 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         back = self.driver.find_element(By.CSS_SELECTOR, "[data-companion-back]")
         back.click()
         wait.until(lambda driver: driver.execute_script("return window.BHFStudyCompanion?.getState?.().resource === null;"))
-        self.driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="places_locations"]').click()
+        wait.until(lambda driver: driver.execute_script(
+            "return Boolean(document.activeElement?.matches?.('[data-companion-reference]'));"
+        ))
+        self.driver.execute_script(
+            "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
+        )
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
         self.driver.switch_to.active_element.send_keys(Keys.ESCAPE)
         wait.until(lambda driver: driver.execute_script("return window.BHFStudyCompanion?.getState?.().resource === null;"))
-        self.assertEqual(
-            self.driver.execute_script("return document.activeElement?.dataset?.companionResource || '';"),
-            "places_locations",
-        )
+        wait.until(lambda driver: driver.execute_script(
+            "return Boolean(document.activeElement?.matches?.('[data-companion-reference]'));"
+        ))
         self.assertLessEqual(
             self.driver.execute_script("return document.documentElement.scrollWidth"),
             self.driver.execute_script("return window.innerWidth"),

@@ -60,13 +60,15 @@ def test_mobile_reader_controls_are_compact_and_search_clear_is_contextual(drive
         };
         """
     )
-    assert abs(layout["bookTop"] - layout["chapterTop"]) <= 2
-    assert layout["bookRight"] < layout["chapterRight"]
+    assert layout["bookTop"] < layout["chapterTop"]
+    assert layout["chapterTop"] - layout["bookTop"] <= 80
+    assert layout["bookRight"] <= layout["clientWidth"]
+    assert layout["chapterRight"] <= layout["clientWidth"]
     assert layout["scrollWidth"] <= layout["clientWidth"]
 
     search_input = driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-input"]')
     clear_button = driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-clear"]')
-    assert search_input.get_attribute("placeholder") == "Search Scripture"
+    assert search_input.get_attribute("placeholder") == "Search Scripture or enter John 3:16"
     assert not clear_button.is_displayed()
 
     search_input.send_keys("beginning")
@@ -185,7 +187,8 @@ def test_reader_responsive_widths_do_not_overflow(driver, wait, base_url, width,
     assert metrics["dockTop"] >= 0
 
     if is_phone:
-        assert abs(metrics["bookTop"] - metrics["chapterTop"]) <= 2
+        assert metrics["bookTop"] < metrics["chapterTop"]
+        assert metrics["chapterTop"] - metrics["bookTop"] <= 80
         assert metrics["verseTop"] < metrics["viewportHeight"]
         assert _hidden_or_absent(driver, '[data-testid="desktop-reader-controls-trigger"]')
         assert _hidden_or_absent(driver, '[data-testid="theme-toggle"]')

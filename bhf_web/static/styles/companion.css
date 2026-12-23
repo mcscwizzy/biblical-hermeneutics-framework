@@ -1664,7 +1664,9 @@ body.companion-sheet-full {
 }
 
 .companion-dig-deeper-subjects button:hover,
-.companion-dig-deeper-subjects button:focus-visible {
+.companion-dig-deeper-subjects button:focus-visible,
+.companion-dig-deeper .companion-dig-deeper-subjects button:hover,
+.companion-dig-deeper .companion-dig-deeper-subjects button:focus-visible {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 5%, var(--surface));
 }
@@ -2370,6 +2372,25 @@ body.companion-sheet-full {
 .companion-narrative-card:hover {
   background: color-mix(in srgb, var(--accent) 13%, var(--surface));
   border-color: var(--accent);
+}
+
+.companion-dig-deeper .companion-narrative-card {
+  color: var(--page-text);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.companion-dig-deeper .companion-narrative-card:hover {
+  color: var(--page-text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+}
+
+.companion-dig-deeper .companion-narrative-card:focus-visible,
+.companion-dig-deeper .companion-narrative-card:focus {
+  color: var(--page-text);
+  border-color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
 }
 
 .companion-narrative-card-icon {

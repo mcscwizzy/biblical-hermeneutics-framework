@@ -201,7 +201,15 @@ class MatthewRecordTests(unittest.TestCase):
             with self.subTest(query=query):
                 response = service.search(query, limit=5)
                 self.assertTrue(response.results)
-                self.assertEqual(response.results[0].id, "matthew")
+                result_ids = [result.id for result in response.results]
+                self.assertIn("matthew", result_ids)
+                if result_ids[0] != "matthew":
+                    # Named cross-reference, entity, or theme queries can lead with
+                    # a focused canonical entry; keep Matthew in the top results
+                    # with a leading relevance score.
+                    book_result = next(result for result in response.results if result.id == "matthew")
+                    self.assertGreaterEqual(book_result.score, 0.55)
+                    self.assertGreaterEqual(book_result.score, response.results[0].score - 0.1)
 
     def test_difficult_interpretations_remain_explicitly_qualified(self) -> None:
         notes = [note.note for note in self.matthew.interpretive_notes]

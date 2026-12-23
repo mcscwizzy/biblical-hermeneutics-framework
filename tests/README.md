@@ -35,7 +35,9 @@ corruption, stale-index, and concurrency tests must keep using the real
 initialization/build APIs directly. See
 [Test infrastructure performance](../docs/testing/test-infrastructure-performance.md)
 for the fixture architecture, invalidation rules, measured timings, and full
-command list.
+command list. The Phase 5D.7A [test failure register](../docs/testing/test-failure-register.md)
+and [test modernization report](../docs/testing/test-modernization-report.md)
+record failure dispositions, owner decisions, and verification results.
 
 - **Fast development:** `node --test tests/frontend/*.test.js` plus focused
   unit/validation tests such as `python -m pytest -q tests/test_reference_detection.py

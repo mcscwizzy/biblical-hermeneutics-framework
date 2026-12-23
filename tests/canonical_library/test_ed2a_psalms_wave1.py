@@ -37,7 +37,9 @@ class Ed2aPsalmsWave1Tests(unittest.TestCase):
         added_ids = set(expected)
         self.assertEqual(9, len(added_ids))
         self.assertTrue(added_ids.issubset(self.evidence))
-        self.assertEqual(10, len(self.evidence))  # Includes the ED-1B Psalm 72 control.
+        # Later Psalms evidence expansion is allowed; the wave and its ED-1B control must remain.
+        self.assertGreaterEqual(len(self.evidence), 10)
+        self.assertIn("psalm-72-royal-justice-setting", self.evidence)
 
         for item_id, reference in expected.items():
             with self.subTest(item=item_id):

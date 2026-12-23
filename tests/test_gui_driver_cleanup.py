@@ -18,6 +18,9 @@ def test_remote_driver_is_quit_when_offline_seed_fails(monkeypatch, tmp_path):
         def set_script_timeout(self, _timeout):
             pass
 
+        def set_window_size(self, *_args):
+            pass
+
         def quit(self):
             self.quit_called = True
 

@@ -13,6 +13,7 @@ import requests
 
 from tests.support.study_db import initialized_database
 from tests.support.ckl import prepared_ckl_index
+from bhf_agent import translation_settings
 from bhf_web import settings as web_settings
 from tests.canonical_library.helpers import make_object, write_library
 from tests.gui.network import gui_test_server_endpoint
@@ -66,6 +67,7 @@ def base_url() -> str:
     original_db_path = web_settings.STUDY_DB_PATH
     original_web_config = web_settings.WEB_CONFIG_PATH
     original_test_mode = web_settings.TEST_MODE
+    original_reader_settings_path = translation_settings.SETTINGS_PATH
     original_ckl_root = os.environ.get("BHF_CKL_ROOT")
     original_ckl_database_path = os.environ.get("BHF_CKL_DATABASE_PATH")
     original_explorer_flag = os.environ.get("BHF_NARRATIVE_EXPLORER_ENABLED")
@@ -93,6 +95,7 @@ def base_url() -> str:
     web_settings.STUDY_DB_PATH = db_path
     web_settings.WEB_CONFIG_PATH = config_path
     web_settings.TEST_MODE = True
+    translation_settings.SETTINGS_PATH = temp_root / "reader-settings.json"
     initialized_database(db_path)
 
     import bhf_agent.ckl as ckl_module
@@ -152,6 +155,7 @@ def base_url() -> str:
     web_settings.STUDY_DB_PATH = original_db_path
     web_settings.WEB_CONFIG_PATH = original_web_config
     web_settings.TEST_MODE = original_test_mode
+    translation_settings.SETTINGS_PATH = original_reader_settings_path
 
 
 @pytest.fixture(scope="session")

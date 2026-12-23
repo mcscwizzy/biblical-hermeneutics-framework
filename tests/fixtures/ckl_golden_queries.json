@@ -63,8 +63,12 @@
           "minimum_score": 0.55
         },
         {
+          "id": "sabbath-theme",
+          "minimum_score": 0.65
+        },
+        {
           "id": "what-is-the-day-of-the-lord",
-          "minimum_score": 0.45
+          "minimum_score": 0.6
         },
         {
           "id": "covenant-renewal-at-shechem",
@@ -81,20 +85,20 @@
           "minimum_score": 0.95
         },
         {
+          "id": "covenant-renewal-at-shechem",
+          "minimum_score": 0.95
+        },
+        {
           "id": "new-covenant",
           "minimum_score": 0.95
         },
         {
-          "id": "covenant-renewal-at-shechem",
+          "id": "covenant-faithfulness",
           "minimum_score": 0.95
         },
         {
           "id": "new-covenant-prophecy",
           "minimum_score": 0.85
-        },
-        {
-          "id": "joshua",
-          "minimum_score": 0.75
         }
       ]
     },
@@ -103,12 +107,12 @@
       "limit": 8,
       "expected_results": [
         {
-          "id": "covenant-renewal-at-shechem",
-          "minimum_score": 0.95
-        },
-        {
           "id": "joshua",
           "minimum_score": 0.85
+        },
+        {
+          "id": "covenant-renewal-at-shechem",
+          "minimum_score": 0.95
         },
         {
           "id": "who-was-abraham",
@@ -133,12 +137,12 @@
           "minimum_score": 0.85
         },
         {
-          "id": "baptism",
-          "minimum_score": 0.8
-        },
-        {
           "id": "creation",
           "minimum_score": 0.6
+        },
+        {
+          "id": "baptism",
+          "minimum_score": 0.75
         },
         {
           "id": "resurrection-theme",
@@ -160,7 +164,7 @@
         },
         {
           "id": "abrahamic-covenant",
-          "minimum_score": 0.95
+          "minimum_score": 0.9
         },
         {
           "id": "covenant-theme",
@@ -215,6 +219,10 @@
           "minimum_score": 0.9
         },
         {
+          "id": "resurrection-doctrine",
+          "minimum_score": 0.7
+        },
+        {
           "id": "covenant-theology",
           "minimum_score": 0.7
         }
@@ -233,11 +241,11 @@
           "minimum_score": 0.8
         },
         {
-          "id": "the-exodus",
+          "id": "sinai-covenant",
           "minimum_score": 0.9
         },
         {
-          "id": "sinai-covenant",
+          "id": "the-exodus",
           "minimum_score": 0.9
         }
       ]

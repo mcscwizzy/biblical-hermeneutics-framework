@@ -108,6 +108,11 @@ the authoritative reviewed research source.
 - [Testing guide](../tests/README.md).
 - [Test infrastructure performance](testing/test-infrastructure-performance.md) —
   fixture reuse, artifact invalidation, tiers, and measured improvements.
+- [Test failure register](testing/test-failure-register.md) — Phase 5D.7A
+  failure dispositions, verification, remaining limitations, and owner decisions.
+- [Test modernization report](testing/test-modernization-report.md) — Phase
+  5D.7A application defect fixes, test/fixture modernization, and observed
+  verification results.
 - [Tooling reference](../tools/README.md).
 - [Examples and sample configurations](../examples/README.md).
 - [Compile the lexicon](compile-lexicon.md).
