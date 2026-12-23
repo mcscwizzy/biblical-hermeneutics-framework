@@ -2230,6 +2230,7 @@
           : "Reviewed research observation";
       const body = resourceBody(title, subtitle);
       appendDiscoveryRelationship(body, discoveryRelationship);
+      if (discoveryRelationship) appendFullRecordHeading(body);
       if (publicBeta) appendDiscoveryField(body, "Public beta disclosure", detail.beta_disclosure || "Public beta research. Not formally reviewed scholarship. Transcript reuse permission is not verified.");
       appendDiscoveryField(body, "Observation", detail.original_explanation);
       appendDiscoveryField(body, "Episode", [

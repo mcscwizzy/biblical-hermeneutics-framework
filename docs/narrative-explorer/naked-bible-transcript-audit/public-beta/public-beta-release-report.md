@@ -147,7 +147,20 @@ Six recorded trails have no eligible public beta steps and are withheld entirely
 - `node --test tests/frontend/*.test.js` — 279 passed.
 - `.venv/bin/python tools/validate.py framework/` — passed (94 modules valid).
 - `BHF_GUI_ARTIFACTS_DIR="$PWD/tests/gui/artifacts/public-beta" .venv/bin/python -m pytest -q -s "tests/gui/test_naked_bible_catalog.py::test_naked_bible_catalog_acceptance[light-390-844-True]" --maxfail=1` — passed; mobile-width Chrome check of the public beta catalogue status.
-- Research detail navigation and attribution/disclosure rendering were verified by the router, trail-reader, library, and API tests above; a full browser journey through a public beta detail page was not separately run.
+- `BHF_GUI_ARTIFACTS_DIR="$PWD/tests/gui/artifacts/public-beta" .venv/bin/python -m pytest -q -s tests/gui/test_naked_bible_public_beta_journey.py --maxfail=1`
+  — 2 passed; desktop Chrome (1365×900) and mobile Chrome (390×844) journeys select
+  John 10:34, open Dig Deeper, open Naked Bible 109, follow “Open the full research
+  record”, verify speaker attribution, episode/source locator, beta disclosure,
+  verification status, qualification, and official source links, then return to
+  John 10:34 with the verse still selected.
+- `node --test tests/frontend/resource-router.test.js` — 41 passed, including the
+  Naked Bible discovery detail full-record heading and focus behavior.
+- Phase 6A follow-up fixed the “Open the full research record” control for Naked
+  Bible discovery details. The Naked Bible detail renderer now adds the
+  `Full research record` heading target used by canonical and archaeology details,
+  so the control scrolls to and focuses the full record instead of doing nothing.
+  This is covered by `tests/frontend/resource-router.test.js` and the permanent
+  Chrome regression test `tests/gui/test_naked_bible_public_beta_journey.py`.
 
 Packaging updated for the new runtime artifact: `MANIFEST.in`, `vercel.json`
 (`functions["bhf_web/app.py"].includeFiles`), and `tests/test_vercel_ckl_index.py`.
