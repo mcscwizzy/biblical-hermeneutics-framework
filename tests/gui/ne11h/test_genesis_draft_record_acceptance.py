@@ -156,7 +156,9 @@ def test_genesis_draft_record_disclosure_and_detail(
         "return window.BHFStudySelection.getState().reference;"
     ) == reference
 
-    detail.find_element(By.CSS_SELECTOR, "[data-native-resource-back]").click()
+    HomePage(driver, wait, base_url).click(
+        '[data-companion-resource-host] [data-native-resource-back]'
+    )
     wait.until(EC.visibility_of_element_located((
         By.CSS_SELECTOR,
         f'[data-companion-resource-host] [data-canonical-id="{record_id}"]',

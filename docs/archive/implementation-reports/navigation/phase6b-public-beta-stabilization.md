@@ -241,6 +241,34 @@ Commands run and results:
   deployment of this branch first. The full multi-browser GUI matrix was not
   run; targeted desktop/mobile Chrome checks above passed.
 
+## PR #106 GUI timeout investigation
+
+PR #106 GUI workflow run `51420079968` stopped after 3 failures and 134 passes:
+
+- `tests/gui/ne11d1/test_ne11d5_responsive_actions.py::test_overview_actions_and_narrative_entry_fit_at_supported_widths_with_explorer_enabled` — timed out at `test_ne11d5_responsive_actions.py:340` waiting for the Study Companion resource to clear after clicking `[data-companion-back]` from Note view.
+- `tests/gui/ne11h/test_genesis_draft_record_acceptance.py::test_genesis_draft_record_disclosure_and_detail[12-genesis-abraham-call-covenant-context-Genesis Abraham Call and Covenant Context-17-46]` — timed out at `test_genesis_draft_record_acceptance.py:160` waiting for the canonical results card after clicking `[data-native-resource-back]`.
+- `tests/gui/test_maps.py::test_mobile_map_details_can_be_closed` — timed out at `tests/gui/pages/maps.py:35` waiting for `[data-testid="map-search-input"]` after `open_maps()`.
+
+Comparison and baseline:
+
+- PR #106 (`a9ad3adb`) differs from the passing PR #105 GUI run (`86f047cf`, run `51414907938`, 254 passed) only in documentation, archive, screenshot, and documentation-tooling files; no application or GUI test code changed.
+- The exact three tests were rerun against clean `master` (`6debf7a9`): `3 passed in 35.29s`. No full regression cycle was run.
+- Failure screenshots showed the pre-click UI unchanged (Note view, canonical detail view, and closed Maps navigator), and failure logs showed HTTP 200 responses with no application or browser console errors. The failures are pre-existing timing/synchronization issues in the GUI tests on mobile/remote Chrome, not regressions from #106.
+
+Test synchronization fixes consolidated on this branch:
+
+- `tests/gui/ne11d1/test_ne11d5_responsive_actions.py` — replaced raw WebDriver clicks in `_exercise_note_and_save_actions` with `HomePage.click`, which waits for target stability, hit-test availability, and running animations during the mobile sheet transition.
+- `tests/gui/ne11h/test_genesis_draft_record_acceptance.py` — replaced the raw `[data-native-resource-back]` click with `HomePage.click` after the responsive viewport checks.
+- `tests/gui/pages/maps.py` — removed the redundant passage-mode `open_map_panel` call before the browse-mode open, check the async `openMapPanel` error result, and wait for the mobile Navigator button to become visible before clicking it.
+
+Targeted verification on this branch:
+
+- `.venv/bin/python -m pytest` on the exact three failed test node IDs — `3 passed in 49.42s`.
+- `.venv/bin/python -m pytest tests/gui/test_maps.py tests/gui/ne11h/test_genesis_draft_record_acceptance.py -q` — `13 passed in 56.45s`.
+- The full GUI workflow was not rerun for this timeout investigation.
+
+PR #106 remained open at the time of this report. After it is merged, synchronize this branch with updated `master`, move this report to the archived navigation docs path, and rerun only affected tests.
+
 ## Remaining limitations
 
 - The production site still serves the pre-stabilization build until this
