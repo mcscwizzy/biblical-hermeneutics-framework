@@ -329,21 +329,22 @@ def _assert_keyboard_order(driver, expected_count):
 
 
 def _exercise_note_and_save_actions(driver, wait):
+    page = HomePage(driver, wait, "")
     selection = "window.BHFStudySelection.getState().reference"
     assert driver.execute_script(f"return {selection};") == "Jonah 1:17"
-    driver.find_element(By.CSS_SELECTOR, '[data-companion-action="note"]').click()
+    page.click('[data-companion-action="note"]')
     wait.until(lambda browser: browser.execute_script(
         "return window.BHFStudyCompanion.getState().resource === 'note';"
     ))
     assert driver.execute_script(f"return {selection};") == "Jonah 1:17"
-    driver.find_element(By.CSS_SELECTOR, "[data-companion-back]").click()
+    page.click("[data-companion-back]")
     wait.until(lambda browser: browser.execute_script(
         "return window.BHFStudyCompanion.getState().resource === null;"
     ))
 
     save = driver.find_element(By.CSS_SELECTOR, '[data-companion-action="save"]')
     wait.until(lambda _browser: save.is_enabled())
-    save.click()
+    page.click('[data-companion-action="save"]')
     wait.until(lambda _browser: save.get_attribute("data-save-state") == "saved")
     assert "Passage Saved" in save.text
     assert not save.is_enabled()

@@ -293,12 +293,12 @@ test("Naked Bible discovery detail keeps its full public beta record reachable f
   const detail = {
     publication_status: "public_beta",
     content_status: "public_beta",
-    beta_disclosure: "Public beta research: independently written from the episode and not formally reviewed scholarship. Transcript reuse permission is not verified.",
+    beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship. Transcript reuse permission is not verified.",
     original_explanation: "Heiser argues that Jesus quotes Psalm 82 to defend his claims about unity with the Father.",
     speaker: "Dr. Michael S. Heiser",
     source_locator: "Official transcript, pp. 4–8",
     evidence_classification: "theological_interpretation",
-    verification_status: {label: "Public beta · not formally reviewed scholarship"},
+    verification_status: {label: "Public beta · AI-assisted · not formally reviewed scholarship"},
     interpretive_qualifications: ["This is Heiser's interpretation of Jesus' argument."],
     episode: {
       episode_number: 109,
@@ -314,7 +314,8 @@ test("Naked Bible discovery detail keeps its full public beta record reachable f
   const content = renderedText(value.host.content);
   assert.match(content, /Why this appears for John 10:34/);
   assert.match(content, /Full research record/);
-  assert.match(content, /Public beta research · not formally reviewed scholarship/);
+  assert.match(content, /Public beta research · AI-assisted · not formally reviewed scholarship/);
+  assert.match(content, /AI-assisted observation drafted from the episode/);
   assert.match(content, /Public beta disclosure/);
   assert.match(content, /Dr\. Michael S\. Heiser/);
   assert.match(content, /Episode 109/);
@@ -1137,12 +1138,12 @@ test("Naked Bible public beta detail shows beta status, disclosure, and preserve
     api: {async requestJson() {
       return {
         id: "nb-beta", publication_status: "public_beta", content_status: "public_beta", review_status: "draft",
-        beta_disclosure: "Public beta research: not formally reviewed scholarship.",
+        beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship.",
         original_explanation: "A qualified public beta explanation.", speaker: "Dr. Michael Heiser",
         source_locator: "Official transcript, pp. 3–4",
         official_source_url: "https://nakedbiblepodcast.com/episode/",
         episode: {episode_number: 249, publication_date: "2020-01-01", title: "Episode 249"},
-        verification_status: {label: "Public beta · not formally reviewed scholarship", open_tasks: []},
+        verification_status: {label: "Public beta · AI-assisted · not formally reviewed scholarship", open_tasks: []},
         interpretive_qualifications: ["The identification remains uncertain."],
         competing_interpretations: ["Another interpretation is possible."],
         scripture_relationships: [{reference: "Psalms 82", relationship_type: "primary_passage"}],
@@ -1151,8 +1152,9 @@ test("Naked Bible public beta detail shows beta status, disclosure, and preserve
   });
   await value.router.open("naked_bible", {detailId: "nb-beta", detailSource: "public"});
   const text = renderedText(value.host.content);
-  assert.match(text, /Public beta research · not formally reviewed scholarship/);
+  assert.match(text, /Public beta research · AI-assisted · not formally reviewed scholarship/);
   assert.match(text, /Public beta disclosure/);
+  assert.match(text, /Public beta · AI-assisted · not formally reviewed scholarship/);
   assert.match(text, /A qualified public beta explanation\./);
   assert.match(text, /Competing interpretation/);
   assert.match(text, /Another interpretation is possible\./);

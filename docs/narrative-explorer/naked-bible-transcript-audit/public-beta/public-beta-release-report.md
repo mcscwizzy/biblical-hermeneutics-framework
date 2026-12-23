@@ -17,8 +17,9 @@ reviewed-only catalogue `bhf_web/data/naked_bible_public.json` remains unchanged
 
 Public beta research is integrated into:
 
-- Dig Deeper passage discoveries (actual independently written explanations, speaker
-  attribution, source locator, interpretive qualifications, and beta disclosure).
+- Dig Deeper passage discoveries (AI-assisted explanations drafted from the
+  episode, speaker attribution, source locator, interpretive qualifications, and
+  beta disclosure).
 - The unified Research Library (passage scope, all-research scope, subject filters,
   source/evidence filters, and full detail navigation).
 - Public research trails (14 trails with at least one eligible public beta step; only
@@ -42,8 +43,11 @@ Public beta research is integrated into:
 
 The separate public beta publication status is `public_beta`. Each public beta
 observation keeps `review_status: "draft"` and `publication_status: "public_beta"`.
-The public interface labels it as public beta research, not formally reviewed
-scholarship, and discloses that transcript reuse permission is not verified.
+The public interface labels each record as AI-assisted public beta research, not
+formally reviewed scholarship, and discloses that transcript reuse permission is
+not verified. Phase 6B updated those disclosures and labels in the artifact,
+service fallbacks, and interface; the counts and eligibility boundaries did not
+change.
 
 ## Excluded observations
 
@@ -165,4 +169,6 @@ Six recorded trails have no eligible public beta steps and are withheld entirely
 Packaging updated for the new runtime artifact: `MANIFEST.in`, `vercel.json`
 (`functions["bhf_web/app.py"].includeFiles`), and `tests/test_vercel_ckl_index.py`.
 The service worker bypasses HTTP caching for public observation detail routes, as it
-already does for research library, trails, and local preview data.
+already does for research library, trails, and local preview data. Phase 6B bumped
+the service-worker shell cache to `v73` so updated labels, feedback links, and
+first-class CKL review-state text replace cached assets after deployment.

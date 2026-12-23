@@ -104,8 +104,9 @@ matching genre module for depth (for example, **Epistle (Letter) Genre Module** 
      of earlier Scripture; its images are not a literal timetable.
 3. **Watch for sub-genres and embedded forms.** A book may shift genres, and
    forms such as **parable**, hymn, genealogy, or proverb appear within larger
-   works. Read a parable for its central point and resist the urge to allegorize
-   every detail.
+   works. Read a parable for its central point and avoid assigning symbolic
+   meanings without textual support; when the passage supplies an explanation,
+   trace its correspondences in context.
 4. **Let genre set expectations, then read accordingly** — but do not let a genre
    label flatten a particular text; confirm the genre from the text itself.
 
@@ -113,7 +114,8 @@ matching genre module for depth (for example, **Epistle (Letter) Genre Module** 
 
 - Interpreting one genre by another's rules (e.g., reading poetry as if it were a
   legal code, or apocalyptic imagery as a literal chronology).
-- Treating every detail of a narrative or parable as a direct command.
+- Treating every detail of a narrative or parable as a direct command, or
+  assigning symbolic meanings without textual support.
 - Reading wisdom sayings as unconditional guarantees.
 - Assigning a genre by assumption rather than from the features of the text.
 

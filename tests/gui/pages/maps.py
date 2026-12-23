@@ -11,7 +11,6 @@ class MapsPage(BasePage):
         self.driver.execute_script(
             """
             window.BHFStudyCompanion.showPersonalResource('map-browser', 'Maps');
-            window.BHFStudyActions.perform('open_map_panel');
             """
         )
         self.wait.until(
@@ -19,7 +18,7 @@ class MapsPage(BasePage):
                 "return typeof window.BHFMaps?.openMapPanel === 'function';"
             )
         )
-        self.driver.execute_async_script(
+        panel_error = self.driver.execute_async_script(
             """
             const done = arguments[0];
             window.BHFMaps.openMapPanel({mode: 'browse'})
@@ -27,11 +26,13 @@ class MapsPage(BasePage):
               .catch((error) => done(String(error)));
             """
         )
+        assert not panel_error, panel_error
         search_inputs = self.driver.find_elements(By.CSS_SELECTOR, '[data-testid="map-search-input"]')
         if not search_inputs or not search_inputs[0].is_displayed():
-            navigator_buttons = self.driver.find_elements(By.CSS_SELECTOR, '[data-map-navigator-open]')
-            if navigator_buttons and navigator_buttons[0].is_displayed():
-                self.click('[data-map-navigator-open]')
+            self.wait.until(
+                EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-map-navigator-open]'))
+            )
+            self.click('[data-map-navigator-open]')
         self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="map-search-input"]')))
         navigator_buttons = self.driver.find_elements(By.CSS_SELECTOR, '[data-map-navigator-open]')
         if navigator_buttons and navigator_buttons[0].get_attribute("aria-expanded") == "true":

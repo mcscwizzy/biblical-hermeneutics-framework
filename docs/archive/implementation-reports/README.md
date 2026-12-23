@@ -18,6 +18,11 @@ Moved from `docs/navigation/` with their screenshots:
 - [Phase 5D.7 release acceptance](navigation/phase5d7-release-acceptance.md)
 - [Phase 5D.7B final release verification](navigation/phase5d7b-final-release-verification.md)
 
+The Phase 6B stabilization report was placed here during synchronization with
+merged PR #106:
+
+- [Phase 6B public beta stabilization](navigation/phase6b-public-beta-stabilization.md)
+
 ## Narrative Explorer phases and audits
 
 Moved from `docs/narrative-explorer/`:

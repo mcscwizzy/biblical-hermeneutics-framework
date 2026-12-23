@@ -24,9 +24,9 @@ EXPLANATION = (
     "makes sense as an argument about his relation to God."
 )
 DISCLOSURE = (
-    "Public beta research: independently written from the episode and not formally reviewed "
-    "scholarship. Transcript reuse permission is not verified. Interpretive qualifications, "
-    "competing interpretations, and official source links are retained."
+    "Public beta research: AI-assisted observation drafted from the episode and not formally "
+    "reviewed scholarship. Transcript reuse permission is not verified. Interpretive "
+    "qualifications, competing interpretations, and official source links are retained."
 )
 
 
@@ -91,6 +91,9 @@ def test_public_beta_research_journey(
 ):
     set_viewport(driver, width, height, mobile)
     page = HomePage(driver, wait, base_url).open().wait_loaded()
+    feedback_links = driver.find_elements(By.CSS_SELECTOR, "[data-app-feedback] a[data-testid^='feedback-']")
+    assert len(feedback_links) == 4
+    assert all("issues/new?template=" in link.get_attribute("href") for link in feedback_links)
     _select_john_10_34(driver, wait, page)
     _open_passage_overview(driver, wait)
 
@@ -119,7 +122,7 @@ def test_public_beta_research_journey(
     _wait_target_clickable(driver, wait, entry_selector)
     entry = driver.find_element(By.CSS_SELECTOR, entry_selector)
     normalized_entry = entry.text.lower()
-    assert "public beta · not formally reviewed" in normalized_entry
+    assert "public beta · ai-assisted · not formally reviewed" in normalized_entry
     assert "heiser argues that jesus quotes psalm 82" in normalized_entry
     assert "transcript reuse permission is not verified" in normalized_entry
     assert "psalm 82" in normalized_entry
@@ -143,7 +146,7 @@ def test_public_beta_research_journey(
 
     detail_text = host.text
     assert EPISODE_TITLE in detail_text
-    assert "Public beta research · not formally reviewed scholarship" in detail_text
+    assert "Public beta research · AI-assisted · not formally reviewed scholarship" in detail_text
     assert "Public beta disclosure" in detail_text
     assert DISCLOSURE in detail_text
     assert "Observation" in detail_text
@@ -157,7 +160,7 @@ def test_public_beta_research_journey(
     assert "Evidence classification" in detail_text
     assert "theological interpretation" in detail_text
     assert "Verification status" in detail_text
-    assert "Public beta · not formally reviewed scholarship" in detail_text
+    assert "Public beta · AI-assisted · not formally reviewed scholarship" in detail_text
     assert "Interpretive qualification" in detail_text
     assert "Heiser's divine-council reading contests the mortal interpretation" in detail_text
     assert "Transcript reuse permission is not verified." in detail_text

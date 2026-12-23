@@ -155,3 +155,34 @@ html[data-theme="dark"] .archaeology-card-image--empty { color: var(--page-muted
 html[data-theme="dark"] .archaeology-detail-image { background: var(--surface-alt); }
 html[data-theme="dark"] [data-archaeology-detail]::backdrop { background: rgb(0 0 0 / 66%); }
 @media (max-width: 600px) { .archaeology-explore .header { display: block; }.archaeology-header-actions { margin-top: 12px; }.archaeology-detail-grid { grid-template-columns: 1fr; gap: 4px; } }
+
+.app-feedback {
+  margin: 24px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.app-feedback-title {
+  margin: 0 0 8px;
+  color: var(--page-text);
+  font-weight: 650;
+}
+
+.app-feedback-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-feedback-links a {
+  color: var(--accent-text);
+}
+
+.app-feedback-note {
+  margin: 10px 0 0;
+}

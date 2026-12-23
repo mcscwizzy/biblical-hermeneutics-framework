@@ -32,14 +32,15 @@ AUDIT_VERSION = "1.0"
 PUBLICATION_STATUS = "public_beta"
 VERBATIM_WINDOW_WORDS = 12
 BETA_DISCLOSURE = (
-    "Public beta research: independently written from the episode and not formally "
-    "reviewed scholarship. Transcript reuse permission is not verified. Interpretive "
-    "qualifications, competing interpretations, and official source links are retained."
+    "Public beta research: AI-assisted observation drafted from the episode and not "
+    "formally reviewed scholarship. Transcript reuse permission is not verified. "
+    "Interpretive qualifications, competing interpretations, and official source links "
+    "are retained."
 )
 BETA_TRAIL_DISCLOSURE = (
-    "Public beta research trail: only eligible public beta observations are shown. "
-    "Recorded steps outside the public beta remain withheld pending review. A research "
-    "trail is a research pathway, not a prescribed theological conclusion."
+    "Public beta research trail: only eligible AI-assisted public beta observations are "
+    "shown. Recorded steps outside the public beta remain withheld pending review. A "
+    "research trail is a research pathway, not a prescribed theological conclusion."
 )
 
 PUBLIC_EPISODE_FIELDS = (
@@ -286,7 +287,7 @@ def _public_episode(episode: Mapping[str, Any]) -> dict[str, Any]:
 
 def _public_beta_observation(observation: Mapping[str, Any], episode: Mapping[str, Any]) -> dict[str, Any]:
     verification = {
-        "label": "Public beta · not formally reviewed scholarship",
+        "label": "Public beta · AI-assisted · not formally reviewed scholarship",
         "publication_status": PUBLICATION_STATUS,
         "human_editorial_approval": "not_reviewed",
         "source_grounding": "Automated source-grounding check recorded; human editorial review remains open.",

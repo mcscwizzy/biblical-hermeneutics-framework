@@ -669,7 +669,8 @@ Pose, do not answer:
 
 - Harmonizing the Gospels in a way that erases Matthew's distinct emphasis.
 - Reading a fulfillment quotation without attending to its source context.
-- Allegorizing the details of parables rather than seeking their point in context.
+- Assigning symbolic meanings to parable details without textual support, or
+  ignoring the explanations the passage itself supplies.
 - Caricaturing the Jewish groups in the narrative instead of reading them in their setting.
 - Treating every narrated act as a direct command for readers today.
 

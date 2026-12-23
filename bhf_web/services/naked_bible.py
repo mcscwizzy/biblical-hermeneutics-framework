@@ -14,9 +14,10 @@ ARCHIVE_PATH = Path(__file__).resolve().parents[1] / "data/naked_bible_public.js
 PUBLIC_BETA_PATH = Path(__file__).resolve().parents[1] / "data/naked_bible_public_beta.json"
 PUBLIC_BETA_STATUS = "public_beta"
 DEFAULT_BETA_DISCLOSURE = (
-    "Public beta research: independently written from the episode and not formally "
-    "reviewed scholarship. Transcript reuse permission is not verified. Interpretive "
-    "qualifications, competing interpretations, and official source links are retained."
+    "Public beta research: AI-assisted observation drafted from the episode and not "
+    "formally reviewed scholarship. Transcript reuse permission is not verified. "
+    "Interpretive qualifications, competing interpretations, and official source links "
+    "are retained."
 )
 
 
@@ -152,7 +153,7 @@ def _passage_record(observation: dict[str, Any], anchors: list[dict[str, Any]]) 
     if beta:
         record["beta_disclosure"] = observation.get("beta_disclosure") or DEFAULT_BETA_DISCLOSURE
         record["verification_status"] = observation.get("verification_status") or {
-            "label": "Public beta · not formally reviewed scholarship",
+            "label": "Public beta · AI-assisted · not formally reviewed scholarship",
             "publication_status": PUBLIC_BETA_STATUS,
             "human_editorial_approval": "not_reviewed",
             "rights_reuse": "Transcript reuse permission is not verified.",

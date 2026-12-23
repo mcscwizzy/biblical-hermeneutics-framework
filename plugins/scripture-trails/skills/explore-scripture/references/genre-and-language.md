@@ -239,8 +239,10 @@ When interpreting Matthew, Mark, Luke, or John, or passages within them.
 3. **Attend to the first-century setting** — Jewish and Greco-Roman
    (see **The Roman Empire (First-Century Setting)**) — and the earlier Scripture the Gospels
    invoke (see **Intertextuality and Scriptural Connections**).
-4. **Interpret parables for their central point** in context, and resist
-   allegorizing every detail.
+4. **Interpret parables for their central point** in context, and avoid
+   assigning symbolic meanings without textual support. When the passage
+   supplies an explanation, trace its correspondences and their function in
+   context before considering further interpretations.
 5. **Distinguish the situation within the story** from the author's purpose in
    telling it to later readers.
 6. **Consult the Greek where it bears on meaning** (see **Koine Greek for Interpretation**)
@@ -249,7 +251,8 @@ When interpreting Matthew, Mark, Luke, or John, or passages within them.
 ### Common errors to avoid
 
 - Collapsing the four Gospels into one harmony that erases each author's emphasis.
-- Allegorizing the details of parables.
+- Assigning symbolic meanings to parable details without textual support, or
+  ignoring correspondences the passage itself supplies.
 - Treating every narrated detail as a direct command for readers today.
 - Ignoring the Old Testament and Second-Temple background the Gospels assume.
 

@@ -141,7 +141,7 @@
       } else if (state.scope === "trails") {
         const disclosure = document.createElement("p");
         disclosure.className = "unified-research-preview-disclosure";
-        disclosure.textContent = "Public beta research trails: not formally reviewed scholarship. Only eligible public beta observations are shown; recorded steps outside the beta remain withheld pending review. Transcript reuse permission is not verified.";
+        disclosure.textContent = "Public beta research trails: AI-assisted observations, not formally reviewed scholarship. Only eligible public beta observations are shown; recorded steps outside the beta remain withheld pending review. Transcript reuse permission is not verified.";
         root.append(disclosure);
       }
       const status = document.createElement("p");
@@ -177,7 +177,7 @@
       if (state.scope !== "passage") {
         const catalogueNote = document.createElement("p");
         catalogueNote.className = "unified-research-catalogue-note";
-        catalogueNote.textContent = "Naked Bible episode catalogue entries do not imply a research observation; passage research includes separately reviewed, publication-eligible observations and clearly labeled public beta research (not formally reviewed scholarship).";
+        catalogueNote.textContent = "Naked Bible episode catalogue entries do not imply a research observation; passage research includes separately reviewed, publication-eligible observations and clearly labeled AI-assisted public beta research (not formally reviewed scholarship). Catalogue-only episodes have no public research observations.";
         root.append(catalogueNote);
       }
     }
@@ -298,7 +298,7 @@
       const status = trail.review_status || trail.status || "draft";
       const publicBeta = trail.status === "public_beta" || trail.publication_status === "public_beta";
       meta.textContent = [
-        publicBeta ? "Public beta · not formally reviewed scholarship" : status === "draft" ? "Draft" : status,
+        publicBeta ? "Public beta · AI-assisted · not formally reviewed scholarship" : status === "draft" ? "Draft" : status,
         trail.draft_only ? "Local editorial preview · not publication eligible" : "",
         trail.connection_type ? trail.connection_type.replaceAll("_", " ") : "",
       ].filter(Boolean).join(" · ");
@@ -329,7 +329,7 @@
       } else if (publicBeta) {
         const beta = document.createElement("p");
         beta.className = "unified-research-draft";
-        beta.textContent = trail.beta_disclosure || "Public beta research trail · not formally reviewed scholarship.";
+        beta.textContent = trail.beta_disclosure || "Public beta research trail: only eligible AI-assisted public beta observations are shown. Not formally reviewed scholarship.";
         article.append(beta);
       }
       const action = button("Open research trail", "unified-research-detail");
@@ -392,6 +392,24 @@
       target.append(list);
     }
 
+    function reviewStateLabel(record) {
+      const review = String(record.review_status || "").toLowerCase().replaceAll("_", " ");
+      if (record.source_id === "canonical_knowledge_library") {
+        if (["approved", "reviewed"].includes(review)) return "Reviewed CKL scholarship";
+        if (review === "in review") return "CKL scholarship · in review";
+        if (review === "unreviewed") return "CKL scholarship · unreviewed";
+        return review ? `CKL scholarship · review status: ${review}` : "CKL scholarship · review status not recorded";
+      }
+      if (record.public_beta || record.content_status === "public_beta") {
+        return "AI-assisted public beta · not formally reviewed scholarship";
+      }
+      if (record.source_id === "naked_bible_podcast") {
+        if (review === "reviewed") return "Reviewed Naked Bible research";
+        return review ? `Naked Bible research · ${review}` : "";
+      }
+      return "";
+    }
+
     function renderRecord(record) {
       const item = document.createElement("li");
       item.className = "unified-research-record";
@@ -402,7 +420,7 @@
       const meta = document.createElement("p");
       meta.className = "unified-research-meta";
       const sourceAttribution = (record.sources || []).map((source) => [source.author, source.title, source.locator].filter(Boolean).join(" · "));
-      meta.textContent = [record.source_label, ...sourceAttribution, record.evidence_classification?.replaceAll("_", " "), ...record.subject_labels].filter(Boolean).join(" · ");
+      meta.textContent = [reviewStateLabel(record), record.source_label, ...sourceAttribution, record.evidence_classification?.replaceAll("_", " "), ...record.subject_labels].filter(Boolean).join(" · ");
       article.append(meta);
       if (record.summary) {
         const summary = document.createElement("p");
@@ -450,7 +468,7 @@
       } else if (record.public_beta || record.content_status === "public_beta") {
         const beta = document.createElement("p");
         beta.className = "unified-research-draft";
-        beta.textContent = `Public beta research · not formally reviewed scholarship. ${record.beta_disclosure || "Transcript reuse permission is not verified."}`;
+        beta.textContent = `Public beta research · AI-assisted · not formally reviewed scholarship. ${record.beta_disclosure || "Transcript reuse permission is not verified."}`;
         article.append(beta);
       }
       const sourceLink = (record.sources || []).find((source) => source?.url);

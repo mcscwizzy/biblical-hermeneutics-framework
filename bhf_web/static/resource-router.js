@@ -2226,12 +2226,12 @@
       const subtitle = detail.editorial_preview
         ? "Local editorial draft · publication eligibility pending"
         : publicBeta
-          ? "Public beta research · not formally reviewed scholarship"
+          ? "Public beta research · AI-assisted · not formally reviewed scholarship"
           : "Reviewed research observation";
       const body = resourceBody(title, subtitle);
       appendDiscoveryRelationship(body, discoveryRelationship);
       if (discoveryRelationship) appendFullRecordHeading(body);
-      if (publicBeta) appendDiscoveryField(body, "Public beta disclosure", detail.beta_disclosure || "Public beta research. Not formally reviewed scholarship. Transcript reuse permission is not verified.");
+      if (publicBeta) appendDiscoveryField(body, "Public beta disclosure", detail.beta_disclosure || "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship. Transcript reuse permission is not verified.");
       appendDiscoveryField(body, "Observation", detail.original_explanation);
       appendDiscoveryField(body, "Episode", [
         detail.episode?.episode_number ? `Episode ${detail.episode.episode_number}` : "",
@@ -2396,6 +2396,20 @@
       body.dataset.canonicalObjectId = String(detail.id || "");
       appendDiscoveryRelationship(body, discoveryRelationship);
       if (discoveryRelationship) appendFullRecordHeading(body);
+      const detailReviewStatus = String(detail.review_status || "").toLowerCase();
+      const detailReviewLabel = ["approved", "reviewed"].includes(detailReviewStatus)
+        ? "Reviewed CKL scholarship"
+        : detailReviewStatus === "in_review"
+          ? "CKL scholarship · in review"
+          : detailReviewStatus === "unreviewed"
+            ? "CKL scholarship · unreviewed"
+            : detail.review_status ? `CKL scholarship · ${humanizeMetadata(detailReviewStatus)}` : "";
+      if (detailReviewLabel) {
+        const review = document.createElement("p");
+        review.className = "companion-summary-meta companion-summary-review-state";
+        review.textContent = detailReviewLabel;
+        body.append(review);
+      }
       if (
         detail.content_status === "draft"
         && detail.review_status === "in_review"
