@@ -43,8 +43,8 @@ Selecting text or opening a verse action menu provides study actions such as:
 - Notes, highlights, and saved studies.
 
 Word study uses generated source-language dictionaries and verse-token data
-when present. If deterministic lexical data is unavailable, BHF should say so
-instead of substituting a confident definition from model memory.
+when present. If deterministic lexical data is unavailable, PLAISIO should say
+so instead of substituting a confident definition from model memory.
 
 ## Navigation on desktop and mobile
 
@@ -69,21 +69,21 @@ self-hosted deployment.
 
 ### Chrome or Edge on desktop
 
-1. Open BHF and wait for the page to finish loading.
+1. Open PLAISIO and wait for the page to finish loading.
 2. Use the install icon in the address bar or the browser menu's app-install
    action.
-3. Confirm that BHF opens in a standalone window.
+3. Confirm that PLAISIO opens in a standalone window.
 
 ### Android
 
-1. Open BHF in Chrome.
-2. Use **Install app** in BHF settings or **Install app / Add to Home screen**
+1. Open PLAISIO in Chrome.
+2. Use **Install app** in PLAISIO settings or **Install app / Add to Home screen**
    from the browser menu.
-3. Launch BHF from the new home-screen icon.
+3. Launch PLAISIO from the new home-screen icon.
 
 ### iPhone or iPad
 
-1. Open BHF in Safari.
+1. Open PLAISIO in Safari.
 2. Tap **Share**.
 3. Choose **Add to Home Screen** and confirm.
 
@@ -93,14 +93,14 @@ iOS uses this manual share flow rather than the Chromium install prompt.
 
 Use the operating system or browser's normal app-uninstall action. Uninstalling
 the icon may leave site data behind. To remove cached packs and local records,
-also clear BHF's storage in the browser's site settings. Export your offline
+also clear PLAISIO's storage in the browser's site settings. Export your offline
 data first if you want to preserve notes, highlights, or saved studies.
 
 ## What works offline
 
 After one successful online load, the service worker caches the application
-shell and static assets. BHF also warms installed translation data and supports
-installable data packs.
+shell and static assets. PLAISIO also warms installed translation data and
+supports installable data packs.
 
 | Capability | Offline behavior |
 |---|---|
@@ -158,7 +158,7 @@ Exported snapshots intentionally exclude provider credentials.
 
 ## Updates and stale content
 
-When a new BHF release changes the service worker, the PWA installs the new
+When a new PLAISIO release changes the service worker, the PWA installs the new
 shell and removes old versioned caches. **App update** also clears rebuildable
 API/offline data so backend changes are fetched again, while preserving local
 records and device-imported translations. Use **Refresh offline data** afterward
@@ -168,7 +168,7 @@ when the shell or installed data packs need to be rebuilt.
 
 - PWA storage belongs to the current browser profile and origin until the user
   explicitly creates a Study Vault or connects a configured cloud provider.
-- Cloud providers receive the encrypted Study Vault, not the passphrase or BHF
+- Cloud providers receive the encrypted Study Vault, not the passphrase or PLAISIO
   AI credentials. Apple Notes and Google Keep receive only the readable copy a
   person explicitly shares.
 - Device-imported translations and offline records are not included in Git or
@@ -197,7 +197,7 @@ installation.
 install or refresh the relevant study, maps, sources, or translation data.
 
 **A PWA update looks stuck:** use **App update**. It clears rebuildable/API
-cache data, checks for a new shell, and reloads the app. Reload all BHF windows
+cache data, checks for a new shell, and reloads the app. Reload all PLAISIO windows
 if one still shows the old shell. Refresh the data packs afterward if needed.
 
 For provider configuration, encryption details, and recovery guidance, see

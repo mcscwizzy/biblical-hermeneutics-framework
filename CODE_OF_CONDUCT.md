@@ -18,8 +18,9 @@ Examples of behavior that contributes to a positive environment include
 demonstrating empathy, respecting differing viewpoints, giving and gracefully
 accepting constructive feedback, and focusing on what is best for the community.
 
-Because this project sits at the intersection of technology and religion, we add
-one explicit standard: **BHF is a methodological project, not a doctrinal one.**
+Because PLAISIO and the Biblical Hermeneutics Framework (BHF) sit at the
+intersection of technology and religion, we add one explicit standard:
+**PLAISIO and BHF are methodological projects, not doctrinal ones.**
 Contributors will hold a wide range of theological convictions. Debate about
 *method* (e.g., how to weigh genre signals) is welcome; using the project to
 advance, attack, or adjudicate any denomination's *doctrine* is not. Disagree

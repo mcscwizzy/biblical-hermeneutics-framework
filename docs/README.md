@@ -1,96 +1,91 @@
 # PLAISIO documentation
 
-PLAISIO is the Bible study workspace built on the Biblical Hermeneutics
-Framework (BHF), available at <https://plaisio-bible.vercel.app/>. Narrative
-Explorer is the primary evidence-exploration experience, with CKL as the
-authoritative reviewed research source.
+PLAISIO is the public beta Bible study workspace at
+<https://plaisio-bible.vercel.app/>, built on the open-source **Biblical
+Hermeneutics Framework (BHF)**. The **Canonical Knowledge Library (CKL)** is the
+authoritative research library behind Narrative Explorer. See the
+[project README](../README.md#plaisio-bhf-and-ckl) for the distinction between
+PLAISIO, BHF, and CKL.
 
-## Getting started
+## Start here
 
+- [PLAISIO README](../README.md) — public beta address, features, screenshots,
+  research coverage, limitations, and acknowledgments.
+- [Contributing guide](../CONTRIBUTING.md) — reporting problems and
+  contributing to PLAISIO, BHF, documentation, or research.
+- [Code of conduct](../CODE_OF_CONDUCT.md) and
+  [Governance & Neutrality Charter](../GOVERNANCE.md).
+- [Changelog](../CHANGELOG.md) and [citation metadata](../CITATION.cff).
+
+## For users
+
+- [Using the PLAISIO website and PWA](web-pwa.md) — public beta address, reader
+  workflow, installation, and offline behavior.
 - [Install and run with Docker](docker.md) — local install, configuration,
-  persistent data, and operations.
-- [Local development](local-development.md) — setup, databases, tests, and
-  package builds.
-- [Website and PWA](web-pwa.md) — public beta address, reader workflow,
-  installation, and offline behavior.
-- [Use with Claude, ChatGPT, or Gemini](how-to-use/claude-chatgpt-gemini.md),
-  [local models](how-to-use/local-models.md), and
-  [small 7B models](how-to-use/small-models-7b.md).
-- [Tyndale Open Study Notes](tyndale-study-notes.md) — active, separately
-  attributed notes service and reader.
+  persistent data, updates, and operations.
 - [Study Vault Sync](study-vault-sync.md) — personal study record backup and
   optional encrypted sync.
+- [Tyndale Open Study Notes](tyndale-study-notes.md) — active, separately
+  attributed notes service and reader.
+- [Word study](word-study.md), [Maps and archaeology](archaeology.md), and
+  [Translation management](translations.md).
+- [PLAISIO visual identity](brand/plaisio.md) — palette, application icons, and
+  visual acceptance.
+- [Use BHF prompt profiles with Claude, ChatGPT, or Gemini](how-to-use/claude-chatgpt-gemini.md),
+  [local models](how-to-use/local-models.md), and
+  [small 7B models](how-to-use/small-models-7b.md).
 
-## Application architecture and UX
+## For developers
 
-- [Architecture](architecture.md) — runtime, evidence flow, services, and
-  packaging boundaries.
+- [PLAISIO architecture](architecture.md) — runtime, evidence flow, services,
+  and packaging boundaries.
+- [Local build and development](local-development.md) — setup, databases,
+  tests, packaging, and maintainer tools.
 - [Frontend and backend routing](deployment-routing.md) — same-origin and
   split-host deployment configuration.
-- [PLAISIO visual identity](brand/plaisio.md) — palette, application icons, and visual acceptance.
-- [Study Companion UI modernization roadmap](study-companion-ui-modernization-roadmap.md) —
-  follow-on Tyndale integration, Narrative Explorer redesign, and verification.
-- [Bible Reader UX Phase 1](bible-reader/phase-1-refinement.md) — Scripture
-  typography, verse selection clarity, calm reader controls, and verification.
-- [Bible Reader UX Phase 2](bible-reader/phase-2-passage-navigation.md) —
-  direct passage references, faster book and chapter navigation, recent
-  passages, and reading-position restoration.
-- [UI-04 integrated reader acceptance](ui-modernization/ui04/01-integrated-reader-acceptance.md),
-  [UI-05 release decision](ui-modernization/ui05/05-release-decision.md),
-  [UI-06 UX change report](ui-modernization/ui06/ux-change-report.md),
-  [UI-07 reader-first research UX](ui-modernization/ui07/ux-change-report.md),
-  and [UI-07A contrast polish](ui-modernization/ui07a/contrast-polish-report.md).
-- [PLAISIO navigation reports](navigation/phase5d4-unified-navigation-implementation.md) —
-  unified navigation, research library, interactive trails, and release
-  acceptance records.
+- [Website and PWA](web-pwa.md) — hosted, self-hosted, and offline boundaries.
+- [UI-07 reader-first research UX](ui-modernization/ui07/ux-change-report.md)
+  and [UI-07A contrast polish](ui-modernization/ui07a/contrast-polish-report.md)
+  — current reader/Study Companion layout and accessibility checks.
 - [Contextual presentation](contextual-presentation.md) and
   [deterministic narration](deterministic_narration.md).
+- [Testing guide](../tests/README.md),
+  [test infrastructure performance](testing/test-infrastructure-performance.md),
+  [test failure register](testing/test-failure-register.md), and
+  [test modernization report](testing/test-modernization-report.md).
+- [Tooling reference](../tools/README.md),
+  [examples and sample configurations](../examples/README.md),
+  [compile the lexicon](compile-lexicon.md), and
+  [local BHF Agent evals](evals.md).
+- [Issue templates](../.github/ISSUE_TEMPLATE/) and
+  [pull request template](../.github/PULL_REQUEST_TEMPLATE.md).
 
-## Research architecture
+## For research contributors
 
-- [Narrative Explorer](narrative-explorer/README.md) — passage routes,
-  evidence navigation, curation inputs, and public research beta labels.
-- [Canonical Knowledge Library](canonical_knowledge_library.md) — CKL source,
-  authoring, retrieval, and governance.
-- [Maps and archaeology](archaeology.md) — catalog, evidence, media rights,
-  provenance, and offline behavior.
-- [Archaeology data quality audit](archaeology-data-quality-audit-2026-12-17.md)
-  and [CKL parent scope integrity audit](ckl-parent-scope-integrity-audit.md).
-- [Lexicon architecture](lexicon-architecture.md), [word study](word-study.md),
-  and [lexicon sources](lexicon-sources.md).
-- [Translation management](translations.md).
-- [Philosophy](philosophy.md), [glossary](glossary.md), and
+- [Philosophy](philosophy.md), [glossary](glossary.md),
+  [style guide](style-guide.md), and
   [framework module specification](module-spec.md).
-
-### PLAISIO research reports
-
-- [Phase 5A research discovery](narrative-explorer/plaisio-phase5a.md) —
-  passage discovery usability findings, improvements, coverage gaps, and tests.
-- [Phase 5B eligibility report](narrative-explorer/plaisio-phase5b-eligibility-report.md) —
-  read-only reason report for the sparse Psalm 82, John 1:1–5, and
-  Revelation 1 discovery records.
-- [Phase 5C Naked Bible research integration](narrative-explorer/plaisio-phase5c.md) —
-  resumable archive inventory workflow, provenance architecture, and current
-  completion status.
-- [Phase 5D.5A research performance](navigation/phase5d5a-research-performance.md) —
-  measured cold-load causes, CKL SQLite index lifecycle, retrieval
-  optimizations, and deployment verification.
-- [Phase 5D.7 release acceptance](navigation/phase5d7-release-acceptance.md) —
-  release-candidate verification, test-infrastructure results, pre-existing
-  failures, and limitations.
-- [Phase 5D.7B final release verification](navigation/phase5d7b-final-release-verification.md) —
-  completed final verification, test-only corrections, Linux-versus-macOS
-  comparison, remaining limitations, and release readiness verdict.
-- [Naked Bible research rights and retrieval](naked-bible-research-rights-and-retrieval.md).
-- [Naked Bible public research beta release report](narrative-explorer/naked-bible-transcript-audit/public-beta/public-beta-release-report.md) —
-  public beta counts, excluded observations, remaining limitations, and verification.
-
-### Feedback workflow
-
-- [Contributing guide](../CONTRIBUTING.md#report-a-problem-with-plaisio) — how to
-  report application bugs, incorrect Scripture associations, source attribution
-  concerns, research inaccuracies, and framework module corrections through
-  GitHub Issues.
+- [Narrative Explorer and PLAISIO research](narrative-explorer/README.md) —
+  passage routes, evidence navigation, curation inputs, and public research
+  beta labels.
+- [Evidence and connection contract](narrative-explorer/03-evidence-and-connection-contract.md)
+  — stable evidence identity, source, and connection rules.
+- [Canonical Knowledge Library](canonical_knowledge_library.md) — CKL source,
+  authoring, retrieval, review states, and governance.
+- [NE-9C scholarly relationship curation](narrative-explorer/ne9c-scholarly-curation.md)
+  and its [final report](narrative-explorer/ne9c-bulk-curation/final-report.md).
+- [NE-10 evidence discovery audit](narrative-explorer/ne10-evidence-discovery-audit.md)
+  and [results](narrative-explorer/ne10-results.md).
+- [Naked Bible research rights and retrieval](naked-bible-research-rights-and-retrieval.md)
+  and the [public beta release report](narrative-explorer/naked-bible-transcript-audit/public-beta/public-beta-release-report.md).
+- [Maps and archaeology](archaeology.md),
+  [archaeology data quality audit](archaeology-data-quality-audit-2026-12-17.md),
+  and [CKL parent scope integrity audit](ckl-parent-scope-integrity-audit.md).
+- [Lexicon architecture](lexicon-architecture.md),
+  [lexicon sources](lexicon-sources.md), [word study](word-study.md), and
+  [translation management](translations.md).
+- [Data retention](bhf-data-retention.md) — what is source data, runtime
+  output, and historical evidence.
 
 ### Evidence depth records
 
@@ -105,54 +100,33 @@ authoritative reviewed research source.
   and [ED-7](evidence-depth/ed7/README.md).
 - [CKL enrichment progress](evidence-depth/ckl-enrichment/README.md).
 
-## Editorial and publication workflows
+## For maintainers
 
-- [Canonical Knowledge Library authoring and review](canonical_knowledge_library.md).
-- [NE-9C scholarly relationship curation](narrative-explorer/ne9c-scholarly-curation.md)
-  and its [final report](narrative-explorer/ne9c-bulk-curation/final-report.md).
-- [NE-7R3 Commentary retirement decision](maintenance/historical-decisions.md).
-- [Data retention](bhf-data-retention.md) — what is source data, runtime
-  output, and historical evidence.
-- [NE-10 evidence discovery audit](narrative-explorer/ne10-evidence-discovery-audit.md)
-  and [results](narrative-explorer/ne10-results.md).
-
-## Development and testing
-
-- [Testing guide](../tests/README.md).
-- [Test infrastructure performance](testing/test-infrastructure-performance.md) —
-  fixture reuse, artifact invalidation, tiers, and measured improvements.
-- [Test failure register](testing/test-failure-register.md) — Phase 5D.7A
-  failure dispositions, verification, remaining limitations, and owner decisions.
-- [Test modernization report](testing/test-modernization-report.md) — Phase
-  5D.7A application defect fixes, test/fixture modernization, and observed
-  verification results.
-- [Tooling reference](../tools/README.md).
-- [Examples and sample configurations](../examples/README.md).
-- [Compile the lexicon](compile-lexicon.md).
-- [Evaluate prompts and models](evals.md).
-- [Contributing guide](../CONTRIBUTING.md) and [style guide](style-guide.md).
-
-## Deployment and operations
-
-- [Docker installation and operations](docker.md).
-- [Frontend and backend routing](deployment-routing.md).
-- [Website and PWA](web-pwa.md).
-- [Translation management](translations.md).
-
-## Maintenance and historical archive
-
-- [Repository cleanup report](maintenance/repository-cleanup-report.md).
-- [Repository modernization report](maintenance/repository-modernization-report.md) —
-  prior cleanup baseline and retention decisions.
-- [Worktree, branch, and disk usage audit](maintenance/git-worktree-disk-audit.md).
+- [Contributing guide](../CONTRIBUTING.md) — feedback workflow, module rules,
+  documentation rules, and release checks.
+- [Governance & Neutrality Charter](../GOVERNANCE.md) and
+  [Code of Conduct](../CODE_OF_CONDUCT.md).
 - [Historical decisions index](maintenance/historical-decisions.md) — Git
-  references for major research and architecture milestones.
-- [Historical implementation archive](archive/README.md) — dated plans and
-  design specifications moved out of the active documentation tree.
+  references for major research and architecture milestones, including NE-7R3
+  Commentary retirement, NE-9C, NE-10, and immutable release tags.
+- [Phase 6B repository and documentation audit](maintenance/phase6b-repository-documentation-audit.md)
+  — what was updated, archived, removed, and retained in this modernization pass.
+- [Repository cleanup report](maintenance/repository-cleanup-report.md),
+  [repository modernization report](maintenance/repository-modernization-report.md),
+  [repository cleanup preflight](maintenance/repository-cleanup-preflight.md),
+  and [worktree, branch, and disk usage audit](maintenance/git-worktree-disk-audit.md).
+- [Historical implementation archive](archive/README.md) — superseded plans,
+  design specifications, and completed implementation/acceptance reports.
+- [Release and packaging workflow](local-development.md#python-package) and
+  [data retention](bhf-data-retention.md).
 
-## Historical documentation policy
+## Historical archive and documentation policy
 
-Historical research decisions, CKL methodology, source identities, and
+The [historical archive](archive/README.md) holds superseded planning material
+and [completed implementation reports](archive/implementation-reports/README.md).
+Git history preserves earlier copies and original paths. Historical research
+decisions, CKL methodology, source identities, evidence records, and
 hermeneutical classification rules remain part of the maintained research
-record. Superseded implementation reports are moved to the historical archive
-or marked as historical snapshots. Git history preserves earlier copies.
+record and are not moved into the archive. Archive files are dated snapshots:
+commands, paths, and phase names inside them describe the state when they were
+written.

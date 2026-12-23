@@ -13,7 +13,7 @@ The reproducible census command was `python3 scripts/audit_narrative_explorer_co
 
 - NE-9C validation passes: **3,925 reviewed relationships** against a 4,061-edge relationship inventory; 408 curated, 1,895 held, and 1,622 excluded. The 408 current NE-9C decisions plus 23 retained object-relationship decisions and 2 evidence decisions give 433 active curated registry identities. These are review counts and identities, not route counts.
 - The NE-10 bridge registry contains **43 verified bridge records**, 44 support-record references, 31 distinct CKL record identities across 19 objects. Every record resolved to its named CKL record, attached sources, and both passage scopes. The registry has 15 direct quotations, 10 later-canonical-reception routes, 7 thematic relationships, 6 interpretive associations, 4 shared literary motifs, and 1 proposed intertextual echo.
-- NE-10 has **7 separate held candidates**. Their status remains held; the audit did not change or promote any candidate. See [the existing NE-10 audit](../ne10-evidence-discovery-audit.md) and [results](../ne10-results.md) for the established record-level rationale.
+- NE-10 has **7 separate held candidates**. Their status remains held; the audit did not change or promote any candidate. See [the existing NE-10 audit](../../../../narrative-explorer/ne10-evidence-discovery-audit.md) and [results](../../../../narrative-explorer/ne10-results.md) for the established record-level rationale.
 
 ## Phase B, C, and D context
 

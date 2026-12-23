@@ -1663,7 +1663,7 @@ def _collect_docs(
         "- Physical coordinates and geometry are never generated. Stored coordinates do not establish site identification.",
         "- Topic trails use explicit stable IDs and authored relationship edges only. Shared terms do not create an intertextual relationship.",
         "- Dynamic map text matches, archaeological text-first matches, and empty resolver results are exact only for the sampled live builds; other per-chapter resolver states remain unknown.",
-        "- Run: `python3 scripts/audit_narrative_explorer_coverage.py --output-dir docs/narrative-explorer/coverage-audit`.",
+        "- Run: `python3 scripts/audit_narrative_explorer_coverage.py --output-dir docs/archive/implementation-reports/narrative-explorer/coverage-audit`.",
     ]
     _write_markdown(output_dir / "02-methodology.md", "\n".join(method))
 
@@ -1994,7 +1994,7 @@ def run_audit(output_dir: Path, study_db_path: Path, repo_root: Path) -> dict[st
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("docs/narrative-explorer/coverage-audit"))
+    parser.add_argument("--output-dir", type=Path, default=Path("docs/archive/implementation-reports/narrative-explorer/coverage-audit"))
     parser.add_argument("--study-db", type=Path, default=DEFAULT_DB_PATH)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args(argv)

@@ -1,6 +1,6 @@
 # UI-03 Reader Acceptance
 
-This report covers the Narrative Explorer redesign on `feat/bhf-narrative-explorer-ux-ui-03`, based on UI-02 at `f4b203de`. The approved [design contract](../../archive/superpowers/specs/2026-10-30-bhf-narrative-explorer-ui-03-design.md) and [implementation plan](../../archive/superpowers/plans/2026-10-30-bhf-narrative-explorer-ui-03.md) use a passage-first overview and focused category views whose state is kept in Companion history. UI-03 changes the reader presentation and navigation only; the projection API and CKL research inputs remain authoritative.
+This report covers the Narrative Explorer redesign on `feat/bhf-narrative-explorer-ux-ui-03`, based on UI-02 at `f4b203de`. The approved [design contract](../../../superpowers/specs/2026-10-30-bhf-narrative-explorer-ui-03-design.md) and [implementation plan](../../../superpowers/plans/2026-10-30-bhf-narrative-explorer-ui-03.md) use a passage-first overview and focused category views whose state is kept in Companion history. UI-03 changes the reader presentation and navigation only; the projection API and CKL research inputs remain authoritative.
 
 ## Reader flow
 

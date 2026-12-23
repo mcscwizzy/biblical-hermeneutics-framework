@@ -1,6 +1,6 @@
 # Compile the Lexicon
 
-BHF does not commit the generated lexical runtime database. Developers build it
+PLAISIO does not commit the generated lexical runtime database. Developers build it
 locally from inspected Open Scriptures source files.
 
 Runtime expects:

@@ -6,7 +6,7 @@ Branch: `plaisio-phase5-release-candidate`
 
 Worktree: `.worktrees/plaisio-phase5-release-candidate`
 
-Baseline: `docs/navigation/phase5d7-release-acceptance.md` (commit `773cb85f`,
+Baseline: `docs/archive/implementation-reports/navigation/phase5d7-release-acceptance.md` (commit `773cb85f`,
 base `d0a5b09a`) recorded 36 non-GUI test failures, 22 failing non-GUI subtests,
 and 23 full non-slow GUI failures. This register records the Phase 5D.7A
 dispositions, verification evidence, remaining limitations, and owner

@@ -1,6 +1,6 @@
 # Word Study
 
-BHF word study support is being built around deterministic Greek and Hebrew
+PLAISIO word study support is being built around deterministic Greek and Hebrew
 data. The model is an explanation layer only; lexical source data comes from
 the local SQLite database.
 
@@ -53,7 +53,7 @@ explanation available in Scholar View.
 
 ## Compact Prompt Context
 
-When a model explanation is requested, BHF should pass compact lexical context,
+When a model explanation is requested, PLAISIO should pass compact lexical context,
 roughly 150-350 tokens by default. It should include source names and cautions,
 but not full lexicon entries, raw XML, SQL, filenames, retrieval scores, or large
 occurrence lists.

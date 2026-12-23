@@ -1,9 +1,9 @@
-# BHF data retention
+# PLAISIO and BHF data retention
 
 This policy distinguishes reviewed research source from generated application
-data and historical development output. CKL is the authoritative research
-source; Narrative Explorer uses its reviewed content and read-only curation
-registries.
+data and historical development output. PLAISIO is the Bible study workspace,
+BHF is its underlying framework, and CKL is the authoritative research source;
+Narrative Explorer uses CKL content and read-only curation registries.
 
 ## Retained source and provenance
 
@@ -51,8 +51,8 @@ The `.gitignore` allowlist names the retained historical evidence trees and
 handoff path; update it only when a reviewed source-retention decision requires
 another input.
 
-The Narrative Explorer relationship inventory at
-`docs/narrative-explorer/connection-audit/03-relationship-inventory.csv` was
+The historical Narrative Explorer relationship inventory (formerly at
+`docs/narrative-explorer/connection-audit/03-relationship-inventory.csv`) was
 removed after deterministic regeneration from CKL. Recreate it with:
 
 ```bash

@@ -69,21 +69,27 @@ Generated BHF Commentary was retired in NE7R3. `/api/bhf-commentary` URLs keep
 HTTP 410 compatibility responses. Current runtime and package inputs do not
 include the generated Commentary corpus or generator.
 
-## Historical research and release records
+## Current research records and governance
 
+- [Evidence and connection contract](03-evidence-and-connection-contract.md)
 - [NE-7R3 retirement audit and reader results](ne7r3/01-commentary-dependency-audit.md)
 - [NE-9C bulk curation final report](ne9c-bulk-curation/final-report.md)
 - [NE-10 evidence discovery audit](ne10-evidence-discovery-audit.md) and
   [NE-10 results](ne10-results.md)
-- [NE-11C1 Jonah / Matthew bridge implementation](ne11c1-jonah-matthew-bridge.md)
-- [NE-11D4 final feature acceptance gate closure](ne11d/13-feature-gate-closure.md)
+- [Naked Bible public beta release report](naked-bible-transcript-audit/public-beta/public-beta-release-report.md)
 - [Historical architecture index](../maintenance/historical-decisions.md)
 
-The numbered `ne7`, `ne8`, and earlier pilot/audit pages describe their
-original checkpoints. Treat them as historical snapshots rather than current
-runtime documentation.
+## Historical implementation reports
+
+Completed implementation, acceptance, performance, and research-pilot reports
+are preserved in the
+[implementation reports archive](../archive/implementation-reports/narrative-explorer/),
+including the numbered NE-2 through NE-11 checkpoints, connection and coverage
+audits, UI-03 acceptance, the Vercel bundle investigation, and the PLAISIO
+Phase 5 research reports. Treat those files as dated snapshots rather than
+current runtime documentation. Git history preserves their original paths.
 
 ## Current reader experience
 
-- [UI-03 reader acceptance, accessibility, and browser journeys](ui03/01-reader-acceptance.md)
-- [UI-03 performance comparison and screenshots](ui03/02-performance-and-visual-results.md)
+- [UI-07 reader-first research UX](../ui-modernization/ui07/ux-change-report.md)
+- [UI-07A contrast polish](../ui-modernization/ui07a/contrast-polish-report.md)

@@ -1,0 +1,54 @@
+name: PLAISIO application bug
+description: Report a problem with the PLAISIO web app (reader, Study Companion, research library, notes, PWA, or offline use).
+title: "[app bug] <short description>"
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a PLAISIO problem. Feedback is public on GitHub:
+        do not include private notes, highlights, vault passphrases, or personal
+        study data.
+  - type: input
+    id: page
+    attributes:
+      label: Page or feature
+      description: Where did the problem occur?
+      placeholder: Reader / Study Companion / Research Library / Notes / PWA / Offline
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the book, chapter, selected verses, and actions that triggered the problem.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      description: Device, operating system, browser, and installed-app or browser-tab mode.
+      placeholder: iPhone 15 / Safari / installed PWA
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included private notes, highlights, vault passphrases, or personal study data.
+          required: true

@@ -13,7 +13,7 @@ without treating old reports or pipeline instructions as current operations.
 | Retire generated BHF Commentary and keep Tyndale | NE7R3 merge `551a998f5c40d6cb4d5e8a1f41db1bfe8f307096`; retirement implementation `7a79f73d7e78490ce7082940ca7f9b551d6bd828` | [NE7R3 dependency audit](../narrative-explorer/ne7r3/01-commentary-dependency-audit.md), [CKL fingerprint investigation](../narrative-explorer/ne7r3/02-ckl-fingerprint-investigation.md), [reader regressions](../narrative-explorer/ne7r3/04-reader-regression-results.md) |
 | NE-9C scholarly relationship curation | Acceptance `0e88d104d66ff70730645387cc0d116727e2ac9e`; merge `c3aba86ec82cfe014c4f596a3c8bb136f2bb8fea` | [NE-9C final report](../narrative-explorer/ne9c-bulk-curation/final-report.md), decision and wave records |
 | NE-10 passage bridge acceptance | Acceptance `21880d8cb6dcac493c13d90ec74c58b6bfb8be87`; merged master `4260e1efdac3d2795b8599b22d837cbb8267e74d` | [NE-10 audit](../narrative-explorer/ne10-evidence-discovery-audit.md), [results](../narrative-explorer/ne10-results.md) |
-| Historical Vercel package-size investigation | Report snapshot in Git through `dd62adf70a0461a74d0769bf46f77b8db191c068` | [Archived Vercel bundle notes](../narrative-explorer/vercel-bundle/README.md) |
+| Historical Vercel package-size investigation | Report snapshot in Git through `dd62adf70a0461a74d0769bf46f77b8db191c068` | [Archived Vercel bundle notes](../archive/implementation-reports/narrative-explorer/vercel-bundle/README.md) |
 
 ## Methodology and classification
 

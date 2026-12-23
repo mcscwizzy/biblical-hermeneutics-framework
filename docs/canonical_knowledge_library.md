@@ -1,6 +1,6 @@
 # Canonical Knowledge Library
 
-CKL is BHF's authoritative, reviewed research source. Narrative Explorer reads
+CKL is the authoritative research source for PLAISIO and BHF. Narrative Explorer reads
 CKL records through the repository and passage-evidence services. NE-9C
 relationship curations and the NE-10 passage bridge registry are separate,
 read-only presentation inputs with their own acceptance and provenance

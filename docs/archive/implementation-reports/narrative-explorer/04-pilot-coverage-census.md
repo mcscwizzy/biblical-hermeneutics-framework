@@ -2,7 +2,7 @@
 
 > Historical pilot census. It records retrieval and route snapshots from the
 > pilot implementation and is not the current NE-9C/NE-10 registry inventory.
-> Use the [current overview](README.md) and current CKL source for present
+> Use the [current overview](../../../narrative-explorer/README.md) and current CKL source for present
 > behavior.
 
 ## Method and scope

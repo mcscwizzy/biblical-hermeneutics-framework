@@ -1,9 +1,12 @@
 # Contributing to PLAISIO and BHF
 
 Thank you for helping build PLAISIO, the Bible study workspace, and the
-open-source Biblical Hermeneutics Framework (BHF) behind it. There are 66 books
-and many historical, literary, and language topics to cover — contributions are
-very welcome.
+open-source Biblical Hermeneutics Framework (BHF) behind it. PLAISIO is the
+application; BHF is the underlying hermeneutical framework; the Canonical
+Knowledge Library (CKL) is the authoritative research library. There are 66
+books and many historical, literary, and language topics to cover —
+contributions are very welcome. See the [documentation index](docs/README.md)
+for audience-based guides.
 
 ## Report a problem with PLAISIO
 
@@ -67,19 +70,29 @@ workflow, see the [local build guide](docs/local-development.md).
 
 ## PR checklist
 
-Your PR description must confirm:
+Complete the items relevant to your change and state what you verified in the
+PR description:
 
-- [ ] `python tools/validate.py framework/` passes.
-- [ ] Frontmatter is complete and the `id` matches `<type>.<slug>`.
-- [ ] All required body sections are present.
+- [ ] Scope is focused; documentation links and documented commands were
+      validated when docs changed.
+- [ ] For BHF modules: `python tools/validate.py framework/` passes,
+      frontmatter is complete and the `id` matches `<type>.<slug>`, all required
+      body sections are present, `requires` / `recommends` reference real module
+      IDs, and cross-references (`[[id]]`) resolve.
 - [ ] Factual claims (history, language, scholarship) are **sourced** or
       **explicitly framed as uncertain** — no invented authorities.
 - [ ] Divided questions present the major views fairly and labeled
       (consensus / majority / minority / speculative).
-- [ ] **Neutrality self-check:** *Does this module tell the reader what to
+- [ ] **Neutrality self-check:** *Does this content tell the reader what to
       believe?* If yes, rewrite it as method.
-- [ ] `requires` / `recommends` reference real module IDs; cross-references
-      (`[[id]]`) resolve.
+- [ ] For PLAISIO app, API, or PWA changes: targeted Python, frontend, or GUI
+      tests pass; private study data and withheld research are not exposed.
+- [ ] For CKL, curation, or research changes: provenance, source identity, and
+      publication eligibility are preserved; CKL integrity checks pass; NE-9C
+      and NE-10 records remain read-only unless the task explicitly requests
+      reviewed curation.
+- [ ] The retired `/api/bhf-commentary` routes keep HTTP 410 behavior and the
+      active Tyndale Open Study Notes service is preserved.
 
 ## Review
 

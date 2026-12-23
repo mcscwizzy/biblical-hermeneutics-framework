@@ -1,7 +1,8 @@
-# Testing BHF
+# Testing PLAISIO and BHF
 
-BHF tests implementation behavior and responsible interpretive method, not a
-required doctrinal conclusion.
+PLAISIO and the Biblical Hermeneutics Framework (BHF) test implementation
+behavior and responsible interpretive method, not a required doctrinal
+conclusion.
 
 ## Run the test suite
 

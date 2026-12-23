@@ -1,12 +1,12 @@
 # Archaeology Evidence
 
-Archaeology is a first-class BHF evidence domain, peer to CKL. It owns sites,
+Archaeology is a first-class PLAISIO evidence domain, peer to CKL. It owns sites,
 artifacts, inscriptions, excavations, dating, uncertainty, media, licensing,
 attribution, provenance, and Scripture relationships. CKL owns curated biblical
 and interpretive context. The domains use stable cross-domain IDs and do not
 duplicate media or evidence prose.
 
-BHF archaeology has three boundaries:
+PLAISIO archaeology has three boundaries:
 
 1. SQLite archaeology records are deterministic evidence and relationship data.
 2. Legacy CKL archaeology objects are compatibility-only references, not the
@@ -107,7 +107,7 @@ type and notes; name-in-text candidates without a recorded link do not become
 passage evidence. The full catalog remains available from its own browse view.
 
 The same two retrieval modes exist for People, Themes, Timeline, and Canonical
-Knowledge: passage mode uses passage context, while Explore BHF mode browses
+Knowledge: passage mode uses passage context, while Explore mode browses
 the larger canonical catalog. Their current views show passage-related counts
 or empty states, but their labels do not make the browse-versus-passage split
 as explicit. This archaeology fix does not change those collections.

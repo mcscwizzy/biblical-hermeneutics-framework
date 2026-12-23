@@ -1,20 +1,21 @@
 # Tyndale Open Study Notes
 
 **Tyndale Companion** displays the independent, published Tyndale Open Study
-Notes beside the BHF Bible reader. It is separate from Scripture, CKL-backed
-**BHF Commentary** shown in BHF Context, and **Compare translations**, which
-shows parallel Bible text. The reader pane works without an AI provider and
-does not automatically inject Tyndale material into BHF answers.
+Notes beside the PLAISIO Bible reader. It is separate from Scripture,
+**Compare translations**, which shows parallel Bible text, and the retired
+generated **BHF Commentary** (whose old `/api/bhf-commentary` routes return
+HTTP 410). The reader pane works without an AI provider and does not
+automatically inject Tyndale material into PLAISIO answers.
 
 ## License and attribution
 
 The supported source is Tyndale Open Study Notes, Copyright © 2022 Tyndale House Publishers, licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): <https://creativecommons.org/licenses/by-sa/4.0/>.
 
-BHF stores this provenance in the commentary database. The generated SQLite file is an adapted storage/format conversion; the underlying commentary wording is not intentionally altered. This source license is separate from BHF's global content license.
+PLAISIO stores this provenance in the commentary database. The generated SQLite file is an adapted storage/format conversion; the underlying commentary wording is not intentionally altered. This source license is separate from the MIT and CC BY 4.0 licenses for the project.
 
 ## Obtain and import the official source
 
-For the standalone importer, obtain the official Tyndale Open Study Notes archive through a lawful source and save it locally. BHF does not scrape a website or download the archive automatically during local imports. The Dockerfile has a separate checksum-pinned build step that downloads the official archive and validates it before creating the image seed database.
+For the standalone importer, obtain the official Tyndale Open Study Notes archive through a lawful source and save it locally. PLAISIO does not scrape a website or download the archive automatically during local imports. The Dockerfile has a separate checksum-pinned build step that downloads the official archive and validates it before creating the image seed database.
 
 From the repository root, run:
 
@@ -24,7 +25,7 @@ From the repository root, run:
   --output .bhf/commentary.sqlite
 ```
 
-The importer inspects the supplied archive, safely rejects ZIP path traversal and symlinks, supports structured JSON/XML/CSV/TSV records, normalizes Bible book names using BHF's Bible logic, preserves source text, and reports entry/anchor counts, recognized books, warnings, and records that could not be mapped. It never calls the network or an LLM.
+The importer inspects the supplied archive, safely rejects ZIP path traversal and symlinks, supports structured JSON/XML/CSV/TSV records, normalizes Bible book names using PLAISIO's Bible logic, preserves source text, and reports entry/anchor counts, recognized books, warnings, and records that could not be mapped. It never calls the network or an LLM.
 
 The official Tyndale Open Study Notes download uses XML files (`BookIntros.xml`, `BookIntroSummaries.xml`, `Profiles.xml`, `StudyNotes.xml`, and `ThemeNotes.xml`) with OSIS-style references such as `Gen.1.1-2.3`; this archive format is supported directly. The publisher's download page is <https://tyndaleopenresources.com/>.
 
@@ -63,7 +64,7 @@ The Bible reader has a labeled, collapsible Tyndale Study Notes companion pane. 
 
 The pane retains the persisted workspace tab ID `commentary` and the
 `/api/commentary/...` compatibility endpoints. This identifier means Tyndale
-Study Notes; it does not refer to BHF Commentary or translation comparison.
+Study Notes; it does not refer to retired BHF Commentary or translation comparison.
 
 The API returns structured entries, anchors, and one source/provenance block. If the database is absent, it returns an ordinary `available: false` response with `reason: commentary_not_installed` and no error page.
 
@@ -71,7 +72,7 @@ Installation and import status are available at `GET /api/commentary/diagnostics
 
 Selecting one verse or a verse range focuses overlapping notes in the chapter pane and scrolls the first match into view. Other chapter notes remain visible. A selection with no matching note leaves the pane usable and does not show an error.
 
-The browser caches the current response and lightly prefetches adjacent chapters. The standard BHF API cache and service worker include commentary responses, so an installed local database can support offline reading after the relevant chapter response has been cached. No AI or network call is required to read an installed/cached resource.
+The browser caches the current response and lightly prefetches adjacent chapters. The standard PLAISIO API cache and service worker include commentary responses, so an installed local database can support offline reading after the relevant chapter response has been cached. No AI or network call is required to read an installed/cached resource.
 
 ## Architecture boundary
 
@@ -98,7 +99,7 @@ to the agent or web configuration after installing the database:
 }
 ```
 
-When enabled, BHF retrieves a small set of locally stored notes only when the
+When enabled, PLAISIO retrieves a small set of locally stored notes only when the
 question explicitly requests Tyndale/commentary/source material or when the
 deterministic coverage pass identifies a narrow historical, cultural, original-
 audience, customs, or difficult-passage gap. Ordinary questions do not receive

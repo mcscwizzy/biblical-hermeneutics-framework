@@ -1,7 +1,7 @@
-# BHF Examples
+# PLAISIO and BHF examples
 
-This directory contains runnable provider configurations, data-tool fixtures,
-and a worked hermeneutics example. Copy an example before adding private keys or
+This directory contains runnable provider configurations for the BHF agent,
+data-tool fixtures, and a worked hermeneutics example. Copy an example before adding private keys or
 machine-specific model names; committed examples must remain secret-free.
 
 ## Agent configurations

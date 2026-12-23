@@ -44,6 +44,6 @@ inside Narrative Explorer for the five existing Companion context summaries,
 and provide secondary access to the existing research libraries and passage
 tools. Preserve direct routes, research services, Narrative Explorer evidence
 and relationship semantics, source disclosures, and feature-disabled access.
-See the [UI-07 design](archive/superpowers/specs/2026-10-31-bhf-study-companion-ui07-design.md),
-[implementation plan](archive/superpowers/plans/2026-10-31-bhf-study-companion-ui07.md),
-and [UX report with browser captures](ui-modernization/ui07/ux-change-report.md).
+See the [UI-07 design](../superpowers/specs/2026-10-31-bhf-study-companion-ui07-design.md),
+[implementation plan](../superpowers/plans/2026-10-31-bhf-study-companion-ui07.md),
+and [UX report with browser captures](../../ui-modernization/ui07/ux-change-report.md).

@@ -1,9 +1,12 @@
 # Governance & Neutrality Charter
 
-This document defines how the Biblical Hermeneutics Framework (BHF) is governed
+This document defines how the Biblical Hermeneutics Framework (BHF) — the
+open-source framework behind the PLAISIO Bible study workspace — is governed
 and — most importantly — the **neutrality charter** that protects the project's
 mission from doctrinal drift. The neutrality charter is the project's
-constitution: when in doubt, it wins.
+constitution: when in doubt, it wins. PLAISIO presents BHF method and Canonical
+Knowledge Library (CKL) research with source identity, evidence, review state,
+and uncertainty; BHF and CKL content remain subject to this charter.
 
 ## 1. Neutrality Charter (the constitution)
 

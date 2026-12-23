@@ -1,4 +1,4 @@
-# BHF UI-07 — Reader-First Research Consolidation
+# PLAISIO UI-07 — Reader-First Research Consolidation
 
 ## UX change
 

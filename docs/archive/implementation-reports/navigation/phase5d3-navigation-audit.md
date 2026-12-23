@@ -189,10 +189,10 @@ The browser access host reported unavailable, and the Docker daemon was not acce
 
 Existing captures:
 
-- [Editorial preview, light, 390 px](../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-light-390.png)
-- [Editorial preview, dark, 390 px](../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-dark-390.png)
-- [Editorial preview, light, 1365 px](../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-light-1365.png)
-- [Editorial preview, dark, 1365 px](../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-dark-1365.png)
+- [Editorial preview, light, 390 px](../../../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-light-390.png)
+- [Editorial preview, dark, 390 px](../../../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-dark-390.png)
+- [Editorial preview, light, 1365 px](../../../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-light-1365.png)
+- [Editorial preview, dark, 1365 px](../../../narrative-explorer/naked-bible-transcript-audit/consolidation/phase5d-browser-captures/naked-bible-editorial-preview-dark-1365.png)
 - [Prior 390 px Study Companion and dock capture](../narrative-explorer/ui03/screenshots/after-genesis-1-mobile.png) (earlier UI03 capture, not recaptured on this branch)
 
 The Mermaid diagrams in this report are the annotated architecture artifacts for this audit. Keep the existing Scripture typography and olive, parchment, and antique-gold identity in implementation. This work does not call for a visual rebrand.

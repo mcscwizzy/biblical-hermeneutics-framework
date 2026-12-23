@@ -1,4 +1,4 @@
-# BHF Archaeology Database — Data Quality & Coverage Audit
+# PLAISIO Archaeology Database — Data Quality & Coverage Audit
 
 **Audit date:** 2026-12-17  
 **Audit mode:** Read-only investigation of the existing data. No code, schema, or database changes were made.
