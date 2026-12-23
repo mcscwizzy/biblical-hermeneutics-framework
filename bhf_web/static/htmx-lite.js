@@ -952,6 +952,10 @@ async function initializeReader() {
   if (!bookSelect.value && defaultBook) {
     bookSelect.value = defaultBook;
   }
+  const initialBookChoice = bookSelect.value;
+  const initialBookChanged = Boolean(initialBookChoice && initialBookChoice !== defaultBook);
+  bookSelect.disabled = true;
+  chapterSelect.disabled = true;
 
   recentPassages = await loadSavedRecentPassages();
   renderRecentPassages();
@@ -971,15 +975,23 @@ async function initializeReader() {
     activeReaderTabId = initialTab?.id || null;
   }
   const activeTab = activeReaderTab();
-  const restoredBook = resolveReaderBookValue(activeTab?.book, bookSelect);
-  if (restoredBook && activeTab) {
-    activeTab.book = restoredBook;
-  } else if (activeTab) {
-    activeTab.book = bookSelect.value || defaultBook;
+  if (activeTab && initialBookChanged) {
+    activeTab.book = initialBookChoice;
     activeTab.chapter = Number(reader.dataset.defaultChapter || 1);
     activeTab.data = null;
     activeTab.selection = null;
     activeTab.verse = null;
+  } else {
+    const restoredBook = resolveReaderBookValue(activeTab?.book, bookSelect);
+    if (restoredBook && activeTab) {
+      activeTab.book = restoredBook;
+    } else if (activeTab) {
+      activeTab.book = bookSelect.value || defaultBook;
+      activeTab.chapter = Number(reader.dataset.defaultChapter || 1);
+      activeTab.data = null;
+      activeTab.selection = null;
+      activeTab.verse = null;
+    }
   }
   populateChapterOptions(bookSelect, chapterSelect);
   readerTabs = readerTabs.map((tab) => {
@@ -1217,6 +1229,8 @@ async function initializeReader() {
   wireAnswerPanelControls(document.querySelector("#answer-panel"));
   wireSaveStudyButtons(document);
   syncMapWorkspaceEmptyState();
+  bookSelect.disabled = false;
+  chapterSelect.disabled = false;
   document.documentElement.dataset.readerReady = "true";
 }
 
