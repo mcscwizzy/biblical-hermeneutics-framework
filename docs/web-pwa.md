@@ -1,9 +1,9 @@
-# Using the Website and PWA
+# Using the PLAISIO website and PWA
 
-The same FastAPI application serves the hosted website, a self-hosted website,
-and the installable Progressive Web App (PWA). The PWA is not a separate native
-application; it is the BHF website installed with a standalone window, service
-worker, browser caches, and IndexedDB storage.
+The same FastAPI application serves the hosted PLAISIO website, a self-hosted
+website, and the installable Progressive Web App (PWA). The PWA is not a
+separate native application; it is the PLAISIO website installed with a
+standalone window, service worker, browser caches, and IndexedDB storage.
 
 Narrative Explorer is the primary passage-evidence exploration experience.
 Generated BHF Commentary was retired in NE7R3 and its old generated routes
@@ -11,12 +11,12 @@ return HTTP 410; the separate Tyndale Open Study Notes reader remains active.
 
 ## Open the website
 
-Use the HTTPS address published by the BHF project maintainer, or open your
-self-hosted address such as <http://localhost:8080>. This repository does not
-currently declare or deploy a canonical production domain.
+The public beta website is <https://plaisio-bible.vercel.app/>. For a local
+install, open your self-hosted address such as <http://localhost:8080>.
 
-Do not treat hostnames found in tests, Git history, screenshots, or personal
-reverse-proxy examples as the official public URL.
+Hostnames in tests, Git history, screenshots, or personal reverse-proxy
+examples are not public addresses. Use the public beta address above or your
+own deployment.
 
 ## Read and study
 
@@ -48,10 +48,10 @@ instead of substituting a confident definition from model memory.
 
 ## Navigation on desktop and mobile
 
-The labeled application dock groups actions by purpose: **Read** (Bible),
-**Study** (Ask, Notes, New note, and saved studies), **Explore** (free BHF
-search, maps, archaeology, and research collections), and **App** (workspace
-restore and settings).
+The labeled application dock groups actions by purpose: **Bible** (the
+Scripture reader), **My Study** (Notes, New note, and saved studies), **Explore**
+(research library, passage research, maps, archaeology, and collections), and
+**More** (workspace restore and settings).
 On larger screens the reader and study workspace remain side by side. On phones
 and compact tablets the dock switches between full-screen reader and workspace
 views while preserving the current passage and selection.
@@ -63,7 +63,9 @@ installed.
 ## Install the PWA
 
 PWA installation requires HTTPS, except browsers treat `localhost` and
-`127.0.0.1` as secure development origins.
+`127.0.0.1` as secure development origins. The public beta site uses HTTPS.
+Installation flow and offline behavior are unchanged from hosted PLAISIO to a
+self-hosted deployment.
 
 ### Chrome or Edge on desktop
 
@@ -114,6 +116,13 @@ installable data packs.
 The `study` and `maps` packs are installed by default after a successful online
 load. The larger `sources` pack is optional and must be installed explicitly
 from the offline controls.
+
+Public beta research from the Naked Bible Podcast is bundled with the
+application and included in the deployment. The service worker does not use
+HTTP caching for research library, trail, or public observation detail routes,
+so those responses stay current when the device is online. Public beta
+observations are labeled as not formally reviewed scholarship, and transcript
+reuse permission is not verified.
 
 ## Manage offline storage
 
@@ -170,6 +179,13 @@ when the shell or installed data packs need to be rebuilt.
   highlights, and saved studies are treated as device-local PWA records.
 - Optional agent conversation memory is a separate server setting and is off
   by default.
+
+## Report a problem
+
+Use [GitHub Issues](https://github.com/mcscwizzy/biblical-hermeneutics-framework/issues)
+to report an application bug, an incorrect Scripture association, a source
+attribution concern, or a research inaccuracy. Do not include private notes,
+highlights, vault passphrases, or personal study records in an issue.
 
 ## Troubleshooting
 

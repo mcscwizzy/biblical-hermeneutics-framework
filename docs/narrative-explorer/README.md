@@ -1,9 +1,28 @@
-# Narrative Explorer
+# Narrative Explorer and PLAISIO research
 
-Narrative Explorer is BHF's primary passage and evidence exploration
+Narrative Explorer is PLAISIO's primary passage and evidence exploration
 experience. It presents CKL-backed evidence and relationships for the selected
 passage, with source identity, connection type, uncertainty, and provenance.
 The Canonical Knowledge Library is the authoritative research source.
+
+## Research labels
+
+Public research interfaces distinguish three different states:
+
+- **Reviewed CKL scholarship** — CKL records and reviewed curation data with
+  their source identity and provenance.
+- **Public beta research** — audited Naked Bible Podcast observations with
+  `review_status: "draft"` and `publication_status: "public_beta"`. They are
+  labeled as not formally reviewed scholarship and disclose that transcript
+  reuse permission is not verified.
+- **Catalogue-only episodes** — episode metadata with no published research.
+  A catalogue entry does not imply that an episode has been researched or that
+  a research observation exists.
+
+The Naked Bible public beta currently exposes 334 observations from 306
+episodes and 14 trails (52 of 134 recorded trail steps available). The formal
+reviewed-only Naked Bible projection contains 479 catalogue episodes and 0
+reviewed observations. See the [public beta release report](naked-bible-transcript-audit/public-beta/public-beta-release-report.md).
 
 ## Passage route and navigation
 
@@ -24,12 +43,23 @@ read-only inputs. They preserve the reviewed relationship, direction,
 eligibility, identity, held-candidate state, and provenance. They do not replace
 CKL objects or add evidence during display.
 
+## Research Library and interactive trails
+
+The unified Research Library searches passage and all-research scopes with
+subject, source, and evidence filters. Public research trails expose only
+eligible public beta steps, while preserving the recorded step count and the
+number of withheld steps. Trail and observation details carry their own review
+and disclosure labels.
+
 ## Neighboring study features
 
 Narrative Explorer shares the Bible reader with translations, Maps and
 Archaeology, Greek/Hebrew word study, Tyndale Open Study Notes, personal notes
 and highlights, saved studies, and offline packs. Tyndale is a separate
 attributed notes service.
+
+Report an incorrect Scripture association, a source attribution concern, or a
+research inaccuracy through [GitHub Issues](../../CONTRIBUTING.md#report-a-problem-with-plaisio).
 
 Generated BHF Commentary was retired in NE7R3. `/api/bhf-commentary` URLs keep
 HTTP 410 compatibility responses. Current runtime and package inputs do not

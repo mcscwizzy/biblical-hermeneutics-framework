@@ -13,6 +13,15 @@ frontmatter. See [`docs/architecture.md`](docs/architecture.md#versioning).
 
 ### Added
 
+- **PLAISIO public beta** — public launch at <https://plaisio-bible.vercel.app/>,
+  with the Bible reader, Study Companion and Dig Deeper, unified Research
+  Library, interactive research trails, Naked Bible Podcast public research
+  beta (334 public beta observations from 306 episodes across 14 trails, clearly
+  labeled as not formally reviewed scholarship), personal notes and highlights,
+  and installable PWA offline support.
+- **PLAISIO documentation** — public README, docs index, architecture,
+  contributing feedback workflow, and PWA guidance now describe PLAISIO, the
+  public beta address, and the Naked Bible public research beta labels.
 - **Scripture Trails standalone plugin pipeline**: added a deterministic,
   source-tracked build for a skills-only conversational Bible exploration
   plugin, with modular BHF references, ZIP validation, checksum generation,

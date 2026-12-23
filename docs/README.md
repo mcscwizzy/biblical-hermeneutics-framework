@@ -1,8 +1,9 @@
-# BHF documentation
+# PLAISIO documentation
 
-PLAISIO is the Bible study workspace built on the Biblical Hermeneutics Framework (BHF).
-Narrative Explorer is the primary evidence-exploration experience, with CKL as
-the authoritative reviewed research source.
+PLAISIO is the Bible study workspace built on the Biblical Hermeneutics
+Framework (BHF), available at <https://plaisio-bible.vercel.app/>. Narrative
+Explorer is the primary evidence-exploration experience, with CKL as the
+authoritative reviewed research source.
 
 ## Getting started
 
@@ -10,8 +11,8 @@ the authoritative reviewed research source.
   persistent data, and operations.
 - [Local development](local-development.md) — setup, databases, tests, and
   package builds.
-- [Website and PWA](web-pwa.md) — reader workflow, installation, and offline
-  behavior.
+- [Website and PWA](web-pwa.md) — public beta address, reader workflow,
+  installation, and offline behavior.
 - [Use with Claude, ChatGPT, or Gemini](how-to-use/claude-chatgpt-gemini.md),
   [local models](how-to-use/local-models.md), and
   [small 7B models](how-to-use/small-models-7b.md).
@@ -48,7 +49,7 @@ the authoritative reviewed research source.
 ## Research architecture
 
 - [Narrative Explorer](narrative-explorer/README.md) — passage routes,
-  evidence navigation, and curation inputs.
+  evidence navigation, curation inputs, and public research beta labels.
 - [Canonical Knowledge Library](canonical_knowledge_library.md) — CKL source,
   authoring, retrieval, and governance.
 - [Maps and archaeology](archaeology.md) — catalog, evidence, media rights,
@@ -83,6 +84,13 @@ the authoritative reviewed research source.
 - [Naked Bible research rights and retrieval](naked-bible-research-rights-and-retrieval.md).
 - [Naked Bible public research beta release report](narrative-explorer/naked-bible-transcript-audit/public-beta/public-beta-release-report.md) —
   public beta counts, excluded observations, remaining limitations, and verification.
+
+### Feedback workflow
+
+- [Contributing guide](../CONTRIBUTING.md#report-a-problem-with-plaisio) — how to
+  report application bugs, incorrect Scripture associations, source attribution
+  concerns, research inaccuracies, and framework module corrections through
+  GitHub Issues.
 
 ### Evidence depth records
 

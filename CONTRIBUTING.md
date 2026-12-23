@@ -1,8 +1,30 @@
-# Contributing to BHF
+# Contributing to PLAISIO and BHF
 
-Thank you for helping build a responsible, denomination-neutral hermeneutics
-framework. There are 66 books and many historical, literary, and language
-topics to cover — contributions are very welcome.
+Thank you for helping build PLAISIO, the Bible study workspace, and the
+open-source Biblical Hermeneutics Framework (BHF) behind it. There are 66 books
+and many historical, literary, and language topics to cover — contributions are
+very welcome.
+
+## Report a problem with PLAISIO
+
+Use the GitHub issue forms to report public beta problems. Do not include
+private notes, highlights, vault passphrases, or personal study records.
+
+- **Application bug** — a reader, Study Companion, research library, trail,
+  notes, PWA, or offline defect. Include the page, device or browser, steps to
+  reproduce, and what you expected.
+- **Incorrect Scripture association** — a passage or research record connected
+  to the wrong Scripture reference or an unsupported connection. Include the
+  record or page and a source when available.
+- **Source attribution concern** — missing, incorrect, or unclear attribution,
+  provenance, or rights information.
+- **Research inaccuracy** — a factual or interpretive problem in a research
+  record. Quote the text and include supporting sources.
+- **Module correction** — a factual error in an existing framework module.
+  A source is required.
+
+Issue templates are in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/).
+Issue reports are public; remove personal information before submitting.
 
 Before anything else, read the **[Neutrality Charter](GOVERNANCE.md#1-neutrality-charter-the-constitution)**.
 It is the one rule everything else serves: *BHF teaches method, never doctrine.*
@@ -12,11 +34,13 @@ workflow, see the [local build guide](docs/local-development.md).
 
 ## Ways to contribute
 
+- **Report a PLAISIO bug or research concern** through the issue forms above.
 - **Add a module** (a genre, book, context, or language module).
 - **Correct a factual error** in an existing module (open a *Module correction*
   issue and include a source).
 - **Improve docs, examples, or rubrics.**
-- **Improve the tooling** (`tools/`).
+- **Improve the tooling** (`tools/`) or the deterministic web application
+  (`bhf_web/`).
 
 ## Adding or editing a module
 
@@ -62,6 +86,14 @@ Your PR description must confirm:
 New modules require **2 maintainer approvals**, one being an explicit
 neutrality + sourcing review (see [GOVERNANCE.md](GOVERNANCE.md#3-review-process)).
 Be patient and responsive to review feedback — the bar is high on purpose.
+
+## Documentation changes
+
+Verify relative Markdown links and documented commands after editing docs.
+Keep public research labels accurate: reviewed CKL scholarship, public beta
+research observations (not formally reviewed scholarship), and catalogue-only
+podcast episodes are different states. Do not publish withheld research
+observations or revise scholarly claims without evidence and editorial review.
 
 ## Release and packaging changes
 
