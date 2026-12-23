@@ -16,6 +16,11 @@ PROFILES = (
     "profiles/standard.md",
     "profiles/scholar.md",
 )
+SCRIPTURE_TRAILS_REFERENCES = (
+    "plugins/scripture-trails/skills/explore-scripture/references/genre-and-language.md",
+    "plugins/scripture-trails/skills/explore-scripture/references/interpretive-method.md",
+    "plugins/scripture-trails/skills/explore-scripture/references/passage-guides.md",
+)
 
 
 def _normalized(path: str) -> str:
@@ -49,3 +54,10 @@ def test_generated_profiles_include_updated_parable_method_guidance():
         assert "without textual support" in text, path
     scholar = _normalized("profiles/scholar.md")
     assert "trace its correspondences and their function in context" in scholar
+
+
+def test_scripture_trails_generated_references_match_updated_parable_guidance():
+    for path in SCRIPTURE_TRAILS_REFERENCES:
+        text = _normalized(path)
+        assert "without textual support" in text, path
+        assert "Allegorizing the details of parables" not in text, path

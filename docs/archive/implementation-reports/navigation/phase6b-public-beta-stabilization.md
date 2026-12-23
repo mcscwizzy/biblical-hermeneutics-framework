@@ -110,6 +110,12 @@ The wording remains denomination-neutral: it specifies what to do with textual
 support and passage-supplied explanations, without ruling on any tradition's
 interpretation of a particular parable.
 
+- Rebuilt generated Scripture Trails plugin references with
+  `tools/build_scripture_trails.py --build`: `genre-and-language.md`,
+  `interpretive-method.md`, `passage-guides.md`, and
+  `source-module-manifest.json` now match the updated framework modules and
+  provenance hashes.
+
 ### Feedback workflow
 
 - Added four GitHub issue forms under `.github/ISSUE_TEMPLATE/`:
@@ -176,7 +182,8 @@ New or updated regression coverage:
 
 - `tests/test_framework_parables.py` — checks that all updated parable modules
   require textual support, follow passage-supplied explanations, avoid the old
-  blanket allegorizing wording, and propagate into all generated profiles.
+  blanket allegorizing wording, and propagate into all generated profiles and
+  Scripture Trails references.
 - `tests/test_public_beta_feedback.py` — checks the four issue forms (including
   privacy requirements), app-shell feedback links, and catalogue feedback
   links and AI-assisted notice.
@@ -198,6 +205,12 @@ Commands run and results:
   committed public beta artifact and audit manifest match the deterministic
   rebuild.
 - `.venv/bin/python tools/validate.py framework/` — `OK — 94 module(s) valid.`
+- `.venv/bin/python tools/build_scripture_trails.py --build` — regenerated
+  plugin references and provenance for the updated framework modules.
+- `.venv/bin/python tools/build_scripture_trails.py --check` and `--validate`
+  — `OK — Scripture Trails workspace is valid.`
+- `.venv/bin/python -m pytest tests/test_scripture_trails_build.py -q` —
+  33 passed.
 - `.venv/bin/python -m pytest tests/test_framework_parables.py
   tests/test_public_beta_feedback.py tests/test_naked_bible_public_beta.py
   tests/test_naked_bible_public_projection.py tests/test_research_trails.py
@@ -245,10 +258,12 @@ Commands run and results:
 - No new AI capability or live provider dependency was introduced.
 - `robots.txt`/`sitemap.xml` and the passphrase-dialog console warning remain
   open low-severity items.
-- The separate documentation PR (`#105`, branch `docs/plaisio-public-beta`)
+- The repository documentation modernization (`#106`, superseding `#105`)
   covers PLAISIO-first README/docs and feedback guidance. Final merge order
-  should align its public beta wording with the AI-assisted labels and CKL
-  review-state description from this branch.
+  should synchronize this branch after `#106` is merged, keep the shared
+  feedback issue forms from updated `master`, and align the public beta wording
+  with the AI-assisted labels and CKL review-state description from this
+  branch.
 
 ## Recommendations for Phase 6C
 
