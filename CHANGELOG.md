@@ -47,6 +47,12 @@ version (also in [`VERSION`](VERSION)); each module additionally carries its own
 
 ### Changed
 
+- Completed the repository rename integration audit for `mcscwizzy/plaisio`:
+  updated active repository URLs in documentation, citation metadata, issue
+  templates, plugin metadata, feedback links, and tests; preserved historical
+  records, package compatibility names, CKL provenance, and the production
+  domain; recorded findings in the
+  [repository rename audit](docs/maintenance/plaisio-repository-rename-audit.md).
 - Moved verified superseded implementation, acceptance, and research-pilot
   reports into the structured [historical archive](docs/archive/implementation-reports/README.md)
   and updated relative links; active NE-7R3, NE-9C, NE-10, Naked Bible public
@@ -229,6 +235,6 @@ version (also in [`VERSION`](VERSION)); each module additionally carries its own
 - **Tests:** behavioral rubric (`core-behaviors`) + Romans fixture.
 - **Licensing:** dual CC BY 4.0 (content) + MIT (code).
 
-[Unreleased]: https://github.com/mcscwizzy/biblical-hermeneutics-framework/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/mcscwizzy/biblical-hermeneutics-framework/releases/tag/v0.2.0
-[0.1.0]: https://github.com/mcscwizzy/biblical-hermeneutics-framework/releases/tag/v0.1.0
+[Unreleased]: https://github.com/mcscwizzy/plaisio/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/mcscwizzy/plaisio/releases/tag/v0.2.0
+[0.1.0]: https://github.com/mcscwizzy/plaisio/releases/tag/v0.1.0

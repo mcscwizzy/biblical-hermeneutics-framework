@@ -10,8 +10,8 @@ container build to create the CKL, lexical, and Tyndale runtime databases.
 - Node.js only when running the JavaScript frontend tests.
 
 ```bash
-git clone https://github.com/mcscwizzy/biblical-hermeneutics-framework.git
-cd biblical-hermeneutics-framework
+git clone https://github.com/mcscwizzy/plaisio.git
+cd plaisio
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip

@@ -9,7 +9,7 @@ records each source module's identifier, version, repository-relative source
 path, SHA-256 hash, and packaged reference files.
 
 Attribution: Biblical Hermeneutics Framework contributors, “Biblical
-Hermeneutics Framework,” [source repository](https://github.com/mcscwizzy/biblical-hermeneutics-framework),
+Hermeneutics Framework,” [source repository](https://github.com/mcscwizzy/plaisio),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Changes were made by selecting, adapting, reorganizing, and formatting the
 methodology for Scripture Trails. The BHF project and contributors do not

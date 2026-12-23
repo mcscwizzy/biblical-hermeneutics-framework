@@ -182,7 +182,7 @@ when the shell or installed data packs need to be rebuilt.
 
 ## Report a problem
 
-Use [GitHub Issues](https://github.com/mcscwizzy/biblical-hermeneutics-framework/issues)
+Use [GitHub Issues](https://github.com/mcscwizzy/plaisio/issues)
 to report an application bug, an incorrect Scripture association, a source
 attribution concern, or a research inaccuracy. Do not include private notes,
 highlights, vault passphrases, or personal study records in an issue.

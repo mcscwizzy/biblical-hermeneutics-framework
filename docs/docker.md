@@ -30,8 +30,8 @@ docker compose version
 Clone and configure the repository:
 
 ```bash
-git clone https://github.com/mcscwizzy/biblical-hermeneutics-framework.git
-cd biblical-hermeneutics-framework
+git clone https://github.com/mcscwizzy/plaisio.git
+cd plaisio
 cp .env.example .env
 ```
 
