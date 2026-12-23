@@ -77,6 +77,9 @@ the authoritative reviewed research source.
 - [Phase 5D.7 release acceptance](navigation/phase5d7-release-acceptance.md) —
   release-candidate verification, test-infrastructure results, pre-existing
   failures, and limitations.
+- [Phase 5D.7B final release verification](navigation/phase5d7b-final-release-verification.md) —
+  completed final verification, test-only corrections, Linux-versus-macOS
+  comparison, remaining limitations, and release readiness verdict.
 - [Naked Bible research rights and retrieval](naked-bible-research-rights-and-retrieval.md).
 
 ### Evidence depth records
