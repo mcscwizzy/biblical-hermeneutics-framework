@@ -3,7 +3,8 @@ from __future__ import annotations
 import json
 
 from bhf_agent.archaeology_import import FixtureArchaeologyMediaProvider, import_archaeology_manifest
-from bhf_agent.study_db import initialize_database, list_archaeology_media
+from bhf_agent.study_db import list_archaeology_media
+from tests.support.study_db import initialized_database
 
 
 def test_fixture_import_is_manifest_driven_and_uses_normalized_license(tmp_path) -> None:
@@ -33,7 +34,7 @@ def test_fixture_import_is_manifest_driven_and_uses_normalized_license(tmp_path)
         ),
         encoding="utf-8",
     )
-    initialize_database(database)
+    initialized_database(database)
 
     imported = import_archaeology_manifest(
         manifest,
@@ -73,7 +74,7 @@ def test_manifest_import_is_idempotent_for_reviewed_seeded_media(tmp_path) -> No
         ),
         encoding="utf-8",
     )
-    initialize_database(database)
+    initialized_database(database)
 
     imported = import_archaeology_manifest(
         manifest,

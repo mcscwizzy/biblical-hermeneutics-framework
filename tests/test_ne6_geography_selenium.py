@@ -13,6 +13,8 @@ from pathlib import Path
 from urllib.request import urlopen
 from unittest.mock import patch
 
+from bhf_agent.runtime_paths import RUNTIME_DATA_PATHS
+
 try:
     from uvicorn import Config, Server
     from selenium import webdriver
@@ -29,8 +31,22 @@ except ImportError:  # pragma: no cover - local browser/dependency availability
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDY_DB = Path.home() / "Documents" / "github" / "biblical-hermeneutics-framework" / ".bhf-data" / "study.sqlite"
-GECKODRIVER = Path.home() / ".cache/selenium/geckodriver/linux64/0.37.1/geckodriver"
+STUDY_DB = RUNTIME_DATA_PATHS.study_db_path.resolve()
+
+
+def _resolve_geckodriver() -> Path | None:
+    configured = os.environ.get("BHF_GECKODRIVER", "").strip()
+    if configured:
+        path = Path(configured).expanduser()
+        return path if path.is_file() else None
+    found = shutil.which("geckodriver")
+    if found:
+        return Path(found)
+    legacy = Path.home() / ".cache/selenium/geckodriver/linux64/0.37.1/geckodriver"
+    return legacy if legacy.is_file() else None
+
+
+GECKODRIVER = _resolve_geckodriver()
 NE6V_PLACE_ID = "ne6v_synthetic_place_001"
 NE6V_ROUTE_ID = "ne6v_synthetic_route_001"
 
@@ -124,6 +140,7 @@ def _install_ne6v_map_fixture(
         const fixtureMetadata = {
           test_fixture: true,
           source_name: 'Synthetic test data only (NE-6V acceptance)',
+          license: 'Test-only fixture',
           physical_identification_status: 'established',
         };
         const makeProjectionItem = ({kind, itemId, recordId, title, coordinates, geometry, navigationKind}) => ({
@@ -220,7 +237,8 @@ def _install_ne6v_map_fixture(
           const projection = await response.clone().json();
           projection.items.push(placeItem, routeItem);
           const geography = projection.sections.find((section) => section.id === 'biblical_geography');
-          geography.item_ids = Array.from(new Set([...(geography.item_ids || []), placeItemId, routeItemId]));
+          // Keep both synthetic records visible in the two-item reader preview.
+          geography.item_ids = [placeItemId, routeItemId];
           geography.state = 'available';
           geography.source_domains = Array.from(new Set([...(geography.source_domains || []), 'test_only_fixture']));
           const mapCoverage = projection.coverage.find((entry) => entry.domain === 'maps');
@@ -285,7 +303,7 @@ def _read_http_body(url: str) -> tuple[bytes, dict[str, object]]:
 
 
 @unittest.skipUnless(
-    webdriver is not None and shutil.which("firefox") and GECKODRIVER.is_file(),
+    webdriver is not None and shutil.which("firefox") and GECKODRIVER is not None,
     "Firefox, geckodriver, selenium, uvicorn, and the web dependencies are required.",
 )
 class NE6FirefoxIntegrationTests(unittest.TestCase):
@@ -300,33 +318,37 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
             "BHF_CKL_ROOT": str(ROOT / "framework" / "canonical_library"),
         })
         cls._environment_patch.start()
-        from bhf_agent.study_db import require_current_study_database
-        from bhf_agent.db.connection import connect
-        from bhf_web import app as web_app_module
+        try:
+            from bhf_agent.study_db import require_current_study_database
+            from bhf_agent.db.connection import connect
+            from bhf_web import app as web_app_module
 
-        cls._web_app_module = web_app_module
-        cls._database_path = require_current_study_database(STUDY_DB)
-        with connect(cls._database_path) as connection:
-            if connection.execute("PRAGMA query_only").fetchone()[0] != 1:
-                raise AssertionError("BHF_STUDY_DB_READ_ONLY=1 did not guard the configured study database.")
-            cls._study_schema_version = connection.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0]
-        with sqlite3.connect(cls._database_path.as_uri() + "?mode=ro", uri=True) as connection:
-            if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
-                raise AssertionError("The configured study database did not pass integrity_check.")
-        cls._database_sha256 = hashlib.sha256(cls._database_path.read_bytes()).hexdigest()
-        cls._app = web_app_module.create_app()
-        cls._port = _free_port()
-        cls._base_url = f"http://127.0.0.1:{cls._port}"
-        cls._server_runner = Server(Config(
-            cls._app,
-            host="127.0.0.1",
-            port=cls._port,
-            log_level="warning",
-            access_log=False,
-        ))
-        cls._thread = threading.Thread(target=cls._server_runner.run, daemon=True)
-        cls._thread.start()
-        _wait_for_url(cls._base_url + "/api/health")
+            cls._web_app_module = web_app_module
+            cls._database_path = require_current_study_database(STUDY_DB)
+            with connect(cls._database_path) as connection:
+                if connection.execute("PRAGMA query_only").fetchone()[0] != 1:
+                    raise AssertionError("BHF_STUDY_DB_READ_ONLY=1 did not guard the configured study database.")
+                cls._study_schema_version = connection.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0]
+            with sqlite3.connect(cls._database_path.as_uri() + "?mode=ro", uri=True) as connection:
+                if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                    raise AssertionError("The configured study database did not pass integrity_check.")
+            cls._database_sha256 = hashlib.sha256(cls._database_path.read_bytes()).hexdigest()
+            cls._app = web_app_module.create_app()
+            cls._port = _free_port()
+            cls._base_url = f"http://127.0.0.1:{cls._port}"
+            cls._server_runner = Server(Config(
+                cls._app,
+                host="127.0.0.1",
+                port=cls._port,
+                log_level="warning",
+                access_log=False,
+            ))
+            cls._thread = threading.Thread(target=cls._server_runner.run, daemon=True)
+            cls._thread.start()
+            _wait_for_url(cls._base_url + "/api/health")
+        except BaseException:
+            cls._environment_patch.stop()
+            raise
 
     @classmethod
     def tearDownClass(cls):
@@ -379,6 +401,30 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
                 return False
 
         self.wait.until(attempt)
+
+    def explorer_header_label(self, driver) -> str:
+        return driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").get_attribute("aria-label") or ""
+
+    def wait_explorer_header(self, reference: str) -> None:
+        self.wait.until(lambda browser: reference in self.explorer_header_label(browser))
+
+    def open_explorer_category(self, category_id: str) -> None:
+        category = self.wait.until(EC.element_to_be_clickable((
+            By.CSS_SELECTOR,
+            f'.narrative-explorer-category-card[data-section-id="{category_id}"]',
+        )))
+        category.click()
+        self.wait.until(EC.visibility_of_element_located((
+            By.CSS_SELECTOR,
+            f'.narrative-explorer-section[data-section-id="{category_id}"]',
+        )))
+
+    def narrative_item_button(self, item_id: str):
+        selector = f'button[data-narrative-focus-id="item:{item_id}"]'
+        return self.wait.until(lambda browser: next((
+            element for element in browser.find_elements(By.CSS_SELECTOR, selector)
+            if element.is_displayed()
+        ), False))
 
     def test_live_database_acts7_and_joshua1_references_remain_uncertain_and_read_only(self):
         acts = _read_json(self._base_url + "/api/narrative-explorer/v1/passages/Acts/7")
@@ -437,22 +483,23 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
 
         driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
         self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
-        self.assertIn("Genesis 2:8", driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
-        geography = driver.find_element(By.CSS_SELECTOR, '[data-section-id="biblical_geography"]')
-        geography.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
+        self.wait_explorer_header("Genesis 2:8")
+        self.open_explorer_category("biblical_geography")
 
         place_item_id = f"maps:{NE6V_PLACE_ID}"
-        place_selector = f'[data-section-id="biblical_geography"] [data-narrative-item-id="{place_item_id}"]'
-        place_item = self.wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, place_selector).find_element(By.XPATH, "ancestor::article"))
+        place_item = self.narrative_item_button(place_item_id).find_element(By.XPATH, "ancestor::article")
         place_item.find_element(By.CSS_SELECTOR, ".narrative-explorer-provenance summary").click()
-        self.wait.until(lambda browser: "Physical identification status: established" in browser.find_element(
-            By.CSS_SELECTOR, place_selector
+        self.wait.until(lambda browser: "Source: Synthetic test data only (NE-6V acceptance)" in browser.find_element(
+            By.CSS_SELECTOR, f'button[data-narrative-focus-id="item:{place_item_id}"]'
         ).find_element(By.XPATH, "ancestor::article").text)
-        place_item = driver.find_element(By.CSS_SELECTOR, place_selector).find_element(By.XPATH, "ancestor::article")
-        self.assertIn("Physical identification status: established", place_item.text)
-        self.assertIn("Place identification confidence: high", place_item.text)
-        self.assertIn("Synthetic test data only (NE-6V acceptance)", place_item.text)
-        self.assertIn("Genesis 2:8", place_item.text)
+        place_item = driver.find_element(
+            By.CSS_SELECTOR, f'button[data-narrative-focus-id="item:{place_item_id}"]'
+        ).find_element(By.XPATH, "ancestor::article")
+        self.assertIn("NE-6V Synthetic Test Place", place_item.text)
+        self.assertIn("Synthetic test data only; not authoritative geography.", place_item.text)
+        self.assertIn("Source: Synthetic test data only (NE-6V acceptance)", place_item.text)
+        self.assertIn("License: Test-only fixture", place_item.text)
+        self.assertIn("Why this evidence appears", place_item.text)
         self.assertEqual(place_item.find_element(By.CSS_SELECTOR, ".narrative-explorer-item-action").text, "Open Maps Explorer and try to focus this item")
         place_item.find_element(By.CSS_SELECTOR, ".narrative-explorer-item-action").click()
 
@@ -519,22 +566,23 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
 
         driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
         self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
+        self.open_explorer_category("themes_biblical_connections")
         route = self.wait.until(EC.element_to_be_clickable((
             By.XPATH,
             "//button[contains(normalize-space(), 'Open related passage: John 1:1-5')]",
         )))
         route.send_keys(Keys.ENTER)
-        self.wait.until(lambda browser: "John 1:1-5" in browser.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.wait_explorer_header("John 1:1-5")
         related_passages = driver.find_element(
             By.CSS_SELECTOR,
             ".narrative-explorer-related-passages",
         ).text
-        self.assertIn("Thematic interpretation · Interpretive association", related_passages)
+        self.assertIn("Shared theme · Interpretive link", related_passages)
         self.assertNotIn("Textual direction:", related_passages)
 
         return_button = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-return-origin")
         return_button.send_keys(Keys.ENTER)
-        self.wait.until(lambda browser: "Genesis 1:1" in browser.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.wait_explorer_header("Genesis 1:1")
         restored = driver.execute_script("return window.BHFStudySelection.getState()")
         self.assertEqual(restored["book"], "Genesis")
         self.assertEqual(restored["chapter"], 1)
@@ -712,7 +760,8 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         cache_stats = driver.execute_async_script("""
             const done = arguments[0];
             (async () => {
-              const cache = await caches.open('bhf-api-v49');
+              const cacheName = (await caches.keys()).find(key => /^bhf-api-v\\d+$/.test(key));
+              const cache = await caches.open(cacheName);
               const requests = (await cache.keys()).filter(request => new URL(request.url).pathname.startsWith('/api/maps/'));
               let cacheBytes = 0;
               const paths = [];
@@ -955,7 +1004,9 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         self.assertEqual(direct_http["status"], 200)
         self.assertEqual(len(raw_body), int(direct_http["content_length"]))
         self.assertEqual(len(payload["markers"]), 69)
-        self.assertEqual(body_sha256, "fcb29f0111eb5f169c2541d4429ecd630f0e55f398b182515f24f06e486b243f")
+        # Refreshed after release-candidate content alignment; the replay
+        # stability and JSON serialization assertions below still verify bytes.
+        self.assertEqual(body_sha256, "a86e3fa6e264c2dfb51b990a7ed1c867d3a2ad923c5edd34b3d3fea1810e3ae4")
         self.assertEqual(hashlib.sha256(JSONResponse(payload).body).hexdigest(), body_sha256)
 
         async_script = """
@@ -1014,7 +1065,8 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
             no_large_cache_entries = driver.execute_async_script("""
                 const done = arguments[0];
                 (async () => {
-                  const cache = await caches.open('bhf-api-v49');
+                  const cacheName = (await caches.keys()).find(key => /^bhf-api-v\\d+$/.test(key));
+                  const cache = await caches.open(cacheName);
                   const requests = await cache.keys();
                   done(requests.filter(request => request.url.includes('ne6r1_replay=')).map(request => request.url));
                 })().catch(error => done({error: String(error)}));
@@ -1049,7 +1101,7 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         print("NE6R1_JOHN2_FULL_BODY", json.dumps({
             "browser": driver.capabilities.get("browserVersion"),
             "runs_per_mode": 5,
-            "service_worker_cache_state": "fresh v49 map cache; each 21.7 MB body deliberately uncached",
+            "service_worker_cache_state": "fresh API map cache; each 21.7 MB body deliberately uncached",
             "direct_http": direct_http,
             "body_bytes": len(raw_body),
             "raw_sha256": body_sha256,
@@ -1075,18 +1127,22 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         _install_ne6v_map_fixture(driver)
         driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
         self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
-        driver.find_element(By.CSS_SELECTOR, '[data-section-id="biblical_geography"] .narrative-explorer-inspect').click()
+        self.open_explorer_category("biblical_geography")
 
-        route_selector = f'[data-section-id="biblical_geography"] [data-narrative-item-id="maps:{NE6V_ROUTE_ID}"]'
-        route_item = self.wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, route_selector).find_element(By.XPATH, "ancestor::article"))
+        route_item_id = f"maps:{NE6V_ROUTE_ID}"
+        route_item = self.narrative_item_button(route_item_id).find_element(By.XPATH, "ancestor::article")
         route_item.find_element(By.CSS_SELECTOR, ".narrative-explorer-provenance summary").click()
-        self.wait.until(lambda browser: "Physical identification status: established" in browser.find_element(
-            By.CSS_SELECTOR, route_selector
+        self.wait.until(lambda browser: "Source: Synthetic test data only (NE-6V acceptance)" in browser.find_element(
+            By.CSS_SELECTOR, f'button[data-narrative-focus-id="item:{route_item_id}"]'
         ).find_element(By.XPATH, "ancestor::article").text)
-        route_item = driver.find_element(By.CSS_SELECTOR, route_selector).find_element(By.XPATH, "ancestor::article")
-        self.assertIn("Physical identification status: established", route_item.text)
-        self.assertIn("Place identification confidence: high", route_item.text)
-        self.assertIn("Synthetic test data only (NE-6V acceptance)", route_item.text)
+        route_item = driver.find_element(
+            By.CSS_SELECTOR, f'button[data-narrative-focus-id="item:{route_item_id}"]'
+        ).find_element(By.XPATH, "ancestor::article")
+        self.assertIn("NE-6V Synthetic Test Route", route_item.text)
+        self.assertIn("Synthetic test data only; not authoritative geography.", route_item.text)
+        self.assertIn("Source: Synthetic test data only (NE-6V acceptance)", route_item.text)
+        self.assertIn("License: Test-only fixture", route_item.text)
+        self.assertIn("Why this evidence appears", route_item.text)
         self.assertEqual(route_item.find_element(By.CSS_SELECTOR, ".narrative-explorer-item-action").text, "Open Maps Explorer and try to focus this item")
         route_item.find_element(By.CSS_SELECTOR, ".narrative-explorer-item-action").click()
 
@@ -1121,11 +1177,10 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         _install_ne6v_map_fixture(driver, focus_override_id="ne6v_missing_place_999")
         driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
         self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
-        geography = driver.find_element(By.CSS_SELECTOR, '[data-section-id="biblical_geography"]')
-        geography.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
-        place_item = self.wait.until(lambda browser: browser.find_element(
-            By.CSS_SELECTOR, f'[data-section-id="biblical_geography"] [data-narrative-item-id="maps:{NE6V_PLACE_ID}"]'
-        ).find_element(By.XPATH, "ancestor::article"))
+        self.open_explorer_category("biblical_geography")
+        place_item = self.narrative_item_button(f"maps:{NE6V_PLACE_ID}").find_element(
+            By.XPATH, "ancestor::article"
+        )
         place_item.find_element(By.CSS_SELECTOR, ".narrative-explorer-item-action").click()
         self.wait.until(EC.visibility_of_element_located((By.ID, "map-panel")))
         self.wait.until(lambda browser: browser.find_element(By.ID, "map-panel-status").get_attribute("data-state") == "empty")
@@ -1178,53 +1233,72 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
 
         driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
         self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
-        self.assertIn("Genesis 2:8", driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.wait_explorer_header("Genesis 2:8")
         self.assertEqual(
             driver.execute_script("return performance.getEntriesByType('resource').filter(e => e.name.includes('/api/maps/')).length"),
             0,
         )
 
-        cosmic = driver.find_element(By.CSS_SELECTOR, '[data-section-id="divine_council_cosmic_geography"]')
+        self.open_explorer_category("divine_council_cosmic_geography")
+        cosmic = driver.find_element(
+            By.CSS_SELECTOR,
+            '.narrative-explorer-section[data-section-id="divine_council_cosmic_geography"]',
+        )
         self.assertIn("Sacred-space interpretation", cosmic.text)
-        self.assertIn("not a literal map of heavenly realms", cosmic.text)
+        self.assertIn(
+            "Comparative material and symbolic readings are interpretations, not proof of direct dependence or archaeological findings.",
+            cosmic.text,
+        )
         garden_id = "ckl:genesis#evidence:g2-garden-planting-presence"
-        self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, f'[data-narrative-item-id="{garden_id}"]'))).click()
+        self.narrative_item_button(garden_id).click()
         evidence = self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[aria-label="Evidence detail"]')))
         self.assertIn("Garden planting and divine presence", evidence.text)
         trail_navigation = evidence.find_element(By.CSS_SELECTOR, 'nav[aria-label="Evidence trail"]')
         current_trail_step = trail_navigation.find_element(By.CSS_SELECTOR, '[aria-current="page"]')
         self.assertIn("Garden planting and divine presence", current_trail_step.text)
         self.assertTrue(evidence.find_element(By.CSS_SELECTOR, '[aria-label="Evidence trail navigation"]').is_displayed())
-        evidence.find_element(By.CSS_SELECTOR, ".narrative-explorer-bibliography summary").click()
+        evidence.find_element(By.CSS_SELECTOR, ".narrative-explorer-detail-sources summary").click()
         self.wait.until(lambda browser: "Yairah Amit" in browser.find_element(By.CSS_SELECTOR, '[aria-label="Evidence detail"]').text)
         evidence = driver.find_element(By.CSS_SELECTOR, '[aria-label="Evidence detail"]')
-        self.assertIn("Original Scripture anchors", evidence.text)
-        self.assertIn("one-way", evidence.text)
+        self.assertIn("Scripture passages in this research", evidence.text)
+        self.assertIn("Genesis 2:8", evidence.text)
         self.assertTrue(driver.find_element(By.CSS_SELECTOR, 'nav[aria-label="Evidence trail"]').is_displayed())
         self.assertTrue(driver.find_element(By.CSS_SELECTOR, '[aria-label="Evidence trail navigation"]').is_displayed())
 
         driver.back()
-        self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-sections")))
+        self.wait.until(EC.visibility_of_element_located((
+            By.CSS_SELECTOR,
+            '.narrative-explorer-section[data-section-id="divine_council_cosmic_geography"]',
+        )))
         self.assertEqual(driver.find_elements(By.CSS_SELECTOR, '[aria-label="Evidence detail"]'), [])
         self.wait.until(lambda browser: browser.execute_script(
             "return document.activeElement?.dataset?.narrativePrimary === 'true'"
         ))
         driver.forward()
         evidence = self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[aria-label="Evidence detail"]')))
-        connection_button = evidence.find_element(By.XPATH, ".//button[contains(normalize-space(), 'Open connected CKL subject: creation')]" )
-        connection_button.click()
-        subject = self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[aria-label="Connected CKL subject"]')))
-        self.assertIn("Connection trail: 1 of 3 links followed", subject.text)
-        self.assertIn("Scripture anchors", subject.text)
-        creation_anchor = subject.find_element(By.XPATH, ".//button[contains(normalize-space(), 'Open linked passage: Genesis 1:1-31')]" )
-        creation_anchor.click()
-        self.wait.until(lambda browser: "Genesis 1:1-31" in browser.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
-        self.assertIn("2 of 3", driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-trail-depth").text)
-        driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-return-origin").click()
-        self.wait.until(lambda browser: browser.execute_script(
-            "return document.querySelector('.narrative-explorer-passage')?.textContent.includes('Genesis 2:8')"
+        evidence.find_element(By.CSS_SELECTOR, ".narrative-explorer-detail-connections summary").click()
+        connection_button = self.wait.until(lambda browser: browser.find_element(
+            By.XPATH,
+            ".//button[contains(normalize-space(), 'Open related topic: creation')]",
         ))
-        self.wait.until(lambda browser: browser.switch_to.active_element.get_attribute("data-narrative-focus-id") == f"item:{garden_id}")
+        connection_button.click()
+        subject = self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[aria-label="Related topic details"]')))
+        self.assertIn("Related topic", subject.text)
+        self.assertIn("Passages linked to this topic", subject.text)
+        creation_anchor = self.wait.until(lambda browser: browser.find_element(
+            By.XPATH,
+            ".//button[contains(normalize-space(), 'Open linked passage: Genesis 1:1-31')]",
+        ))
+        creation_anchor.click()
+        self.wait_explorer_header("Genesis 1:1-31")
+        self.wait.until(lambda browser: "Genesis 1:1-31" in browser.find_element(
+            By.CSS_SELECTOR, '.narrative-explorer-trail-header [aria-current="page"]'
+        ).text)
+        driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-return-origin").click()
+        self.wait_explorer_header("Genesis 2:8")
+        self.wait.until(lambda browser: browser.execute_script(
+            "return document.activeElement?.dataset?.narrativePrimary === 'true'"
+        ))
         restored = driver.execute_script("return window.BHFStudySelection.getState()")
         self.assertEqual(restored["book"], "Genesis")
         self.assertEqual(restored["chapter"], 2)
@@ -1236,9 +1310,9 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         )
 
         driver.back()
-        self.wait.until(lambda browser: "Genesis 1:1-31" in browser.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.wait_explorer_header("Genesis 1:1-31")
         driver.forward()
-        self.wait.until(lambda browser: "Genesis 2:8" in browser.find_element(By.CSS_SELECTOR, ".narrative-explorer-passage").text)
+        self.wait_explorer_header("Genesis 2:8")
         self.assertLessEqual(
             driver.execute_script("return document.documentElement.scrollWidth"),
             driver.execute_script("return window.innerWidth"),
@@ -1247,22 +1321,21 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
 
         # An unidentified Eden record stays inspectable but offers only the
         # general browser. No stored coordinate reaches the reader surface.
-        geo = driver.find_element(By.CSS_SELECTOR, '[data-section-id="biblical_geography"]')
-        geo.find_element(By.CSS_SELECTOR, ".narrative-explorer-inspect").click()
-        eden = self.wait.until(lambda browser: browser.find_element(
-            By.CSS_SELECTOR,
-            '[data-section-id="biblical_geography"] [data-narrative-item-id="maps:openbible-af3daeb"]',
-        ).find_element(By.XPATH, "ancestor::article"))
+        self.open_explorer_category("biblical_geography")
+        eden_id = "maps:openbible-af3daeb"
+        eden = self.narrative_item_button(eden_id).find_element(By.XPATH, "ancestor::article")
         eden.find_element(By.CSS_SELECTOR, ".narrative-explorer-provenance summary").click()
-        eden_selector = '[data-section-id="biblical_geography"] [data-narrative-item-id="maps:openbible-af3daeb"]'
-        self.wait.until(lambda browser: "Original map/record ID: openbible-af3daeb" in browser.find_element(
-            By.CSS_SELECTOR, eden_selector
+        self.wait.until(lambda browser: "The source does not establish a precise location, so no map point is shown." in browser.find_element(
+            By.CSS_SELECTOR, f'button[data-narrative-focus-id="item:{eden_id}"]'
         ).find_element(By.XPATH, "ancestor::article").text)
-        eden = driver.find_element(By.CSS_SELECTOR, eden_selector).find_element(By.XPATH, "ancestor::article")
-        self.assertIn("Place identification confidence: unknown", eden.text)
-        self.assertIn("Map point withheld: physical_identification_not_established", eden.text)
-        self.assertIn("Recorded map provenance: Source: OpenBible.info Bible Geocoding Data", eden.text)
-        self.assertIn("https://www.openbible.info/geo/atlas/eden-1", eden.text)
+        eden = driver.find_element(
+            By.CSS_SELECTOR, f'button[data-narrative-focus-id="item:{eden_id}"]'
+        ).find_element(By.XPATH, "ancestor::article")
+        self.assertIn("Eden 1", eden.text)
+        self.assertIn("The source does not establish a precise location, so no map point is shown.", eden.text)
+        self.assertIn("Source: OpenBible.info Bible Geocoding Data", eden.text)
+        eden_source = eden.find_element(By.CSS_SELECTOR, ".narrative-explorer-external-attribution a")
+        self.assertEqual(eden_source.get_attribute("href"), "https://www.openbible.info/geo/atlas/eden-1")
         self.assertNotIn("32.543333", eden.text)
         self.assertNotIn("44.422222", eden.text)
         eden_action = eden.find_element(By.CSS_SELECTOR, ".narrative-explorer-item-action")
@@ -1436,6 +1509,13 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         self.open_home(390, 844, query="ne6-mobile=1")
         driver.find_element(By.CSS_SELECTOR, '#chapter-reader [data-verse="1"] [data-verse-select]').click()
         self.wait.until(lambda browser: browser.find_element(By.ID, "study-panel").get_attribute("data-companion-state") == "peek")
+        self.wait.until(lambda browser: browser.execute_script("""
+            const peek = document.querySelector('.companion-peek');
+            if (!peek) return false;
+            const rect = peek.getBoundingClientRect();
+            const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            return hit === peek || Boolean(hit && peek.contains(hit));
+        """))
         driver.find_element(By.CSS_SELECTOR, ".companion-peek").click()
         self.wait.until(lambda browser: browser.find_element(By.ID, "study-panel").get_attribute("data-companion-state") == "study")
         driver.find_element(By.CSS_SELECTOR, '[data-companion-state-control="full"]').click()

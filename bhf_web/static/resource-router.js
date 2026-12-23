@@ -8,7 +8,7 @@
     "narrative_explorer",
     "themes", "timeline", "cross_references", "historical_context",
     "cultural_context", "original_audience", "literary_context", "covenant_context",
-    "understand_passage", "browse_research", "naked_bible",
+    "understand_passage", "browse_research", "research_trail", "naked_bible", "naked_bible_preview",
   ]);
   const CONTEXT_TOPICS = [
     {id: "historical_context", title: "Historical Context"},
@@ -37,6 +37,8 @@
     let activeResourceId = "";
     let activePassageKey = "";
     let activePlacesLocationsView = null;
+    let researchLibrarySession = null;
+    let researchTrailSession = null;
     const explorer = window.BHFNarrativeExplorer;
     const subjectLoader = explorer?.createSubjectLoader?.();
     let narrativeTrail = null;
@@ -89,6 +91,14 @@
         return openVerifiedRouteHandoff(options.getSelection?.() || {}, routeOptions.routeHandoff);
       }
       const isNarrativeExplorer = resourceId === "narrative_explorer";
+      if (resourceId !== "browse_research") {
+        researchLibrarySession?.dispose?.();
+        researchLibrarySession = null;
+      }
+      if (resourceId !== "research_trail") {
+        researchTrailSession?.dispose?.();
+        researchTrailSession = null;
+      }
       const hasRequestedView = isNarrativeExplorer && Object.hasOwn(routeOptions, "view");
       const requestedView = hasRequestedView
         ? normalizeNarrativeView(routeOptions.view)
@@ -175,7 +185,7 @@
         renderLoading(
           host,
           resourceId === "places_locations"
-            ? `Loading Places & Locations for ${selection.reference || "this passage"}…`
+            ? `Loading Biblical Geography for ${selection.reference || "this passage"}…`
             : "Loading resource…",
         );
       }
@@ -198,7 +208,17 @@
             discoveryRelationship: routeOptions.discoveryRelationship,
           });
         } else if (routeOptions.detailId && resourceId === "naked_bible") {
-          await openNakedBibleDetail(routeOptions.detailId, routeOptions.discoveryRelationship);
+          await openNakedBibleDetail(
+            routeOptions.detailId,
+            routeOptions.discoveryRelationship,
+            routeOptions.detailSource,
+          );
+        } else if (resourceId === "naked_bible_preview") {
+          await renderNakedBiblePassagePreview(selection, requestSequence, controller.signal);
+        } else if (resourceId === "browse_research") {
+          renderUnifiedResearchLibrary(routeOptions, requestSequence);
+        } else if (resourceId === "research_trail") {
+          renderResearchTrail(routeOptions, requestSequence);
         } else if (routeOptions.mode === "explore") {
           await renderExplore(resourceId, requestSequence, controller.signal);
         } else {
@@ -221,6 +241,10 @@
     }
 
     function handleReaderSelectionChange(selection) {
+      if (activeResourceId === "browse_research" && researchLibrarySession) {
+        researchLibrarySession.setSelection(selection || {});
+        return true;
+      }
       if (activeResourceId !== "narrative_explorer" || !explorer || !narrativeSession) return false;
       let nextKey = "";
       try { nextKey = explorer.urlFor(selection || {}); } catch (_error) { return false; }
@@ -302,6 +326,8 @@
       sequence += 1;
       controller?.abort();
       controller = null;
+      researchLibrarySession?.dispose?.();
+      researchLibrarySession = null;
       activeResourceId = "narrative_explorer";
       activePassageKey = passageKey;
       narrativeView = {kind: "category", categoryId: "themes_biblical_connections"};
@@ -360,6 +386,10 @@
       controller?.abort();
       controller = null;
       narrativeSession?.close?.();
+      researchLibrarySession?.dispose?.();
+      researchLibrarySession = null;
+      researchTrailSession?.dispose?.();
+      researchTrailSession = null;
       activeResourceId = "";
       activePassageKey = "";
       host.hidden = true;
@@ -531,7 +561,7 @@
         renderUnderstandPassage(record.context, selection, activeContextTopicId, {
           onTopicChange: setDirectContextTopic,
           onBrowseResearch: () => options.openResource?.("browse_research", {
-            label: "Browse research sources",
+            label: "Research library",
           }),
           standalone: true,
           focusTopicId: activeContextTopicId,
@@ -1059,7 +1089,7 @@
         host.replaceChildren(renderUnderstandPassage(context, selection, activeContextTopicId, {
           onTopicChange: setDirectContextTopic,
           onBrowseResearch: () => options.openResource?.("browse_research", {
-            label: "Browse research sources",
+            label: "Research library",
             trigger: host,
           }),
           onReturnToPassage: () => options.returnToPassage?.(),
@@ -1086,8 +1116,7 @@
 
     async function renderExplore(resourceId, requestSequence, signal) {
       if (resourceId === "browse_research") {
-        host.replaceChildren(renderResearchSources(false));
-        host.setAttribute("aria-busy", "false");
+        renderUnifiedResearchLibrary({}, requestSequence);
         return;
       }
       if (resourceId === "understand_passage") {
@@ -1101,7 +1130,7 @@
         if (record.status === "ready" && record.key === key && record.context) {
           renderPlacesLocations(record.context, selection, requestSequence);
         } else {
-          renderError(host, "Open a Bible passage to view its Places & Locations.");
+          renderError(host, "Open a Bible passage to view its Biblical Geography.");
         }
         return;
       }
@@ -1127,6 +1156,113 @@
       const data = await requestJson(`/api/canonical/search?${parameters}`, signal);
       if (requestSequence !== sequence) return;
       renderCanonicalCards(data.results || [], resourceId === "canonical" ? "canonical knowledge" : resourceId, false);
+    }
+
+    function renderUnifiedResearchLibrary(routeOptions, requestSequence) {
+      researchLibrarySession?.dispose?.();
+      researchLibrarySession = null;
+      const library = window.BHFUnifiedResearchLibrary;
+      if (!library?.create) {
+        renderError(host, "The research library view could not be loaded.");
+        return;
+      }
+      researchLibrarySession = library.create({
+        host,
+        selection: options.getSelection?.() || {},
+        state: routeOptions?.researchState || {},
+        editorialPreviewEnabled: window.BHFRuntimeConfig?.editorialPreviewEnabled === true,
+        onStateChange: (state, behavior = {}) => options.onResearchStateChange?.(state, behavior),
+        onReturnToPassage: () => options.returnToPassage?.(),
+        onOpenExternal: (href) => { window.location.href = href; },
+        onOpenCollection: (resourceId) => options.openResource?.(resourceId, {
+          mode: "explore",
+          label: resourceId === "maps" ? "Biblical Geography" : resourceId === "commentary" ? "Tyndale Study Notes" : "Archaeology",
+        }),
+        onOpenTrail: (trail, behavior = {}) => {
+          const trailId = String(trail?.trail_id || "").trim();
+          if (!trailId) return;
+          const preview = behavior.preview === true && window.BHFRuntimeConfig?.editorialPreviewEnabled === true;
+          options.openResource?.("research_trail", {
+            trailId,
+            stepOrder: 1,
+            preview,
+            label: "Research trail",
+            trailReader: {
+              trailId,
+              stepOrder: 1,
+              preview,
+              originMode: window.BHFStudyCompanion?.getState?.().mode === "explore" ? "explore" : "passage",
+            },
+          });
+        },
+        onOpenDetail: (record) => {
+          const targetId = String(record?.navigation?.target_id || "").trim();
+          if (!targetId) return;
+          if (record.source_id === "canonical_knowledge_library") {
+            options.openResource?.("canonical", {detailId: targetId, label: "Canonical research detail"});
+          } else if (record.source_id === "archaeology") {
+            options.openResource?.("archaeology", {detailId: targetId, label: "Archaeology detail"});
+          } else if (record.source_id === "naked_bible_podcast") {
+            options.openResource?.("naked_bible", {
+              detailId: targetId,
+              detailSource: record.draft_only ? "editorial_preview" : "public",
+              label: "Naked Bible Podcast observation",
+            });
+          } else if (record.source_id === "biblical_geography") {
+            options.openResource?.("maps", {
+              mode: "explore",
+              mapFocus: {
+                kind: record.navigation?.kind === "map_route" ? "route" : "place",
+                targetId,
+                acknowledgeFocus: true,
+              },
+            });
+          }
+        },
+      });
+      if (requestSequence !== sequence) {
+        researchLibrarySession.dispose();
+        researchLibrarySession = null;
+      }
+    }
+
+    function renderResearchTrail(routeOptions, requestSequence) {
+      researchTrailSession?.dispose?.();
+      researchTrailSession = null;
+      const reader = window.BHFResearchTrailReader;
+      if (!reader?.create) {
+        renderError(host, "The research trail view could not be loaded.");
+        return;
+      }
+      const trailState = routeOptions?.trailReader || {
+        trailId: routeOptions?.trailId || "",
+        stepOrder: routeOptions?.stepOrder || 1,
+        preview: routeOptions?.preview === true,
+      };
+      host.scrollTop = 0;
+      researchTrailSession = reader.create({
+        host,
+        state: trailState,
+        onStateChange: (next, behavior = {}) => options.onResearchTrailChange?.(next, behavior),
+        onOpenScripture: (reference) => options.openConnectedPassage?.(reference),
+        onReturnToOriginalPassage: (state) => options.returnToOriginPassage?.(state),
+        onReturnToResearch: (state) => {
+          options.openResource?.("browse_research", {
+            mode: state.originMode === "explore" ? "explore" : "passage",
+            researchState: state.returnResearchState || {scope: "trails", preview: state.preview === true},
+            label: "Research library",
+          });
+        },
+        onReturnToPassage: () => options.returnToPassage?.(),
+        renderObservationDetail: (body, detail) => {
+          body.replaceChildren(nakedBibleDetailBody(detail));
+        },
+      });
+      host.setAttribute("aria-busy", "false");
+      if (requestSequence !== sequence) {
+        researchTrailSession?.dispose?.();
+        researchTrailSession = null;
+      }
     }
 
     function renderPlacesLocations(context, selection, requestSequence) {
@@ -1157,7 +1293,7 @@
       });
       if (requestSequence !== sequence) return;
       if (!view) {
-        renderError(host, "Places & Locations could not be displayed.");
+        renderError(host, "Biblical Geography could not be displayed.");
         return;
       }
       cancelPlacesLocationsView();
@@ -1338,7 +1474,7 @@
 
     function renderArchaeologyCatalog(items, selection, totalCount = items.length) {
       const total = Math.max(Number(totalCount) || 0, items.length);
-      const body = resourceBody("Browse All Archaeology", `${total} record${total === 1 ? "" : "s"} available in the full catalog.`);
+      const body = resourceBody("Archaeology & Ancient History", `${total} record${total === 1 ? "" : "s"} available in the full catalog.`);
       body.append(archaeologyNavigation("catalog", selection));
       if (!items.length) {
         const empty = document.createElement("p");
@@ -1356,7 +1492,7 @@
       const link = document.createElement("a");
       link.className = "companion-detail-action";
       link.href = "/archaeology";
-      link.textContent = "Browse All Archaeology →";
+      link.textContent = "Browse Archaeology & Ancient History →";
       body.append(link);
       commit(body);
     }
@@ -1464,7 +1600,7 @@
       const catalog = document.createElement("button");
       catalog.type = "button";
       catalog.className = "secondary";
-      catalog.textContent = "Browse All Archaeology";
+      catalog.textContent = "Archaeology & Ancient History";
       catalog.setAttribute("aria-current", String(mode === "catalog"));
       catalog.addEventListener("click", () => void open("archaeology", {mode: "explore"}));
       nav.append(forPassage, catalog);
@@ -1750,7 +1886,7 @@
       const body = document.createElement("div");
       body.className = "companion-research-sources-view";
       const heading = document.createElement("h3");
-      heading.textContent = "Browse research sources";
+      heading.textContent = "Research library";
       heading.tabIndex = -1;
       if (inExplorer) heading.dataset.narrativePrimary = "true";
       const intro = document.createElement("p");
@@ -1779,41 +1915,42 @@
       const libraries = document.createElement("section");
       libraries.className = "companion-research-source-group";
       const librariesHeading = document.createElement("h4");
-      librariesHeading.textContent = "Libraries and workspaces";
+      librariesHeading.textContent = "Collections and tools";
       libraries.append(librariesHeading);
-      libraries.append(researchResourceButton("Open Canonical Knowledge", "canonical"));
-      libraries.append(researchResourceButton("Open Maps Explorer", "maps"));
+      libraries.append(researchResourceButton("Open canonical research records", "canonical", "explore"));
+      libraries.append(researchResourceButton("Open Biblical Geography & Maps", "maps", "explore"));
       const archaeology = document.createElement("a");
       archaeology.className = "companion-text-button companion-research-source-link";
       archaeology.href = "/archaeology";
-      archaeology.textContent = "Browse All Archaeology";
+      archaeology.textContent = "Archaeology & Ancient History";
       libraries.append(archaeology);
       const nakedBible = document.createElement("a");
       nakedBible.className = "companion-text-button companion-research-source-link";
       nakedBible.href = "/research/naked-bible";
-      nakedBible.textContent = "Browse Naked Bible Podcast episodes";
+      nakedBible.textContent = "Naked Bible Podcast catalogue";
       libraries.append(nakedBible);
       body.append(libraries);
 
       const passage = document.createElement("section");
       passage.className = "companion-research-source-group";
       const passageHeading = document.createElement("h4");
-      passageHeading.textContent = "Passage research";
+      passageHeading.textContent = "Passage tools";
       passage.append(passageHeading);
       passage.append(researchResourceButton("Open Cross References", "cross_references"));
       passage.append(researchResourceButton("Open Timeline", "timeline"));
       passage.append(researchResourceButton("Archaeology for this Passage", "archaeology"));
-      passage.append(researchResourceButton("Open Places & Locations", "places_locations"));
+      passage.append(researchResourceButton("Open Biblical Geography", "places_locations"));
       body.append(passage);
       return body;
     }
 
-    function researchResourceButton(label, resourceId) {
+    function researchResourceButton(label, resourceId, mode = "") {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "companion-text-button companion-research-source-link";
       button.dataset.companionResource = resourceId;
       button.dataset.companionResourceLabel = label.replace(/^Open /, "");
+      if (mode) button.dataset.companionResourceMode = mode;
       button.textContent = label;
       return button;
     }
@@ -2083,46 +2220,167 @@
       }
     }
 
-    async function openNakedBibleDetail(observationId, discoveryRelationship = null) {
+    function nakedBibleDetailBody(detail, discoveryRelationship = null) {
+      const title = detail.episode?.title || "Naked Bible Podcast observation";
+      const body = resourceBody(title, detail.editorial_preview ? "Local editorial draft · publication eligibility pending" : "Reviewed research observation");
+      appendDiscoveryRelationship(body, discoveryRelationship);
+      appendDiscoveryField(body, "Observation", detail.original_explanation);
+      appendDiscoveryField(body, "Episode", [
+        detail.episode?.episode_number ? `Episode ${detail.episode.episode_number}` : "",
+        detail.episode?.publication_date || "",
+      ].filter(Boolean).join(" · "));
+      appendDiscoveryField(body, "Speaker", detail.speaker);
+      appendDiscoveryField(body, "Source locator", detail.source_locator);
+      appendDiscoveryField(body, "Evidence classification", detail.evidence_classification?.replaceAll("_", " "));
+      if (detail.editorial_preview) appendDiscoveryField(body, "Verification status", detail.verification_status?.label);
+      (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
+      (detail.competing_interpretations || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional interpretation" : "Competing interpretation", note));
+      (detail.scripture_relationships || []).forEach((relationship, index) => appendDiscoveryField(body, index ? "Additional Scripture relationship" : "Scripture relationship", `${relationship.reference} · ${relationship.relationship_type?.replaceAll("_", " ") || "related context"}`));
+      (detail.comparative_literature || []).forEach((source, index) => appendDiscoveryField(body, index ? "Additional comparative literature" : "Comparative literature", `${source.work}: ${source.relationship}`));
+      (detail.verification_status?.open_tasks || []).forEach((task) => {
+        appendDiscoveryField(body, `Open verification task${task.queue_id ? ` · ${task.queue_id}` : ""}`, task.task || String(task));
+      });
+      if (Array.isArray(detail.draft_research_trails) && detail.draft_research_trails.length) {
+        const trails = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Draft research trail context";
+        trails.append(summary);
+        detail.draft_research_trails.forEach((trail) => {
+          const note = document.createElement("p");
+          note.textContent = [trail.title, `Step ${trail.step_order}`, trail.linking_rationale, ...(trail.caveats || [])].filter(Boolean).join(" · ");
+          trails.append(note);
+        });
+        body.append(trails);
+      }
+      const source = document.createElement("a");
+      source.href = detail.official_source_url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "Open official episode ↗";
+      body.append(source);
+      if (detail.episode?.transcript_url) {
+        const transcript = document.createElement("a");
+        transcript.href = detail.episode.transcript_url;
+        transcript.target = "_blank";
+        transcript.rel = "noopener noreferrer";
+        transcript.textContent = "Open official transcript ↗";
+        body.append(transcript);
+      }
+      return body;
+    }
+
+    async function openNakedBibleDetail(observationId, discoveryRelationship = null, detailSource = "") {
       const normalized = String(observationId || "").trim();
       if (!normalized) return;
       sequence += 1;
       const requestSequence = sequence;
       controller?.abort();
       controller = new AbortController();
-      renderLoading(host, "Loading reviewed episode research…");
+      renderLoading(host, "Loading episode research…");
       try {
-        const detail = await requestJson(`/api/research/naked-bible/observations/${encodeURIComponent(normalized)}`, controller.signal);
+        const previewRequested = detailSource === "editorial_preview"
+          && window.BHFRuntimeConfig?.editorialPreviewEnabled === true;
+        const endpoint = previewRequested
+          ? `/api/research/naked-bible/editorial-preview/observations/${encodeURIComponent(normalized)}`
+          : `/api/research/naked-bible/observations/${encodeURIComponent(normalized)}`;
+        const detail = await requestJson(endpoint, controller.signal);
         if (requestSequence !== sequence) return;
-        const title = detail.episode?.title || "Naked Bible Podcast observation";
-        const body = resourceBody(title, "Reviewed research observation");
-        appendDiscoveryRelationship(body, discoveryRelationship);
-        appendDiscoveryField(body, "Observation", detail.original_explanation);
-        appendDiscoveryField(body, "Speaker", detail.speaker);
-        appendDiscoveryField(body, "Source locator", detail.source_locator);
-        appendDiscoveryField(body, "Evidence classification", detail.evidence_classification?.replaceAll("_", " "));
-        (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
-        const source = document.createElement("a");
-        source.href = detail.official_source_url;
-        source.target = "_blank";
-        source.rel = "noopener noreferrer";
-        source.textContent = "Open official episode ↗";
-        body.append(source);
-        if (detail.episode?.transcript_url) {
-          const transcript = document.createElement("a");
-          transcript.href = detail.episode.transcript_url;
-          transcript.target = "_blank";
-          transcript.rel = "noopener noreferrer";
-          transcript.textContent = "Open official transcript ↗";
-          body.append(transcript);
-        }
-        commit(body);
+        commit(nakedBibleDetailBody(detail, discoveryRelationship));
       } catch (error) {
         if (error?.name !== "AbortError" && requestSequence === sequence) {
           if (discoveryRelationship) renderDiscoveryFailure(error?.message || "This episode observation could not be loaded.", discoveryRelationship);
           else renderError(host, error?.message || "This episode observation could not be loaded.");
         }
       }
+    }
+
+    async function renderNakedBiblePassagePreview(selection, requestSequence, signal) {
+      if (window.BHFRuntimeConfig?.editorialPreviewEnabled !== true) {
+        renderError(host, "Local editorial preview is not enabled in this environment.");
+        return;
+      }
+      if (!selection?.book || !selection?.chapter) {
+        renderError(host, "Open a Bible passage to view linked Naked Bible drafts.");
+        return;
+      }
+      const query = new URLSearchParams({book: selection.book, chapter: String(selection.chapter)});
+      if (selection.startVerse) query.set("verse_start", String(selection.startVerse));
+      if (selection.endVerse) query.set("verse_end", String(selection.endVerse));
+      const selectedVerses = [...new Set((selection.selectedVerses || []).map(Number)
+        .filter((verse) => Number.isInteger(verse) && verse > 0))].sort((left, right) => left - right);
+      if (selectedVerses.length) query.set("selected_verses", selectedVerses.join(","));
+      const payload = await requestJson(
+        `/api/research/naked-bible/editorial-preview/passages?${query}`,
+        signal,
+      );
+      if (requestSequence !== sequence || signal.aborted || activeResourceId !== "naked_bible_preview") return;
+      const observations = Array.isArray(payload.observations) ? payload.observations : [];
+      const body = resourceBody(
+        `Naked Bible Podcast drafts linked to ${selection.reference || "this passage"}`,
+        "Local editorial preview · unpublished observations are not publication eligible",
+      );
+      const status = document.createElement("p");
+      status.className = "companion-summary-meta";
+      status.setAttribute("role", "status");
+      status.textContent = `${observations.length} matching draft observation${observations.length === 1 ? "" : "s"} returned for ${selection.reference || "this passage"}.`;
+      body.append(status);
+
+      const groups = new Map();
+      observations.forEach((observation) => {
+        const subject = String(observation.research_domain || "").trim() || "Research domain not recorded";
+        if (!groups.has(subject)) groups.set(subject, []);
+        groups.get(subject).push(observation);
+      });
+      [...groups.entries()].sort(([left], [right]) => left.localeCompare(right)).forEach(([subject, records]) => {
+        const section = document.createElement("section");
+        section.className = "companion-naked-bible-subject";
+        const heading = document.createElement("h4");
+        heading.textContent = subject;
+        const list = document.createElement("ul");
+        records.forEach((observation) => {
+          const item = document.createElement("li");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "companion-discovery-entry";
+          button.dataset.companionResource = "naked_bible";
+          button.dataset.companionResourceLabel = "Naked Bible Podcast observation";
+          button.dataset.companionDetailId = observation.id;
+          button.dataset.companionDetailSource = "editorial_preview";
+          const copy = document.createElement("span");
+          copy.className = "companion-discovery-copy";
+          const title = document.createElement("strong");
+          title.textContent = observation.preview_title || observation.id;
+          const meta = document.createElement("p");
+          meta.className = "companion-summary-meta";
+          const episode = observation.episode?.episode_number;
+          const anchorLabels = (observation.applicable_passage_anchors || [])
+            .map((anchor) => `${anchor.reference} · ${String(anchor.relationship || "related").replaceAll("_", " ")}`);
+          meta.textContent = [
+            "Draft",
+            `Episode ${episode ?? "special"}`,
+            observation.speaker,
+            observation.source_locator,
+            ...anchorLabels,
+          ].filter(Boolean).join(" · ");
+          const summary = document.createElement("p");
+          summary.textContent = observation.preview_summary || observation.original_explanation || "Draft research observation.";
+          copy.append(title, meta, summary);
+          const qualifications = (observation.interpretive_qualifications || []).slice(0, 2);
+          if (qualifications.length) {
+            const qualification = document.createElement("p");
+            qualification.className = "companion-discovery-uncertainty";
+            qualification.textContent = `Qualification: ${qualifications.join(" ")}`;
+            copy.append(qualification);
+          }
+          button.append(copy);
+          button.setAttribute("aria-label", `Open draft observation from episode ${episode ?? "special"}: ${title.textContent}`);
+          item.append(button);
+          list.append(item);
+        });
+        section.append(heading, list);
+        body.append(section);
+      });
+      commit(body);
     }
 
     function renderCanonicalDetail(detail, discoveryRelationship = null) {
@@ -2548,7 +2806,7 @@
         back.dataset.nativeResourceBack = "";
         body.append(back);
       }
-      body.append(actionButton("Browse All Archaeology →", "archaeology"));
+      body.append(actionButton("Browse Archaeology & Ancient History →", "archaeology"));
       commit(body);
     }
 
@@ -2808,6 +3066,7 @@
       showLegacy,
       getNarrativeTrail,
       getNarrativeView,
+      getResearchState: () => researchLibrarySession?.getState?.() || null,
       getContextTopicId: () => activeContextTopicId,
       refreshContextView: (behavior = {}) => {
         if (activeResourceId === "narrative_explorer" && narrativeView.kind === "understand_passage") {
@@ -2821,7 +3080,7 @@
             renderUnderstandPassage(record.context, selection, activeContextTopicId, {
               onTopicChange: setDirectContextTopic,
               onBrowseResearch: () => options.openResource?.("browse_research", {
-                label: "Browse research sources",
+                label: "Research library",
               }),
               onReturnToPassage: () => options.returnToPassage?.(),
               standalone: true,

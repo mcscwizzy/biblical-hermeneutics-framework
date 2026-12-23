@@ -1,0 +1,47 @@
+{
+  "before": {
+    "episodes": 479,
+    "observations": 519,
+    "contributing_episodes": 454,
+    "relationships": 2141,
+    "distinct": 1747,
+    "chapters": 744,
+    "books": 61
+  },
+  "after": {
+    "episodes": 479,
+    "observations": 607,
+    "contributing_episodes": 454,
+    "relationships": 2333,
+    "distinct": 1899,
+    "chapters": 769,
+    "books": 61
+  },
+  "decisions": {
+    "independent": 88,
+    "editorial_hold": 1,
+    "verification_hold": 33,
+    "incorporated": 22,
+    "duplicate": 2,
+    "linked_duplicate": 1,
+    "separate_source": 9
+  },
+  "targets": {
+    "corrected": 29,
+    "cross_episode": 10,
+    "unchanged": 2
+  },
+  "relationships": {
+    "accepted": 192,
+    "rejected": 231,
+    "withheld": 118,
+    "overlap": 25,
+    "duplicate": 20
+  },
+  "trails": 20,
+  "steps": 172,
+  "queue": 121,
+  "language": 84,
+  "literature": 111,
+  "public_sha256": "8047e893932eb6d89beb263b42a99563e033cf77cf4102b3aa5cd8b7174a0a95"
+}

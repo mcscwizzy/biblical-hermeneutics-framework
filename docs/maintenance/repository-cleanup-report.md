@@ -1,214 +1,253 @@
-# Repository modernization report
+# Repository cleanup report
 
-## Scope and baseline
+Date: 2026-12-22
 
-- Repository: `mcscwizzy/biblical-hermeneutics-framework`.
-- Confirmed prerequisite: NE-10 was merged on `origin/master` at
-  `4260e1efdac3d2795b8599b22d837cbb8267e74d`.
-- Working branch: `chore/bhf-repository-modernization`, created in a separate
-  clean worktree from that commit. The original checkout's pre-existing
-  untracked `.vercel/` directory was left untouched.
-- Starting tree: 19,993 tracked files and 661,068,202 tracked content bytes
-  (630.44 MiB). `.bhf-data` held 18,021 files and 500,678,989 bytes
-  (477.48 MiB). The relationship inventory CSV was 53,638,723 bytes.
-- At baseline, Git stored 4,308 loose objects (47.31 MiB) and 34,995 packed
-  objects (91.50 MiB). This cleanup does not rewrite history, so deleted blobs
-  remain reachable from earlier commits.
-- Baseline checks: `python3 tools/validate.py framework/` passed for 94
-  modules; frontend tests passed 12/12; focused active CI tests passed 17/17.
-  The initial full `pytest -q` run lost its terminal session before a summary
-  and is inconclusive.
+Branch: `plaisio-phase5-release-candidate`
 
-The complete path-level classification and its decision bases are in
-[`repository-cleanup-inventory.csv`](repository-cleanup-inventory.csv), with
-the dependency and retention assessment in
-[`repository-cleanup-preflight.md`](repository-cleanup-preflight.md). The
-inventory classifies every path from the starting tree. It records 1,839 KEEP,
-17,930 RETIRE, 87 CONSOLIDATE, 9 HISTORICAL, and 128 INVESTIGATE paths.
+Baseline commit: `773cb85f` (`Document Phase 5D.7 release acceptance verification`)
 
-## Retired paths and size change
+Worktree: `.worktrees/plaisio-phase5-release-candidate`
 
-| Classification | Starting paths removed from their old locations | Starting bytes at those paths |
-|---|---:|---:|
-| RETIRE | 17,930 | 527,990,152 |
-| CONSOLIDATE | 87 | 845,239 |
-| HISTORICAL | 1 | 52,948 |
-| **Total** | **18,018** | **528,888,339** |
+This pass completes the section 10 repository hygiene review for PLAISIO. It
+builds on the earlier repository modernization recorded in
+[`repository-modernization-report.md`](repository-modernization-report.md) and
+[`repository-cleanup-preflight.md`](repository-cleanup-preflight.md). No
+research scholarship, curation, publication eligibility, runtime behavior, or
+deployment state was changed. No merge or deployment was performed.
 
-The two renamed tests in CONSOLIDATE were retained under current names:
-`tests/test_commentary.py` became `tests/test_tyndale_study_notes.py`, and
-`tests/test_ckl_commentary_v12_structured_claims.py` became
-`tests/test_ckl_structured_claims.py`. Thus old-path bytes are not the same as
-net content bytes removed. Several consolidated docs and audits were replaced
-by maintained references and the historical index.
+## 1. Repository inventory
 
-The derived current tree contains 289 tracked `.bhf-data` files totaling
-29,414,982 bytes. Those are retained CKL and Narrative Explorer provenance
-artifacts, not generated reader prose. The 53,638,723-byte relationship CSV was
-removed after exact deterministic regeneration from protected CKL inputs:
+Current tracked inventory at the baseline commit:
 
-```bash
-python scripts/audit_ckl_connection_coverage.py \
-  --output /tmp/ne9a-relationship-inventory.csv
-sha256sum /tmp/ne9a-relationship-inventory.csv
-wc -l /tmp/ne9a-relationship-inventory.csv
-```
+| Area | Tracked files | Notes |
+| --- | ---: | --- |
+| `framework/` | 925 | Active CKL, lexical, and Tyndale modules plus research inputs. |
+| `docs/` | 696 | Current guides, research records, reports, and historical snapshots. |
+| `tests/` | 350 | Python, API, frontend, GUI, packaging, and integrity coverage. |
+| `.bhf-data/` | 289 | Allowlisted CKL and Narrative Explorer provenance artifacts only. |
+| `bhf_web/` | 140 | FastAPI app, routes, services, templates, static assets, PWA. |
+| `bhf_agent/` | 105 | Agent CLI, retrieval, prompt construction, adapters, validation. |
+| `tools/` | 41 | CKL, translation, archaeology, evaluation, and validation utilities. |
+| `frontend/` | 28 | Source map, journey, and archaeology data plus validators. |
+| `plugins/` | 20 | Active Scripture Trails plugin package. |
+| `scripts/` | 14 | Audit, benchmark, GUI, and container entrypoint scripts. |
+| `.github/` | 10 | Validate, GUI, eval, Scripture Trails, freeze, and handoff workflows. |
+| `examples/`, `data_sources/`, `profiles/` | 19 | Sample configs, archaeology manifests, and framework profiles. |
+| Root configuration and entry points | 26 | README, license, governance, packaging, Docker, Vercel, VERSION. |
 
-The regenerated file had 53,097 data rows, 53,638,723 bytes, and SHA-256
-`b03b5ce267e415b997e6d1cfbe8fe69049731b3a4b10262f1e77d8e395aedef4`. Its
-source identity was checked against the unchanged 687-object CKL and canonical
-inventory fingerprint below.
+Local ignored state was also inspected. The main checkout has `.superpowers/`
+(3.6 GiB), `.worktrees/` (631 MiB), `.bhf/` (308 MiB), `.bhf-data/`
+(190 MiB), `.venv/` (100 MiB), `dist/` (94 MiB), and `build/` (76 MiB). The
+release-candidate worktree has its own ignored `.bhf-data/`, `.bhf/`, and
+prepared `.pytest_cache/bhf-test-artifacts` caches. Prepared test caches were
+preserved; they avoid expensive CKL and study database rebuilds.
 
-## Retention decisions
+## 2. Identified clutter and obsolete components
 
-- CKL source objects, schema, manifest, licenses, source locks, and research
-  decisions remain byte-for-byte unchanged: 687 objects; canonical fingerprint
-  `90fa7547ea4146328ab1fc4f9e4ca1b262f810e0e503c589b64a5f9b8c4a08c6`;
-  manifest SHA-256
-  `334c42fc5245779f22c7e68143a09e3ee8a1c724f74faacd833d088ba7cfc0a4`;
-  CKL object-tree SHA-256
-  `e186df409fb6231c0e93f13d14677826e31684a355b4681aa3ca98bf299a6766`.
-- NE-9C and NE-10 curation registries, held candidates, relationship evidence,
-  acceptance reports, uncertainty, and provenance stay in the tree. Protected
-  path comparisons against `origin/master` found no changes to CKL objects or
-  the NE-9C/NE-10 registries.
-- Genesis G0–G6C evidence roots and the Genesis 1 corrective attestation remain
-  because they establish research decisions and reproducibility. Their historic
-  `bhf-commentary-candidates` directory names are provenance identifiers; the
-  files are not generated prose.
-- The Tyndale Open Study Notes schema, importer, service, routes, reader assets,
-  attribution, CLI evidence provider, and pinned archive build remain active.
-  Stable generated BHF Commentary URLs still return HTTP 410.
-- Immutable release identities remain in Git history and the v1.0, v1.0.1,
-  v1.1, and v1.2 tags. The frozen v1.2 workflow remains pinned to
-  `f02122eed9642f173e2be3ad39ac5b979a23b898`; its inputs are available from
-  that immutable commit, so its historical source tree does not need to be
-  restored on current master.
-- The 128-file Sol qualification handoff subtree (1,884,084 bytes) and its
-  export workflow remain INVESTIGATE. The remote branch state could not be
-  verified from this environment, so those files were retained.
-- The required Bible data, lexical sources and compressed asset, translations,
-  maps, archaeology resources, study records, PWA resources, and licenses remain.
+- **Root orphaned patch kit (Remove).** `scripture-trails-release-polish/`
+  and `scripture-trails-release-polish-kit.zip` were a local patch kit created
+  when a write to branch `feat/scripture-trails-plugin-pipeline` was denied.
+  The applied result is present in `plugins/scripture-trails/`: both PNG assets
+  have identical SHA-256 hashes, `plugin.json` is at version 0.1.2 (kit was
+  0.1.1), and the manifest includes the logo and composer icon. No workflow,
+  test, manifest, or script referenced the kit.
+- **Local worktree and agent clutter (Organize).** `.worktrees/`,
+  `.superpowers/`, `.freebuff/`, and chat export Markdown files were ignored
+  only by local Git configuration or not ignored at all. They now have tracked
+  ignore rules.
+- **Historical implementation plans (Archive).** `docs/superpowers/` contained
+  38 dated agent plans and design specifications. They are provenance records,
+  not current instructions. They moved to `docs/archive/superpowers/` with an
+  archive index.
+- **Documentation navigation (Consolidate).** `docs/README.md` did not group
+  the growing evidence-depth, navigation, UI-modernization, archive, and
+  maintenance collections. It now has clear sections for getting started,
+  architecture, research, editorial and publication, development and testing,
+  deployment, and maintenance.
+- **Legacy template candidate (Investigate).** `bhf_web/templates/partials/answer.html`
+  is referenced only by a static assertion in `tests/test_web_app.py`; no route
+  renders it. Ask BHF handoff remains an active Study Companion feature, so the
+  file was retained for owner review rather than removed on inference.
+- **Duplicated data tree (Investigate).** `frontend/src/data/` overlaps
+  `bhf_web/static/data/` (the runtime copy) but includes extra validator and
+  index modules read by tests. Both copies were retained because no build sync
+  step could be confirmed.
+- **Legacy generation residue on the main checkout (Report only).** An ignored
+  `bhf_agent/chapter_commentary/` directory (604 KiB), `.bhf-data/jobs.sqlite*`,
+  and an untracked chat export exist only in the original checkout. They were
+  not deleted or committed and are reported separately.
 
-Historical decision references include NE7R3 merge `551a998f`, NE9C acceptance
-`0e88d104` and merge `c3aba86e`, and NE-10 acceptance `21880d8c` and merge
-`4260e1ef`. See
-[`historical-decisions.md`](historical-decisions.md) for full commit and tag
-identities.
+## 3. Files removed, relocated, consolidated, or retained
 
-## Source, documentation, and packaging changes
+| Action | Paths | Notes |
+| --- | --- | --- |
+| Removed | `scripture-trails-release-polish/` (4 files) and `scripture-trails-release-polish-kit.zip` | Duplicate/obsolete local patch kit; 5 files, about 2.5 MB. |
+| Relocated | `docs/superpowers/plans/*` (20 files) and `docs/superpowers/specs/*` (18 files) | Moved verbatim to `docs/archive/superpowers/`; relative links updated. |
+| Added | `docs/archive/README.md` | Explains archive scope and historical status. |
+| Consolidated | `docs/README.md` | Reorganized navigation; added links to previously unlisted maintained docs. |
+| Updated links | 4 Markdown files plus one archived spec | Point to the new archive paths; no other content changed. |
+| Renamed | `docs/maintenance/repository-cleanup-report.md` to `docs/maintenance/repository-modernization-report.md` | Preserves the prior cleanup baseline record; this report is the current deliverable. |
+| Ignore rules | `.gitignore`, `.dockerignore`, `.vercelignore` | Ignore local worktrees, agent state, chat exports, logs, coverage, and temp files. |
+| Retained | All CKL, NE-9C, NE-10, Naked Bible, archaeology, lexical, Bible, plugin, and test material | See section 5. |
 
-- Removed the retired generated BHF Commentary reader/generator modules,
-  release payloads, generation-only tools and tests, obsolete local pipeline
-  state, and generation CI references. Removed unused `selective_recompile`
-  plumbing and decoupled current CKL coverage reporting from generator
-  availability.
-- Kept the shared `framework.commentary` package because Tyndale uses it.
-  Updated package discovery and manifests to keep the Tyndale service, schema,
-  SQLite resource when built, and current CLI. Added regression checks for
-  retired 410 routes and to prevent retired generation code from re-entering
-  the wheel or Vercel bundle.
-- Kept `Validate` and strengthened its package-resource checks for CKL, NE-9C,
-  NE-10, Tyndale, and retirement boundaries. Updated `.gitignore`,
-  `.dockerignore`, `.vercelignore`, `MANIFEST.in`, `pyproject.toml`, and
-  `vercel.json` to exclude obsolete research output from normal packaging while
-  allowlisting required provenance and runtime resources.
-- Rewrote `AGENTS.md`, the root and docs indexes, architecture, local
-  development, Docker, PWA, CKL, data-retention, handoff, and tools docs.
-  Added current Narrative Explorer references and a short historical decision
-  index. The docs keep CKL methodology and hermeneutical classification history
-  available without treating retired Commentary generation as current runtime.
-- The frozen geography pilot source lock and candidate JSON were not edited.
-  The maintained dry-run tool no longer emits a retired Commentary preview
-  field. No CKL scholarly content was changed.
+Files were retained rather than removed where an active consumer or protected
+record existed: `framework/commentary` Tyndale modules, `bhf_web/routes/retired_commentary.py`
+(HTTP 410 compatibility), `plugins/scripture-trails`, Bible and lexical data,
+maps and archaeology resources, and all tests.
 
-After the build hook generated the Tyndale database, the wheel contained 1,050
-files (52,237,833 bytes) and the source distribution 1,230 files
-(51,177,541 bytes). Both contained the required CKL manifest and objects,
-NE-9C/NE-10 registries, Narrative Explorer assets, the 22,499,328-byte Tyndale
-database, its runtime modules and route, and the stable 410 route. Neither
-contained retired generation payloads. An installed-wheel smoke loaded the
-687-object CKL at the expected fingerprint and confirmed the packaged Tyndale
-database healthy with 17,478 entries. The Vercel function configuration
-excludes `.bhf-data` and includes the CKL source tree and built Tyndale SQLite
-resource.
+## 4. Justification for each significant removal
 
-## Verification
+- **`scripture-trails-release-polish-kit.zip`** (1,239,975 bytes): compressed
+  copy of the adjacent patch-kit directory. Its contents are byte-identical to
+  the extracted directory and its two images are byte-identical to the assets
+  already present in `plugins/scripture-trails/assets/`.
+- **`scripture-trails-release-polish/`** (4 files): README states it is a local
+  patch kit for an earlier branch; the changes it describes are already in
+  `plugins/scripture-trails/` and its tests. Repository-wide search found no
+  references outside the kit itself. Git history preserves the exact files.
 
-- `python3 tools/validate.py framework/`: PASS, 94 modules.
-- `node --test tests/frontend/*.test.js`: PASS, 12 tests.
-- Retirement, Tyndale, packaging, CKL structured claim, NE-9C, NE-10,
-  Narrative Explorer, passage, projection, coverage, geography, and ASV checks
-  were run. Detailed results and unchanged-fixture failures are recorded below.
-- Wheel and sdist build: PASS using the system setuptools/wheel in offline
-  `--no-isolation` mode. Default isolated build could not fetch build
-  requirements because sandbox DNS is unavailable.
-- Wheel/sdist resource audit and installed-wheel smoke: PASS.
-- Docker image build and basic startup: PASS. The image built, its CKL database
-  verified, its pinned Tyndale archive qualified, and its 14,197-entry lexical
-  database passed both Word Study smoke checks. A temporary container returned
-  `{"service":"bhf-web","status":"ok"}` from `/api/health`. Docker Compose
-  v2 is not installed in this environment, so Compose examples could not be
-  executed here.
-- Vercel CLI is not installed. The actual local Vercel build hook passed with
-  network access: it built and verified the packaged 687-object CKL index, then
-  downloaded the pinned Tyndale archive, verified its SHA-256, and generated a
-  healthy 17,478-entry database (22,499,328 bytes) at the exact configured
-  function resource path. The generated SQLite file was removed after the
-  packaging check; `vercel.json` explicitly includes that path.
-- Markdown local-link scan: PASS, 294 Markdown files scanned with no missing
-  local links. Maintained command examples were reviewed; CKL and lexical CLI
-  help, the ASV audit command, source validator, frontend tests, and Docker
-  build/start commands were exercised.
+No other tracked files or directories were removed in this pass.
 
-Focused regression outcomes:
+## 5. Research and historical artifacts preserved
 
-- Retirement, Tyndale, packaging, CKL structured claims, and manifest/release
-  checks: 54 passed, 1 failed on the unchanged CKL governance fixture described
-  below. The separate current retirement/package regression rerun passed 10/10.
-- Narrative Explorer API, passage navigation, projection, coverage, NE-9C,
-  geography, and ASV checks: 592 passed, 10 failed in stale geography-pilot
-  snapshot assertions described below.
-- Archaeology, maps, Bible, notes, translations, lexical engine, and offline
-  runtime checks: 145 passed, 1 skipped, 18 subtests passed, 2 failed on the
-  unchanged archaeology fixtures described below.
-- The baseline full `pytest -q` attempt lost its terminal session before a
-  summary; it is inconclusive and is not reported as passing.
+- CKL objects, schema, manifest, licenses, source locks, and curations were not
+  modified. The branch diff contains no changes under `framework/` or
+  `.bhf-data/`.
+- NE-9C and NE-10 curation, held-candidate, bridge, and provenance records were
+  not modified.
+- Naked Bible observations, research trails, editorial decisions, verification
+  queues, source registries, reconciliation ledgers, and publication
+  eligibility records were not modified.
+- Protected research content that contains an inline reference to the old
+  `docs/superpowers/...` path (for example the Genesis G5B review digest) was
+  left byte-for-byte unchanged, as required. The historical path remains in Git
+  history and in the archive.
+- Historical implementation plans and specs were relocated verbatim. One
+  archived specification link to the NE-6 interaction contract was updated for
+  its new relative location. No replay command or research input depends on
+  those plan paths.
+- `docs/maintenance/repository-cleanup-inventory.csv` remains as the immutable
+  baseline inventory from the earlier modernization pass; paths in it record
+  the baseline tree, not the current tree.
+- The active Tyndale service, retired-commentary 410 routes, Scripture Trails
+  plugin, and all intentionally tracked documentation screenshots remain.
 
-The following unchanged upstream fixtures/data still fail focused tests and
-were not altered to obtain a green result:
+## 6. Documentation organization
 
-- Canonical inventory governance expects a `generated_by` default on an
-  `in_review` CKL object whose field is empty.
-- Ten geography-pilot snapshot assertions expect prior pilot candidates and
-  hashes, while the authoritative CKL already contains their applied changes.
-- The archaeology corpus coverage fixture has one media record that is not both
-  redistributable and cacheable; the archaeology seed fixture also has a site
-  with an empty source ID.
+`docs/README.md` now provides navigation for:
 
-The CKL source objects/manifest and archaeology seed involved are unchanged
-from `origin/master`; the failing fixture assertions remain unchanged. Some
-nearby tests were updated to remove retired Commentary expectations, but none
-were deleted or weakened to mask these failures.
+- Getting started: Docker, local development, PWA, how-to-use guides, Tyndale,
+  Study Vault Sync.
+- Application architecture and UX: architecture, routing, brand, reader UX,
+  UI-04 through UI-07A, navigation reports, presentation and narration.
+- Research architecture: Narrative Explorer, CKL, maps and archaeology,
+  lexicon, translations, philosophy, glossary, module specification, PLAISIO
+  Phase 5 reports, and ED evidence-depth records.
+- Editorial and publication workflows: CKL authoring, NE-9C curation, NE-10
+  results, NE7R3 retirement decision, data retention.
+- Development and testing: tests, test infrastructure performance, tools,
+  examples, lexicon compilation, evals, contributing, and style guide.
+- Deployment and operations: Docker, routing, PWA, translations.
+- Maintenance and historical archive: cleanup and modernization reports, the
+  worktree/disk audit, historical decisions index, and the archive index.
 
-## Size at closeout, remaining work, and branch
+The main `README.md` already introduces PLAISIO as it exists today with current
+Docker, source, testing, and documentation instructions. Legacy BHF identifiers
+are preserved where compatibility requires them (package name, routes, CKL,
+and historical records).
 
-| Measure | Starting tree | Final tree |
-|---|---:|---:|
-| Tracked files | 19,993 | 1,985 |
-| Tracked content bytes | 661,068,202 | 134,673,545 |
-| Tracked `.bhf-data` files | 18,021 | 289 |
-| Tracked `.bhf-data` bytes | 500,678,989 | 29,414,982 |
+## 7. Generated-artifact ignore rules
 
-Remaining cleanup opportunities are the retained Sol handoff investigation,
-stale geography-pilot expectations, and the pre-existing CKL/archaeology
-fixture disagreements. Historical Git objects account for much of the
-repository's remaining object-store size; reducing that size would require a
-separately authorized history rewrite and was not performed.
+Added to `.gitignore`:
 
-- Branch: `chore/bhf-repository-modernization`.
-- Cleanup implementation commit: `cf11f7f0505cd51feeb0ca958bee603a0308340d`.
-  This report is the following report-only commit; the final branch tip is
-  recorded in the delivery summary.
-- No merge, deployment, production environment change, or history rewrite was
-  performed.
+- `/.worktrees/`, `/.superpowers/`, `/.freebuff/` — local worktrees and agent
+  session state.
+- `freebuff-chat-*.md` — local chat exports.
+- `*.log`, `.coverage`, `htmlcov/`, `*.tmp` — logs, coverage, and temporary
+  files.
+
+Existing rules already cover Python bytecode, virtual environments, pytest
+caches, `.bhf/`, `.bhf-data/` (with explicit CKL provenance allowlist),
+SQLite WAL/SHM files, build outputs, local config and credentials, source
+retrieval caches, and GUI browser artifacts.
+
+`.dockerignore` and `.vercelignore` now also exclude `.worktrees/`,
+`.freebuff/`, and chat exports. Intentionally tracked fixtures, documentation
+screenshots, prepared test caches, and runtime assets were preserved.
+
+## 8. Before-and-after tracked file counts and working-tree size
+
+| Measure | Baseline `773cb85f` | After cleanup |
+| --- | ---: | ---: |
+| Tracked files | 2,666 | 2,664 (including this report and audit) |
+| Tracked content bytes | 190,645,782 | 188,181,154 |
+| Working tree size (excluding `.git`) | about 634 MiB | about 631 MiB |
+| Files removed | — | 5 |
+| Files relocated | — | 38 plans/specs |
+
+Working-tree size remains dominated by ignored local runtime and test caches
+(`.bhf-data/`, `.bhf/`, `.pytest_cache/bhf-test-artifacts`). Git object store
+size was not reduced because history was not rewritten.
+
+## 9. Remaining cleanup recommendations
+
+- Review `bhf_web/templates/partials/answer.html` and its single test assertion
+  for removal in a separately approved change if no external consumer exists.
+- Decide whether `frontend/src/data/` should remain a source copy or be
+  generated from `bhf_web/static/data/`; keep both until that decision.
+- Triage the pre-existing failing tests listed in
+  [Phase 5D.7 release acceptance](../navigation/phase5d7-release-acceptance.md):
+  CKL/geography candidate fixture drift, Genesis isolation artifacts, prompt
+  and context expectation drift, stale GUI selectors, and local tooling tests.
+- Consider archiving the numbered historical Narrative Explorer reports and
+  UI-modernization reports after link review; they were retained because many
+  research records link to them.
+- Follow the separate [worktree, branch, and disk usage audit](git-worktree-disk-audit.md)
+  for branch/worktree/Docker cleanup.
+
+## 10. Owner approval requirements
+
+The following actions were not performed and need explicit owner approval:
+
+- Deleting or pruning local branches (121 are merged into `master`; 19 are
+  unmerged development branches).
+- Removing any registered Git worktree or running `git worktree prune` for the
+  26 prunable worktree records.
+- Pruning Docker images, containers, or volumes (about 5.9 GB of images and
+  13.9 GB of unused local volumes are reclaimable).
+- Rewriting Git history to reduce object store size.
+- Deleting the prepared test caches in `.pytest_cache/bhf-test-artifacts`.
+- Removing ignored legacy directories on the original checkout
+  (`bhf_agent/chapter_commentary/`, local job databases).
+- Deleting untracked user files such as `freebuff-chat-2026-12-18T17-24-52.287Z.md`
+  and the user's local modification to `bhf_web/static/study-companion.js`.
+
+## 11. Verification results
+
+Checks run on the release-candidate worktree after cleanup:
+
+| Check | Result |
+| --- | --- |
+| `python tools/validate.py framework/` | PASS — 94 modules valid |
+| `pytest -q tests/test_scripture_trails_build.py tests/test_project_dependencies.py tests/test_vercel_packaging.py tests/test_commentary_retirement.py` | PASS — 45 passed in 42.65 s |
+| Application import and route registration | PASS — 107 routes; Narrative Explorer, Tyndale commentary, retired Commentary, and health routes registered |
+| Markdown local-link scan | PASS — 625 Markdown files scanned, 0 broken local links |
+| Branch diff scope | Only `docs/`, `.gitignore`, `.dockerignore`, `.vercelignore`, and the removed root kit; no `framework/` or `.bhf-data/` changes |
+| Prepared test fixtures | Preserved; no fixture or test-infrastructure change |
+| Public projection parity and editorial isolation | Unchanged inputs; Phase 5D.7 verification remains valid; no research or CKL file changed |
+| Full regression suite | Not re-run for this documentation/ignore-rule cleanup; Phase 5D.7 results in `docs/navigation/phase5d7-release-acceptance.md` remain the latest complete run |
+
+Pre-existing failures from Phase 5D.7 are unchanged and not hidden. The
+`test_release_path_sanitization.py` failure comes from machine-local paths in
+protected historical narrative-audit documents; those documents were not
+altered.
+
+## Commits in this cleanup pass
+
+- `chore: ignore local worktrees, agent state, and chat exports`
+- `chore: remove orphaned scripture-trails release polish kit`
+- `docs: archive historical implementation plans and reorganize docs index`
+- `docs: record repository cleanup and worktree disk audit`
+
+No merge, deployment, branch deletion, worktree removal, Docker prune, or
+history rewrite was performed.

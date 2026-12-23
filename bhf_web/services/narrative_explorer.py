@@ -374,6 +374,7 @@ class NarrativeExplorerService:
                     limit=ARCHAEOLOGY_RESULT_LIMIT,
                 )
             records = list(result.get("archaeological_items") or [])
+            total_match_count = result.get("total_match_count")
         except Exception as exc:  # noqa: BLE001 - archaeology is independent of CKL/maps
             LOGGER.error("Narrative Explorer archaeology lookup failed (%s)", type(exc).__name__)
             return DomainLookup(
@@ -381,7 +382,8 @@ class NarrativeExplorerService:
                 query_status="failed",
                 reason_code="archaeology_lookup_failed",
             )
-        if len(records) >= ARCHAEOLOGY_RESULT_LIMIT:
+        capped_without_total = total_match_count is None and len(records) >= ARCHAEOLOGY_RESULT_LIMIT
+        if capped_without_total or (total_match_count is not None and int(total_match_count) > len(records)):
             return DomainLookup(
                 domain="archaeology",
                 records=records,

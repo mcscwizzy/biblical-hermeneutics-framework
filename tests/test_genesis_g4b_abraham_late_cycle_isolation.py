@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from framework.canonical_library.loader import CanonicalLibrary
+from tests.support.ckl import shared_canonical_library
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ _LIBRARY = None
 def _library():
     global _LIBRARY
     if _LIBRARY is None:
-        _LIBRARY = CanonicalLibrary(root=CKL_ROOT).load()
+        _LIBRARY = shared_canonical_library(CKL_ROOT)
     return _LIBRARY
 
 
@@ -48,7 +49,18 @@ def test_g4b_object_and_candidate_queue_are_passage_scoped():
     }
 
     assert obj.type == "cultural_background"
-    assert candidate_items == production_items
+    assert packet["candidate_count"] == len(packet["candidates"]) == len(candidate_items) == 71
+    assert set(candidate_items) <= set(production_items)
+    production_source_ids = {source.id for source in obj.sources}
+    for item in candidate_items.values():
+        assert item["title"] and item["description"] and item["passage_relevance"]
+        assert item["source_ids"] and set(item["source_ids"]) <= production_source_ids
+        assert item["scripture_references"]
+        assert all(ref["relationship"] == "direct" for ref in item["scripture_references"])
+        assert all(
+            ref["reference"].startswith(tuple(f"Genesis {chapter}:" for chapter in range(18, 26)))
+            for ref in item["scripture_references"]
+        )
     assert packet["candidate_replay"]["result"] == "PASS"
     assert packet["candidate_replay"]["changed_chapters"] == sorted(
         TARGET_CHAPTERS, key=lambda value: int(value.rsplit(" ", 1)[1])

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 from framework.canonical_library.scripture import (
     build_book_alias_lookup,
     parse_scripture_references,
@@ -12,9 +14,20 @@ from framework.canonical_library.scripture import (
 _BOOK_ALIASES = build_book_alias_lookup(())
 
 
+@lru_cache(maxsize=32768)
+def _parse_standard_references(value: str) -> tuple:
+    return tuple(parse_scripture_references(value, book_alias_lookup=_BOOK_ALIASES))
+
+
+def standard_reference_spans(reference: str) -> tuple:
+    """Return cached parsed spans for a reference using the standard aliases."""
+
+    return _parse_standard_references(str(reference or ""))
+
+
 def references_overlap(left: str, right: str) -> bool:
-    left_spans = parse_scripture_references(str(left or ""), book_alias_lookup=_BOOK_ALIASES)
-    right_spans = parse_scripture_references(str(right or ""), book_alias_lookup=_BOOK_ALIASES)
+    left_spans = _parse_standard_references(str(left or ""))
+    right_spans = _parse_standard_references(str(right or ""))
     return any(
         scripture_reference_overlaps(left_span, right_span)
         for left_span in left_spans
@@ -25,8 +38,8 @@ def references_overlap(left: str, right: str) -> bool:
 def reference_distance(target: str, anchor: str) -> int | None:
     """Return a coarse verse distance; different books are not comparable."""
 
-    target_spans = parse_scripture_references(str(target or ""), book_alias_lookup=_BOOK_ALIASES)
-    anchor_spans = parse_scripture_references(str(anchor or ""), book_alias_lookup=_BOOK_ALIASES)
+    target_spans = _parse_standard_references(str(target or ""))
+    anchor_spans = _parse_standard_references(str(anchor or ""))
     distances: list[int] = []
     for target_span in target_spans:
         for anchor_span in anchor_spans:
@@ -44,7 +57,7 @@ def reference_distance(target: str, anchor: str) -> int | None:
 
 
 def anchor_specificity(reference: str) -> str:
-    spans = parse_scripture_references(str(reference or ""), book_alias_lookup=_BOOK_ALIASES)
+    spans = _parse_standard_references(str(reference or ""))
     if not spans:
         return "unknown"
     if any(span.start_verse is not None for span in spans):

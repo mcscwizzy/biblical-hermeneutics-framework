@@ -6,6 +6,7 @@ from bhf_agent.archaeology import LICENSE_NOT_RECORDED, normalize_source_metadat
 from bhf_agent.archaeology_resolver import resolve_archaeology_evidence
 from bhf_agent.archaeology_service import ArchaeologyService
 from bhf_agent.study_db import initialize_database, list_archaeology_items, list_sources
+from tests.support.study_db import initialized_database
 
 
 def _items(path) -> dict[str, dict]:
@@ -14,7 +15,7 @@ def _items(path) -> dict[str, dict]:
 
 def test_siloam_provenance_distinguishes_louvre_cast_from_istanbul_original(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     item = _items(path)["siloam-inscription"]
 
     assert "plaster cast" in item["source_name"].lower()
@@ -34,7 +35,7 @@ def test_siloam_provenance_distinguishes_louvre_cast_from_istanbul_original(tmp_
 
 def test_dead_sea_scrolls_sources_state_scope_and_limits(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     item = _items(path)["dead-sea-scrolls"]
 
     assert "overview" in item["source_name"].lower()
@@ -54,7 +55,7 @@ def test_dead_sea_scrolls_sources_state_scope_and_limits(tmp_path) -> None:
 
 def test_source_type_and_license_are_separate_and_unknown_license_is_explicit(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     assert normalize_source_metadata(None, "Museum catalog") == ("Museum catalog", LICENSE_NOT_RECORDED)
     assert normalize_source_metadata("Institutional source", "") == ("Institutional source", LICENSE_NOT_RECORDED)
@@ -96,7 +97,7 @@ def test_source_type_and_license_are_separate_and_unknown_license_is_explicit(tm
 
 def test_schema37_upgrade_applies_38_then_39_and_preserves_removed_and_lachish_links(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     with sqlite3.connect(path) as connection:
         for table in ("archaeology_sites", "archaeology_items", "sources"):
             connection.execute(f"ALTER TABLE {table} DROP COLUMN source_type")
@@ -141,7 +142,7 @@ def test_schema37_upgrade_applies_38_then_39_and_preserves_removed_and_lachish_l
 
 def test_seed_refresh_is_authoritative_but_preserves_user_data_and_missing_metadata(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     with sqlite3.connect(path) as connection:
         connection.execute(
             "UPDATE archaeology_items SET notes='stale note', source_type='stale type' WHERE id='pilate-stone'"
@@ -199,7 +200,7 @@ def test_seed_refresh_is_authoritative_but_preserves_user_data_and_missing_metad
 
 def test_removed_scripture_links_are_not_reintroduced_by_repeated_initialization(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     initialize_database(path)
     with sqlite3.connect(path) as connection:
         assert connection.execute(
@@ -213,7 +214,7 @@ def test_removed_scripture_links_are_not_reintroduced_by_repeated_initialization
 
 def test_textual_witness_uses_direct_textual_witness_label(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     result = resolve_archaeology_evidence(
         book="Numbers", chapter=6, verse_start=24, verse_end=26, path=path
     )
@@ -226,7 +227,7 @@ def test_textual_witness_uses_direct_textual_witness_label(tmp_path) -> None:
 
 def test_multiple_overlapping_links_choose_most_specific_relationship_deterministically(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     with sqlite3.connect(path) as connection:
         connection.execute(
             "INSERT INTO archaeology_scripture_links (id, item_id, book, chapter, verse_start, verse_end, relationship_type, notes) VALUES ('custom-aaa-comparative', 'pilate-stone', 'Matthew', 27, 2, 2, 'comparative_context', 'lower priority')"
@@ -253,7 +254,7 @@ def test_multiple_overlapping_links_choose_most_specific_relationship_determinis
 
 def test_unknown_relationship_type_keeps_safe_fallback(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     with sqlite3.connect(path) as connection:
         connection.execute(
             "INSERT INTO archaeology_scripture_links (id, item_id, book, chapter, verse_start, verse_end, relationship_type, notes) VALUES ('custom-unknown-link', 'capernaum-excavations', 'John', 1, 1, 1, 'unreviewed_relationship', 'unknown type')"

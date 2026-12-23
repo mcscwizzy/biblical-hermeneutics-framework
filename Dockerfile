@@ -74,7 +74,7 @@ RUN chmod +x /app/scripts/docker-entrypoint.sh \
     && apt-get purge -y --auto-remove git \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /app/.bhf /app/.bhf-data/sessions \
-    && python -m framework.canonical_library build-db --output /app/.bhf/ckl.sqlite \
+    && python -m framework.canonical_library prepare-db --output /app/.bhf/ckl.sqlite \
     && python -m framework.canonical_library verify-db --database /app/.bhf/ckl.sqlite --skip-fingerprint \
     && chown -R bhf:bhf /app
 

@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 import httpx
 from fastapi import FastAPI
-from starlette.responses import JSONResponse
+from fastapi.responses import JSONResponse
 
 from bhf_agent.runtime_paths import RUNTIME_DATA_PATHS
 from bhf_web.routes.narrative_explorer import register_narrative_explorer_routes

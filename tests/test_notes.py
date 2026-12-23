@@ -44,12 +44,18 @@ from bhf_web.map_service import (
     resolve_manuscripts_for_passage,
     get_related_passages_for_place,
 )
+from tests.support.study_db import initialized_database
 
 
 class StudyDatabaseTests(unittest.TestCase):
     def setUp(self):
         self.tmpdir = tempfile.TemporaryDirectory()
         self.path = Path(self.tmpdir.name) / "study.sqlite"
+        if self._testMethodName not in {
+            "test_database_initializes_schema_version",
+            "test_v1_database_migrates_to_saved_studies",
+        }:
+            initialized_database(self.path)
 
     def tearDown(self):
         self.tmpdir.cleanup()
@@ -116,7 +122,7 @@ class StudyDatabaseTests(unittest.TestCase):
         self.assertIsNotNone(saved_studies)
 
     def test_biblical_places_seed_and_references_load_from_database(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         places = list_biblical_places(path=self.path)
         self.assertGreaterEqual(len(places), 1000)
@@ -190,7 +196,7 @@ class StudyDatabaseTests(unittest.TestCase):
         self.assertEqual([layer["id"] for layer in roman_layers], ["roman-judea-galilee"])
 
     def test_political_context_seed_and_passage_resolution_load_from_database(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         layers = list_political_context_layers(path=self.path)
         self.assertGreaterEqual(len(layers), 8)
@@ -216,7 +222,7 @@ class StudyDatabaseTests(unittest.TestCase):
         self.assertIn("scripture_links", resolved["layers"][0])
 
     def test_archaeology_seed_and_passage_resolution_load_from_database(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         sites = list_archaeology_sites(path=self.path)
         self.assertGreaterEqual(len(sites), 5)
@@ -270,7 +276,7 @@ class StudyDatabaseTests(unittest.TestCase):
             self.assertTrue(route["source_id"])
 
     def test_manuscript_seed_and_passage_resolution_load_from_database(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         items = list_manuscript_items(path=self.path)
         self.assertGreaterEqual(len(items), 4)
@@ -302,7 +308,7 @@ class StudyDatabaseTests(unittest.TestCase):
         self.assertIn("scripture_links", resolved["markers"][0])
 
     def test_biblical_place_with_missing_coordinates_is_returned_cleanly(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         with connect(self.path) as connection:
             connection.execute(
@@ -336,7 +342,7 @@ class StudyDatabaseTests(unittest.TestCase):
         self.assertIsNone(place["longitude"])
 
     def test_resolve_places_for_passage_matches_aliases_and_falls_back_to_references(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         alias_result = resolve_places_for_passage(
             passage_text="And they went up to Beth-lehem and spoke of Jerusalem.",
@@ -366,7 +372,7 @@ class StudyDatabaseTests(unittest.TestCase):
         self.assertEqual(empty_result["markers"], [])
 
     def test_resolve_places_for_passage_ignores_period_filter_for_direct_passage_matching(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         result = resolve_places_for_passage(
             book="Acts",
@@ -384,7 +390,7 @@ class StudyDatabaseTests(unittest.TestCase):
     def test_resolve_routes_for_passage_matches_references(self):
         from bhf_web.map_service import get_map_routes_for_passage
 
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         route_result = get_map_routes_for_passage(
             book="Acts",
@@ -527,7 +533,7 @@ class StudyDatabaseTests(unittest.TestCase):
             )
 
     def test_create_map_note_rejects_missing_target(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         with self.assertRaisesRegex(StudyDataError, "select a place, route, historical layer, archaeology item, or manuscript"):
             create_map_note(
@@ -542,7 +548,7 @@ class StudyDatabaseTests(unittest.TestCase):
             )
 
     def test_create_map_note_and_list_by_target(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         note = create_map_note(
             {
@@ -564,7 +570,7 @@ class StudyDatabaseTests(unittest.TestCase):
         self.assertEqual(list_map_notes(place_id="jerusalem", path=self.path)[0]["id"], note["id"])
 
     def test_create_map_note_accepts_manuscript_target(self):
-        initialize_database(path=self.path)
+        initialized_database(path=self.path)
 
         note = create_map_note(
             {

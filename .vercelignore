@@ -3,6 +3,10 @@
 
 # Local state and build caches are not part of the Git deployment source.
 .vercel/
+.worktrees/
+.superpowers/
+.freebuff/
+freebuff-chat-*.md
 .bhf/
 .env*
 local.config.json

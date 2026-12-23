@@ -12,13 +12,18 @@ from framework.canonical_library import (
 )
 from framework.canonical_library.database_builder import build_database
 from framework.canonical_library.retrieval import CKLRetrievalService
+from tests.support.ckl import (
+    prepared_ckl_index,
+    shared_canonical_library,
+    shared_retrieval_service,
+)
 
 
 class ObadiahRecordTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.root = Path("framework/canonical_library")
-        cls.library = CanonicalLibrary(root=cls.root).load()
+        cls.library = shared_canonical_library(cls.root)
         cls.obadiah = cls.library.retrieve_by_id("obadiah").object
 
     def test_obadiah_maps_major_voices_and_practical_units(self) -> None:
@@ -156,7 +161,7 @@ class ObadiahRecordTests(unittest.TestCase):
         )
 
     def test_retrieval_answers_obadiah_specific_questions(self) -> None:
-        service = CKLRetrievalService(library=self.library)
+        service = shared_retrieval_service()
         queries = [
             "Who was the prophet Obadiah and does the book give his patronymic?",
             "When was Obadiah written?",
@@ -248,15 +253,12 @@ class ObadiahRecordTests(unittest.TestCase):
     def test_sqlite_preserves_obadiah_claims_and_governance_fields(
         self,
     ) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            database = Path(tmp) / "phase-5-obadiah.sqlite"
-            build_database(self.root, database)
-            sqlite_library = SQLiteCanonicalLibrary.from_path(
-                database,
-                root=self.root,
-            )
-            sqlite_record = sqlite_library.retrieve_by_id("obadiah").object
-            self.assertEqual(sqlite_record.to_dict(), self.obadiah.to_dict())
+        sqlite_library = SQLiteCanonicalLibrary.from_path(
+            prepared_ckl_index(),
+            root=self.root,
+        )
+        sqlite_record = sqlite_library.retrieve_by_id("obadiah").object
+        self.assertEqual(sqlite_record.to_dict(), self.obadiah.to_dict())
 
 
 if __name__ == "__main__":

@@ -56,7 +56,7 @@ def test_mobile_selection_opens_accessible_companion_states(driver, wait, base_u
           .map((item) => item.label);
         """
     )
-    assert dock_labels == ["Bible", "Explore", "My Study", "More"]
+    assert dock_labels == ["Bible", "My Study", "Explore", "More"]
 
     driver.find_element(By.CSS_SELECTOR, '#chapter-reader .reader-pane.is-active [data-verse="1"] .verse-text').click()
     wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "peek")
@@ -152,11 +152,19 @@ def test_mobile_maps_explorer_opens_visible_map_workspace(driver, wait, base_url
     driver.find_element(By.CSS_SELECTOR, '#chapter-reader .reader-pane.is-active [data-verse="1"] .verse-text').click()
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
     wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "peek")
-    driver.find_element(By.CSS_SELECTOR, '[data-passage-action="explore"]').click()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().mode === 'explore';"
+    ))
     wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "study")
 
-    page.click('[data-companion-resource="browse_research"]')
-    page.click('[data-companion-resource-host] [data-companion-resource="maps"]')
+    page.click('[data-companion-deeper] button[data-companion-resource="browse_research"]')
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
+    maps_entry = wait.until(EC.element_to_be_clickable((
+        By.XPATH,
+        "//*[contains(@class, 'unified-research-collections')]//button[normalize-space()='Biblical Geography']",
+    )))
+    maps_entry.click()
     wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, '[data-workspace-tab="maps"]').get_attribute("aria-selected") == "true")
     wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, "#map-panel").is_displayed())
     assert panel.get_attribute("data-companion-state") == "full"
@@ -177,12 +185,20 @@ def test_explore_opens_general_research_overview(driver, wait, base_url):
         "return window.BHFStudyCompanion.getState().mode === 'explore';"
     ))
 
-    assert "independently of a selected passage" in driver.find_element(
-        By.CSS_SELECTOR, "[data-companion-recommendation-reason]"
-    ).text
-    wait.until(lambda _driver: len(_driver.find_elements(
-        By.CSS_SELECTOR, "[data-companion-resource]"
-    )) > 0)
+    catalogue = wait.until(EC.visibility_of_element_located((
+        By.CSS_SELECTOR, "[data-companion-explore-catalogue]"
+    )))
+    assert "Browse the available research by subject or collection." in catalogue.text
+    assert "Subjects" in catalogue.text and "Collections and tools" in catalogue.text
+    subjects = catalogue.find_elements(
+        By.CSS_SELECTOR, "[data-companion-recommended] [data-companion-resource=\"browse_research\"]"
+    )
+    assert len(subjects) == 7
+    assert all(subject.get_attribute("data-companion-research-subject") for subject in subjects)
+    assert catalogue.find_element(
+        By.XPATH, ".//button[.//strong[normalize-space()='Search all research']]"
+    ).is_displayed()
+    assert catalogue.find_element(By.CSS_SELECTOR, 'a[href="/research/naked-bible"]').is_displayed()
     assert driver.execute_script("return document.body.dataset.appSection;") == "explore"
     assert not driver.find_elements(By.CSS_SELECTOR, "#companion-question, .ask-form")
 
@@ -196,7 +212,7 @@ def test_desktop_companion_is_docked_and_routes_resource_details(driver, wait, b
     assert driver.find_element(By.CSS_SELECTOR, "[data-companion-overview]").is_displayed()
     assert driver.find_element(By.CSS_SELECTOR, "#chapter-reader").is_displayed()
     assert not driver.find_elements(By.CSS_SELECTOR, '[data-testid="app-dock-ask"]')
-    assert not driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-archaeology"]').is_displayed()
+    assert not driver.find_elements(By.CSS_SELECTOR, '[data-testid="app-dock-archaeology"]')
 
     metrics = driver.execute_script(
         """
@@ -238,19 +254,36 @@ def test_desktop_companion_is_docked_and_routes_resource_details(driver, wait, b
     ) == "sticky"
     assert expand.get_attribute("aria-label") == "Expand Study Companion"
 
-    driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="browse_research"]').click()
-    canonical_link = wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-companion-resource-host] [data-companion-resource="canonical"]'))
+    page.click('[data-testid="app-dock-explore"]')
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().mode === 'explore';"
+    ))
+    page.click('[data-companion-deeper] button[data-companion-resource="browse_research"]')
+    library = wait.until(
+        EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"))
     )
-    canonical_link.click()
-    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host] h3").text == "Canonical Knowledge")
+    assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research library"
+    archaeology = library.find_element(
+        By.XPATH,
+        ".//nav[contains(@class, 'unified-research-collections')]//button[normalize-space()='Archaeology collection']",
+    )
+    archaeology.click()
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().resource === 'archaeology';"
+    ))
+    host = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]")
+    canonical_heading = WebDriverWait(driver, 90).until(lambda browser: next((heading for heading in browser.find_elements(
+        By.CSS_SELECTOR, "[data-companion-resource-host] h3"
+    ) if heading.text == "Archaeology & Ancient History"), False))
+    assert canonical_heading.is_displayed()
+    assert host.get_attribute("aria-busy") == "false"
     back = driver.find_element(By.CSS_SELECTOR, "[data-companion-back]")
     assert back.is_displayed()
     assert back.get_attribute("tabindex") != "-1"
     assert driver.find_element(By.CSS_SELECTOR, "#chapter-reader").is_displayed()
 
     back.click()
-    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, '[data-companion-resource-host] h3').text == "Browse research sources")
+    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, '[data-companion-resource-host] .unified-research-header h3').text == "Research library")
     driver.find_element(By.CSS_SELECTOR, "[data-companion-back]").click()
     wait.until(lambda _driver: "is-resource-detail" not in _driver.find_element(By.CSS_SELECTOR, ".study-companion").get_attribute("class"))
     assert driver.find_element(By.CSS_SELECTOR, "[data-companion-overview]").is_displayed()
@@ -359,7 +392,10 @@ def test_explore_browses_resources_without_a_verse_selection(driver, wait, base_
     assert driver.execute_script("return window.BHFStudySelection.getState().level;") == "chapter"
 
     driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
-    people = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-companion-resource="people"]')))
+    people = wait.until(EC.element_to_be_clickable((
+        By.CSS_SELECTOR,
+        '[data-companion-recommended] [data-companion-research-subject="people_events_relationships"]',
+    )))
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", people)
     wait.until(
         lambda _driver: _driver.execute_script(
@@ -372,11 +408,13 @@ def test_explore_browses_resources_without_a_verse_selection(driver, wait, base_
         )
     )
     people.click()
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .companion-detail-body")))
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
 
     shell_class = driver.find_element(By.CSS_SELECTOR, ".study-companion").get_attribute("class")
     assert "is-native-resource" in shell_class
-    assert "People" in driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]").text
+    library = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")
+    assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research library"
+    assert library.find_element(By.CSS_SELECTOR, 'select[name="subject"]').get_attribute("value") == "people_events_relationships"
     selection = driver.execute_script("return window.BHFStudySelection.getState();")
     assert selection["level"] == "chapter"
     assert selection["selectedVerses"] == []
@@ -981,28 +1019,29 @@ def test_companion_context_cache_refreshes_after_explicit_invalidation(driver, w
 def test_explore_canonical_entity_detail_stays_native(driver, wait, base_url):
     driver.set_window_size(390, 844)
     page = HomePage(driver, wait, base_url).open().wait_loaded()
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
-    canonical_selector = '[data-companion-deeper] [data-companion-resource="canonical"]'
-    canonical = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, canonical_selector)))
-    driver.execute_script("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", canonical)
-    wait.until(lambda page: page.execute_script(
-        """
-        const button = document.querySelector(arguments[0]);
-        if (!button || button.getAnimations().some(animation => animation.playState === 'running')) return false;
-        const rect = button.getBoundingClientRect();
-        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        return hit === button || button.contains(hit);
-        """,
-        canonical_selector,
+    page.click('[data-testid="app-dock-explore"]')
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().mode === 'explore';"
     ))
-    canonical = driver.find_element(By.CSS_SELECTOR, canonical_selector)
-    canonical.click()
-    card = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-companion-resource-host] [data-canonical-id]")))
-    expected = card.find_element(By.CSS_SELECTOR, "h4").text
-    card.click()
+    page.click('[data-companion-explore-catalogue] [data-companion-deeper] button[data-companion-resource="browse_research"]')
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
+    from selenium.webdriver.support.ui import Select
+    wait.until(EC.presence_of_element_located((
+        By.CSS_SELECTOR,
+        '[data-companion-resource-host] select[name="source"] option[value="canonical_knowledge_library"]',
+    )))
+    select = driver.find_element(By.CSS_SELECTOR, '[data-companion-resource-host] select[name="source"]')
+    Select(select).select_by_value("canonical_knowledge_library")
+    page.click("[data-companion-resource-host] .unified-research-record .unified-research-detail")
     host = driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host]")
-    wait.until(lambda _driver: expected in host.text and "Back to results" in host.text)
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] h3")))
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().resource === 'canonical';"
+    ))
     assert "is-native-resource" in driver.find_element(By.CSS_SELECTOR, ".study-companion").get_attribute("class")
+    assert host.find_element(By.CSS_SELECTOR, "[data-canonical-object-id]").get_attribute("data-canonical-object-id")
+    assert host.find_element(By.CSS_SELECTOR, "h3").text.strip()
+    assert not host.find_elements(By.CSS_SELECTOR, ".unified-research-library")
     assert not driver.find_element(By.CSS_SELECTOR, "#workspace-pane-context").is_displayed()
 
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
@@ -1083,7 +1122,20 @@ def test_word_study_choice_updates_and_restores_shared_selection(driver, wait, b
 
 def test_my_study_consolidates_personal_material(driver, wait, base_url):
     driver.set_window_size(390, 844)
-    HomePage(driver, wait, base_url).open().wait_loaded()
+    page = HomePage(driver, wait, base_url).open().wait_loaded()
+    driver.execute_script(
+        """
+        const updatedAt = new Date().toISOString();
+        localStorage.setItem("bhf-recent-passages", JSON.stringify({
+          version: 1,
+          updatedAt,
+          passages: [{book: "Psalms", chapter: 82, verseStart: 1, verseEnd: 1,
+            selectedVerses: [1], reference: "Psalms 82:1", updatedAt}],
+        }));
+        """
+    )
+    driver.refresh()
+    page.wait_loaded()
 
     driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-notes"]').click()
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
@@ -1095,8 +1147,19 @@ def test_my_study_consolidates_personal_material(driver, wait, base_url):
         for tab in driver.find_elements(By.CSS_SELECTOR, "[data-workspace-tab]")
         if tab.is_displayed()
     ]
-    assert visible_tabs == ["Notes", "Highlights", "Saved"]
+    assert visible_tabs == ["Notes", "Highlights", "Saved", "Recent passages"]
     assert driver.find_element(By.CSS_SELECTOR, '[data-testid="new-note-panel-button"]').is_displayed()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="recent-tab"]').click()
+    wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "#workspace-pane-recent"
+    ).is_displayed())
+    recent = driver.find_element(
+        By.CSS_SELECTOR, "#workspace-pane-recent [data-recent-passages]"
+    )
+    assert recent.is_displayed()
+    assert [item.text for item in recent.find_elements(
+        By.CSS_SELECTOR, "[data-recent-passage]"
+    )] == ["Psalms 82:1"]
 
 
 def test_tyndale_companion_tab_remains_independent_and_follows_chapter_and_selection(driver, wait, base_url):
@@ -1420,7 +1483,7 @@ def test_tyndale_context_card_tracks_selection_accessibility_and_restored_tabs(d
         assert dimensions["cardWidth"] > 0 and dimensions["cardRight"] <= dimensions["width"] + 1, dimensions
         assert dimensions["scrollWidth"] <= dimensions["clientWidth"] + 1, dimensions
         assert dimensions["overflowY"] not in {"auto", "scroll"}, dimensions
-        assert dimensions["slotLabel"] == "Tyndale passage notes"
+        assert dimensions["slotLabel"] == "Tyndale Study Notes"
         assert dimensions["statusRole"] == "polite"
 
     # Exercise the existing local tab restoration path with a selected verse.

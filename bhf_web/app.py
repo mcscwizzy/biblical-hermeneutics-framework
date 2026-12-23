@@ -20,7 +20,7 @@ from fastapi.routing import APIRoute
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from starlette.concurrency import run_in_threadpool
+from fastapi.concurrency import run_in_threadpool
 
 from bhf_agent.bible import (
     BibleError,
@@ -64,6 +64,7 @@ from .routes.archaeology import register_archaeology_routes
 from .routes.commentary import register_commentary_routes
 from .routes.narrative_explorer import register_narrative_explorer_routes
 from .routes.naked_bible import register_naked_bible_routes
+from .routes.unified_research import register_unified_research_routes
 from .routes.retired_commentary import router as retired_commentary_router
 from .routes.study import register_study_routes
 from .offline import build_offline_manifest, build_offline_pack
@@ -71,6 +72,8 @@ from .runtime import load_cors_origins, load_runtime_config
 from .services.companion_context import CompanionContextService
 from .services.ckl_provider import VerifiedCKLProvider
 from .services.narrative_explorer import NarrativeExplorerService
+from .services.research_trails import ResearchTrailService
+from .services.unified_research import UnifiedResearchService
 
 
 record_import_completion("fastapi_module_import")
@@ -566,7 +569,10 @@ def create_app() -> FastAPI:
             return JSONResponse({"error": str(exc)}, status_code=400)
 
     register_curation_routes(web_app, study_db_path=str(STUDY_DB_PATH), templates=templates)
-    register_naked_bible_routes(web_app)
+    register_naked_bible_routes(
+        web_app,
+        editorial_preview_enabled=runtime_config["editorialPreviewEnabled"],
+    )
     register_canonical_routes(
         web_app,
         study_db_path=str(STUDY_DB_PATH),
@@ -590,6 +596,20 @@ def create_app() -> FastAPI:
             study_db_path=str(STUDY_DB_PATH),
             service=narrative_explorer_service,
         )
+    research_trail_service = ResearchTrailService(
+        editorial_preview_enabled=runtime_config["editorialPreviewEnabled"],
+    )
+    web_app.state.research_trail_service = research_trail_service
+    runtime_config["publicResearchTrailsAvailable"] = research_trail_service.availability(preview=False)["available"]
+    register_unified_research_routes(
+        web_app,
+        service=UnifiedResearchService(
+            narrative_service=narrative_explorer_service,
+            study_db_path=str(STUDY_DB_PATH),
+            editorial_preview_enabled=runtime_config["editorialPreviewEnabled"],
+        ),
+        trail_service=research_trail_service,
+    )
     register_archaeology_routes(web_app, templates=templates)
     register_commentary_routes(web_app, database_path=str(COMMENTARY_DB_PATH))
     companion_context_service = CompanionContextService(

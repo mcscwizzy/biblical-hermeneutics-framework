@@ -34,19 +34,29 @@ function sectionWithAttribute(source, attribute) {
 }
 
 
-test("Study Companion puts personal actions before its reserved Tyndale slot", () => {
+test("Study Companion groups passage actions, Study Notes, and Dig Deeper in that order", () => {
   const overview = sectionWithAttribute(template, "data-companion-overview");
-  const actions = overview.indexOf("companion-overview-actions");
+  const actions = overview.indexOf("companion-passage-actions");
+  const studyNotes = overview.indexOf("companion-study-notes");
   const tyndaleSlot = overview.indexOf("data-companion-tyndale-card-slot");
-  const deeper = overview.indexOf("data-companion-dig-deeper");
+  const deeper = overview.indexOf("companion-dig-deeper");
 
-  assert.ok(actions >= 0 && actions < tyndaleSlot);
-  assert.ok(tyndaleSlot < deeper);
-  assert.match(overview, /data-companion-tyndale-card-slot[^>]*aria-label="Tyndale passage notes"/);
+  assert.ok(actions >= 0 && actions < studyNotes);
+  assert.ok(studyNotes < tyndaleSlot && tyndaleSlot < deeper);
+  assert.match(overview, /data-companion-tyndale-card-slot[^>]*aria-label="Tyndale Study Notes"/);
+  for (const action of ["Note", "Highlight", "Save Passage", "Compare Translations"]) assert.ok(overview.includes(action));
   assert.doesNotMatch(overview, /data-ask-bhf|companion-ask-card/);
   assert.equal([...overview.matchAll(/data-testid="companion-narrative-explorer"/g)].length, 1);
-  assert.doesNotMatch(overview.slice(actions, tyndaleSlot), /data-testid="companion-narrative-explorer"/);
-  assert.match(overview, /data-testid="companion-narrative-explorer"[^>]*aria-label="Start here: Explore the narrative for the selected passage"/);
+  assert.match(overview, /data-testid="companion-narrative-explorer"[^>]*aria-label="Open Dig Deeper for the selected passage"/);
+});
+
+
+test("resource detail host is a sibling of the hidden overview", () => {
+  const overview = sectionWithAttribute(template, "data-companion-overview");
+  const resourceHost = sectionWithAttribute(template, "data-companion-resource-host");
+  assert.doesNotMatch(overview, /data-companion-resource-host/);
+  assert.ok(template.indexOf(overview) < template.indexOf(resourceHost));
+  assert.match(template, /data-companion-overview[\s\S]*?<\/section>\s*<section class="companion-resource-host"/);
 });
 
 
@@ -71,29 +81,51 @@ test("Tyndale card styles wrap note text and keep native disclosures free of nes
 });
 
 
-test("passage overview keeps only the two primary research entries and hides the Explore BHF catalog", () => {
+test("Dig Deeper presents six Narrative Explorer subjects and Explore exposes library subjects", () => {
   const overview = sectionWithAttribute(template, "data-companion-overview");
   const deeper = sectionWithAttribute(template, "data-companion-dig-deeper");
-  const primaryStart = deeper.indexOf('data-companion-primary-research');
-  const catalogueStart = deeper.indexOf('data-companion-explore-catalogue');
-  const primary = deeper.slice(primaryStart, catalogueStart);
-  const narrative = deeper.indexOf('data-testid="companion-narrative-explorer"');
-  const places = deeper.indexOf('data-companion-resource="places_locations"');
-
-  assert.ok(narrative >= 0 && narrative < places);
-  assert.equal([...primary.matchAll(/class="companion-narrative-card(?:\s|")/g)].length, 2);
-  assert.equal([...deeper.matchAll(/data-companion-resource="places_locations"/g)].length, 1);
-  assert.match(deeper, /<strong>Places &amp; Locations<\/strong>/);
-  assert.match(deeper, /Explore biblical places, geography, maps, and journeys connected to this passage\./);
-  assert.doesNotMatch(deeper, /Did You Know\?|data-companion-locations-section|data-companion-discoveries-section|data-companion-land-section|data-companion-entities-section|People &amp; Places/);
+  const subjects = /<nav\b[^>]*aria-label="Dig Deeper subjects"[^>]*>[\s\S]*?<\/nav>/.exec(deeper)?.[0] || "";
+  assert.ok(subjects, "expected the Dig Deeper subject navigation");
+  const subjectIds = [...subjects.matchAll(/data-companion-category="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(subjectIds, [
+    "biblical_narrative", "archaeology_ancient_history", "biblical_geography",
+    "divine_council_cosmic_geography", "themes_biblical_connections", "people_events_relationships",
+  ]);
+  assert.match(deeper, /Archaeology &amp; Ancient History/);
+  assert.match(deeper, /Biblical Geography/);
+  assert.match(deeper, /Divine Council &amp; Cosmic Geography/);
+  assert.match(deeper, /Themes &amp; Biblical Connections/);
+  assert.match(deeper, /People, Events &amp; Relationships/);
+  assert.doesNotMatch(deeper, /Tyndale Companion|Explore the Narrative|Places &amp; Locations/);
   assert.match(deeper, /\{% if runtime_config\.narrativeExplorerEnabled %\}[\s\S]*?data-testid="companion-narrative-explorer"[\s\S]*?\{% endif %\}/);
-  assert.doesNotMatch(primary, /data-companion-recommended|data-companion-deeper|Research tools|Advanced research workspaces/i);
-  assert.doesNotMatch(deeper, /data-companion-category|companion-category-grid|Explore by category|Biblical Geography/);
   assert.match(overview, /data-companion-explore-catalogue[^>]*hidden/);
-  assert.match(overview, /data-companion-recommended/);
-  assert.match(overview, /data-companion-deeper/);
-  assert.match(overview, /data-companion-research-fallback/);
-  assert.doesNotMatch(overview, /data-companion-resource="word_study"/);
+  const companionScript = fs.readFileSync(path.resolve(__dirname, "../../bhf_web/static/study-companion.js"), "utf8");
+  const researchLibrary = fs.readFileSync(path.resolve(__dirname, "../../bhf_web/static/unified-research-library.js"), "utf8");
+  const resourceRouter = fs.readFileSync(path.resolve(__dirname, "../../bhf_web/static/resource-router.js"), "utf8");
+  for (const label of ["Archaeology & Ancient History", "Biblical Geography", "Tyndale Study Notes", "Naked Bible Podcast episode catalogue"]) {
+    assert.ok(`${companionScript}\n${researchLibrary}`.includes(label));
+  }
+  assert.match(companionScript, /\["language_text", "Language & Text"/);
+  assert.match(researchLibrary, /episode catalogue entries do not imply a research observation/);
+  assert.match(researchLibrary, /request failed; matching records may be missing/);
+  assert.match(resourceRouter, /librariesHeading\.textContent = "Collections and tools"/);
+  assert.match(companionScript, /General Research & Hermeneutical Principles/);
+});
+
+
+test("primary navigation exposes exactly four destinations in DOM and focus order", () => {
+  const dock = /<nav\b[^>]*data-app-dock[^>]*>[\s\S]*?<\/nav>/.exec(template)?.[0] || "";
+  assert.ok(dock, "expected the primary navigation dock");
+  const groups = [...dock.matchAll(/<section class="app-dock-group" aria-label="([^"]+)"/g)].map((match) => match[1]);
+  const items = [...dock.matchAll(/data-app-section="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(groups, ["Bible", "My Study", "Explore", "More"]);
+  assert.deepEqual(items, ["bible", "notes", "explore"]);
+  assert.equal([...dock.matchAll(/data-reader-controls-trigger/g)].length, 1);
+  assert.doesNotMatch(dock, /data-app-section="(?:studies|archaeology)"/);
+  assert.doesNotMatch(companionStyles, /\.app-dock[^\n]*nth-child/);
+  for (const item of ["app-dock-bible", "app-dock-notes", "app-dock-explore", "reader-controls-trigger"]) {
+    assert.match(dock, new RegExp(`data-testid="${item}"`));
+  }
 });
 
 

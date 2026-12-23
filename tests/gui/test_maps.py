@@ -29,15 +29,20 @@ def test_maps_tab_loads(driver, wait, base_url):
 
 
 def test_browse_research_opens_visible_maps_workspace(driver, wait, base_url):
-    HomePage(driver, wait, base_url).open().wait_loaded()
-    driver.find_element(By.CSS_SELECTOR, '#chapter-reader .reader-pane.is-active [data-verse="1"] .verse-text').click()
-    driver.find_element(By.CSS_SELECTOR, '[data-passage-action="explore"]').click()
-    research_sources = wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-companion-resource="browse_research"]'))
+    page = HomePage(driver, wait, base_url).open().wait_loaded()
+    page.click('[data-testid="app-dock-explore"]')
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion.getState().mode === 'explore';"
+    ))
+    page.click('[data-companion-deeper] button[data-companion-resource="browse_research"]')
+    wait.until(
+        EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"))
     )
-    research_sources.click()
     maps_link = wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-companion-resource-host] [data-companion-resource="maps"]'))
+        EC.element_to_be_clickable((
+            By.XPATH,
+            "//*[contains(@class, 'unified-research-collections')]//button[normalize-space()='Biblical Geography']",
+        ))
     )
     maps_link.click()
 

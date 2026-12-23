@@ -979,14 +979,12 @@ html[data-theme="dark"] .app-dock-item[aria-pressed="true"]:focus-visible {
 
   body[data-app-section="ask"] .reader-column,
   body[data-app-section="notes"] .reader-column,
-  body[data-app-section="studies"] .reader-column,
   body[data-app-section="explore"] .reader-column {
     display: none;
   }
 
   body[data-app-section="ask"] .study-panel,
   body[data-app-section="notes"] .study-panel,
-  body[data-app-section="studies"] .study-panel,
   body[data-app-section="explore"] .study-panel {
     display: block;
   }
@@ -997,14 +995,12 @@ html[data-theme="dark"] .app-dock-item[aria-pressed="true"]:focus-visible {
 
   body.reader-mode[data-app-section="ask"] .study-panel,
   body.reader-mode[data-app-section="notes"] .study-panel,
-  body.reader-mode[data-app-section="studies"] .study-panel,
   body.reader-mode[data-app-section="explore"] .study-panel {
     display: block;
   }
 
   body.reader-mode[data-app-section="ask"] .reader-column,
   body.reader-mode[data-app-section="notes"] .reader-column,
-  body.reader-mode[data-app-section="studies"] .reader-column,
   body.reader-mode[data-app-section="explore"] .reader-column {
     display: none;
   }

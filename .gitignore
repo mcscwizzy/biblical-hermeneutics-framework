@@ -74,3 +74,15 @@ sources/openscriptures/
 # GUI browser artifacts
 tests/gui/artifacts/*
 !tests/gui/artifacts/.gitkeep
+
+# Local worktrees, agent session state, and chat exports
+/.worktrees/
+/.superpowers/
+/.freebuff/
+freebuff-chat-*.md
+
+# Local logs, coverage, and temporary files
+*.log
+.coverage
+htmlcov/
+*.tmp

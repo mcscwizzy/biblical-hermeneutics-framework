@@ -8,6 +8,7 @@ from bhf_agent.archaeology import (
     validate_media_record,
 )
 from bhf_agent.study_db import create_archaeology_media, initialize_database, list_archaeology_media
+from tests.support.study_db import initialized_database
 
 
 def test_unknown_rights_fail_closed_without_losing_remote_metadata() -> None:
@@ -91,7 +92,7 @@ def test_media_must_reference_one_existing_archaeology_record() -> None:
 
 def test_media_migration_and_item_serialization(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     created = create_archaeology_media(
         {
             "id": "pilate-stone-test-image",

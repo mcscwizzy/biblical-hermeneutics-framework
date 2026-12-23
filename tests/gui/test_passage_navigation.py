@@ -25,8 +25,10 @@ def _submit_query(driver, query):
 
 def _recent_references(driver):
     return driver.execute_script(
-        "return Array.from(document.querySelectorAll('#reader-recent [data-recent-passage], "
-        "[data-recent-passages] [data-recent-passage]')).map((button) => button.textContent.trim());"
+        "const panels = Array.from(document.querySelectorAll('[data-recent-passages]'))"
+        ".filter((panel) => panel.getClientRects().length && getComputedStyle(panel).display !== 'none');"
+        "return panels.flatMap((panel) => Array.from(panel.querySelectorAll('[data-recent-passage]'))"
+        ".map((button) => button.textContent.trim()));"
     )
 
 
@@ -82,7 +84,9 @@ def test_direct_reference_navigation_validates_and_keeps_recent_passages_distinc
 
     # Clicking a recent chip navigates again.
     driver.execute_script(
-        "Array.from(document.querySelectorAll('[data-recent-passages] [data-recent-passage]'))"
+        "const panel = Array.from(document.querySelectorAll('[data-recent-passages]'))"
+        ".find((element) => element.getClientRects().length && getComputedStyle(element).display !== 'none');"
+        "Array.from(panel.querySelectorAll('[data-recent-passage]'))"
         ".find((button) => button.textContent.trim() === 'Psalms 23').click();"
     )
     _wait_heading(driver, wait, "Psalms 23")

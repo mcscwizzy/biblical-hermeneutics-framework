@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -320,14 +321,21 @@ def scripture_match_score(
     return round(min(score, 1.0), 4)
 
 
+@lru_cache(maxsize=32)
+def _sorted_book_aliases(alias_names: tuple[str, ...]) -> tuple[str, ...]:
+    """Sort book aliases once per alias-key set; parsing is a hot path."""
+
+    return tuple(sorted(
+        alias_names,
+        key=lambda alias: (-len(alias.split()), -len(alias), alias),
+    ))
+
+
 def _match_book_alias(
     value: str,
     book_alias_lookup: Mapping[str, str],
 ) -> str | None:
-    aliases = sorted(
-        book_alias_lookup,
-        key=lambda alias: (-len(alias.split()), -len(alias), alias),
-    )
+    aliases = _sorted_book_aliases(tuple(book_alias_lookup))
     for alias in aliases:
         if value == alias or value.startswith(f"{alias} "):
             return alias

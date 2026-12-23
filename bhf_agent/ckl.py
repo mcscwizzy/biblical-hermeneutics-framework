@@ -673,6 +673,22 @@ def _is_book_overview_question(question: str, reference: ReferenceContext | None
     return bool(reference and reference.book and re.search(r"\b(?:message|overview|book)\b", normalized))
 
 
+def _explicit_book_reference(question: str) -> ReferenceContext | None:
+    """Resolve an explicit "book of <Book>" mention without a chapter number."""
+    from .references import BOOKS
+
+    normalized = normalize_text(question)
+    for canonical in sorted(BOOKS, key=len, reverse=True):
+        if re.search(rf"\bbook\s+of\s+{re.escape(canonical.lower())}\b", normalized):
+            return ReferenceContext(
+                book=canonical,
+                testament=BOOKS[canonical][0],
+                is_reference_based=False,
+                confidence=0.8,
+            )
+    return None
+
+
 def _entity_tokens(title: str) -> set[str]:
     return {
         token for token in tokenize_query(title)
@@ -959,6 +975,10 @@ def build_canonical_context(
                 is_reference_based=span.start_chapter is not None,
                 confidence=1.0,
             )
+    if evidence_reference is None or not evidence_reference.book:
+        explicit_book = _explicit_book_reference(question)
+        if explicit_book is not None:
+            evidence_reference = explicit_book
     broad_question = _is_book_overview_question(question, evidence_reference)
     if not broad_question and not (evidence_reference and evidence_reference.book and evidence_reference.chapter):
         evidence_reference = _infer_passage_from_entities(question, retrieval_entities)

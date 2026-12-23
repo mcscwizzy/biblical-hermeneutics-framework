@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from framework.canonical_library.loader import CanonicalLibrary
+from tests.support.ckl import shared_canonical_library
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ COMPARATIVE_IDS = {
 
 
 def test_genesis_3_comparative_references_do_not_apply_to_later_chapters():
-    library = CanonicalLibrary(root=CKL_ROOT).load()
+    library = shared_canonical_library(CKL_ROOT)
 
     genesis_three = library.retrieve_evidence_items(
         "reception and cherubim", ["genesis"], scripture_references=["Genesis 3"],
@@ -35,7 +36,7 @@ def test_genesis_3_comparative_references_do_not_apply_to_later_chapters():
 
 
 def test_comparative_references_and_source_provenance_remain_on_genesis_evidence():
-    library = CanonicalLibrary(root=CKL_ROOT).load()
+    library = shared_canonical_library(CKL_ROOT)
     genesis = library.objects_by_id["genesis"]
     evidence = {item.id: item for item in genesis.evidence_items}
     expected_context = {

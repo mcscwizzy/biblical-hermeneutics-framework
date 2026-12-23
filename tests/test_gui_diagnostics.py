@@ -34,8 +34,9 @@ def test_gui_diagnostics_capture_compose_state_and_web_logs_before_cleanup(tmp_p
 
     assert calls[0][-2:] == ["ps", "-a"]
     assert calls[1][-3:] == ["logs", "--no-color", "bhf-web"]
-    assert calls[2][-2:] == ["ps", "-aq"]
-    assert "container-id" in calls[3]
+    assert calls[2][-3:] == ["logs", "--no-color", "selenium-chrome"]
+    assert calls[3][-2:] == ["ps", "-aq"]
+    assert "container-id" in calls[4]
     web_log = (tmp_path / "bhf-web.log").read_text(encoding="utf-8")
     assert "private-value" not in web_log
     assert "Permission denied" in web_log

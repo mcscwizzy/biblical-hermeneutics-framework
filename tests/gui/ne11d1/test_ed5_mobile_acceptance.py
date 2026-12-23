@@ -45,10 +45,20 @@ def _open_narrative_explorer(driver, wait):
         panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
         state = panel.get_attribute("data-companion-state")
         if state == "peek":
-            driver.find_element(
+            peek = driver.find_element(
                 By.CSS_SELECTOR,
                 '.companion-peek[data-companion-state-control="study"]',
-            ).click()
+            )
+            wait.until(lambda page: page.execute_script(
+                """
+                const peek = arguments[0];
+                const rect = peek.getBoundingClientRect();
+                const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                return hit === peek || Boolean(hit && peek.contains(hit));
+                """,
+                peek,
+            ))
+            peek.click()
             wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "study")
         elif state == "closed":
             driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
@@ -198,9 +208,8 @@ def test_ed5_compact_pathways_and_terminology_guide_acceptance(
     assert "Current passage: 1 Kings 2" not in explorer.text
     assert "1 Kings 2" in explorer.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").get_attribute("aria-label")
     pathways = explorer.find_element(By.CSS_SELECTOR, ".narrative-explorer-pathways")
-    assert [button.text for button in pathways.find_elements(By.TAG_NAME, "button")] == [
-        "Understand the Passage", "Follow a Connection",
-    ]
+    pathway_names = [button.get_attribute("aria-label") for button in pathways.find_elements(By.TAG_NAME, "button")]
+    assert pathway_names[0].startswith("Understand the Passage") and pathway_names[1].startswith("Follow a Connection"), pathway_names
     screenshot_label = "desktop" if width == 1440 else f"{width}px"
     assert driver.save_screenshot(str(artifacts_dir / f"1kings2-{screenshot_label}.png"))
 
@@ -222,7 +231,24 @@ def test_ed5_compact_pathways_and_terminology_guide_acceptance(
     assert guide.tag_name.lower() == "details"
     assert summary.tag_name.lower() == "summary"
     assert guide.get_attribute("open") is None
-    assert summary.text == "Plain-language guide to research terms"
+    summary_text = driver.execute_script("return arguments[0].textContent.trim()", summary)
+    summary_bounds = driver.execute_script(
+        "const rect = arguments[0].getBoundingClientRect(); "
+        "const style = getComputedStyle(arguments[0]); "
+        "const ancestors = []; for (let node = arguments[0]; node && ancestors.length < 7; node = node.parentElement) { "
+        "const box = node.getBoundingClientRect(); const computed = getComputedStyle(node); "
+        "ancestors.push({tag: node.tagName, className: node.className, hidden: node.hidden, "
+        "display: computed.display, width: Math.round(box.width), height: Math.round(box.height)}); } "
+        "return {width: rect.width, height: rect.height, display: style.display, visibility: style.visibility, ancestors};",
+        summary,
+    )
+    assert summary_text == "Plain-language guide to research terms", summary_text
+    ancestor_path = " <- ".join(
+        f"{item['tag']}.{item['className']} hidden={item['hidden']} "
+        f"display={item['display']} box={item['width']}x{item['height']}"
+        for item in summary_bounds["ancestors"]
+    )
+    assert summary.is_displayed() and summary_bounds["height"] >= 44, ancestor_path
     guide_text = driver.execute_script("return arguments[0].textContent", guide)
     assert "These definitions explain terminology; they do not settle how a term applies to a passage." in guide_text
     guide_terms = driver.execute_script(

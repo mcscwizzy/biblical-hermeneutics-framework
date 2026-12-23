@@ -13,6 +13,7 @@ names and terms.
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 STOP_WORDS = frozenset(
     {
@@ -53,6 +54,15 @@ _APOSTROPHE_TRANSLATION = str.maketrans(
 )
 
 
+_DASH_OR_SEPARATOR_RE = re.compile(r"[\u2010-\u2015_/]+")
+_NON_WORD_RE = re.compile(r"[^a-z0-9\s'-]+")
+_HYPHEN_RE = re.compile(r"[-]+")
+_WHITESPACE_RE = re.compile(r"\s+")
+_ID_SEPARATOR_RE = re.compile(r"[^a-z0-9]+")
+_ID_HYPHEN_RE = re.compile(r"-+")
+
+
+@lru_cache(maxsize=65536)
 def normalize_text(value: str) -> str:
     """Return a conservative normalized text form.
 
@@ -64,20 +74,23 @@ def normalize_text(value: str) -> str:
         raise TypeError("value must be a string")
     text = value.translate(_APOSTROPHE_TRANSLATION).strip().lower()
     text = text.replace("&", " and ")
-    text = re.sub(r"[\u2010-\u2015_/]+", " ", text)
-    text = re.sub(r"[^a-z0-9\s'-]+", " ", text)
+    text = _DASH_OR_SEPARATOR_RE.sub(" ", text)
+    text = _NON_WORD_RE.sub(" ", text)
     text = text.replace("'", "")
-    text = re.sub(r"[-]+", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
+    text = _HYPHEN_RE.sub(" ", text)
+    text = _WHITESPACE_RE.sub(" ", text).strip()
     return text
 
 
+@lru_cache(maxsize=65536)
 def normalize_id(value: str) -> str:
     """Normalize an identifier into lowercase kebab-case."""
 
+    if not isinstance(value, str):
+        raise TypeError("value must be a string")
     normalized = normalize_text(value)
-    normalized = re.sub(r"[^a-z0-9]+", "-", normalized)
-    normalized = re.sub(r"-+", "-", normalized).strip("-")
+    normalized = _ID_SEPARATOR_RE.sub("-", normalized)
+    normalized = _ID_HYPHEN_RE.sub("-", normalized).strip("-")
     return normalized
 
 

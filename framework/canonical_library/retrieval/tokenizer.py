@@ -376,6 +376,16 @@ def extract_phrases(query: str) -> list[str]:
     return phrases
 
 
+@lru_cache(maxsize=64)
+def _scripture_reference_regex(book_alias_lookup_items: tuple[tuple[str, str], ...]) -> re.Pattern[str]:
+    pattern = _build_book_pattern_cached(book_alias_lookup_items)
+    return re.compile(
+        rf"\b(?P<book>{pattern})\b"
+        r"(?:[\s\.,;:\-\u2013\u2014]+[\d:.,;()\-\u2013\u2014]+(?:\s*[\d:.,;()\-\u2013\u2014]+)*)?",
+        re.IGNORECASE,
+    )
+
+
 def detect_scripture_references(
     query: str,
     *,
@@ -383,12 +393,7 @@ def detect_scripture_references(
 ) -> list[ScriptureReferenceSpan]:
     if not query or not book_alias_lookup:
         return []
-    pattern = _build_book_pattern(book_alias_lookup)
-    reference_re = re.compile(
-        rf"\b(?P<book>{pattern})\b"
-        r"(?:[\s\.,;:\-\u2013\u2014]+[\d:.,;()\-\u2013\u2014]+(?:\s*[\d:.,;()\-\u2013\u2014]+)*)?",
-        re.IGNORECASE,
-    )
+    reference_re = _scripture_reference_regex(tuple(sorted(book_alias_lookup.items())))
     spans: list[ScriptureReferenceSpan] = []
     seen: set[tuple[str, int | None, int | None, int | None, int | None]] = set()
     for match in reference_re.finditer(query):
@@ -629,6 +634,11 @@ def _should_promote_book(
     return False
 
 
+@lru_cache(maxsize=8192)
+def _label_regex(label: str) -> re.Pattern[str]:
+    return re.compile(rf"\b{re.escape(label)}\b")
+
+
 def _collect_index_matches(
     search_text: str,
     *,
@@ -643,7 +653,7 @@ def _collect_index_matches(
     for label in _sorted_index_labels(title_keys, alias_keys):
         occurrences = [
             (match.start(), match.end())
-            for match in re.finditer(rf"\b{re.escape(label)}\b", search_text)
+            for match in _label_regex(label).finditer(search_text)
         ]
         unshadowed_occurrences = [
             (start, end)

@@ -141,6 +141,16 @@ def test_acts_authored_psalm_route_and_return(driver, base_url):
     button = article.find_element(By.CSS_SELECTOR, "button[data-narrative-focus-id^='related-passage:']")
     button.click()
     wait.until(lambda b: b.execute_script("return window.BHFStudySelection?.getState?.().book === 'Psalms' && window.BHFStudySelection?.getState?.().chapter === 110"))
+    wait.until(lambda b: b.execute_script(
+        """
+        const trail = window.history.state?.bhfStudyCompanion?.trail;
+        const nodes = Array.isArray(trail?.nodes) ? trail.nodes : [];
+        const active = nodes[trail?.activeIndex];
+        return active?.kind === 'passage'
+          && active?.selection?.book === 'Psalms'
+          && active?.selection?.chapter === 110;
+        """
+    ))
     driver.back()
     wait.until(lambda b: b.execute_script("return window.BHFStudySelection?.getState?.().reference === 'Acts 2:34-35'"))
     driver.forward()

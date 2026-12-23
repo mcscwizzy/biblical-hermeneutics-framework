@@ -26,6 +26,7 @@ from bhf_agent.models import (
 from bhf_agent.study_db import get_source, initialize_database, list_sources
 from bhf_agent.runtime_paths import resolve_runtime_data_paths
 from bhf_web.runtime import load_cors_origins, load_runtime_config
+from tests.support.study_db import initialized_database
 
 try:
     from bhf_web.app import app, create_app
@@ -835,8 +836,11 @@ class WebAssetTests(unittest.TestCase):
         self.assertIn("focusRouteId", map_script)
         self.assertNotIn("data-companion-land-section", index_html)
         self.assertNotIn("Did You Know?", index_html)
-        self.assertIn('data-companion-resource="places_locations"', index_html)
-        self.assertIn("Places &amp; Locations", index_html)
+        self.assertNotIn('data-companion-resource="places_locations"', index_html)
+        companion_router = Path("bhf_web/static/resource-router.js").read_text(encoding="utf-8")
+        companion_support = Path("bhf_web/static/study-companion.js").read_text(encoding="utf-8")
+        self.assertIn('"places_locations"', companion_support)
+        self.assertIn('"places_locations"', companion_router)
         self.assertNotIn("data-companion-significance-section", index_html)
         discoveries_script = Path("bhf_web/static/companion-discoveries.js").read_text(encoding="utf-8")
         self.assertIn('"walk_the_land"', discoveries_script)
@@ -1013,7 +1017,8 @@ class WebAssetTests(unittest.TestCase):
         self.assertNotIn("Map3DPanel.js", index_html)
         self.assertNotIn("workspace-tab-journey", index_html)
         self.assertNotIn("workspace-pane-journey", index_html)
-        self.assertIn('data-companion-route="maps"', index_html)
+        self.assertIn("data-companion-route", Path("bhf_web/static/study-companion.js").read_text(encoding="utf-8"))
+        self.assertIn('"maps"', Path("bhf_web/static/resource-router.js").read_text(encoding="utf-8"))
         self.assertIn("data-map-search-query", index_html)
         self.assertIn("data-map-search-kind", index_html)
         self.assertIn("data-map-search-submit", index_html)
@@ -1091,7 +1096,7 @@ class WebAssetTests(unittest.TestCase):
         self.assertIn(".canonical-context-details", style)
         self.assertIn(".answer-canonical-context", style)
         self.assertIn(".scripture-link", style)
-        self.assertIn(".scripture-link.canonical-detail-item {\n  border-color: #b8cfe1;\n  background: #fff;\n  color: var(--page-text);", style)
+        self.assertIn(".scripture-link.canonical-detail-item {\n  border-color: var(--border-strong);\n  background: var(--surface);\n  color: var(--page-text);", style)
         self.assertIn('html[data-theme="dark"] .scripture-link.canonical-detail-item {\n  border-color: var(--border-strong);', style)
         self.assertIn(".canonical-note-links", style)
         self.assertIn(".word-study-facts", style)
@@ -1132,7 +1137,7 @@ class SourceRegistryTests(unittest.TestCase):
     def test_sources_are_seeded_and_resolve_attribution(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "study.sqlite"
-            initialize_database(db_path)
+            initialized_database(db_path)
             sources = list_sources(path=db_path)
 
             self.assertGreaterEqual(len(sources), 1)
@@ -1233,7 +1238,7 @@ class WebAppTests(unittest.TestCase):
         self.assertNotIn("reader-context-menu", response["body"])
         self.assertNotIn("data-context-action", response["body"])
         self.assertNotIn('data-passage-action="more"', response["body"])
-        self.assertIn('data-companion-route="maps"', response["body"])
+        self.assertIn('data-workspace-tab="maps"', response["body"])
         self.assertIn("map-panel", response["body"])
         self.assertNotIn("workspace-tab-journey", response["body"])
         self.assertNotIn("workspace-pane-journey", response["body"])
@@ -1258,13 +1263,17 @@ class WebAppTests(unittest.TestCase):
         self.assertIn("app-dock", response["body"])
         self.assertIn("app-dock-bible", response["body"])
         self.assertIn("app-dock-notes", response["body"])
-        self.assertIn("app-dock-studies", response["body"])
         self.assertIn("app-dock-explore", response["body"])
-        self.assertIn("app-dock-archaeology", response["body"])
+        self.assertNotIn("app-dock-studies", response["body"])
+        self.assertNotIn("app-dock-archaeology", response["body"])
         self.assertNotIn("explore-archaeology", response["body"])
         self.assertLess(
+            response["body"].index("app-dock-bible"),
+            response["body"].index("app-dock-notes"),
+        )
+        self.assertLess(
+            response["body"].index("app-dock-notes"),
             response["body"].index("app-dock-explore"),
-            response["body"].index("app-dock-archaeology"),
         )
         self.assertIn('data-testid="app-dock-notes" aria-pressed="false" aria-label="My Study"', response["body"])
         self.assertIn("data-study-companion", response["body"])
@@ -1321,8 +1330,8 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=20261219brand1"', response["body"])
-        self.assertIn('src="/static/htmx-lite.js?v=20261219brand1"', response["body"])
+        self.assertIn('href="/static/style.css?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/htmx-lite.js?v=20261221nav1"', response["body"])
         self.assertIn('src="/static/htmx-study-panels.js?v=20261219personalstudy1"', response["body"])
         self.assertIn('src="/static/reader-gesture.js?v=20261219passagenav1"', response["body"])
         self.assertIn('src="/static/reader-navigation.js?v=20261219passagenav1"', response["body"])
@@ -1334,9 +1343,11 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('src="/static/companion-context.js?v=20261218discoveryfix1"', response["body"])
         self.assertIn('src="/static/companion-context-controller.js?v=20261219research2"', response["body"])
         self.assertIn('src="/static/companion-discoveries.js?v=20261219research2"', response["body"])
-        self.assertIn('src="/static/resource-router.js?v=20261219historyrestore1"', response["body"])
-        self.assertIn('src="/static/companion-history.js?v=20261218historystatus1"', response["body"])
-        self.assertIn('src="/static/study-companion.js?v=20261219research2"', response["body"])
+        self.assertIn('src="/static/resource-router.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/companion-history.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/study-companion.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/unified-research-library.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/research-trail-reader.js?v=phase5d6"', response["body"])
         self.assertIn('href="/static/vendor/leaflet/leaflet.css"', response["body"])
         self.assertNotIn("http://bhf.thewalkerclan.synology.me/static/", response["body"])
 
@@ -1392,9 +1403,11 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('/static/reader-navigation.js', service_worker["body"])
         self.assertIn('/static/reader-navigation.js?v=20261219passagenav1', service_worker["body"])
         self.assertIn('/static/reader-selection.js', service_worker["body"])
-        self.assertIn('/static/style.css?v=20261219brand1', service_worker["body"])
+        self.assertIn('/static/style.css?v=phase5d6', service_worker["body"])
+        self.assertIn('/static/styles/companion.css?v=phase5d6', service_worker["body"])
+        self.assertIn('/static/research-trail-reader.js?v=phase5d6', service_worker["body"])
         self.assertIn('/static/htmx-study-panels.js?v=20261219personalstudy1', service_worker["body"])
-        self.assertIn('/static/htmx-lite.js?v=20261219brand1', service_worker["body"])
+        self.assertIn('/static/htmx-lite.js?v=20261221nav1', service_worker["body"])
         self.assertIn('/static/companion-context.js', service_worker["body"])
         self.assertIn('/static/companion-context-controller.js', service_worker["body"])
         self.assertIn('/static/saved-passage-state.js', service_worker["body"])
@@ -1433,6 +1446,36 @@ class WebAppTests(unittest.TestCase):
         self.assertIn("translations", offline_data["client_stores"])
         self.assertIn("/api/translations/{translation_id}/offline-data", offline_data["packs"][0]["routes"])
         self.assertIn("/static/vendor/leaflet/leaflet.js", offline_data["packs"][0]["assets"])
+
+    def test_service_worker_precache_matches_current_shell_assets(self):
+        index_html = Path("bhf_web/templates/index.html").read_text(encoding="utf-8")
+        offline_html = Path("bhf_web/templates/offline.html").read_text(encoding="utf-8")
+        style_css = Path("bhf_web/static/style.css").read_text(encoding="utf-8")
+        service_worker = Path("bhf_web/static/sw.js").read_text(encoding="utf-8")
+
+        versioned = set()
+        for source in (index_html, offline_html):
+            active = re.sub(r"\{#.*?#\}", "", re.sub(r"<!--.*?-->", "", source, flags=re.S), flags=re.S)
+            versioned.update(re.findall(r"static_asset\('(/[^']+)'\) \}\}\?v=([^\"']+)", active))
+        versioned.update(re.findall(r'@import url\("\.(/styles/[^"?]+)\?v=([^"\']+)"\);', style_css))
+        versioned.update({
+            ("/icons/icon-192.png", "20261219brand1"),
+            ("/icons/icon-512.png", "20261219brand1"),
+            ("/icons/maskable.png", "20261219brand1"),
+        })
+        for path, version in sorted(versioned):
+            self.assertIn(f'"/static{path}?v={version}"', service_worker)
+
+        self.assertIn('const CACHE_VERSION = "v72"', service_worker)
+        for obsolete in (
+            "phase5d5",
+            "/static/style.css?v=20261221nav1",
+            "/static/style.css?v=20261219brand1",
+            "/static/htmx-lite.js?v=20261219brand1",
+            "/static/study-companion.js?v=20261221nav1",
+            "/static/styles/companion.css?v=20261221nav1",
+        ):
+            self.assertNotIn(obsolete, service_worker)
 
     def test_installed_translation_offline_data_loads(self):
         response = asgi_request("GET", "/api/translations/asv/offline-data")
@@ -1595,7 +1638,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_maps_offline_pack_includes_base_map_responses(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/api/offline/packs/maps", test_app=test_app)
@@ -1610,7 +1653,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_sources_offline_pack_includes_source_responses(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/api/offline/packs/sources", test_app=test_app)
@@ -1625,7 +1668,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_archaeology_offline_pack_contains_text_and_only_allowed_media(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/api/offline/packs/archaeology", test_app=test_app)
@@ -1640,7 +1683,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_get_curation_page_returns_200(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 response = asgi_request("GET", "/curation", test_app=test_app)
@@ -1652,7 +1695,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_curation_record_crud_and_bundle_import(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 create = asgi_request(
@@ -2106,7 +2149,7 @@ class WebAppTests(unittest.TestCase):
 
     def test_places_for_passage_route_exposes_explicit_related_passage_mode(self):
         with self._temp_curation_db() as db_path:
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
             with patch(
@@ -2336,7 +2379,7 @@ class WebAppTests(unittest.TestCase):
     def test_map_studies_route_creates_lists_and_deletes(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "study.sqlite"
-            initialize_database(db_path)
+            initialized_database(db_path)
             with patch("bhf_web.app.STUDY_DB_PATH", db_path):
                 test_app = create_app()
                 create_response = asgi_request(

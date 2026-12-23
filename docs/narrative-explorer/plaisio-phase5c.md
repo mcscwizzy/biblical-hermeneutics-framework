@@ -61,6 +61,22 @@ python3 tools/naked_bible_research.py review-queue
 python3 tools/naked_bible_research.py report
 ```
 
+The resumable transcript inspection runner is `tools/naked_bible_batch_runner.py`.
+It checkpoints valid observations independently and stores exhausted content
+validation failures in the runner state directory. Use these commands to resume,
+inspect, or explicitly retry one quarantined observation:
+
+```sh
+python3 tools/naked_bible_batch_runner.py run
+python3 tools/naked_bible_batch_runner.py status
+python3 tools/naked_bible_batch_runner.py exceptions
+python3 tools/naked_bible_batch_runner.py retry --id nbp149-draft-01
+```
+
+Authentication, usage-limit, archive, Git, and infrastructure failures stop the
+runner. Quarantined observations remain pending and are skipped by automatic
+selection until the explicit `retry` command is used.
+
 The first inventory creates the JSON checkpoint. Reconciliation preserves
 review fields and observations, reports additions, changes, and entries no
 longer present, and uses a stable URL-derived identifier so duplicate episode

@@ -6,8 +6,8 @@ import time
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse, Response
-from starlette.concurrency import run_in_threadpool
 
 from bhf_agent.bible import BibleError
 from bhf_agent.study_db import (

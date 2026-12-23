@@ -141,7 +141,8 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
     overview = driver.find_element(By.CSS_SELECTOR, "[data-companion-overview]")
     assert overview.is_displayed()
-    assert len(driver.find_elements(By.CSS_SELECTOR, "[data-companion-primary-research] .companion-narrative-card")) == 2
+    assert len(driver.find_elements(By.CSS_SELECTOR, "[data-companion-dig-deeper] .companion-narrative-card")) == 1
+    assert len(driver.find_elements(By.CSS_SELECTOR, "[data-companion-dig-deeper] .companion-dig-deeper-subjects button")) == 6
     assert not driver.find_element(By.CSS_SELECTOR, "[data-companion-explore-catalogue]").is_displayed()
     assert not any(element.is_displayed() for element in driver.find_elements(By.CSS_SELECTOR, ".companion-research-tools, .companion-advanced-links"))
     assert driver.find_element(By.CSS_SELECTOR, '[data-companion-resource="translation_comparison"]').is_displayed()
@@ -250,12 +251,20 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-understand-passage]")))
     assert "Passage: Jonah 1:16." in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
     driver.forward()
-    wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[data-context-topic-id='historical_context']").get_attribute("aria-pressed") == "true")
+    wait.until(lambda browser: browser.execute_script(
+        "return document.querySelector(\"[data-context-topic-id='historical_context']\")?.getAttribute('aria-pressed') === 'true';"
+    ))
     wait.until(lambda browser: browser.execute_script(
         "return window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
     ))
-    assert "Passage: Jonah 1:17." in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
-    driver.find_element(By.CSS_SELECTOR, "[data-context-topic-id='original_audience']").click()
+    wait.until(lambda browser: "Passage: Jonah 1:17." in browser.find_element(
+        By.CSS_SELECTOR, "[data-context-topic-panel]"
+    ).text)
+    wait.until(lambda browser: browser.execute_script(
+        "const button = document.querySelector(\"[data-context-topic-id='original_audience']\"); "
+        "if (!button || button.disabled) return false; "
+        "button.click(); return true;"
+    ))
     wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text.find("Original audience wording remains attributed.") >= 0)
     assert "Historical setting preserved from the Companion." not in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
 

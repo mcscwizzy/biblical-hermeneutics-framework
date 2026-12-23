@@ -22,7 +22,8 @@ class AnthropicDirectAdapter(ChatAdapter):
         except ImportError:
             raise ImportError(
                 "anthropic package is required for AnthropicDirectAdapter. "
-                "Install with: pip install anthropic"
+                "Install the optional adapter extra: "
+                "pip install 'biblical-hermeneutics-framework[ai]'"
             )
 
         self.api_key = api_key

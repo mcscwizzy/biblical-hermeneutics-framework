@@ -12,13 +12,18 @@ from framework.canonical_library import (
 )
 from framework.canonical_library.database_builder import build_database
 from framework.canonical_library.retrieval import CKLRetrievalService
+from tests.support.ckl import (
+    prepared_ckl_index,
+    shared_canonical_library,
+    shared_retrieval_service,
+)
 
 
 class IsaiahRecordTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.root = Path("framework/canonical_library")
-        cls.library = CanonicalLibrary(root=cls.root).load()
+        cls.library = shared_canonical_library(cls.root)
         cls.isaiah = cls.library.retrieve_by_id("isaiah").object
 
     def test_isaiah_maps_major_voices_and_practical_reading_units(
@@ -148,7 +153,7 @@ class IsaiahRecordTests(unittest.TestCase):
         )
 
     def test_retrieval_answers_isaiah_specific_questions(self) -> None:
-        service = CKLRetrievalService(library=self.library)
+        service = shared_retrieval_service()
         queries = [
             "Who wrote Isaiah and are there multiple authors?",
             "What are First Second and Third Isaiah?",
@@ -225,15 +230,12 @@ class IsaiahRecordTests(unittest.TestCase):
         self.assertEqual(disability[0].note_type, "interpretive-caution")
 
     def test_sqlite_preserves_isaiah_claims_and_governance_fields(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            database = Path(tmp) / "phase-5-isaiah.sqlite"
-            build_database(self.root, database)
-            sqlite_library = SQLiteCanonicalLibrary.from_path(
-                database,
-                root=self.root,
-            )
-            sqlite_record = sqlite_library.retrieve_by_id("isaiah").object
-            self.assertEqual(sqlite_record.to_dict(), self.isaiah.to_dict())
+        sqlite_library = SQLiteCanonicalLibrary.from_path(
+            prepared_ckl_index(),
+            root=self.root,
+        )
+        sqlite_record = sqlite_library.retrieve_by_id("isaiah").object
+        self.assertEqual(sqlite_record.to_dict(), self.isaiah.to_dict())
 
 
 if __name__ == "__main__":

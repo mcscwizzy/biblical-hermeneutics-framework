@@ -11,7 +11,8 @@ from pathlib import Path
 import pytest
 import requests
 
-from bhf_agent.study_db import initialize_database
+from tests.support.study_db import initialized_database
+from tests.support.ckl import prepared_ckl_index
 from bhf_web import settings as web_settings
 from tests.gui.network import gui_test_server_endpoint
 
@@ -43,7 +44,10 @@ def base_url():
     original_web_config = web_settings.WEB_CONFIG_PATH
     original_test_mode = web_settings.TEST_MODE
     original_ckl_root = os.environ.get("BHF_CKL_ROOT")
+    original_ckl_database_path = os.environ.get("BHF_CKL_DATABASE_PATH")
     original_explorer_flag = os.environ.get("BHF_NARRATIVE_EXPLORER_ENABLED")
+    original_preview_flag = os.environ.get("BHF_LOCAL_EDITORIAL_PREVIEW")
+    original_environment = os.environ.get("BHF_ENVIRONMENT")
 
     temporary = tempfile.TemporaryDirectory(prefix="ne11d1-browser-")
     root = Path(temporary.name)
@@ -56,11 +60,14 @@ def base_url():
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
     )
     os.environ["BHF_CKL_ROOT"] = str(canonical_root)
+    os.environ["BHF_CKL_DATABASE_PATH"] = str(prepared_ckl_index())
     os.environ["BHF_NARRATIVE_EXPLORER_ENABLED"] = "1"
+    os.environ["BHF_LOCAL_EDITORIAL_PREVIEW"] = "1"
+    os.environ["BHF_ENVIRONMENT"] = "local"
     web_settings.STUDY_DB_PATH = study_db_path
     web_settings.WEB_CONFIG_PATH = web_config_path
     web_settings.TEST_MODE = True
-    initialize_database(study_db_path)
+    initialized_database(study_db_path)
 
     import bhf_agent.ckl as ckl_module
     from bhf_web.routes import canonical as canonical_routes
@@ -94,10 +101,22 @@ def base_url():
         os.environ.pop("BHF_CKL_ROOT", None)
     else:
         os.environ["BHF_CKL_ROOT"] = original_ckl_root
+    if original_ckl_database_path is None:
+        os.environ.pop("BHF_CKL_DATABASE_PATH", None)
+    else:
+        os.environ["BHF_CKL_DATABASE_PATH"] = original_ckl_database_path
     if original_explorer_flag is None:
         os.environ.pop("BHF_NARRATIVE_EXPLORER_ENABLED", None)
     else:
         os.environ["BHF_NARRATIVE_EXPLORER_ENABLED"] = original_explorer_flag
+    if original_preview_flag is None:
+        os.environ.pop("BHF_LOCAL_EDITORIAL_PREVIEW", None)
+    else:
+        os.environ["BHF_LOCAL_EDITORIAL_PREVIEW"] = original_preview_flag
+    if original_environment is None:
+        os.environ.pop("BHF_ENVIRONMENT", None)
+    else:
+        os.environ["BHF_ENVIRONMENT"] = original_environment
     web_settings.STUDY_DB_PATH = original_db_path
     web_settings.WEB_CONFIG_PATH = original_web_config
     web_settings.TEST_MODE = original_test_mode

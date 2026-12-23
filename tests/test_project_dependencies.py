@@ -30,6 +30,7 @@ def test_production_dependencies_are_declared_in_pyproject():
     assert {"fastapi", "jinja2", "python-multipart", "uvicorn"} <= runtime
     assert runtime.isdisjoint(
         {
+            "anthropic",
             "httpx",
             "pytest",
             "pytest-xdist",
@@ -39,6 +40,18 @@ def test_production_dependencies_are_declared_in_pyproject():
             "webdriver-manager",
         }
     )
+
+
+def test_optional_ai_adapter_is_owned_by_an_extra_not_runtime():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]
+    runtime = _dependency_names(project["dependencies"])
+    extras = project.get("optional-dependencies", {})
+    ai = _dependency_names(extras.get("ai", []))
+
+    assert "anthropic" not in runtime
+    assert "anthropic" in ai
 
 
 def test_production_modules_have_no_undeclared_direct_third_party_imports():
@@ -61,8 +74,17 @@ def test_production_modules_have_no_undeclared_direct_third_party_imports():
         "project"
     ]
     runtime = _dependency_names(project["dependencies"])
+    optional = {
+        name
+        for values in project.get("optional-dependencies", {}).values()
+        for name in _dependency_names(values)
+    }
 
-    assert third_party <= runtime
+    # Runtime dependencies are required for normal operation. Optional extras
+    # must declare adapters that own an optional third-party import (for example
+    # the legacy Anthropic adapter).
+    assert third_party <= runtime | optional
+    assert third_party & optional == {"anthropic"}
 
 
 def test_legacy_requirement_files_delegate_to_pyproject_extras():

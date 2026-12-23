@@ -457,7 +457,12 @@ def validate(manifest: dict[str, Any]) -> list[str]:
             errors.append(f"reviewed observation {rid} requires reviewed_by")
         if record.get("evidence_classification") not in {"secondary_source_interpretation", "secondary_source_report_of_evidence", "textual_observation", "historical_context", "literary_observation", "language_observation", "theological_interpretation", "other"}:
             errors.append(f"observation {rid} has invalid evidence_classification")
-        if not isinstance(record.get("scripture_relationships"), list) or not record["scripture_relationships"]:
+        # Preserve an unanchored research draft without inventing a passage.
+        if record.get("anchor_status") == "withheld_no_supported_passage":
+            if (record.get("review_status") != "draft" or record.get("publication_status") != "withheld"
+                    or record.get("scripture_relationships") != [] or record.get("scripture_relationship_count") != 0):
+                errors.append(f"observation {rid} must remain an unlinked withheld draft")
+        elif not isinstance(record.get("scripture_relationships"), list) or not record["scripture_relationships"]:
             errors.append(f"observation {rid} requires explicit scripture_relationships")
         else:
             for relation in record["scripture_relationships"]:

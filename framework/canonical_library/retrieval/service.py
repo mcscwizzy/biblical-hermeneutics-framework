@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -685,6 +686,7 @@ def _result_signatures(result: CKLSearchResult) -> list[str]:
     return signatures
 
 
+@lru_cache(maxsize=4096)
 def _signature_text(value: str) -> str:
     tokens: list[str] = []
     for token in normalize_alias(value).split():
@@ -695,6 +697,7 @@ def _signature_text(value: str) -> str:
     return " ".join(tokens)
 
 
+@lru_cache(maxsize=8192)
 def _signature_is_related(left: str, right: str) -> bool:
     if not left or not right:
         return False

@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import hashlib
 import json
+import os
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -182,14 +183,16 @@ class CKLIndex:
 
 def inventory_signature(root: str | Path | None = None) -> str:
     root_path = _resolve_root(root)
+    root_text = os.fspath(root_path)
     payload: list[tuple[str, int, int, int, str]] = []
-    for path in _inventory_paths(root_path):
+    for relative in _inventory_relative_paths(root_path):
+        path = os.path.join(root_text, *relative.split("/"))
         try:
-            stat = path.stat()
+            stat = os.stat(path)
         except FileNotFoundError:
             continue
         payload.append((
-            path.relative_to(root_path).as_posix(),
+            relative,
             stat.st_size,
             stat.st_mtime_ns,
             stat.st_ctime_ns,
@@ -203,15 +206,18 @@ def inventory_content_signature(root: str | Path | None = None) -> str:
     """Hash authored inventory bytes without parsing or validating CKL objects."""
 
     root_path = _resolve_root(root)
+    root_text = os.fspath(root_path)
     digest = hashlib.sha256()
-    for path in _inventory_paths(root_path):
+    for relative in _inventory_relative_paths(root_path):
+        path = os.path.join(root_text, *relative.split("/"))
         try:
-            content = path.read_bytes()
+            with open(path, "rb") as handle:
+                content = handle.read()
         except FileNotFoundError:
             continue
-        relative_path = path.relative_to(root_path).as_posix().encode("utf-8")
-        digest.update(len(relative_path).to_bytes(8, "big"))
-        digest.update(relative_path)
+        relative_bytes = relative.encode("utf-8")
+        digest.update(len(relative_bytes).to_bytes(8, "big"))
+        digest.update(relative_bytes)
         digest.update(len(content).to_bytes(8, "big"))
         digest.update(content)
     return digest.hexdigest()
@@ -464,13 +470,29 @@ def _resolve_root(root: str | Path | None) -> Path:
 
 
 def _inventory_paths(root: Path) -> list[Path]:
-    paths: list[Path] = []
-    manifest_path = root / "manifest.json"
-    if manifest_path.exists():
-        paths.append(manifest_path)
-    objects_root = root / "objects"
-    if objects_root.exists():
-        paths.extend(sorted(path for path in objects_root.rglob("*.json") if path.is_file()))
+    return [root / relative for relative in _inventory_relative_paths(root)]
+
+
+def _inventory_relative_paths(root: Path) -> list[str]:
+    root_text = os.fspath(root)
+    paths: list[str] = []
+    manifest_path = os.path.join(root_text, "manifest.json")
+    if os.path.exists(manifest_path):
+        paths.append("manifest.json")
+    objects_root = os.path.join(root_text, "objects")
+    relative_paths: list[str] = []
+    if os.path.isdir(objects_root):
+        for dirpath, _dirnames, filenames in os.walk(objects_root, followlinks=False):
+            for filename in filenames:
+                if not filename.endswith(".json"):
+                    continue
+                full_path = os.path.join(dirpath, filename)
+                if not os.path.isfile(full_path):
+                    continue
+                relative = os.path.relpath(full_path, root_text).replace(os.sep, "/")
+                relative_paths.append(relative)
+    relative_paths.sort(key=lambda value: tuple(value.split("/")))
+    paths.extend(relative_paths)
     return paths
 
 

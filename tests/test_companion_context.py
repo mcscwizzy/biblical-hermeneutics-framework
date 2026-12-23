@@ -34,6 +34,7 @@ from bhf_agent.study_db import (
     list_archaeology_passage_summaries,
     list_passage_map_summaries,
 )
+from tests.support.study_db import initialized_database
 from bhf_web.routes.study import register_study_routes
 from bhf_web.services.companion_context import (
     CompanionContextService,
@@ -1189,7 +1190,7 @@ class CompactPassageRepositoryTests(unittest.TestCase):
     def test_map_and_archaeology_summaries_use_passage_links_without_heavy_payloads(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "study.sqlite"
-            initialize_database(path)
+            initialized_database(path)
 
             maps = list_passage_map_summaries(
                 "Acts", 10, 1, 48, path=path, prepare_schema=False
@@ -1207,7 +1208,7 @@ class CompactPassageRepositoryTests(unittest.TestCase):
     def test_archaeology_summary_orders_multiple_anchors_for_one_item(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "study.sqlite"
-            initialize_database(path)
+            initialized_database(path)
             with sqlite3.connect(path) as connection:
                 connection.executemany(
                     """

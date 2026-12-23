@@ -14,7 +14,7 @@ test("reader shell keeps Tyndale, personal study, translations, and optional Exp
   assert.match(template, /data-companion-resource="translation_comparison"/);
   assert.match(template, /data-workspace-tab="notes"/);
   assert.match(template, /data-workspace-tab="highlights"/);
-  assert.match(template, /data-companion-resource-label="Explore the Narrative"/);
+  assert.match(template, /data-companion-resource-label="Biblical Narrative"/);
   assert.match(template, /if runtime_config\.narrativeExplorerEnabled/);
 });
 

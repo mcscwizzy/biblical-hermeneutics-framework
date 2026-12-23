@@ -39,6 +39,11 @@ gui = [
   "selenium>=4.20,<5",
   "webdriver-manager>=4.0",
 ]
+# Optional direct Anthropic chat adapter for legacy agent flows. Normal PLAISIO
+# reader, research, and editorial-preview operation never imports or requires it.
+ai = [
+  "anthropic>=0.40,<1",
+]
 
 [project.scripts]
 ckl-version = "framework.canonical_library.__main__:main"

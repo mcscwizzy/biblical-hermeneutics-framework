@@ -2,17 +2,19 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from unittest.mock import patch
 
 import pytest
 
 import bhf_agent.archaeology_resolver as archaeology_resolver
 from bhf_agent.archaeology_resolver import resolve_archaeology_evidence
 from bhf_agent.study_db import initialize_database, list_archaeology_items
+from tests.support.study_db import initialized_database
 
 
 def test_exact_scripture_links_are_ranked_and_bounded(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     result = resolve_archaeology_evidence(
         book="John",
@@ -30,9 +32,35 @@ def test_exact_scripture_links_are_ranked_and_bounded(tmp_path) -> None:
     assert len(result["archaeological_items"]) <= 8
 
 
+def test_passage_resolver_offsets_preserve_all_matches_without_gaps(tmp_path) -> None:
+    items = [
+        {
+            "id": f"item-{index:03d}", "name": f"Item {index:03d}",
+            "confidence_rank": index % 3,
+            "scripture_links": [{
+                "book": "Psalm", "chapter": 82, "verse_start": 1, "verse_end": 8,
+                "relationship_type": "historical_context", "notes": "Recorded relationship",
+            }],
+        }
+        for index in range(123)
+    ]
+    with patch("bhf_agent.archaeology_resolver.list_archaeology_sites", return_value=[]), patch(
+        "bhf_agent.archaeology_resolver.list_archaeology_items", return_value=items
+    ):
+        first = resolve_archaeology_evidence(book="Psalm", chapter=82, path=tmp_path / "unused.sqlite", limit=100)
+        second = resolve_archaeology_evidence(book="Psalm", chapter=82, path=tmp_path / "unused.sqlite", limit=100, offset=100)
+
+    identities = [item["id"] for item in [*first["archaeological_items"], *second["archaeological_items"]]]
+    assert len(first["archaeological_items"]) == 100
+    assert first["total_match_count"] == second["total_match_count"] == 123
+    assert first["has_more"] is True
+    assert second["has_more"] is False
+    assert len(identities) == len(set(identities)) == 123
+
+
 def test_passage_cards_expose_only_the_recorded_links_that_match_the_selected_range(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     john = resolve_archaeology_evidence(
         book="John", chapter=9, verse_start=7, verse_end=11, path=path
@@ -62,7 +90,7 @@ def test_passage_cards_expose_only_the_recorded_links_that_match_the_selected_ra
 
 def test_removed_broad_links_do_not_return_misleading_passage_evidence(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     samuel = resolve_archaeology_evidence(book="1 Samuel", chapter=27, path=path)
     assert "ekron-dedicatory-inscription" not in {
@@ -82,7 +110,7 @@ def test_removed_broad_links_do_not_return_misleading_passage_evidence(tmp_path)
 
 def test_reviewed_weak_provenance_records_have_object_level_sources(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     items = {item["id"]: item for item in list_archaeology_items(path=path)}
     for item_id in (
@@ -104,7 +132,7 @@ def test_reviewed_weak_provenance_records_have_object_level_sources(tmp_path) ->
 
 def test_evidence_role_is_derived_without_changing_evidence_scope(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     direct = resolve_archaeology_evidence(
         book="John", chapter=9, verse_start=7, verse_end=11, path=path
@@ -123,7 +151,7 @@ def test_evidence_role_is_derived_without_changing_evidence_scope(tmp_path) -> N
 
 def test_sennacherib_relief_is_linked_comparative_context(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     result = resolve_archaeology_evidence(book="Isaiah", chapter=36, path=path)
     card = next(
@@ -136,7 +164,7 @@ def test_sennacherib_relief_is_linked_comparative_context(tmp_path) -> None:
 
 def test_broad_uncertain_period_alone_does_not_create_related_context(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -153,7 +181,7 @@ def test_broad_uncertain_period_alone_does_not_create_related_context(tmp_path) 
 
 def test_v38_upsert_synchronizes_reviewed_item_metadata(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -170,7 +198,7 @@ def test_v38_upsert_synchronizes_reviewed_item_metadata(tmp_path) -> None:
 
 def test_chapter_without_recorded_links_returns_no_passage_evidence(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     result = resolve_archaeology_evidence(book="Jeremiah", chapter=32, path=path)
 
@@ -184,7 +212,7 @@ def test_chapter_without_recorded_links_returns_no_passage_evidence(tmp_path) ->
 
 def test_related_context_records_stay_separate_from_passage_evidence(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     john = resolve_archaeology_evidence(
         book="John", chapter=9, verse_start=7, verse_end=11, path=path
@@ -216,7 +244,7 @@ def test_related_context_records_stay_separate_from_passage_evidence(tmp_path) -
 
 def test_empty_catalog_reports_catalog_empty_reason(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     with sqlite3.connect(path) as connection:
         connection.execute("DELETE FROM archaeology_media")
         connection.execute("DELETE FROM archaeology_scripture_links")
@@ -246,7 +274,7 @@ def test_recorded_relationships_expose_plain_meaning(
     tmp_path, book, chapter, start, end, item_id, expected_label
 ) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     result = resolve_archaeology_evidence(
         book=book, chapter=chapter, verse_start=start, verse_end=end, path=path
@@ -260,7 +288,7 @@ def test_recorded_relationships_expose_plain_meaning(
 
 def test_name_in_passage_without_recorded_link_is_not_passage_evidence(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     result = resolve_archaeology_evidence(
         book="John",
@@ -275,7 +303,7 @@ def test_name_in_passage_without_recorded_link_is_not_passage_evidence(tmp_path)
 
 def test_passage_resolution_does_not_expand_unused_site_details(tmp_path, monkeypatch) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
     original_list_sites = archaeology_resolver.list_archaeology_sites
     site_query_options: list[dict[str, object]] = []
 
@@ -301,7 +329,7 @@ def test_passage_resolution_does_not_expand_unused_site_details(tmp_path, monkey
 
 def test_chapter_and_verse_range_resolution_use_link_overlap(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     chapter = resolve_archaeology_evidence(book="2 Kings", chapter=20, path=path)
     verse_range = resolve_archaeology_evidence(
@@ -316,7 +344,7 @@ def test_chapter_and_verse_range_resolution_use_link_overlap(tmp_path) -> None:
 
 def test_generic_terms_do_not_create_archaeology_matches(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     result = resolve_archaeology_evidence(
         book="John",
@@ -333,7 +361,7 @@ def test_generic_terms_do_not_create_archaeology_matches(tmp_path) -> None:
 
 def test_enriched_records_keep_evidence_and_passage_relevance_distinct(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     items = list_archaeology_items(path=path)
     assert len(items) >= 20
@@ -354,7 +382,7 @@ def test_enriched_records_keep_evidence_and_passage_relevance_distinct(tmp_path)
 
 def test_seeded_media_covers_major_ot_and_nt_archaeology_examples(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     media_by_id = {
         item["id"]: item["media"]
@@ -376,7 +404,7 @@ def test_seeded_media_covers_major_ot_and_nt_archaeology_examples(tmp_path) -> N
 
 def test_open_context_provenance_is_exposed_as_reviewed_evidence_metadata(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     result = resolve_archaeology_evidence(
         book="2 Kings", chapter=9, verse_start=14, verse_end=15, path=path
@@ -399,7 +427,7 @@ def test_open_context_provenance_is_exposed_as_reviewed_evidence_metadata(tmp_pa
 
 def test_cross_period_corpus_expansion_keeps_links_specific_and_caveated(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     items = {item["id"]: item for item in list_archaeology_items(path=path)}
     assert len(items) >= 30
@@ -423,7 +451,7 @@ def test_cross_period_corpus_expansion_keeps_links_specific_and_caveated(tmp_pat
 
 def test_babylon_context_is_upgraded_from_text_first_to_reviewed_media(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -462,7 +490,7 @@ def test_babylon_context_is_upgraded_from_text_first_to_reviewed_media(tmp_path)
 
 def test_cross_period_records_have_reviewed_reusable_media(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     items = {item["id"]: item for item in list_archaeology_items(path=path)}
     assert sum(len(item["media"]) for item in items.values()) >= 20
@@ -483,7 +511,7 @@ def test_cross_period_records_have_reviewed_reusable_media(tmp_path) -> None:
 
 def test_every_seeded_archaeology_record_has_reviewed_image_attribution(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     items = list_archaeology_items(path=path)
 
@@ -495,7 +523,7 @@ def test_every_seeded_archaeology_record_has_reviewed_image_attribution(tmp_path
 
 def test_v20_backfills_cross_period_corpus_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     item_ids = (
         "merneptah-stele",
@@ -527,7 +555,7 @@ def test_v20_backfills_cross_period_corpus_for_existing_database(tmp_path) -> No
 
 def test_v21_backfills_reviewed_cross_period_media_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     media_ids = (
         "wm-merneptah-stele",
@@ -558,7 +586,7 @@ def test_v21_backfills_reviewed_cross_period_media_for_existing_database(tmp_pat
 
 def test_v22_backfills_reviewed_taylor_prism_media_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -580,7 +608,7 @@ def test_v22_backfills_reviewed_taylor_prism_media_for_existing_database(tmp_pat
 
 def test_v23_backfills_reviewed_pilate_stone_media_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute("DELETE FROM archaeology_media WHERE id = ?", ("wm-pilate-stone",))
@@ -599,7 +627,7 @@ def test_v23_backfills_reviewed_pilate_stone_media_for_existing_database(tmp_pat
 
 def test_v24_backfills_reviewed_hezekiahs_tunnel_media_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -625,7 +653,7 @@ def test_v24_backfills_reviewed_hezekiahs_tunnel_media_for_existing_database(tmp
 
 def test_v25_backfills_reviewed_lachish_letter_media_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -647,7 +675,7 @@ def test_v25_backfills_reviewed_lachish_letter_media_for_existing_database(tmp_p
 
 def test_v26_backfills_reviewed_ketef_hinnom_media_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -671,7 +699,7 @@ def test_v26_backfills_reviewed_ketef_hinnom_media_for_existing_database(tmp_pat
 
 def test_v27_backfills_reviewed_broad_wall_media_for_existing_database(tmp_path) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute(
@@ -707,7 +735,7 @@ def test_remaining_reviewed_media_backfills_for_existing_database(
     tmp_path, version, item_id, media_id, rights_status
 ) -> None:
     path = tmp_path / "study.sqlite"
-    initialize_database(path)
+    initialized_database(path)
 
     with sqlite3.connect(path) as connection:
         connection.execute("DELETE FROM archaeology_media WHERE id = ?", (media_id,))

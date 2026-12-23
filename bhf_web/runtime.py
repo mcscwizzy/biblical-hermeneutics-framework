@@ -7,6 +7,7 @@ from typing import Any, Mapping
 from urllib.parse import urlsplit
 
 from .settings import _env_bool
+from .services.naked_bible_editorial_preview import editorial_preview_enabled
 
 DEFAULT_BREAKPOINTS: dict[str, int] = {
     "phone": 680,
@@ -46,6 +47,7 @@ def load_runtime_config() -> dict[str, Any]:
         # during initial page load competes with reader and Maps requests.
         "autoInstallOfflinePacks": _env_bool("BHF_AUTO_INSTALL_OFFLINE_PACKS", False),
         "narrativeExplorerEnabled": _env_bool("BHF_NARRATIVE_EXPLORER_ENABLED", False),
+        "editorialPreviewEnabled": editorial_preview_enabled(),
         # OAuth client IDs and redirect URLs are public configuration. Secrets
         # are never injected into the browser; OneDrive uses PKCE.
         "studyVault": {

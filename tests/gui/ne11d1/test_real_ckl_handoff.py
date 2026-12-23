@@ -176,6 +176,15 @@ def _click_related_passage(driver, wait, article, reference):
         "return s?.reference === arguments[0];",
         reference,
     ))
+    wait.until(lambda browser: browser.execute_script(
+        """
+        const trail = window.history.state?.bhfStudyCompanion?.trail;
+        const nodes = Array.isArray(trail?.nodes) ? trail.nodes : [];
+        const active = nodes[trail?.activeIndex];
+        return active?.kind === 'passage' && active?.selection?.reference === arguments[0];
+        """,
+        reference,
+    ))
 
 
 def _return_to_origin(driver, wait, expected_reference, expected_verses):

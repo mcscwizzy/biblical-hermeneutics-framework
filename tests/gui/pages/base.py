@@ -31,9 +31,44 @@ class BasePage:
         locator = (By.CSS_SELECTOR, selector)
         last_click_status = {"reason": "target was not checked"}
         center_scroll_attempted = False
+        offscreen_scroll_attempted = False
+
+        def target_is_stable(driver):
+            return driver.execute_async_script(
+                """
+                const selector = arguments[0];
+                const done = arguments[arguments.length - 1];
+                const sample = () => {
+                  const element = document.querySelector(selector);
+                  if (!element || !element.isConnected) return null;
+                  const rect = element.getBoundingClientRect();
+                  const scrollableAncestors = [];
+                  for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+                    const style = getComputedStyle(ancestor);
+                    if (ancestor.scrollHeight > ancestor.clientHeight + 2 || /auto|scroll/.test(style.overflowY)) {
+                      scrollableAncestors.push([ancestor.scrollTop, ancestor.scrollLeft]);
+                    }
+                  }
+                  return {
+                    windowScroll: [window.scrollX, window.scrollY],
+                    documentScroll: [document.documentElement.scrollLeft, document.documentElement.scrollTop],
+                    scrollableAncestors,
+                    rect: [rect.left, rect.top, rect.width, rect.height],
+                  };
+                };
+                requestAnimationFrame(() => {
+                  const first = sample();
+                  requestAnimationFrame(() => {
+                    const second = sample();
+                    done(Boolean(first && second && JSON.stringify(first) === JSON.stringify(second)));
+                  });
+                });
+                """,
+                selector,
+            )
 
         def click_when_ready(driver):
-            nonlocal center_scroll_attempted, last_click_status
+            nonlocal center_scroll_attempted, offscreen_scroll_attempted, last_click_status
             try:
                 element = driver.find_element(*locator)
                 if not element.is_displayed() or not element.is_enabled():
@@ -76,7 +111,9 @@ class BasePage:
                     };
                     const outsideViewport = rect.bottom <= 0 || rect.top >= window.innerHeight
                       || rect.right <= 0 || rect.left >= window.innerWidth;
-                    if (outsideViewport) {
+                    const partiallyOutside = rect.top < 0 || rect.bottom > window.innerHeight
+                      || rect.left < 0 || rect.right > window.innerWidth;
+                    if (outsideViewport || partiallyOutside) {
                       return {...common, ready: false, reason: "outside viewport"};
                     }
                     const animationAncestors = new Set();
@@ -112,12 +149,20 @@ class BasePage:
                 last_click_status = target_status
                 if not target_status["ready"]:
                     if target_status["reason"] == "outside viewport":
-                        # WebDriver's native click scrolls through the browser's
-                        # actual scroll root; JS scrollIntoView can leave a target
-                        # offscreen when a nested layout or active focus state owns
-                        # scrolling. Native clicking also preserves hit testing.
-                        element.click()
-                        return True
+                        if not target_is_stable(driver):
+                            last_click_status = {**target_status, "reason": "scroll position is still moving"}
+                            return False
+                        if offscreen_scroll_attempted:
+                            # Fall back to native click when scrolling cannot keep
+                            # a target fully inside the viewport.
+                            element.click()
+                            return True
+                        offscreen_scroll_attempted = True
+                        driver.execute_script(
+                            "arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});",
+                            element,
+                        )
+                        return False
                     if target_status["reason"] == "center is covered" and not center_scroll_attempted:
                         center_scroll_attempted = True
                         driver.execute_script(
@@ -126,6 +171,10 @@ class BasePage:
                         )
                     return False
 
+                if not target_is_stable(driver):
+                    last_click_status = {**target_status, "reason": "target or scroll position is still moving"}
+                    return False
+                element = driver.find_element(*locator)
                 element.click()
                 return True
             except ElementClickInterceptedException as exc:

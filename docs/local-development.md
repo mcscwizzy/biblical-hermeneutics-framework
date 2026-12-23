@@ -20,20 +20,31 @@ python -m pip install -e ".[dev,gui]"
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 
-## Build local databases
+## Prepare local databases
 
-CKL JSON is authoritative. A local SQLite database is generated from the JSON
-objects and can be rebuilt at any time:
+CKL JSON is authoritative. Prepare the derived SQLite research index from the
+JSON objects before starting the reader:
 
 ```bash
 mkdir -p .bhf
-python -m framework.canonical_library build-db --output .bhf/ckl.sqlite
+python -m framework.canonical_library prepare-db --output .bhf/ckl.sqlite
+```
+
+`prepare-db` verifies and reuses a current index, and rebuilds atomically when
+the index is missing, stale, or corrupt. Reuse is idempotent and does not write
+next to the index, so a read-only deployment can also use an existing index.
+Use `verify-db` for a full integrity and JSON-equivalence check:
+
+```bash
 python -m framework.canonical_library verify-db --database .bhf/ckl.sqlite
 ```
 
-The reader can fall back to JSON CKL objects if SQLite is absent. The web app
-reports missing Tyndale data as unavailable; to build its database, follow the
-attribution, archive, and import steps in [Tyndale Open Study Notes](tyndale-study-notes.md).
+For an explicit forced rebuild, use
+`python -m framework.canonical_library build-db --output .bhf/ckl.sqlite`.
+The reader can still fall back to JSON CKL objects when SQLite is unavailable
+and the stale-database policy allows it. The web app reports missing Tyndale
+data as unavailable; to build its database, follow the attribution, archive,
+and import steps in [Tyndale Open Study Notes](tyndale-study-notes.md).
 
 The checked-in compressed lexical database supports local word study. To
 rebuild it from external sources, follow [Compile the lexicon](compile-lexicon.md)
@@ -99,6 +110,18 @@ lexical modules, framework package data, browser templates/static assets, and
 Tyndale database data when present at build time. `.bhf-data`, local study
 records, and local database files are not package inputs. The active CI workflow
 checks expected and retired resources in both wheel and sdist.
+
+After installing a wheel, prepare the indexed CKL library from the packaged
+CKL JSON before starting the reader:
+
+```bash
+ckl prepare-db --output .bhf/ckl.sqlite
+uvicorn bhf_web.app:app --host 127.0.0.1 --port 8000
+```
+
+`prepare-db` defaults its JSON root to the installed package inventory and
+verifies the schema, integrity, source content signature, manifest, and
+recomputed object fingerprint before reuse.
 
 For deployment behavior see [Docker](docker.md),
 [Vercel routing](deployment-routing.md), and

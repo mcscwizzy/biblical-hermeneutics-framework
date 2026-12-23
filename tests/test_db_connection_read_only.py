@@ -8,11 +8,12 @@ import pytest
 import bhf_agent.db.connection as db_connection
 from bhf_agent.db.connection import connect
 from bhf_agent.study_db import _ensure_schema, initialize_database
+from tests.support.study_db import initialized_database
 
 
 def test_read_only_connections_are_sqlite_read_only_and_schema_checks_do_not_write(tmp_path):
     database = tmp_path / "study.sqlite"
-    initialize_database(database)
+    initialized_database(database)
 
     with connect(database, read_only=True) as connection:
         assert connection.execute("PRAGMA query_only").fetchone()[0] == 1
@@ -29,7 +30,7 @@ def test_read_only_connections_are_sqlite_read_only_and_schema_checks_do_not_wri
 
 def test_study_read_only_environment_guard_does_not_change_unrelated_paths(tmp_path, monkeypatch):
     protected = tmp_path / "protected-study.sqlite"
-    initialize_database(protected)
+    initialized_database(protected)
     unrelated = tmp_path / "unrelated.sqlite"
     monkeypatch.setattr(db_connection, "RUNTIME_DATA_PATHS", SimpleNamespace(study_db_path=protected))
     monkeypatch.setenv("BHF_STUDY_DB_READ_ONLY", "1")

@@ -962,6 +962,7 @@
       contextEntry.type = "button";
       contextEntry.dataset.narrativeUnderstandPassage = "true";
       contextEntry.dataset.narrativeFocusId = "understand-passage";
+      contextEntry.setAttribute("aria-label", passage ? `Understand the Passage: ${passage}` : "Understand the Passage");
       appendTextElement(document, contextEntry, "span", "Understand the Passage");
       contextEntry.addEventListener("click", (event) => options.onOpenUnderstandPassage?.(event.currentTarget || contextEntry));
       pathways.append(contextEntry, follow);
