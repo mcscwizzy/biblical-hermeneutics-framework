@@ -1217,6 +1217,7 @@ async function initializeReader() {
   wireAnswerPanelControls(document.querySelector("#answer-panel"));
   wireSaveStudyButtons(document);
   syncMapWorkspaceEmptyState();
+  document.documentElement.dataset.readerReady = "true";
 }
 
 function handleChapterNavigationClick(event) {

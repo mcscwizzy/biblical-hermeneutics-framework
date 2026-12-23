@@ -13,6 +13,7 @@ class HomePage(BasePage):
     def wait_loaded(self):
         self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '[data-testid="reader-passage"]')))
         self.wait.until(lambda driver: len(driver.find_elements(By.CSS_SELECTOR, "#chapter-reader [data-verse]")) > 0)
+        self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'html[data-reader-ready="true"]')))
         return self
 
     def assert_shell_visible(self):
