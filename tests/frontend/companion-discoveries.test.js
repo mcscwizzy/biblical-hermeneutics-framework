@@ -23,6 +23,24 @@ test("passage ranking admits reviewed and explicitly labeled public beta Naked B
 });
 
 
+test("confirmed, proposed, and disputed associations receive distinct review labels", () => {
+  const confirmed = discoveries.discoveryRelationshipLabel({
+    relationship: "supporting_scripture", association_status: "confirmed",
+  });
+  const proposed = discoveries.discoveryRelationshipLabel({
+    relationship: "explicit_cross_reference", association_status: "proposed",
+  });
+  const disputed = discoveries.discoveryRelationshipLabel({
+    relationship: "interpretive_association", association_status: "disputed",
+  });
+  assert.equal(confirmed, "Confirmed association (automated transcript check) · Supporting Scripture");
+  assert.equal(proposed, "Proposed association · Explicit Cross Reference");
+  assert.equal(disputed, "Disputed association · not formally reviewed");
+  assert.equal(new Set([confirmed, proposed, disputed]).size, 3);
+  assert.equal(discoveries.discoveryRelationshipLabel({relationship: "direct"}), "Direct link");
+});
+
+
 class FakeElement {
   constructor(tagName, ownerDocument) {
     this.tagName = String(tagName).toUpperCase();

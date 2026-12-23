@@ -51,6 +51,7 @@ def test_catalogue_api_lists_episode_metadata_and_public_beta_research():
         assert payload["episodes"][0]["catalogue_status"] == "public_beta_research_available"
         assert payload["episodes"][0]["transcript_url"].endswith("NB-249-Transcript.pdf")
         assert "public beta" in payload["research_status"].lower()
+        assert "community beta" in payload["research_status"].lower()
         detail = client.get("/api/research/naked-bible/observations/nb249-exodus18-elohim-distinction")
         assert detail.status_code == 200
         detail_payload = detail.json()
@@ -60,8 +61,13 @@ def test_catalogue_api_lists_episode_metadata_and_public_beta_research():
         assert detail_payload["original_explanation"]
         assert detail_payload["official_source_url"]
         assert detail_payload["episode"]["episode_number"] == 249
-        assert client.get("/api/research/naked-bible/observations/nbp438-draft-01").status_code == 404
-        assert client.get("/api/research/naked-bible/observations/nbp426-opus-02").status_code == 404
+        community_review = client.get("/api/research/naked-bible/observations/nbp438-draft-01")
+        assert community_review.status_code == 200
+        assert community_review.json()["publication_status"] == "community_review"
+        assert community_review.json()["community_review"] is True
+        corrected = client.get("/api/research/naked-bible/observations/nbp426-opus-02")
+        assert corrected.status_code == 200
+        assert corrected.json()["transcript_overlap_corrected"] is True
         all_episodes = client.get("/api/research/naked-bible?limit=500").json()
         assert all_episodes["total"] == 479
         assert len(all_episodes["episodes"]) == 479
@@ -74,11 +80,15 @@ def test_packaged_catalogue_and_public_beta_preserve_status_boundaries():
     assert len(catalogue["episodes"]) == 479
     assert catalogue["observations"] == []
     records = public_observations()
-    assert len(records) == 334
-    assert all(item.get("publication_status") == "public_beta" for item in records)
-    assert all(item.get("review_status") == "draft" and item.get("content_status") == "public_beta" for item in records)
+    assert len(records) == 610
+    assert sum(1 for item in records if item.get("publication_status") == "public_beta") == 334
+    assert sum(1 for item in records if item.get("publication_status") == "community_review") == 276
+    assert all(item.get("publication_status") in {"public_beta", "community_review"} for item in records)
+    assert all(item.get("review_status") == "draft" and item.get("content_status") == item.get("publication_status") for item in records)
     assert all(item.get("beta_disclosure") and item.get("verification_status") for item in records)
-    assert all(item.get("verification_status", {}).get("open_task_count") == 0 for item in records)
+    assert all(item.get("review_label") and item.get("community_beta_eligible") is True for item in records)
+    assert all(item.get("verification_status", {}).get("open_task_count") == 0 for item in records if item.get("publication_status") == "public_beta")
+    assert sum(len(item.get("scripture_relationships", [])) for item in records) == 2351
     assert all(item.get("publication_date") is None or __import__("re").fullmatch(r"\d{4}-\d{2}-\d{2}", item["publication_date"])
                for item in catalogue["episodes"])
 

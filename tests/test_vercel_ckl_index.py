@@ -262,6 +262,7 @@ def test_vercel_config_runs_source_build_and_includes_ckl_and_tyndale_runtime_in
         "framework/commentary/data/tyndale.sqlite",
         "bhf_web/data/naked_bible_public.json",
         "bhf_web/data/naked_bible_public_beta.json",
+        "bhf_web/data/naked_bible_community_beta.json",
     }
     public_catalogue = repository_root / "bhf_web/data/naked_bible_public.json"
     assert public_catalogue.is_file()
@@ -276,11 +277,17 @@ def test_vercel_config_runs_source_build_and_includes_ckl_and_tyndale_runtime_in
     public_beta = repository_root / "bhf_web/data/naked_bible_public_beta.json"
     assert public_beta.is_file()
     beta_payload = json.loads(public_beta.read_text(encoding="utf-8"))
-    assert beta_payload["publication"]["status"] == "public_beta"
+    assert beta_payload["publication"]["status"] == "community_beta"
     assert beta_payload["publication"]["transcript_content_included"] is False
     assert beta_payload["observations"]
     assert all(observation["review_status"] == "draft" for observation in beta_payload["observations"])
-    assert all(observation["publication_status"] == "public_beta" for observation in beta_payload["observations"])
+    assert all(observation["publication_status"] in {"public_beta", "community_review"} for observation in beta_payload["observations"])
+    community_beta = repository_root / "bhf_web/data/naked_bible_community_beta.json"
+    assert community_beta.is_file()
+    assert json.loads(community_beta.read_text(encoding="utf-8")) == beta_payload
+    manifest = (repository_root / "MANIFEST.in").read_text(encoding="utf-8")
+    assert "include bhf_web/data/naked_bible_public_beta.json" in manifest
+    assert "include bhf_web/data/naked_bible_community_beta.json" in manifest
     assert ".bhf-data/**" in ignore_patterns
     assert ".env*" in ignore_patterns
     assert "local.config.json" in ignore_patterns

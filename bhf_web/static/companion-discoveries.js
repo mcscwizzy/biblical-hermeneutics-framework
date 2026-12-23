@@ -461,8 +461,9 @@
       const archaeology = item.domain === "archaeology" && resource === "archaeology"
         && tier === "available_on_demand" && item.evidence_category && item.caution;
       const reviewedNakedBible = item.review_status === "reviewed" && item.content_status === "publication_eligible";
-      const publicBetaNakedBible = item.review_status === "draft" && item.content_status === "public_beta"
-        && item.publication_status === "public_beta" && Boolean(item.beta_disclosure);
+      const betaStatuses = ["public_beta", "community_review", "community_beta"];
+      const publicBetaNakedBible = item.review_status === "draft" && betaStatuses.includes(item.content_status)
+        && betaStatuses.includes(item.publication_status) && Boolean(item.beta_disclosure);
       const nakedBible = item.domain === "naked_bible" && resource === "naked_bible"
         && item.record_kind === "research_observation" && item.evidence_category
         && (reviewedNakedBible || publicBetaNakedBible);
@@ -659,13 +660,19 @@
       possible_association: "Possible association",
       disputed_association: "Disputed association",
       interpretive_association: "Interpretive connection",
+      literary_theological_connection: "Literary-theological connection",
       thematic_relationship: "Shared theme",
       literary_parallel: "Literary parallel",
       later_canonical_reception: "Later use of Scripture",
       context: "Context",
       related_context: "Related context",
     };
-    return labels[relationship] || (relationship ? titleCase(relationship) : "Linked to this passage");
+    const baseLabel = labels[relationship] || (relationship ? titleCase(relationship) : "Linked to this passage");
+    const associationStatus = String(anchor?.association_status || "").trim().toLowerCase();
+    if (associationStatus === "disputed") return "Disputed association · not formally reviewed";
+    if (associationStatus === "proposed") return `Proposed association · ${baseLabel}`;
+    if (associationStatus === "confirmed") return `Confirmed association (automated transcript check) · ${baseLabel}`;
+    return baseLabel;
   }
 
   function discoveryDisputeNote(item) {
@@ -698,6 +705,8 @@
     add(caution);
     add(item?.curation?.uncertainty);
     add(discoveryDisputeNote(item));
+    add(item?.review_label);
+    if (item?.placeholder) add("This record is a placeholder because its archived content cannot responsibly be exposed pending editorial review.");
     add(item?.beta_disclosure);
     return notes.join(" ");
   }

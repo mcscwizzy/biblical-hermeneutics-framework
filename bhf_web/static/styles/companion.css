@@ -3750,6 +3750,15 @@ body.companion-sheet-full {
   font-size: 0.8rem;
 }
 
+.research-trail-relationship-status {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted-text);
+  font-size: 0.78rem;
+}
+
 .research-trail-observation-detail {
   display: grid;
   gap: 8px;

@@ -117,11 +117,11 @@ The `study` and `maps` packs are installed by default after a successful online
 load. The larger `sources` pack is optional and must be installed explicitly
 from the offline controls.
 
-Public beta research from the Naked Bible Podcast is bundled with the
+Community beta research from the Naked Bible Podcast is bundled with the
 application and included in the deployment. The service worker does not use
 HTTP caching for research library, trail, or public observation detail routes,
-so those responses stay current when the device is online. Public beta
-observations are labeled as AI-assisted public beta research, not formally
+so those responses stay current when the device is online. Observations are
+labeled as AI-assisted public beta or community review research, never formally
 reviewed scholarship, and transcript reuse permission is not verified.
 
 ## Manage offline storage

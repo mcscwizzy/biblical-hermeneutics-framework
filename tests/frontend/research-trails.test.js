@@ -459,7 +459,16 @@ test("public beta trail reader and library label beta status, disclosure, and pa
   assert.equal(requests.requests[1].url, "/api/research/trails/trail-beta/steps/1");
   const betaStep = stepPayload(1, {
     trail_status: "public_beta", step_count: 3,
-    observation: {...observation("obs-beta"), publication_status: "public_beta", review_status: "draft", content_status: "public_beta", beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship."},
+    observation: {
+      ...observation("obs-beta"),
+      publication_status: "public_beta", review_status: "draft", content_status: "public_beta",
+      beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship.",
+      scripture_relationships: [
+        {reference: "Psalm 82:1", relationship_type: "primary_passage", association_status: "confirmed", review_label: "Confirmed in transcript (automated check) · not formally reviewed"},
+        {reference: "Genesis 3", relationship_type: "comparative_context", association_status: "proposed", review_label: "Proposed or interpretive association · not formally reviewed"},
+        {reference: "John 10:34", relationship_type: "explicit_cross_reference", association_status: "disputed", review_label: "Disputed association · not found in transcript · not formally reviewed"},
+      ],
+    },
   });
   betaStep.trail_id = "trail-beta";
   respond(requests.requests[1], betaStep);
@@ -469,6 +478,9 @@ test("public beta trail reader and library label beta status, disclosure, and pa
   assert.match(nodeText(section), /Public beta · AI-assisted · not formally reviewed scholarship/);
   assert.match(nodeText(section), /Public beta research trail: only eligible AI-assisted public beta observations are shown\./);
   assert.match(nodeText(section), /public_beta · Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship\./);
+  assert.match(nodeText(section), /Confirmed in transcript \(automated check\) · not formally reviewed/);
+  assert.match(nodeText(section), /Proposed or interpretive association · not formally reviewed/);
+  assert.match(nodeText(section), /Disputed association · not found in transcript · not formally reviewed/);
   assert.doesNotMatch(nodeText(section), /Local editorial preview/);
   session.dispose?.();
 
@@ -518,7 +530,10 @@ test("unified research library labels public beta records with qualifications an
       content_status: "public_beta", review_status: "draft", public_beta: true,
       beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship.",
       sources: [{author: "Dr. Michael Heiser", title: "Episode", url: "https://nakedbiblepodcast.com/episode/", locator: "Transcript p. 2"}],
-      references: [{reference: "Psalm 82:1", relationship: "primary_passage"}],
+      references: [
+        {reference: "Psalm 82:1", relationship: "primary_passage", association_status: "confirmed", review_label: "Confirmed in transcript (automated check) · not formally reviewed"},
+        {reference: "John 10:34", relationship: "interpretive_association", association_status: "disputed", review_label: "Disputed association · not found in transcript · not formally reviewed"},
+      ],
       navigation: {kind: "naked_bible_observation", target_id: "obs-beta"},
     }],
   });
@@ -527,6 +542,8 @@ test("unified research library labels public beta records with qualifications an
   assert.match(text, /Independently written explanation\./);
   assert.match(text, /AI-assisted public beta · not formally reviewed scholarship/);
   assert.match(text, /Public beta research · AI-assisted · not formally reviewed scholarship\. Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship\./);
+  assert.match(text, /Psalm 82:1 · primary passage · Confirmed in transcript \(automated check\) · not formally reviewed/);
+  assert.match(text, /John 10:34 · interpretive association · Disputed association · not found in transcript · not formally reviewed/);
   assert.match(text, /Interpretive qualifications: A recorded qualification\./);
   assert.match(text, /Competing interpretations: A recorded competing interpretation\./);
   assert.match(text, /Open official source/);
@@ -681,6 +698,7 @@ test("companion and router wire the trail reader, history, passage return, and p
   assert.match(serviceWorkerSource, /requestUrl\.pathname === "\/api\/research\/trails"/);
   assert.match(serviceWorkerSource, /requestUrl\.pathname\.startsWith\("\/api\/research\/trails\/"\)/);
   assert.match(serviceWorkerSource, /requestUrl\.pathname\.startsWith\("\/api\/research\/naked-bible\/observations\/"\)/);
+  assert.match(serviceWorkerSource, /requestUrl\.pathname\.startsWith\("\/api\/research\/naked-bible\/collections\/"\)/);
   assert.match(serviceWorkerSource, /\/static\/research-trail-reader\.js\?v=phase5d6/);
   assert.match(templateSource, /research-trail-reader\.js/);
   assert.match(templateSource, /runtime_config\.publicResearchTrailsAvailable or runtime_config\.editorialPreviewEnabled/);

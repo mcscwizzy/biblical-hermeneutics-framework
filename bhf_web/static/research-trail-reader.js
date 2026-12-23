@@ -284,20 +284,22 @@
       title.textContent = detail?.title || state.trailId;
       description.textContent = detail?.description || "";
       description.hidden = !detail?.description;
-      const publicBeta = detail?.status === "public_beta";
+      const publicBeta = ["public_beta", "community_beta"].includes(detail?.status)
+        || ["public_beta", "community_beta"].includes(detail?.publication_status);
+      const communityBeta = detail?.status === "community_beta" || detail?.community_beta === true;
       const metaParts = [];
       if (detail?.connection_type) metaParts.push(detail.connection_type.replaceAll("_", " "));
       if (detail?.step_count) metaParts.push(`${detail.step_count} ordered step${detail.step_count === 1 ? "" : "s"}`);
       if (publicBeta && detail?.available_step_count !== undefined && detail?.available_step_count !== null) {
-        metaParts.push(`${detail.available_step_count} of ${detail.step_count} available in public beta`);
+        metaParts.push(`${detail.available_step_count} of ${detail.step_count} available in ${communityBeta ? "community beta" : "public beta"}`);
       }
-      if (detail?.status) metaParts.push(detail.status === "draft" ? "Draft · not publication eligible" : publicBeta ? "Public beta · AI-assisted · not formally reviewed scholarship" : detail.status);
+      if (detail?.status) metaParts.push(detail.status === "draft" ? "Draft · not publication eligible" : publicBeta ? `${communityBeta ? "Community beta" : "Public beta"} · AI-assisted · not formally reviewed scholarship` : detail.status);
       if (state.preview) metaParts.push("Local editorial preview");
       meta.textContent = metaParts.join(" · ");
       status.textContent = state.preview
         ? "Local editorial preview: these research trails remain drafts and are not publication eligible."
         : publicBeta
-          ? detail?.beta_disclosure || "Public beta research trail: only eligible AI-assisted public beta observations are shown. Recorded steps outside the public beta remain withheld pending review. A research trail is a research pathway, not a prescribed theological conclusion."
+          ? detail?.beta_disclosure || `${communityBeta ? "Community beta" : "Public beta"} research trail: AI-assisted observations, not formally reviewed scholarship. A research trail is a research pathway, not a prescribed theological conclusion.`
           : "";
       status.classList.remove("is-error");
       status.removeAttribute("role");
@@ -336,6 +338,7 @@
             entry.reference || "",
             entry.role || "",
             entry.reason || "",
+            entry.placeholder ? "Placeholder · archived content cannot responsibly be exposed pending editorial review" : "",
           ].filter(Boolean).join(" — ");
           list.append(item);
         });
@@ -524,6 +527,11 @@
         rationale.append(rationaleHeading, rationaleText);
         const relationship = String(step.relationship_type || "").replaceAll("_", " ");
         if (relationship) appendField(rationale, "Recorded relationship type", relationship);
+        const stepReviewLabel = step.review_label || observation.review_label || null;
+        if (stepReviewLabel) appendField(rationale, "Review label", stepReviewLabel);
+        if (step.placeholder || observation.placeholder) {
+          appendField(rationale, "Placeholder", "This record is a placeholder because its archived content cannot responsibly be exposed pending editorial review.");
+        }
         content.push(rationale);
 
         const scripture = document.createElement("section");
@@ -553,6 +561,13 @@
               meta.className = "research-trail-relationship-type";
               meta.textContent = relation;
               item.append(" ", meta);
+            }
+            const associationStatus = String(relationshipEntry?.association_status || "").trim().toLowerCase();
+            if (["confirmed", "proposed", "disputed"].includes(associationStatus)) {
+              const statusMeta = document.createElement("span");
+              statusMeta.className = "research-trail-relationship-status";
+              statusMeta.textContent = relationshipEntry?.review_label || `${associationStatus} association`;
+              item.append(" ", statusMeta);
             }
             list.append(item);
           });
