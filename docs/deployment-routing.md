@@ -1,6 +1,6 @@
 # Frontend and backend routing
 
-BHF supports same-origin and split-host deployments for its deterministic web
+PLAISIO supports same-origin and split-host deployments for its deterministic web
 application. These settings control where study-data requests go; they do not
 configure or select a conversational model.
 

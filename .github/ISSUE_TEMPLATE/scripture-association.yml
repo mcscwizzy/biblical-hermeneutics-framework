@@ -1,0 +1,47 @@
+name: Incorrect Scripture association
+description: Report a research record linked to the wrong passage, verse range, or relationship type.
+title: "[Scripture association] <record or page>: <short description>"
+labels: ["correction", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a research observation, trail step, commentary note,
+        or discovery is associated with the wrong Scripture reference or
+        relationship. Include a public page or record identifier when possible.
+  - type: input
+    id: location
+    attributes:
+      label: Page or record
+      description: URL, passage, observation title, or trail title.
+      placeholder: John 10:34 → Dig Deeper → Naked Bible 109
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current Scripture association
+      description: The passage, verse range, or relationship currently shown.
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: Correct Scripture association
+      description: The passage, verse range, or relationship you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence or explanation
+      description: Quote the relevant text or describe why the association is incorrect.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included private notes, highlights, vault passphrases, or personal study data.
+          required: true

@@ -196,7 +196,7 @@ size was not reduced because history was not rewritten.
 - Decide whether `frontend/src/data/` should remain a source copy or be
   generated from `bhf_web/static/data/`; keep both until that decision.
 - Triage the pre-existing failing tests listed in
-  [Phase 5D.7 release acceptance](../navigation/phase5d7-release-acceptance.md):
+  [Phase 5D.7 release acceptance](../archive/implementation-reports/navigation/phase5d7-release-acceptance.md):
   CKL/geography candidate fixture drift, Genesis isolation artifacts, prompt
   and context expectation drift, stale GUI selectors, and local tooling tests.
 - Consider archiving the numbered historical Narrative Explorer reports and
@@ -235,7 +235,7 @@ Checks run on the release-candidate worktree after cleanup:
 | Branch diff scope | Only `docs/`, `.gitignore`, `.dockerignore`, `.vercelignore`, and the removed root kit; no `framework/` or `.bhf-data/` changes |
 | Prepared test fixtures | Preserved; no fixture or test-infrastructure change |
 | Public projection parity and editorial isolation | Unchanged inputs; Phase 5D.7 verification remains valid; no research or CKL file changed |
-| Full regression suite | Not re-run for this documentation/ignore-rule cleanup; Phase 5D.7 results in `docs/navigation/phase5d7-release-acceptance.md` remain the latest complete run |
+| Full regression suite | Not re-run for this documentation/ignore-rule cleanup; Phase 5D.7 results in `docs/archive/implementation-reports/navigation/phase5d7-release-acceptance.md` remain the latest complete run |
 
 Pre-existing failures from Phase 5D.7 are unchanged and not hidden. The
 `test_release_path_sanitization.py` failure comes from machine-local paths in

@@ -7,7 +7,7 @@ path. The supplied official HTML snapshot has been reconciled, but the archive
 has not been fully researched and application integration is not complete. The
 snapshot reports episode 479 as its newest numbered entry. The canonical source
 is <https://nakedbiblepodcast.com/episodes/>. Rights findings and a permission
-request draft are in [Naked Bible rights and retrieval](../naked-bible-research-rights-and-retrieval.md).
+request draft are in [Naked Bible rights and retrieval](../../../naked-bible-research-rights-and-retrieval.md).
 
 No episode transcripts or audio were downloaded or copied. The archive exposes
 transcript download links for many entries, but a public link does not establish

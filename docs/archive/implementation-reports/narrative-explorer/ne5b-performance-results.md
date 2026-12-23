@@ -45,11 +45,11 @@ responses are byte-for-byte equal to the captured NE-5A responses.
   the default FastAPI application. The reproducible probe is
   `python -c 'import time; start=time.perf_counter(); import bhf_web.app; print((time.perf_counter()-start)*1000)'`.
 - The reproducible harness is
-  [`benchmark_narrative_explorer_ne5b.py`](../../scripts/benchmark_narrative_explorer_ne5b.py).
+  [`benchmark_narrative_explorer_ne5b.py`](../../../../scripts/benchmark_narrative_explorer_ne5b.py).
   It can write baseline bodies with `--fixtures DIR` and compare every raw
   response body against existing fixtures with `--fixtures DIR --compare-fixtures`.
   The exact NE-5A response bodies are in
-  [`ne5a_baseline`](../../tests/fixtures/narrative_explorer/ne5a_baseline/README.md).
+  [`ne5a_baseline`](../../../../tests/fixtures/narrative_explorer/ne5a_baseline/README.md).
 
 ## Before and after
 

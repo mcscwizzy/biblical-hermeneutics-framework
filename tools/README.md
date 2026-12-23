@@ -1,8 +1,10 @@
-# BHF Tooling
+# Tooling for PLAISIO and BHF
 
-Python 3.9+ utilities for framework validation and composition, CKL authoring
-and audits, lexical imports, storage benchmarks, and local evaluation. Run them
-from the repository root so relative paths resolve consistently.
+Python 3.9+ utilities for BHF framework validation and composition, CKL
+authoring and audits, lexical imports, storage benchmarks, and local
+evaluation. PLAISIO is the Bible study workspace; BHF is its underlying
+framework. Run these tools from the repository root so relative paths resolve
+consistently.
 
 Use a virtual environment:
 

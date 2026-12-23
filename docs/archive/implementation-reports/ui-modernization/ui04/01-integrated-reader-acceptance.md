@@ -8,7 +8,7 @@
 **Tested source commit:** `183fa056d1b32fc0e1a19aa0eb7115c3e23731cf`<br>
 **Acceptance date:** 2026-10-30
 
-This acceptance follows the [UI modernization roadmap](../../study-companion-ui-modernization-roadmap.md), the [UI-02 design](../../archive/superpowers/specs/2026-10-30-bhf-tyndale-first-class-reader-design.md) and [implementation plan](../../archive/superpowers/plans/2026-10-30-bhf-tyndale-first-class-reader.md), and the [UI-03 design](../../archive/superpowers/specs/2026-10-30-bhf-narrative-explorer-ui-03-design.md), [implementation plan](../../archive/superpowers/plans/2026-10-30-bhf-narrative-explorer-ui-03.md), and [reader acceptance](../../narrative-explorer/ui03/01-reader-acceptance.md). UI-03 was already merged into `master` at the fetched baseline before this branch was created.
+This acceptance follows the [UI modernization roadmap](../../study-companion-ui-modernization-roadmap.md), the [UI-02 design](../../../superpowers/specs/2026-10-30-bhf-tyndale-first-class-reader-design.md) and [implementation plan](../../../superpowers/plans/2026-10-30-bhf-tyndale-first-class-reader.md), and the [UI-03 design](../../../superpowers/specs/2026-10-30-bhf-narrative-explorer-ui-03-design.md), [implementation plan](../../../superpowers/plans/2026-10-30-bhf-narrative-explorer-ui-03.md), and [reader acceptance](../../narrative-explorer/ui03/01-reader-acceptance.md). UI-03 was already merged into `master` at the fetched baseline before this branch was created.
 
 ## Reader journeys
 

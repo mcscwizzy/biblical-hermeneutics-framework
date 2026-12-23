@@ -1,6 +1,6 @@
 # Local build and development
 
-This guide runs BHF from a source checkout. Use Docker when you want the
+This guide runs PLAISIO from a source checkout. Use Docker when you want the
 container build to create the CKL, lexical, and Tyndale runtime databases.
 
 ## Prerequisites and setup

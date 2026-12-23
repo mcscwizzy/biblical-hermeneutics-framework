@@ -1,9 +1,9 @@
-# Using the Website and PWA
+# Using the PLAISIO website and PWA
 
-The same FastAPI application serves the hosted website, a self-hosted website,
-and the installable Progressive Web App (PWA). The PWA is not a separate native
-application; it is the BHF website installed with a standalone window, service
-worker, browser caches, and IndexedDB storage.
+The same FastAPI application serves the hosted PLAISIO website, a self-hosted
+website, and the installable Progressive Web App (PWA). The PWA is not a
+separate native application; it is the PLAISIO website installed with a
+standalone window, service worker, browser caches, and IndexedDB storage.
 
 Narrative Explorer is the primary passage-evidence exploration experience.
 Generated BHF Commentary was retired in NE7R3 and its old generated routes
@@ -11,12 +11,12 @@ return HTTP 410; the separate Tyndale Open Study Notes reader remains active.
 
 ## Open the website
 
-Use the HTTPS address published by the BHF project maintainer, or open your
-self-hosted address such as <http://localhost:8080>. This repository does not
-currently declare or deploy a canonical production domain.
+The public beta website is <https://plaisio-bible.vercel.app/>. For a local
+install, open your self-hosted address such as <http://localhost:8080>.
 
-Do not treat hostnames found in tests, Git history, screenshots, or personal
-reverse-proxy examples as the official public URL.
+Hostnames in tests, Git history, screenshots, or personal reverse-proxy
+examples are not public addresses. Use the public beta address above or your
+own deployment.
 
 ## Read and study
 
@@ -43,15 +43,15 @@ Selecting text or opening a verse action menu provides study actions such as:
 - Notes, highlights, and saved studies.
 
 Word study uses generated source-language dictionaries and verse-token data
-when present. If deterministic lexical data is unavailable, BHF should say so
-instead of substituting a confident definition from model memory.
+when present. If deterministic lexical data is unavailable, PLAISIO should say
+so instead of substituting a confident definition from model memory.
 
 ## Navigation on desktop and mobile
 
-The labeled application dock groups actions by purpose: **Read** (Bible),
-**Study** (Ask, Notes, New note, and saved studies), **Explore** (free BHF
-search, maps, archaeology, and research collections), and **App** (workspace
-restore and settings).
+The labeled application dock groups actions by purpose: **Bible** (the
+Scripture reader), **My Study** (Notes, New note, and saved studies), **Explore**
+(research library, passage research, maps, archaeology, and collections), and
+**More** (workspace restore and settings).
 On larger screens the reader and study workspace remain side by side. On phones
 and compact tablets the dock switches between full-screen reader and workspace
 views while preserving the current passage and selection.
@@ -63,25 +63,27 @@ installed.
 ## Install the PWA
 
 PWA installation requires HTTPS, except browsers treat `localhost` and
-`127.0.0.1` as secure development origins.
+`127.0.0.1` as secure development origins. The public beta site uses HTTPS.
+Installation flow and offline behavior are unchanged from hosted PLAISIO to a
+self-hosted deployment.
 
 ### Chrome or Edge on desktop
 
-1. Open BHF and wait for the page to finish loading.
+1. Open PLAISIO and wait for the page to finish loading.
 2. Use the install icon in the address bar or the browser menu's app-install
    action.
-3. Confirm that BHF opens in a standalone window.
+3. Confirm that PLAISIO opens in a standalone window.
 
 ### Android
 
-1. Open BHF in Chrome.
-2. Use **Install app** in BHF settings or **Install app / Add to Home screen**
+1. Open PLAISIO in Chrome.
+2. Use **Install app** in PLAISIO settings or **Install app / Add to Home screen**
    from the browser menu.
-3. Launch BHF from the new home-screen icon.
+3. Launch PLAISIO from the new home-screen icon.
 
 ### iPhone or iPad
 
-1. Open BHF in Safari.
+1. Open PLAISIO in Safari.
 2. Tap **Share**.
 3. Choose **Add to Home Screen** and confirm.
 
@@ -91,14 +93,14 @@ iOS uses this manual share flow rather than the Chromium install prompt.
 
 Use the operating system or browser's normal app-uninstall action. Uninstalling
 the icon may leave site data behind. To remove cached packs and local records,
-also clear BHF's storage in the browser's site settings. Export your offline
+also clear PLAISIO's storage in the browser's site settings. Export your offline
 data first if you want to preserve notes, highlights, or saved studies.
 
 ## What works offline
 
 After one successful online load, the service worker caches the application
-shell and static assets. BHF also warms installed translation data and supports
-installable data packs.
+shell and static assets. PLAISIO also warms installed translation data and
+supports installable data packs.
 
 | Capability | Offline behavior |
 |---|---|
@@ -114,6 +116,13 @@ installable data packs.
 The `study` and `maps` packs are installed by default after a successful online
 load. The larger `sources` pack is optional and must be installed explicitly
 from the offline controls.
+
+Public beta research from the Naked Bible Podcast is bundled with the
+application and included in the deployment. The service worker does not use
+HTTP caching for research library, trail, or public observation detail routes,
+so those responses stay current when the device is online. Public beta
+observations are labeled as AI-assisted public beta research, not formally
+reviewed scholarship, and transcript reuse permission is not verified.
 
 ## Manage offline storage
 
@@ -149,7 +158,7 @@ Exported snapshots intentionally exclude provider credentials.
 
 ## Updates and stale content
 
-When a new BHF release changes the service worker, the PWA installs the new
+When a new PLAISIO release changes the service worker, the PWA installs the new
 shell and removes old versioned caches. **App update** also clears rebuildable
 API/offline data so backend changes are fetched again, while preserving local
 records and device-imported translations. Use **Refresh offline data** afterward
@@ -159,7 +168,7 @@ when the shell or installed data packs need to be rebuilt.
 
 - PWA storage belongs to the current browser profile and origin until the user
   explicitly creates a Study Vault or connects a configured cloud provider.
-- Cloud providers receive the encrypted Study Vault, not the passphrase or BHF
+- Cloud providers receive the encrypted Study Vault, not the passphrase or PLAISIO
   AI credentials. Apple Notes and Google Keep receive only the readable copy a
   person explicitly shares.
 - Device-imported translations and offline records are not included in Git or
@@ -171,6 +180,13 @@ when the shell or installed data packs need to be rebuilt.
 - Optional agent conversation memory is a separate server setting and is off
   by default.
 
+## Report a problem
+
+Use [GitHub Issues](https://github.com/mcscwizzy/biblical-hermeneutics-framework/issues)
+to report an application bug, an incorrect Scripture association, a source
+attribution concern, or a research inaccuracy. Do not include private notes,
+highlights, vault passphrases, or personal study records in an issue.
+
 ## Troubleshooting
 
 **No install option appears:** confirm the page is on HTTPS or localhost, reload
@@ -181,7 +197,7 @@ installation.
 install or refresh the relevant study, maps, sources, or translation data.
 
 **A PWA update looks stuck:** use **App update**. It clears rebuildable/API
-cache data, checks for a new shell, and reloads the app. Reload all BHF windows
+cache data, checks for a new shell, and reloads the app. Reload all PLAISIO windows
 if one still shows the old shell. Refresh the data packs afterward if needed.
 
 For provider configuration, encryption details, and recovery guidance, see

@@ -2,7 +2,7 @@
 
 > Historical NE-1 snapshot recorded against the repository revision shown
 > below. It predates NE7R3, NE-9C, and NE-10 and is not a description of
-> current runtime state. See this directory's [current overview](README.md).
+> current runtime state. See this directory's [current overview](../../../narrative-explorer/README.md).
 
 ## Scope and baseline
 

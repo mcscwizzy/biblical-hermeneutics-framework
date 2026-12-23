@@ -159,5 +159,5 @@ These are future acceptance requirements, not tests run by this investigation. N
 - [Vercel function size troubleshooting](https://vercel.com/kb/guide/troubleshooting-function-250mb-limit)
 - [Vercel Functions limits](https://vercel.com/docs/functions/limitations)
 - [Earlier source and SQLite allocation inventory](../ne6r3/01-bundle-size-inventory.md)
-- [NE7R3 CKL fingerprint discrepancy record](../ne7r3/02-ckl-fingerprint-investigation.md)
-- [NE7R3 reader preservation results](../ne7r3/04-reader-regression-results.md)
+- [NE7R3 CKL fingerprint discrepancy record](../../../../narrative-explorer/ne7r3/02-ckl-fingerprint-investigation.md)
+- [NE7R3 reader preservation results](../../../../narrative-explorer/ne7r3/04-reader-regression-results.md)

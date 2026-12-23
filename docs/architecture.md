@@ -1,9 +1,10 @@
-# BHF architecture
+# PLAISIO architecture
 
-BHF combines a reviewed hermeneutics framework with a local-first Bible study
-application. Narrative Explorer is the primary passage and evidence exploration
-experience. The Canonical Knowledge Library (CKL) is the authoritative source
-for curated research data.
+PLAISIO is the local-first Bible study application built on the Biblical
+Hermeneutics Framework (BHF). BHF combines a reviewed hermeneutics framework
+with the application's deterministic services and data. Narrative Explorer is
+the primary passage and evidence exploration experience. The Canonical
+Knowledge Library (CKL) is the authoritative source for curated research data.
 
 ## Request and evidence flow
 
@@ -46,6 +47,12 @@ runtime; the application does not edit them.
 - **Tyndale Open Study Notes:** a separate attributed dataset with schema,
   importer, indexed repository, service, API, and reader pane. It is not the
   retired generated BHF Commentary product.
+- **Naked Bible Podcast public research beta:** a separate audited public
+  artifact and read-only service projection for the episode catalogue, public
+  beta observations, and trails. Its labels distinguish catalogue-only entries,
+  CKL scholarship with its recorded review state, and AI-assisted public beta
+  observations that are not formally reviewed scholarship. The archive is not a
+  second CKL.
 - **Private study and offline:** notes, highlights, saved studies, PWA assets,
   service-worker caching, and IndexedDB data remain separate from canonical
   research data.
@@ -53,6 +60,18 @@ runtime; the application does not edit them.
 Generated BHF Commentary was retired in NE7R3. Stable `/api/bhf-commentary`
 compatibility routes return HTTP 410. No generated Commentary release or
 generation package is loaded by current runtime routes.
+
+## Public research beta boundary
+
+The Naked Bible public beta is built from the archive and consolidation inputs
+by `tools/naked_bible_public_beta.py`. The committed artifact
+`bhf_web/data/naked_bible_public_beta.json` keeps `review_status: "draft"` and
+`publication_status: "public_beta"` for each observation and records
+`transcript_reuse_not_verified`. The formally reviewed-only projection
+`bhf_web/data/naked_bible_public.json` remains separate and unchanged. Public
+routes label CKL records with their recorded review state separately from
+AI-assisted public beta observations and catalogue-only episodes. Service-worker
+bypass rules keep research detail and trail responses out of the HTTP cache.
 
 ## Packaging and deployment
 

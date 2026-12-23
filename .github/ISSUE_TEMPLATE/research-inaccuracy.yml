@@ -1,0 +1,58 @@
+name: Research inaccuracy or qualification concern
+description: Report a factual error, misquotation, missing qualification, or unclear research label.
+title: "[Research accuracy] <record or page>: <short description>"
+labels: ["correction", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Research accuracy reports help review PLAISIO content. Feedback is
+        public on GitHub. Do not publish private study data or previously
+        withheld research records in an issue.
+        Explain whether the concern is factual, interpretive, or about a label or
+        qualification.
+  - type: input
+    id: location
+    attributes:
+      label: Page or record
+      description: URL, passage, observation title, or trail title.
+    validations:
+      required: true
+  - type: textarea
+    id: quoted
+    attributes:
+      label: Current text or label
+      description: Quote the text or label that appears inaccurate or unclear.
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: What is inaccurate or unclear?
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Concern category
+      options:
+        - Factual or historical error
+        - Scripture reference or quotation error
+        - Perspective or interpretation qualification
+        - AI-assisted beta label or disclosure
+        - Reviewed vs beta vs catalogue-only status label
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Supporting sources
+      description: Provide citations or evidence when the concern is factual.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included private notes, highlights, vault passphrases, or personal study data.
+          required: true

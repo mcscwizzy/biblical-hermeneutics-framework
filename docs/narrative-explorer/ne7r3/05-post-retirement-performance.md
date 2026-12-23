@@ -82,7 +82,7 @@ fingerprint verification. No integrity check was removed to improve timing.
 ## Reproduction procedure
 
 The NE7R2 procedure is documented in
-[`../ne7r2/05-performance-and-local-acceptance.md`](../ne7r2/05-performance-and-local-acceptance.md).
+[`../ne7r2/05-performance-and-local-acceptance.md`](../../archive/implementation-reports/narrative-explorer/ne7r2/05-performance-and-local-acceptance.md).
 To repeat the parent comparison, build two isolated source trees from the
 `c4e1a7a0` archive and the same diff-applied snapshot, copy the same three
 database files into each, and set the read-only runtime environment as follows:

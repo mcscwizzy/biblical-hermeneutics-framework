@@ -1,8 +1,8 @@
 # Docker Installation and Operations
 
-Docker is the recommended local BHF installation. The image contains the web
-application, agent, framework modules, bundled Bible data, and generated CKL,
-lexical, and Tyndale commentary databases. During the image build it downloads
+Docker is the recommended local PLAISIO installation. The image contains the
+web application, agent, framework modules, bundled Bible data, and generated
+CKL, lexical, and Tyndale commentary databases. During the image build it downloads
 the checksum-pinned Tyndale archive and lexical sources, then validates each
 generated database.
 
@@ -10,7 +10,7 @@ The Docker context excludes local `.bhf-data`, documentation, tests, and
 development tools. The image gets Tyndale notes from the pinned upstream
 archive; it does not use retired generated BHF Commentary artifacts.
 
-`docker-compose.yml` runs the deterministic BHF web application.
+`docker-compose.yml` runs the deterministic PLAISIO web application.
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ Confirm that Compose is available:
 docker compose version
 ```
 
-## Install BHF
+## Install PLAISIO
 
 Clone and configure the repository:
 
@@ -35,7 +35,7 @@ cd biblical-hermeneutics-framework
 cp .env.example .env
 ```
 
-Build and start BHF:
+Build and start PLAISIO:
 
 ```bash
 docker compose up -d --build
@@ -57,7 +57,7 @@ The most useful `.env` settings are:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `BHF_HTTP_PORT` | `8080` | Host port for the BHF website/API. |
+| `BHF_HTTP_PORT` | `8080` | Host port for the PLAISIO website/API. |
 | `BHF_DATA_DIR` | `.bhf-data` outside the image | Shared directory for writable runtime state. |
 | `BHF_JOB_DB_PATH` | `$BHF_DATA_DIR/jobs.sqlite` | Explicit override for durable background-job state. |
 | `BHF_STUDY_DB_PATH` | `$BHF_DATA_DIR/study.sqlite` | Explicit override for server study data. |
@@ -235,7 +235,7 @@ directory:
 rm -rf -- .bhf
 ```
 
-That last command permanently deletes BHF's local databases, translations,
+That last command permanently deletes PLAISIO's local databases, translations,
 sessions, and server-side study records. Browser data must still be removed
 from that browser's site-data settings. Finally, delete the cloned repository
 directory if you no longer want the source tree.

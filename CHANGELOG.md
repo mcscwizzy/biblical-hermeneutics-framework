@@ -1,18 +1,37 @@
 # Changelog
 
-All notable changes to the Biblical Hermeneutics Framework are documented here.
+All notable changes to PLAISIO and the Biblical Hermeneutics Framework (BHF)
+are documented here. PLAISIO is the Bible study workspace; BHF is the
+underlying hermeneutical framework; the Canonical Knowledge Library (CKL) is
+the authoritative research library.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Versioning is two-level: this file tracks the **framework** version (also in
-[`VERSION`](VERSION)); each module additionally carries its own `version` in
-frontmatter. See [`docs/architecture.md`](docs/architecture.md#versioning).
+Versioning is two-level for the framework: this file tracks the **framework**
+version (also in [`VERSION`](VERSION)); each module additionally carries its own
+`version` in frontmatter. See [`docs/architecture.md`](docs/architecture.md#versioning).
 
 ## [Unreleased]
 
 ### Added
 
+- **Phase 6B repository and documentation modernization** — organized the
+  [documentation index](docs/README.md) for users, developers, research
+  contributors, and maintainers; added mission, PLAISIO/BHF/CKL distinctions,
+  representative public beta screenshots, research coverage, beta limitations,
+  and acknowledgments to the [README](README.md); added public beta issue forms
+  and refreshed the pull request template and citation metadata; and recorded
+  the repository audit.
+- **PLAISIO public beta** — public launch at <https://plaisio-bible.vercel.app/>,
+  with the Bible reader, Study Companion and Dig Deeper, unified Research
+  Library, interactive research trails, Naked Bible Podcast public research
+  beta (334 AI-assisted public beta observations from 306 episodes across 14
+  trails, clearly labeled as not formally reviewed scholarship), personal notes and highlights,
+  and installable PWA offline support.
+- **PLAISIO documentation** — public README, docs index, architecture,
+  contributing feedback workflow, and PWA guidance now describe PLAISIO, the
+  public beta address, and the Naked Bible public research beta labels.
 - **Scripture Trails standalone plugin pipeline**: added a deterministic,
   source-tracked build for a skills-only conversational Bible exploration
   plugin, with modular BHF references, ZIP validation, checksum generation,
@@ -28,6 +47,10 @@ frontmatter. See [`docs/architecture.md`](docs/architecture.md#versioning).
 
 ### Changed
 
+- Moved verified superseded implementation, acceptance, and research-pilot
+  reports into the structured [historical archive](docs/archive/implementation-reports/README.md)
+  and updated relative links; active NE-7R3, NE-9C, NE-10, Naked Bible public
+  beta, evidence-depth, and research provenance records remain in place.
 - Removed completed repair plans, implementation prompts, and the superseded
   dated AI-flow audit from the maintained documentation; Git history retains
   those records.

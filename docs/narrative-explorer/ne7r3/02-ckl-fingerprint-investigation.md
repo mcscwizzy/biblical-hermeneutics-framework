@@ -29,7 +29,7 @@ The expected file's provenance is present in `.bhf-data/bhf-commentary-candidate
 - Lines 79158–79175 record the source side of that same before/after comparison: 679 source objects and source inventory fingerprint `78d983e0…`, against the same 665-object database.
 - The later applicability-enforcement manifest and final report again identify `.bhf/ckl.sqlite` with SHA `19c…` (`manifest.json:5`; `final-report.json:18–20, 1634–1636`). These records explain the frozen value but do not include the SQLite binary itself.
 
-The current `.bhf/ckl.sqlite` has SHA `847…`, size 116,334,592, build timestamp `2026-10-12T03:30:43.334452Z`, schema 4, retrieval index 3, and 687 objects. The read-only verifier reports 2,329 claims, 5,232 sources, 1,297 evidence records, and inventory fingerprint `90fa…`. Earlier NE6/NE7 reports independently record the same `847…` byte hash and `90fa…` source fingerprint (for example, `docs/narrative-explorer/ne6v/03-cold-start-performance-investigation.md:55` and `docs/narrative-explorer/ne7r1/04-integration-regression-results.md:82`).
+The current `.bhf/ckl.sqlite` has SHA `847…`, size 116,334,592, build timestamp `2026-10-12T03:30:43.334452Z`, schema 4, retrieval index 3, and 687 objects. The read-only verifier reports 2,329 claims, 5,232 sources, 1,297 evidence records, and inventory fingerprint `90fa…`. Earlier NE6/NE7 reports independently record the same `847…` byte hash and `90fa…` source fingerprint (for example, `docs/archive/implementation-reports/narrative-explorer/ne6v/03-cold-start-performance-investigation.md:55` and `docs/archive/implementation-reports/narrative-explorer/ne7r1/04-integration-regression-results.md:82`).
 
 ## Baseline and reproduction
 

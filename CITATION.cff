@@ -1,25 +1,37 @@
 cff-version: 1.2.0
-title: Biblical Hermeneutics Framework (BHF)
+title: PLAISIO — Bible study workspace and Biblical Hermeneutics Framework (BHF)
 message: >-
-  If you use this framework, please cite it using the metadata below.
-type: dataset
+  If you use PLAISIO or the Biblical Hermeneutics Framework (BHF), please cite
+  this project using the metadata below.
+type: software
 abstract: >-
-  A model-agnostic, open-source framework of composable Markdown modules that
-  teaches AI models how to interpret Scripture responsibly — beginning with the
-  original audience, establishing historical and literary context, separating
-  observation from interpretation and application, distinguishing scholarly
-  consensus from speculation, and admitting uncertainty — without prescribing
-  doctrinal conclusions.
+  PLAISIO is a public beta Bible study workspace at
+  https://plaisio-bible.vercel.app/ built on the open-source Biblical
+  Hermeneutics Framework (BHF). BHF is a model-agnostic set of composable
+  Markdown modules that teaches AI models how to interpret Scripture
+  responsibly: beginning with the original audience, establishing historical
+  and literary context, separating observation from interpretation and
+  application, distinguishing scholarly consensus from speculation, and
+  admitting uncertainty without prescribing doctrinal conclusions. The
+  Canonical Knowledge Library (CKL) is the authoritative research library,
+  preserving source identity, evidence, relationships, review state, and
+  provenance. Repository code is licensed under MIT; framework content,
+  documentation, profiles, and examples are licensed under CC BY 4.0, and
+  third-party sources retain their own licenses and attribution.
 authors:
-  - name: Biblical Hermeneutics Framework Contributors
+  - name: PLAISIO and Biblical Hermeneutics Framework Contributors
 keywords:
+  - PLAISIO
+  - Bible study
   - biblical hermeneutics
   - exegesis
+  - Canonical Knowledge Library
   - prompt engineering
   - large language models
   - retrieval-augmented interpretation
   - digital humanities
-license: CC-BY-4.0
-version: 0.1.0
-date-released: "2026-06-19"
+license: MIT
+version: 0.2.0
+date-released: "2026-07-14"
 repository-code: "https://github.com/mcscwizzy/biblical-hermeneutics-framework"
+url: "https://plaisio-bible.vercel.app/"

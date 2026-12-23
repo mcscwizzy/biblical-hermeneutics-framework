@@ -15,7 +15,7 @@ The baseline Chrome run showed no clipping at 768px or 1440px.
 
 ## CSS correction
 
-At widths up to 680px, [companion.css](../../../bhf_web/static/styles/companion.css) now lays out the overview actions in a two-column grid with `minmax(0, 1fr)` tracks. Each button fills its track, can shrink below its intrinsic width, wraps its existing label normally, and has a 44px minimum height. Grid placement keeps the current DOM and keyboard order.
+At widths up to 680px, [companion.css](../../../../../bhf_web/static/styles/companion.css) now lays out the overview actions in a two-column grid with `minmax(0, 1fr)` tracks. Each button fills its track, can shrink below its intrinsic width, wraps its existing label normally, and has a 44px minimum height. Grid placement keeps the current DOM and keyboard order.
 
 ```css
 @media (max-width: 680px) {

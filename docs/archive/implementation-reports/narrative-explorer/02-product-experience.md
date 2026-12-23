@@ -3,7 +3,7 @@
 This design reference describes the intended evidence-first interaction and
 classification safeguards. It is not a promise that every proposed view or
 category is populated. For shipped routes and current data inputs, see the
-[current Narrative Explorer overview](README.md).
+[current Narrative Explorer overview](../../../narrative-explorer/README.md).
 
 ## Product intent
 

@@ -1,9 +1,11 @@
-# BHF repository guidance
+# PLAISIO and BHF repository guidance
 
-BHF is a Bible study workspace whose research experience is Narrative Explorer.
-The Canonical Knowledge Library (CKL) is the authoritative, reviewed research
-source. Application routes expose deterministic Scripture, passage evidence,
-maps, archaeology, language tools, and private study features.
+PLAISIO is the public Bible study workspace built on the Biblical Hermeneutics
+Framework (BHF). BHF is the underlying hermeneutical framework; the Canonical
+Knowledge Library (CKL) is the authoritative, reviewed research source.
+Narrative Explorer is PLAISIO's primary research experience. Application routes
+expose deterministic Scripture, passage evidence, maps, archaeology, language
+tools, and private study features.
 
 ## Safe repository work
 

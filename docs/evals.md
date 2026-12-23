@@ -1,4 +1,4 @@
-# Local BHF Agent Evals
+# Local PLAISIO and BHF Agent evals
 
 BHF evals score interpretive method, not doctrinal conclusions. The local eval
 runner is deterministic and offline-friendly: it uses fixture-defined regex and

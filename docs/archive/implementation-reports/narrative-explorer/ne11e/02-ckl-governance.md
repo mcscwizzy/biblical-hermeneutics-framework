@@ -20,7 +20,7 @@ The supplied G5A commit in the task description was one character short. Git his
 
 ## Exception policy
 
-[`docs/maintenance/ckl-legacy-provenance-exceptions.json`](../../maintenance/ckl-legacy-provenance-exceptions.json) contains exactly these five audited records. Each entry pins its exact ID, path, object SHA-256, introduction commit, transaction name, and retained audit manifest. It records the reason as “original generator attribution was not documented,” sets status to `legacy_attribution_unverified`, and requires the record to remain `in_review` with `human_review_required: true`.
+[`docs/maintenance/ckl-legacy-provenance-exceptions.json`](../../../../maintenance/ckl-legacy-provenance-exceptions.json) contains exactly these five audited records. Each entry pins its exact ID, path, object SHA-256, introduction commit, transaction name, and retained audit manifest. It records the reason as “original generator attribution was not documented,” sets status to `legacy_attribution_unverified`, and requires the record to remain `in_review` with `human_review_required: true`.
 
 The manifest test validates the registry against a separate exact allowlist and validates the retained transaction manifest, object ID/path, raw-byte SHA, and current review state. It rejects duplicate, missing, stale, invented, malformed, and unmatched entries. An exception is refused if `generated_by` becomes populated, `reviewed_by` is nonempty, the record is no longer a draft in review, or human review is no longer required. Unregistered new drafts with empty `generated_by` continue to fail. Ordinary populated in-review objects continue through the existing generation-provenance check. No object, manifest, source lock, evidence value, or curation was changed.
 
