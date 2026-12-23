@@ -4,7 +4,7 @@ title: Matthew (Book Module)
 type: book
 version: 0.1.0
 status: stable
-tokens: 804
+tokens: 817
 requires: [core.core-framework, genre.gospel]
 recommends: [genre.narrative, context.second-temple-judaism, context.roman-empire, language.greek, core.intertextuality]
 tags: [matthew, gospel, second-temple, fulfillment]
@@ -67,7 +67,8 @@ Pose, do not answer:
 
 - Harmonizing the Gospels in a way that erases Matthew's distinct emphasis.
 - Reading a fulfillment quotation without attending to its source context.
-- Allegorizing the details of parables rather than seeking their point in context.
+- Assigning symbolic meanings to parable details without textual support, or
+  ignoring the explanations the passage itself supplies.
 - Caricaturing the Jewish groups in the narrative instead of reading them in their setting.
 - Treating every narrated act as a direct command for readers today.
 

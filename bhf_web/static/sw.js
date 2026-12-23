@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v72";
+const CACHE_VERSION = "v73";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.

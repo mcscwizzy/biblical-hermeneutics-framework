@@ -4,7 +4,7 @@ title: Luke (Book Module)
 type: book
 version: 0.1.0
 status: stable
-tokens: 816
+tokens: 830
 requires: [core.core-framework, genre.gospel]
 recommends: [genre.narrative, context.second-temple-judaism, context.roman-empire, context.greco-roman-world, language.greek, core.intertextuality]
 tags: [luke, gospel, narrative]
@@ -68,7 +68,8 @@ Pose, do not answer:
 
 - Harmonizing the Gospels in a way that erases Luke's distinct emphases.
 - Reading Luke without regard to its continuation in Acts.
-- Allegorizing the details of parables rather than seeking their point in context.
+- Assigning symbolic meanings to parable details without textual support, or
+  ignoring the explanations the passage itself supplies.
 - Treating every narrated act as a direct command for readers today.
 
 ## Handling uncertainty

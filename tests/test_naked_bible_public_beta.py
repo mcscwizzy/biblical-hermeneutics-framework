@@ -118,7 +118,9 @@ def test_public_beta_records_preserve_attribution_qualifications_and_beta_status
     sample = next(item for item in public["observations"] if item["id"] == "nb249-exodus18-elohim-distinction")
     assert "Exodus 18" in sample["original_explanation"]
     assert sample["interpretive_qualifications"]
-    assert sample["verification_status"]["label"] == "Public beta · not formally reviewed scholarship"
+    assert sample["verification_status"]["label"] == "Public beta · AI-assisted · not formally reviewed scholarship"
+    assert "AI-assisted" in sample["beta_disclosure"]
+    assert "AI-assisted" in public["publication"]["disclosure"]
     assert len(public_observations()) == 334
     assert all(item["publication_status"] == "public_beta" for item in public_observations())
 

@@ -7,8 +7,8 @@
   const text = (tag, value) => { const node = document.createElement(tag); node.textContent = value || ""; return node; };
   const statusLabel = (status) => {
     if (status === "reviewed_research_available") return "Reviewed research available";
-    if (status === "public_beta_research_available") return "Public beta research available · not formally reviewed scholarship";
-    return "Catalogue entry · research not yet reviewed";
+    if (status === "public_beta_research_available") return "Public beta research available · AI-assisted and not formally reviewed scholarship";
+    return "Catalogue only · no public research observations";
   };
   const render = () => {
     const term = search.value.trim().toLocaleLowerCase();

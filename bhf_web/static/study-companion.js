@@ -483,8 +483,16 @@
       const meta = document.createElement("p");
       meta.className = "companion-summary-meta";
       const scopeLabel = window.BHFCompanionDiscoveries?.discoveryScopeLabel?.(anchor) || "Scripture relationship";
+      const review = String(item.review_status || "").toLowerCase();
+      const reviewLabel = item.domain === "ckl"
+        ? (["approved", "reviewed"].includes(review)
+          ? "Reviewed CKL scholarship"
+          : review === "in_review" ? "CKL scholarship · in review" : "CKL scholarship · unreviewed")
+        : item.content_status === "public_beta"
+          ? "Public beta · AI-assisted · not formally reviewed"
+          : "";
       const metaParts = [...new Set([
-        item.content_status === "public_beta" ? "Public beta · not formally reviewed" : "",
+        reviewLabel,
         evidenceLabel, relationshipLabel, scopeLabel,
       ].filter(Boolean))];
       meta.textContent = `${metaParts.join(" · ")} · ${anchor.reference}`;
@@ -704,7 +712,7 @@
       const publicBetaTrails = trails.some((trail) => trail.status === "public_beta");
       status.textContent = previewEnabled
         ? `This passage appears in ${total} draft research trail${total === 1 ? "" : "s"} · local preview.`
-        : `This passage appears in ${total} public beta research trail${total === 1 ? "" : "s"}${publicBetaTrails ? " · not formally reviewed scholarship" : ""}.`;
+        : `This passage appears in ${total} public beta research trail${total === 1 ? "" : "s"}${publicBetaTrails ? " · AI-assisted and not formally reviewed scholarship" : ""}.`;
       const choices = trails.slice(0, 3).map((trail) => {
         const choice = document.createElement("button");
         choice.type = "button";
@@ -721,7 +729,7 @@
         const available = Number(trail.available_step_count ?? trail.step_count ?? 0);
         const steps = Number(trail.step_count ?? available);
         const trailStatus = trail.status === "public_beta"
-          ? "public beta · not formally reviewed scholarship"
+          ? "public beta · AI-assisted · not formally reviewed scholarship"
           : trail.review_status || trail.status || "draft";
         meta.textContent = `${available} of ${steps} ordered step${steps === 1 ? "" : "s"} available · ${trailStatus}`;
         choice.append(title, meta);
@@ -861,7 +869,7 @@
         label: editorialTrails ? "Research Trails · local preview" : "Research Trails · public beta",
         description: editorialTrails
           ? "Browse draft research trails in the local editorial preview."
-          : "Browse public beta research trails. Not formally reviewed scholarship; only eligible observations are shown.",
+          : "Browse public beta research trails. AI-assisted observations, not formally reviewed scholarship; only eligible observations are shown.",
         researchState: {scope: "trails", preview: editorialTrails},
         icon: "❖",
       }] : []),

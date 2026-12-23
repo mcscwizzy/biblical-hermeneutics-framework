@@ -291,13 +291,13 @@
       if (publicBeta && detail?.available_step_count !== undefined && detail?.available_step_count !== null) {
         metaParts.push(`${detail.available_step_count} of ${detail.step_count} available in public beta`);
       }
-      if (detail?.status) metaParts.push(detail.status === "draft" ? "Draft · not publication eligible" : publicBeta ? "Public beta · not formally reviewed scholarship" : detail.status);
+      if (detail?.status) metaParts.push(detail.status === "draft" ? "Draft · not publication eligible" : publicBeta ? "Public beta · AI-assisted · not formally reviewed scholarship" : detail.status);
       if (state.preview) metaParts.push("Local editorial preview");
       meta.textContent = metaParts.join(" · ");
       status.textContent = state.preview
         ? "Local editorial preview: these research trails remain drafts and are not publication eligible."
         : publicBeta
-          ? detail?.beta_disclosure || "Public beta research trail: not formally reviewed scholarship. Only eligible public beta observations are shown."
+          ? detail?.beta_disclosure || "Public beta research trail: only eligible AI-assisted public beta observations are shown. Recorded steps outside the public beta remain withheld pending review. A research trail is a research pathway, not a prescribed theological conclusion."
           : "";
       status.classList.remove("is-error");
       status.removeAttribute("role");

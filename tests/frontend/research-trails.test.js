@@ -449,7 +449,7 @@ test("public beta trail reader and library label beta status, disclosure, and pa
   assert.equal(requests.requests[0].url, "/api/research/trails/trail-beta");
   respond(requests.requests[0], trailDetail({
     trail_id: "trail-beta", status: "public_beta", review_status: "draft", draft_only: false, preview: false,
-    beta_disclosure: "Public beta research trail: not formally reviewed scholarship.",
+    beta_disclosure: "Public beta research trail: only eligible AI-assisted public beta observations are shown. Not formally reviewed scholarship.",
     available_step_count: 2, unavailable_step_count: 1,
     steps: [
       {order: 1, observation_id: "obs-beta", linking_rationale: "Reason.", relationship_type: "direct", step_status: "available"},
@@ -459,16 +459,16 @@ test("public beta trail reader and library label beta status, disclosure, and pa
   assert.equal(requests.requests[1].url, "/api/research/trails/trail-beta/steps/1");
   const betaStep = stepPayload(1, {
     trail_status: "public_beta", step_count: 3,
-    observation: {...observation("obs-beta"), publication_status: "public_beta", review_status: "draft", content_status: "public_beta", beta_disclosure: "Public beta research: not formally reviewed scholarship."},
+    observation: {...observation("obs-beta"), publication_status: "public_beta", review_status: "draft", content_status: "public_beta", beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship."},
   });
   betaStep.trail_id = "trail-beta";
   respond(requests.requests[1], betaStep);
   await flush();
   const section = host.children[0];
   assert.match(nodeText(section), /2 of 3 available in public beta/);
-  assert.match(nodeText(section), /Public beta · not formally reviewed scholarship/);
-  assert.match(nodeText(section), /Public beta research trail: not formally reviewed scholarship\./);
-  assert.match(nodeText(section), /public_beta · Public beta research: not formally reviewed scholarship\./);
+  assert.match(nodeText(section), /Public beta · AI-assisted · not formally reviewed scholarship/);
+  assert.match(nodeText(section), /Public beta research trail: only eligible AI-assisted public beta observations are shown\./);
+  assert.match(nodeText(section), /public_beta · Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship\./);
   assert.doesNotMatch(nodeText(section), /Local editorial preview/);
   session.dispose?.();
 
@@ -483,16 +483,16 @@ test("public beta trail reader and library label beta status, disclosure, and pa
     trails: [{
       trail_id: "trail-beta", title: "Beta trail", description: "Beta trail description.",
       status: "public_beta", review_status: "draft", publication_status: "public_beta", draft_only: false,
-      beta_disclosure: "Public beta research trail: not formally reviewed scholarship.",
+      beta_disclosure: "Public beta research trail: only eligible AI-assisted public beta observations are shown. Not formally reviewed scholarship.",
       connection_type: "thematic", scripture_references: ["Psalm 82:1"],
       step_count: 3, available_step_count: 2, unavailable_step_count: 1,
     }],
   });
   await flush();
   const libraryText = nodeText(libraryHost.children[0]);
-  assert.match(libraryText, /Public beta research trails: not formally reviewed scholarship/);
-  assert.match(libraryText, /Public beta · not formally reviewed scholarship/);
-  assert.match(libraryText, /Public beta research trail: not formally reviewed scholarship\./);
+  assert.match(libraryText, /Public beta research trails: AI-assisted observations, not formally reviewed scholarship/);
+  assert.match(libraryText, /Public beta · AI-assisted · not formally reviewed scholarship/);
+  assert.match(libraryText, /Public beta research trail: only eligible AI-assisted public beta observations are shown\./);
   assert.match(libraryText, /2 of 3 ordered steps available · 1 unavailable/);
   librarySession.dispose();
 });
@@ -516,7 +516,7 @@ test("unified research library labels public beta records with qualifications an
       qualifications: ["A recorded qualification."],
       source_metadata: {competing_interpretations: ["A recorded competing interpretation."]},
       content_status: "public_beta", review_status: "draft", public_beta: true,
-      beta_disclosure: "Public beta research: not formally reviewed scholarship.",
+      beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship.",
       sources: [{author: "Dr. Michael Heiser", title: "Episode", url: "https://nakedbiblepodcast.com/episode/", locator: "Transcript p. 2"}],
       references: [{reference: "Psalm 82:1", relationship: "primary_passage"}],
       navigation: {kind: "naked_bible_observation", target_id: "obs-beta"},
@@ -525,10 +525,53 @@ test("unified research library labels public beta records with qualifications an
   await flush();
   const text = nodeText(host.children[0]);
   assert.match(text, /Independently written explanation\./);
-  assert.match(text, /Public beta research · not formally reviewed scholarship\. Public beta research: not formally reviewed scholarship\./);
+  assert.match(text, /AI-assisted public beta · not formally reviewed scholarship/);
+  assert.match(text, /Public beta research · AI-assisted · not formally reviewed scholarship\. Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship\./);
   assert.match(text, /Interpretive qualifications: A recorded qualification\./);
   assert.match(text, /Competing interpretations: A recorded competing interpretation\./);
   assert.match(text, /Open official source/);
+  session.dispose();
+});
+
+
+test("unified research library distinguishes reviewed CKL scholarship from in-review and reviewed Naked Bible records", async () => {
+  const document = installDocument();
+  const requests = deferredFetch();
+  global.fetch = requests.fetch;
+  const library = require("../../bhf_web/static/unified-research-library.js");
+  const host = document.createElement("div");
+  const session = library.create({host, state: {scope: "all"}, editorialPreviewEnabled: false, trailsAvailable: true});
+  respond(requests.requests[0], {
+    completeness: "complete", total_matching_records: 3, known_matching_records: 3,
+    sources: [], facets: {subjects: [], sources: [], evidence_classifications: []},
+    pagination: {limit: 20, returned_count: 3, has_more: false, next_cursor: null},
+    research_trails: {available: true, count: 14, preview_only: false},
+    results: [
+      {
+        id: "ckl:genesis", source_id: "canonical_knowledge_library", source_label: "Canonical Knowledge Library",
+        title: "Genesis", summary: "Reviewed CKL summary.", subject_labels: [],
+        content_status: "complete", review_status: "approved",
+        sources: [], references: [],
+      },
+      {
+        id: "ckl:exodus", source_id: "canonical_knowledge_library", source_label: "Canonical Knowledge Library",
+        title: "Exodus", summary: "CKL summary awaiting review.", subject_labels: [],
+        content_status: "draft", review_status: "in_review",
+        sources: [], references: [],
+      },
+      {
+        id: "obs-reviewed", source_id: "naked_bible_podcast", source_label: "Naked Bible Podcast",
+        title: "Reviewed observation", summary: "Reviewed Naked Bible summary.", subject_labels: [],
+        content_status: "publication_eligible", review_status: "reviewed",
+        sources: [], references: [],
+      },
+    ],
+  });
+  await flush();
+  const text = nodeText(host.children[0]);
+  assert.match(text, /Reviewed CKL scholarship/);
+  assert.match(text, /CKL scholarship · in review/);
+  assert.match(text, /Reviewed Naked Bible research/);
   session.dispose();
 });
 
