@@ -3,7 +3,7 @@
 Date: 2026-12-23
 Public beta: <https://plaisio-bible.vercel.app/>
 Branch: `plaisio-phase6b-public-beta-stabilization`
-Base: `master` (`6debf7a9`)
+Base: `master` (`58a99d6d`, includes merged PR #106)
 
 ## Scope
 
@@ -267,7 +267,14 @@ Targeted verification on this branch:
 - `.venv/bin/python -m pytest tests/gui/test_maps.py tests/gui/ne11h/test_genesis_draft_record_acceptance.py -q` — `13 passed in 56.45s`.
 - The full GUI workflow was not rerun for this timeout investigation.
 
-PR #106 remained open at the time of this report. After it is merged, synchronize this branch with updated `master`, move this report to the archived navigation docs path, and rerun only affected tests.
+PR #106 was merged into `master` as `58a99d6d`. This branch was rebased onto updated `master`; this report was moved to `docs/archive/implementation-reports/navigation/phase6b-public-beta-stabilization.md` and linked from the archived implementation reports index. The shared feedback issue forms (`app-bug.yml`, `research-inaccuracy.yml`, `scripture-association.yml`, `source-attribution.yml`) remain the identical versions from `master`, alongside `config.yml`.
+
+Post-sync targeted verification:
+
+- Framework and plugin integrity: `.venv/bin/python tools/validate.py framework/` — `OK — 94 module(s) valid.`; `tools/build_scripture_trails.py --check` and `--validate` — `OK — Scripture Trails workspace is valid.`; `tools/naked_bible_public_beta.py verify` — public beta artifact counts and AI-assisted disclosure intact.
+- Targeted Python tests: `tests/test_scripture_trails_build.py` — `33 passed`; `tests/test_framework_parables.py`, `tests/test_public_beta_feedback.py`, `tests/test_naked_bible_public_beta.py`, `tests/test_naked_bible_public_projection.py`, `tests/test_research_trails.py`, `tests/test_unified_research.py`, `tests/test_unified_research_route.py`, `tests/test_web_app.py` (`-k "not slow"`) — `125 passed, 55 skipped`.
+- Affected frontend tests (`passage-navigation`, `public-beta-labels`, `research-trails`, `resource-router`) — `58 passed`.
+- Affected GUI tests: the PR #106 responsive-actions case, `tests/gui/ne11h/test_genesis_draft_record_acceptance.py`, and `tests/gui/test_maps.py` — `14 passed`.
 
 ## Remaining limitations
 
@@ -287,11 +294,12 @@ PR #106 remained open at the time of this report. After it is merged, synchroniz
 - `robots.txt`/`sitemap.xml` and the passphrase-dialog console warning remain
   open low-severity items.
 - The repository documentation modernization (`#106`, superseding `#105`)
-  covers PLAISIO-first README/docs and feedback guidance. Final merge order
-  should synchronize this branch after `#106` is merged, keep the shared
-  feedback issue forms from updated `master`, and align the public beta wording
-  with the AI-assisted labels and CKL review-state description from this
-  branch.
+  covers PLAISIO-first README/docs and feedback guidance. It is merged on
+  `master` (`58a99d6d`); this branch was synchronized onto that base, keeps the
+  shared feedback issue forms and `config.yml` from `master`, places this report
+  under the archived navigation path, and preserves the AI-assisted public beta
+  labels, CKL review-state descriptions, stabilization fixes, and regression
+  coverage.
 
 ## Recommendations for Phase 6C
 
