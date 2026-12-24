@@ -2222,16 +2222,26 @@
 
     function nakedBibleDetailBody(detail, discoveryRelationship = null) {
       const title = detail.episode?.title || "Naked Bible Podcast observation";
-      const publicBeta = detail.publication_status === "public_beta" || detail.content_status === "public_beta";
+      const betaStatuses = ["public_beta", "community_review", "community_beta"];
+      const communityReview = detail.community_review === true || detail.publication_status === "community_review" || detail.content_status === "community_review";
+      const communityBeta = detail.publication_status === "community_beta" || detail.content_status === "community_beta" || detail.release === "community_beta";
+      const publicBeta = betaStatuses.includes(detail.publication_status) || betaStatuses.includes(detail.content_status);
       const subtitle = detail.editorial_preview
         ? "Local editorial draft · publication eligibility pending"
-        : publicBeta
-          ? "Public beta research · AI-assisted · not formally reviewed scholarship"
-          : "Reviewed research observation";
+        : communityReview
+          ? "Community review research · AI-assisted · not formally reviewed scholarship"
+          : publicBeta
+            ? `${communityBeta ? "Community beta" : "Public beta"} research · AI-assisted · not formally reviewed scholarship`
+            : "Reviewed research observation";
       const body = resourceBody(title, subtitle);
       appendDiscoveryRelationship(body, discoveryRelationship);
       if (discoveryRelationship) appendFullRecordHeading(body);
-      if (publicBeta) appendDiscoveryField(body, "Public beta disclosure", detail.beta_disclosure || "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship. Transcript reuse permission is not verified.");
+      if (detail.review_label) appendDiscoveryField(body, "Review label", detail.review_label);
+      if (detail.placeholder) appendDiscoveryField(body, "Placeholder", "This record is a placeholder because its archived content cannot responsibly be exposed pending editorial review. Attribution and official episode links are retained.");
+      if (publicBeta) appendDiscoveryField(body, communityReview ? "Community review disclosure" : "Public beta disclosure", detail.beta_disclosure || "Community beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship. Transcript reuse permission is not verified.");
+      if (communityReview && Array.isArray(detail.community_review_reasons) && detail.community_review_reasons.length) {
+        appendDiscoveryField(body, "Community review reasons", detail.community_review_reasons.join(" · "));
+      }
       appendDiscoveryField(body, "Observation", detail.original_explanation);
       appendDiscoveryField(body, "Episode", [
         detail.episode?.episode_number ? `Episode ${detail.episode.episode_number}` : "",
@@ -2243,7 +2253,7 @@
       if (detail.editorial_preview || publicBeta) appendDiscoveryField(body, "Verification status", detail.verification_status?.label);
       (detail.interpretive_qualifications || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional qualification" : "Interpretive qualification", note));
       (detail.competing_interpretations || []).forEach((note, index) => appendDiscoveryField(body, index ? "Additional interpretation" : "Competing interpretation", note));
-      (detail.scripture_relationships || []).forEach((relationship, index) => appendDiscoveryField(body, index ? "Additional Scripture relationship" : "Scripture relationship", `${relationship.reference} · ${relationship.relationship_type?.replaceAll("_", " ") || "related context"}`));
+      (detail.scripture_relationships || []).forEach((relationship, index) => appendDiscoveryField(body, index ? "Additional Scripture relationship" : "Scripture relationship", [relationship.reference, relationship.relationship_type?.replaceAll("_", " ") || "related context", relationship.association_status, relationship.review_label].filter(Boolean).join(" · ")));
       (detail.comparative_literature || []).forEach((source, index) => appendDiscoveryField(body, index ? "Additional comparative literature" : "Comparative literature", `${source.work}: ${source.relationship}`));
       (detail.verification_status?.open_tasks || []).forEach((task) => {
         appendDiscoveryField(body, `Open verification task${task.queue_id ? ` · ${task.queue_id}` : ""}`, task.task || String(task));

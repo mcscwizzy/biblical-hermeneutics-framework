@@ -8,6 +8,8 @@
   const statusLabel = (status) => {
     if (status === "reviewed_research_available") return "Reviewed research available";
     if (status === "public_beta_research_available") return "Public beta research available · AI-assisted and not formally reviewed scholarship";
+    if (status === "community_review_research_available") return "Community review research available · AI-assisted and not formally reviewed scholarship";
+    if (status === "community_beta_research_available") return "Community beta research available · AI-assisted and not formally reviewed scholarship";
     return "Catalogue only · no public research observations";
   };
   const render = () => {

@@ -46,7 +46,7 @@ def register_unified_research_routes(
     ) -> JSONResponse:
         if preview and not service.editorial_preview_enabled:
             return JSONResponse({"error": "not_found"}, status_code=404)
-        if scope not in {"all", "passage", "general_research", "hermeneutical_principles"}:
+        if scope not in {"all", "passage", "general_research", "hermeneutical_principles", "community_review"}:
             return JSONResponse({"error": "unsupported research scope"}, status_code=422)
         try:
             payload = await run_in_threadpool(

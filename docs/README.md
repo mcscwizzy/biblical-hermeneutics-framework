@@ -77,7 +77,9 @@ PLAISIO, BHF, and CKL.
 - [NE-10 evidence discovery audit](narrative-explorer/ne10-evidence-discovery-audit.md)
   and [results](narrative-explorer/ne10-results.md).
 - [Naked Bible research rights and retrieval](naked-bible-research-rights-and-retrieval.md)
-  and the [public beta release report](narrative-explorer/naked-bible-transcript-audit/public-beta/public-beta-release-report.md).
+  and the [public beta release report](narrative-explorer/naked-bible-transcript-audit/public-beta/public-beta-release-report.md)
+  and [community beta coverage report](narrative-explorer/naked-bible-transcript-audit/community-beta/community-beta-coverage-report.md)
+  and [Phase 6C release acceptance](narrative-explorer/naked-bible-transcript-audit/community-beta/community-beta-release-acceptance.md).
 - [Maps and archaeology](archaeology.md),
   [archaeology data quality audit](archaeology-data-quality-audit-2026-12-17.md),
   and [CKL parent scope integrity audit](ckl-parent-scope-integrity-audit.md).

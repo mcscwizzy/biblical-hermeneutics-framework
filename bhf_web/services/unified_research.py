@@ -28,6 +28,10 @@ from .naked_bible_editorial_preview import (
 from .narrative_explorer import NarrativeExplorerService
 
 
+PUBLIC_COLLECTIONS = {"community_review": "Community Review"}
+ALL_COLLECTION_SCOPES = set(COLLECTIONS) | set(PUBLIC_COLLECTIONS)
+
+
 SUBJECTS: tuple[tuple[str, str], ...] = (
     ("biblical_narrative", "Biblical Narrative"),
     ("archaeology_ancient_history", "Archaeology & Ancient History"),
@@ -96,7 +100,7 @@ class UnifiedResearchService:
         limit: int = 20,
     ) -> dict[str, Any]:
         scope = str(scope or "all").strip().casefold()
-        if scope not in {"all", "passage", "general_research", "hermeneutical_principles"}:
+        if scope not in {"all", "passage", "general_research", "hermeneutical_principles", "community_review"}:
             raise UnifiedResearchError("unsupported research scope")
         if preview and not self.editorial_preview_enabled:
             raise UnifiedResearchError("local editorial preview is unavailable")
@@ -134,7 +138,7 @@ class UnifiedResearchService:
         records: list[dict[str, Any]] = []
         selected_spans = _selected_verse_spans(normalized) if selected else ()
 
-        if scope in COLLECTIONS and not preview:
+        if scope in COLLECTIONS and scope not in PUBLIC_COLLECTIONS and not preview:
             source_results["naked_bible_podcast"] = _source_result(
                 "naked_bible_podcast", [], complete=False, unavailable=True,
                 reason="local_editorial_preview_required",
@@ -307,7 +311,7 @@ class UnifiedResearchService:
                     "naked_bible_podcast", [], complete=False, failed=True, reason=type(exc).__name__
                 )
 
-        if scope in COLLECTIONS and not preview:
+        if scope in COLLECTIONS and scope not in PUBLIC_COLLECTIONS and not preview:
             records = []
             source_results = {
                 "naked_bible_podcast": _source_result(
@@ -342,12 +346,16 @@ class UnifiedResearchService:
                 )
 
         records = _deduplicate(records)
-        if scope in COLLECTIONS:
+        if scope == "community_review" or collection == "community_review":
+            records = [record for record in records if record.get("community_review") is True]
+        elif scope in COLLECTIONS:
             records = [
                 record for record in records
                 if record.get("collection") == scope
                 or (scope == "general_research" and record.get("collection") == "general_research")
             ]
+        elif collection in COLLECTIONS:
+            records = [record for record in records if record.get("collection") == collection]
 
         query_spans = standard_reference_spans(search_text) if search_text else ()
         reference_spans = standard_reference_spans(reference_text) if reference_text else ()
@@ -709,7 +717,9 @@ def _from_naked_bible(item: Mapping[str, Any], *, editorial: bool) -> dict[str, 
     evidence = item.get("evidence_classification") or item.get("evidence_category")
     subjects = _naked_bible_subjects(item, evidence)
     scope = item.get("preview_collection") or item.get("research_collection") or ""
-    public_beta = str(item.get("publication_status") or "").strip().casefold() == "public_beta" and not editorial
+    publication_status = str(item.get("publication_status") or "").strip().casefold()
+    community_review = bool(item.get("community_review")) or publication_status == "community_review"
+    public_beta = publication_status in {"public_beta", "community_beta", "community_review"} and not editorial
     record = _record(
         "naked_bible_podcast", str(item.get("id") or ""),
         title=item.get("preview_title") or episode.get("title") or item.get("research_domain") or "Naked Bible Podcast observation",
@@ -728,7 +738,13 @@ def _from_naked_bible(item: Mapping[str, Any], *, editorial: bool) -> dict[str, 
         navigation={"kind": "naked_bible_observation", "target_id": str(item.get("id") or "")},
         relationship_basis="recorded Scripture relationship" if references else "general research without a supported passage anchor",
         review_status=item.get("review_status"),
-        content_status="draft" if editorial else ("public_beta" if public_beta else item.get("content_status") or item.get("publication_status") or "publication_eligible"),
+        content_status="draft" if editorial else (
+            "community_review" if community_review and public_beta else (
+                "community_beta" if public_beta and publication_status == "community_beta" else (
+                    "public_beta" if public_beta else item.get("content_status") or item.get("publication_status") or "publication_eligible"
+                )
+            )
+        ),
         qualifications=item.get("interpretive_qualifications", []),
         source_metadata={
             "speaker": item.get("speaker"),
@@ -740,6 +756,7 @@ def _from_naked_bible(item: Mapping[str, Any], *, editorial: bool) -> dict[str, 
             "comparative_literature": item.get("comparative_literature", []),
             "competing_interpretations": item.get("competing_interpretations", []),
             "verification_status": item.get("verification_status"),
+            "community_review_reasons": item.get("community_review_reasons", []),
         },
         collection=scope,
         draft_only=editorial,
@@ -747,8 +764,20 @@ def _from_naked_bible(item: Mapping[str, Any], *, editorial: bool) -> dict[str, 
     )
     if public_beta:
         record["public_beta"] = True
-        record["publication_status"] = "public_beta"
+        record["community_beta"] = True
+        record["publication_status"] = publication_status or "public_beta"
+        record["community_review"] = community_review
+        record["review_label"] = item.get("review_label") or (
+            "Community review · AI-assisted · not formally reviewed scholarship"
+            if community_review
+            else "Public beta · AI-assisted · not formally reviewed scholarship"
+        )
+        record["placeholder"] = bool(item.get("placeholder"))
         record["beta_disclosure"] = item.get("beta_disclosure") or ""
+        if community_review:
+            record["community_review_collection"] = "community_review"
+        if item.get("transcript_overlap_corrected"):
+            record["transcript_overlap_corrected"] = True
     return record
 
 
@@ -773,6 +802,8 @@ def _naked_bible_subjects(item: Mapping[str, Any], evidence: Any) -> list[str]:
             subjects.append("archaeology_ancient_history")
         elif evidence_type in {"secondary_source_interpretation", "theological_interpretation", "secondary_source_report_of_evidence", "other"}:
             subjects.append("themes_biblical_connections")
+    if not subjects:
+        subjects.append("themes_biblical_connections")
     return subjects
 
 
@@ -851,6 +882,9 @@ def _normalize_references(values: Any) -> list[dict[str, Any]]:
             **({"relationship": relationship} if relationship else {}),
             **({"scope": data.get("relationship_scope") or data.get("scope")} if data and (data.get("relationship_scope") or data.get("scope")) else {}),
             **({"notes": data.get("notes")} if data and data.get("notes") else {}),
+            **({"association_status": data.get("association_status")} if data and data.get("association_status") else {}),
+            **({"review_label": data.get("review_label")} if data and data.get("review_label") else {}),
+            **({"grounding_status": data.get("grounding_status")} if data and data.get("grounding_status") else {}),
         })
     return result
 

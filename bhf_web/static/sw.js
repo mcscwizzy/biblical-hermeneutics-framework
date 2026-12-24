@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v73";
+const CACHE_VERSION = "v74";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -57,7 +57,7 @@ const STATIC_ASSETS = [
   "/static/commentary.js?v=20261030a",
   "/static/pwa.js?v=20260806a",
   "/static/maps/MapPanel.js?v=20260813b",
-  "/static/naked-bible-catalog.js?v=20261219nb3",
+  "/static/naked-bible-catalog.js?v=20261223nb1",
   "/static/icons/icon.svg?v=20261219brand1",
   "/static/icons/icon-192.png?v=20261219brand1",
   "/static/icons/icon-512.png?v=20261219brand1",
@@ -216,6 +216,7 @@ self.addEventListener("fetch", (event) => {
   if (requestUrl.pathname === "/research/naked-bible/editorial-preview"
     || requestUrl.pathname.startsWith("/api/research/naked-bible/editorial-preview/")
     || requestUrl.pathname.startsWith("/api/research/naked-bible/observations/")
+    || requestUrl.pathname.startsWith("/api/research/naked-bible/collections/")
     || requestUrl.pathname === "/api/research/trails"
     || requestUrl.pathname.startsWith("/api/research/trails/")
     || requestUrl.pathname === "/api/research/library") {

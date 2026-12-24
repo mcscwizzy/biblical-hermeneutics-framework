@@ -63,15 +63,21 @@ generation package is loaded by current runtime routes.
 
 ## Public research beta boundary
 
-The Naked Bible public beta is built from the archive and consolidation inputs
-by `tools/naked_bible_public_beta.py`. The committed artifact
-`bhf_web/data/naked_bible_public_beta.json` keeps `review_status: "draft"` and
-`publication_status: "public_beta"` for each observation and records
-`transcript_reuse_not_verified`. The formally reviewed-only projection
-`bhf_web/data/naked_bible_public.json` remains separate and unchanged. Public
-routes label CKL records with their recorded review state separately from
-AI-assisted public beta observations and catalogue-only episodes. Service-worker
-bypass rules keep research detail and trail responses out of the HTTP cache.
+The Naked Bible community beta is built from the archive and consolidation
+inputs by `tools/naked_bible_public_beta.py` (wrapped by
+`tools/naked_bible_community_beta.py`). The committed artifact
+`bhf_web/data/naked_bible_community_beta.json` and the mirrored
+`bhf_web/data/naked_bible_public_beta.json` keep `review_status: "draft"` for
+every observation and separate the `public_beta` and `community_review`
+`publication_status` values. All recorded Scripture relationships carry
+proposed, disputed, or confirmed labels, and transcript overlap is corrected
+before publication. Both artifacts record `transcript_reuse_not_verified`. The
+formally reviewed-only projection `bhf_web/data/naked_bible_public.json` remains
+separate and unchanged. Public routes label CKL records with their recorded
+review state separately from AI-assisted community beta observations and
+catalogue-only episodes. Service-worker bypass rules keep research detail and
+trail responses out of the HTTP cache. The before-and-after report is
+`docs/narrative-explorer/naked-bible-transcript-audit/community-beta/community-beta-coverage-report.md`.
 
 ## Packaging and deployment
 

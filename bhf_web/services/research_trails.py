@@ -164,6 +164,8 @@ class ResearchTrailService:
             "preview": bool(preview),
             **({"publication_status": summary["publication_status"]} if summary.get("publication_status") else {}),
             **({"public_beta": True} if summary.get("public_beta") else {}),
+            **({"community_beta": True} if summary.get("community_beta") else {}),
+            **({"review_label": summary["review_label"]} if summary.get("review_label") else {}),
             **({"beta_disclosure": summary["beta_disclosure"]} if summary.get("beta_disclosure") else {}),
             "caveats": trail_caveats(trail),
             "deferred_steps": [dict(item) for item in trail.get("deferred_steps") or [] if isinstance(item, Mapping)],
@@ -217,7 +219,9 @@ class ResearchTrailService:
             "publication_status": str(trail.get("publication_status") or ""),
             "draft_only": bool(preview and trail_status.casefold() == "draft"),
             "preview": bool(preview),
-            **({"public_beta": True} if trail_status.casefold() == "public_beta" else {}),
+            **({"public_beta": True} if trail_status.casefold() in {"public_beta", "community_beta"} else {}),
+            **({"community_beta": True} if trail_status.casefold() == "community_beta" else {}),
+            **({"review_label": trail.get("review_label")} if trail.get("review_label") else {}),
             **({"beta_disclosure": trail.get("beta_disclosure")} if trail.get("beta_disclosure") else {}),
             "step_count": total_steps,
             "step": {
@@ -234,6 +238,10 @@ class ResearchTrailService:
                 "relationship_type": step.get("relationship_type") or "",
                 "step_status": "available" if resolved is not None else "unavailable",
                 **({"unavailable_reason": unavailable_reason} if resolved is None else {}),
+                "publication_status": step.get("publication_status") or (resolved or {}).get("publication_status"),
+                "community_review": bool(step.get("community_review") or (resolved or {}).get("community_review")),
+                "review_label": step.get("review_label") or (resolved or {}).get("review_label") or (summary_step or {}).get("review_label"),
+                "placeholder": bool(step.get("placeholder") or (resolved or {}).get("placeholder")),
                 "observation": resolved,
             },
             "step_detail": summary_step,
@@ -359,6 +367,12 @@ class ResearchTrailService:
                     is_available = observation_id in public_ids
                 if is_available:
                     available_count += 1
+                step_observation = observation or {}
+                community_review = bool(
+                    step_observation.get("community_review")
+                    or step_observation.get("publication_status") == "community_review"
+                    or step.get("community_review")
+                )
                 steps.append({
                     "order": _step_order(step, index),
                     "observation_id": observation_id,
@@ -369,8 +383,16 @@ class ResearchTrailService:
                     "linking_rationale": step.get("linking_rationale") or "",
                     "relationship_type": step.get("relationship_type") or "",
                     "step_status": "available" if is_available else "unavailable",
-                    **({} if is_available else {"unavailable_reason": _UNRESOLVED_REASON if observation is None else _NOT_AVAILABLE_REASON}),
+                    **({"unavailable_reason": _UNRESOLVED_REASON if observation is None else _NOT_AVAILABLE_REASON} if not is_available else {}),
                     "observation_title": _observation_title(observation, snapshot, observation_id),
+                    "publication_status": step.get("publication_status") or step_observation.get("publication_status"),
+                    "community_review": community_review,
+                    "review_label": step.get("review_label") or step_observation.get("review_label") or (
+                        "Community review step · AI-assisted · not formally reviewed scholarship"
+                        if community_review
+                        else "Public beta step · AI-assisted · not formally reviewed scholarship"
+                    ),
+                    "placeholder": bool(step.get("placeholder") or step_observation.get("placeholder")),
                 })
             anchors = trail.get("anchors") if isinstance(trail.get("anchors"), Mapping) else {}
             references = sorted({str(reference).strip() for reference in anchors if str(reference).strip()})
@@ -401,8 +423,11 @@ class ResearchTrailService:
             }
             if trail.get("publication_status"):
                 summary["publication_status"] = str(trail.get("publication_status"))
-            if status.casefold() == "public_beta":
+            if status.casefold() in {"public_beta", "community_beta"}:
                 summary["public_beta"] = True
+                summary["community_beta"] = True
+            if trail.get("review_label"):
+                summary["review_label"] = str(trail.get("review_label"))
             if trail.get("beta_disclosure"):
                 summary["beta_disclosure"] = str(trail.get("beta_disclosure"))
             summaries.append(summary)
@@ -442,10 +467,10 @@ def _public_source_record(record: Mapping[str, Any]) -> dict[str, Any]:
 
 def _trail_is_public(trail: Mapping[str, Any], public_observation_ids: set[str]) -> bool:
     status = str(trail.get("status") or "").strip().casefold()
-    if status not in {"published", "public_beta"}:
+    if status not in {"published", "public_beta", "community_beta"}:
         return False
-    if status == "public_beta" and (
-        str(trail.get("publication_status") or "").strip().casefold() != "public_beta"
+    if status in {"public_beta", "community_beta"} and (
+        str(trail.get("publication_status") or "").strip().casefold() not in {"public_beta", "community_beta"}
         or str(trail.get("review_status") or "").strip().casefold() != "draft"
     ):
         return False
