@@ -403,7 +403,10 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         self.wait.until(attempt)
 
     def explorer_header_label(self, driver) -> str:
-        return driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-header h3").get_attribute("aria-label") or ""
+        return driver.execute_script(
+            "const header = document.querySelector('.narrative-explorer-header h3'); "
+            "return header ? (header.getAttribute('aria-label') || '') : '';"
+        )
 
     def wait_explorer_header(self, reference: str) -> None:
         self.wait.until(lambda browser: reference in self.explorer_header_label(browser))
@@ -1291,9 +1294,10 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         ))
         creation_anchor.click()
         self.wait_explorer_header("Genesis 1:1-31")
-        self.wait.until(lambda browser: "Genesis 1:1-31" in browser.find_element(
-            By.CSS_SELECTOR, '.narrative-explorer-trail-header [aria-current="page"]'
-        ).text)
+        self.wait.until(lambda browser: "Genesis 1:1-31" in browser.execute_script(
+            "const current = document.querySelector('.narrative-explorer-trail-header [aria-current=\"page\"]'); "
+            "return current ? current.textContent : '';"
+        ))
         driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-return-origin").click()
         self.wait_explorer_header("Genesis 2:8")
         self.wait.until(lambda browser: browser.execute_script(

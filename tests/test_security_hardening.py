@@ -271,6 +271,14 @@ def test_maintainer_routes_are_hidden_by_default_and_in_production(
     monkeypatch.setenv("BHF_ENVIRONMENT", "local")
     production_app = create_app()
     assert call(production_app, "GET", "/curation").status_code == 404
+    assert call(production_app, "GET", "/canonical/editor").status_code == 404
+    assert call(
+        production_app,
+        "POST",
+        "/canonical/editor/joel",
+        content="record_json=%7B%7D",
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    ).status_code == 404
     assert call(production_app, "POST", "/api/curation/confidence_labels", json_data={}).status_code == 404
 
     monkeypatch.delenv("VERCEL")

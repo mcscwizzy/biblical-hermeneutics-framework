@@ -119,6 +119,23 @@ def _wait_for_url(url: str, timeout: float = 20.0) -> None:
     raise AssertionError(f"Timed out waiting for {url}") from last_error
 
 
+def _wait_for_clickable_target(driver, selector: str, timeout: float = 30.0) -> None:
+    wait = WebDriverWait(driver, timeout)
+    wait.until(lambda browser: browser.execute_script(
+        """
+        const element = document.querySelector(arguments[0]);
+        if (!element || !element.isConnected) return false;
+        const panel = document.querySelector('[data-study-companion]');
+        if (panel?.getAnimations?.().some(animation => animation.playState === 'running')) return false;
+        element.scrollIntoView({block: 'center', inline: 'nearest'});
+        const rect = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return Boolean(hit && (hit === element || element.contains(hit)));
+        """,
+        selector,
+    ))
+
+
 @unittest.skipUnless(
     HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and _browser_available(),
     _browser_skip_reason(),
@@ -525,13 +542,15 @@ class WebUiSeleniumTests(unittest.TestCase):
         # Maps is opened from the Explore resource list. The workspace tab
         # bar is hidden in that app section.
         self.open_mobile_workspace("explore", wait_for_companion=False)
-        maps_entry = WebDriverWait(self.driver, 20).until(
+        WebDriverWait(self.driver, 20).until(
             EC.visibility_of_element_located((By.CSS_SELECTOR, 'button[data-companion-resource="maps"]'))
         )
-        maps_entry.click()
+        _wait_for_clickable_target(self.driver, 'button[data-companion-resource="maps"]')
+        self.driver.find_element(By.CSS_SELECTOR, 'button[data-companion-resource="maps"]').click()
         WebDriverWait(self.driver, 20).until(
             EC.visibility_of_element_located((By.ID, "map-panel"))
         )
+        _wait_for_clickable_target(self.driver, "[data-map-navigator-open]")
         self.driver.find_element(By.CSS_SELECTOR, "[data-map-navigator-open]").click()
         WebDriverWait(self.driver, 20).until(
             EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-map-search-query]"))
@@ -576,6 +595,7 @@ class WebUiSeleniumTests(unittest.TestCase):
             lambda driver: len(driver.find_elements(By.CSS_SELECTOR, "#reader-search-results-body .search-result-card")) > 0
         )
 
+        _wait_for_clickable_target(self.driver, "#reader-search-results-body [data-search-action='open-chapter']")
         self.driver.find_element(By.CSS_SELECTOR, "#reader-search-results-body [data-search-action='open-chapter']").click()
         WebDriverWait(self.driver, 20).until(
             lambda driver: "John 1" in driver.find_element(By.CSS_SELECTOR, "#chapter-reader h3").text
@@ -1474,21 +1494,20 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, ".companion-places-locations-reference").text.startswith("Genesis 13"))
         self.assertNotIn("Genesis 12", self.driver.find_element(By.CSS_SELECTOR, ".companion-places-locations").text)
 
-        self.driver.execute_script("""
-          const frame = document.createElement('iframe');
-          frame.id = 'ui06-mobile-viewport';
-          frame.title = '390 pixel mobile Study Companion test viewport';
-          frame.style.cssText = 'position:fixed;z-index:2147483647;inset:0 auto auto 0;width:390px;height:844px;border:0;background:#fff';
-          frame.src = window.location.href;
-          document.body.append(frame);
-        """)
-        mobile_frame = wait.until(EC.presence_of_element_located((By.ID, "ui06-mobile-viewport")))
-        wait.until(lambda driver: driver.execute_script("return document.querySelector('#ui06-mobile-viewport')?.contentDocument?.readyState === 'complete';"))
-        self.driver.switch_to.frame(mobile_frame)
-        wait.until(lambda driver: driver.execute_script("return window.innerWidth === 390;"))
+        # Use a real compact browser viewport instead of an embedded iframe.
+        # The application CSP keeps frame-ancestors 'none' and X-Frame-Options DENY.
+        self.driver.set_window_size(390, 844)
+        wait.until(lambda driver: driver.execute_script(
+            "return window.matchMedia('(max-width: 900px)').matches && window.innerWidth <= 500;"
+        ))
+        self.driver.get(self._base_url + "/")
         wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '[data-testid="reader-passage"]')))
+        wait.until(lambda driver: driver.execute_script(
+            "const s=window.BHFStudySelection?.getState?.(); return Boolean(s?.book && s.chapter);",
+        ))
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
+        self.driver.execute_script("window.scrollTo(0, 0);")
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-chapter]")).select_by_value("12")
         wait.until(lambda driver: driver.execute_script(
             "const s=window.BHFStudySelection?.getState?.(); return s?.book === 'Genesis' && s.chapter === 12;",
@@ -1508,23 +1527,24 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "const r=window.BHFStudyCompanion?.getContextRecord?.(); "
             "return r?.status === 'ready' && r.key === window.BHFCompanionContext.requestKey(s);",
         ))
-        wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '.companion-peek:not([hidden])'))).click()
+        _wait_for_clickable_target(self.driver, '.companion-peek:not([hidden])')
+        self.driver.find_element(By.CSS_SELECTOR, '.companion-peek:not([hidden])').click()
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, "[data-study-companion]").get_attribute("data-companion-state") == "study")
         self.driver.execute_script(
             "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
         )
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, ".companion-places-locations-reference").text == "Genesis 12:5-9")
+        wait.until(lambda driver: driver.execute_script(
+            "return !document.querySelector('[data-study-companion]')?.getAnimations?.().some(a => a.playState === 'running');"
+        ))
         self.assertLessEqual(
             self.driver.execute_script("return document.documentElement.scrollWidth"),
             self.driver.execute_script("return window.innerWidth"),
         )
-        self.driver.switch_to.default_content()
-        mobile_frame = self.driver.find_element(By.ID, "ui06-mobile-viewport")
-        mobile_frame.screenshot("/tmp/bhf-ui06-after-geography-mobile-390.png")
-        self.driver.switch_to.frame(mobile_frame)
-        back = self.driver.find_element(By.CSS_SELECTOR, "[data-companion-back]")
-        back.click()
+        self.driver.save_screenshot("/tmp/bhf-ui06-after-geography-mobile-390.png")
+        _wait_for_clickable_target(self.driver, "[data-companion-back]")
+        self.driver.find_element(By.CSS_SELECTOR, "[data-companion-back]").click()
         wait.until(lambda driver: driver.execute_script("return window.BHFStudyCompanion?.getState?.().resource === null;"))
         wait.until(lambda driver: driver.execute_script(
             "return Boolean(document.activeElement?.matches?.('[data-companion-reference]'));"
@@ -1533,6 +1553,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
         )
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
+        wait.until(lambda driver: driver.execute_script(
+            "return !document.querySelector('[data-study-companion]')?.getAnimations?.().some(a => a.playState === 'running');"
+        ))
         self.driver.switch_to.active_element.send_keys(Keys.ESCAPE)
         wait.until(lambda driver: driver.execute_script("return window.BHFStudyCompanion?.getState?.().resource === null;"))
         wait.until(lambda driver: driver.execute_script(

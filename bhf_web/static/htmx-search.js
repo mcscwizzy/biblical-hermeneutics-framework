@@ -160,6 +160,23 @@ function renderBibleSearchResults(results, options = {}) {
       ${results.map((result) => renderBibleSearchResultCard(result, options)).join("")}
     </div>
   `;
+  keepSearchResultsClearOfAppDock();
+}
+
+function keepSearchResultsClearOfAppDock() {
+  const panel = document.querySelector("#reader-search-results");
+  const dock = document.querySelector("[data-app-dock]");
+  if (!panel || panel.hidden || !dock) return;
+  const dockStyle = window.getComputedStyle(dock);
+  if (dockStyle.display === "none" || dockStyle.visibility === "hidden") return;
+  const dockRect = dock.getBoundingClientRect();
+  if (dockRect.height <= 0 || dockRect.top >= window.innerHeight) return;
+  const actions = panel.querySelector(".search-result-actions") || panel;
+  const rect = actions.getBoundingClientRect();
+  const overlap = rect.bottom - (dockRect.top - 12);
+  if (overlap > 0 && rect.top < dockRect.top) {
+    window.scrollBy(0, overlap);
+  }
 }
 
 function renderBibleSearchResultCard(result, options = {}) {
