@@ -160,6 +160,9 @@ def test_mobile_maps_explorer_opens_visible_map_workspace(driver, wait, base_url
 
     page.click('[data-companion-deeper] button[data-companion-resource="browse_research"]')
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
+    wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"
+    ).get_attribute("aria-busy") == "false")
     maps_entry = wait.until(EC.element_to_be_clickable((
         By.XPATH,
         "//*[contains(@class, 'unified-research-collections')]//button[normalize-space()='Biblical Geography']",
@@ -262,6 +265,9 @@ def test_desktop_companion_is_docked_and_routes_resource_details(driver, wait, b
     library = wait.until(
         EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"))
     )
+    wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"
+    ).get_attribute("aria-busy") == "false")
     assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research library"
     archaeology = library.find_element(
         By.XPATH,
@@ -409,6 +415,9 @@ def test_explore_browses_resources_without_a_verse_selection(driver, wait, base_
     )
     people.click()
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
+    wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"
+    ).get_attribute("aria-busy") == "false")
 
     shell_class = driver.find_element(By.CSS_SELECTOR, ".study-companion").get_attribute("class")
     assert "is-native-resource" in shell_class

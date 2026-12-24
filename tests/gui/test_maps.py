@@ -38,6 +38,9 @@ def test_browse_research_opens_visible_maps_workspace(driver, wait, base_url):
     wait.until(
         EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"))
     )
+    wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"
+    ).get_attribute("aria-busy") == "false")
     maps_link = wait.until(
         EC.element_to_be_clickable((
             By.XPATH,
