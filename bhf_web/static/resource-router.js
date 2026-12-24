@@ -99,7 +99,7 @@
         researchTrailSession?.dispose?.();
         researchTrailSession = null;
       }
-      const hasRequestedView = isNarrativeExplorer && Object.hasOwn(routeOptions, "view");
+      const hasRequestedView = isNarrativeExplorer && Object.prototype.hasOwnProperty.call(routeOptions, "view");
       const requestedView = hasRequestedView
         ? normalizeNarrativeView(routeOptions.view)
         : activeResourceId === resourceId
@@ -922,7 +922,7 @@
         ? [...new Set(selection.selectedVerses.map(Number).filter((verse) => Number.isInteger(verse) && verse > 0))].sort((a, b) => a - b)
         : [];
       const startVerse = Number(selection?.startVerse || selection?.verse_start || selectedVerses[0] || 0) || 0;
-      const endVerse = Number(selection?.endVerse || selection?.verse_end || selectedVerses.at(-1) || startVerse) || 0;
+      const endVerse = Number(selection?.endVerse || selection?.verse_end || selectedVerses[selectedVerses.length - 1] || startVerse) || 0;
       return JSON.stringify([book, chapter, startVerse, endVerse, selectedVerses]);
     }
 

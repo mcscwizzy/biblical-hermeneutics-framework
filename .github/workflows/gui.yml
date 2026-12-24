@@ -101,3 +101,40 @@ jobs:
       - name: Tear down stack
         if: always()
         run: docker compose -f docker-compose.yml -f docker-compose.selenium.yml down -v
+
+  webkit-research:
+    name: WebKit Safari and PWA research tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install WebKit test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/requirements.txt
+          python -m pip install "playwright>=1.50,<2"
+
+      - name: Install Playwright WebKit
+        run: python -m playwright install --with-deps webkit
+
+      - name: Run WebKit research regression tests
+        env:
+          BHF_GUI_ARTIFACTS_DIR: tests/gui/artifacts
+        run: |
+          mkdir -p tests/gui/artifacts
+          python -m pytest -q tests/webkit \
+            --junitxml=tests/gui/artifacts/webkit-research.xml
+
+      - name: Upload WebKit research report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: webkit-research-report
+          path: tests/gui/artifacts/webkit-research.xml
+          if-no-files-found: warn
+          retention-days: 30

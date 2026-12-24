@@ -124,6 +124,14 @@ so those responses stay current when the device is online. Observations are
 labeled as AI-assisted public beta or community review research, never formally
 reviewed scholarship, and transcript reuse permission is not verified.
 
+Each shell release refreshes cache keys for bundled research scripts and styles
+with the service worker cache version. Existing Safari and installed-PWA
+profiles therefore request the current research interface instead of reusing
+stale versions, while upgrades remove only old shell/static caches and preserve
+`bhf-api-v*` responses and IndexedDB personal study data. The Playwright WebKit
+suite (`tests/webkit/`) covers Dig Deeper research, the research library,
+detail navigation, and an existing PWA upgrade on an iPhone-sized viewport.
+
 ## Manage offline storage
 
 The settings sheet provides:

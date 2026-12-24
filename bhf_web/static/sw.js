@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v75";
+const CACHE_VERSION = "v76";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -18,13 +18,13 @@ const SHELL_ASSETS = [
 const STATIC_ASSETS = [
   // Versioned shell assets. Keep these aligned with templates/index.html,
   // templates/offline.html, the CSS @import list, and the web manifest.
-  "/static/style.css?v=phase5d6",
+  "/static/style.css?v=20261224safari1",
   "/static/styles/theme.css?v=20261219brand1",
   "/static/styles/layout.css?v=20261219brand1",
   "/static/styles/workspace.css?v=20261219brand1",
   "/static/styles/maps.css?v=20260813b",
   "/static/styles/utilities.css?v=20261221nav1",
-  "/static/styles/companion.css?v=phase5d6",
+  "/static/styles/companion.css?v=20261224safari1",
   "/static/styles/discoveries.css?v=20261219brand1",
   "/static/styles/reader.css?v=20261219brand1",
   "/static/offline/db.js?v=20261219brand1",
@@ -33,7 +33,7 @@ const STATIC_ASSETS = [
   "/static/api/http.js?v=20260821a",
   "/static/htmx-status.js?v=20260820a",
   "/static/htmx-study-panels.js?v=20261219personalstudy1",
-  "/static/htmx-search.js?v=20260906a",
+  "/static/htmx-search.js?v=20261224safari1",
   "/static/reader-selection.js?v=20261219passagenav1",
   "/static/reader-gesture.js?v=20261219passagenav1",
   "/static/reader-navigation.js?v=20261219passagenav1",
@@ -44,18 +44,18 @@ const STATIC_ASSETS = [
   "/static/companion-context.js?v=20261218discoveryfix1",
   "/static/companion-context-controller.js?v=20261219research2",
   "/static/saved-passage-state.js?v=20260811d",
-  "/static/companion-history.js?v=phase5d6",
+  "/static/companion-history.js?v=20261224safari1",
   "/static/companion-viewport.js?v=20260811c",
   "/static/companion-sheet.js?v=20260811c",
   "/static/narrative-presentation-policy.js?v=20261116ed7b",
-  "/static/narrative-explorer.js?v=20261221nav1",
-  "/static/unified-research-library.js?v=phase5d6",
-  "/static/research-trail-reader.js?v=phase5d6",
-  "/static/resource-router.js?v=phase5d6",
-  "/static/companion-discoveries.js?v=20261219research2",
+  "/static/narrative-explorer.js?v=20261224safari1",
+  "/static/unified-research-library.js?v=20261224safari1",
+  "/static/research-trail-reader.js?v=20261224safari1",
+  "/static/resource-router.js?v=20261224safari1",
+  "/static/companion-discoveries.js?v=20261224safari1",
   "/static/companion-locations.js?v=20261026a",
   "/static/companion-places-locations.js?v=20261221nav1",
-  "/static/study-companion.js?v=phase5d6",
+  "/static/study-companion.js?v=20261224safari1",
   "/static/commentary.js?v=20261030a",
   "/static/pwa.js?v=20260806a",
   "/static/maps/MapPanel.js?v=20260813b",
@@ -234,7 +234,11 @@ self.addEventListener("fetch", (event) => {
     || requestUrl.pathname === "/api/commentary/diagnostics"
     || requestUrl.pathname.startsWith("/api/map-studies")
     || requestUrl.pathname.startsWith("/api/map-notes")) {
-    event.respondWith(fetch(event.request, {cache: "no-store"}));
+    event.respondWith(
+      event.request.mode === "navigate"
+        ? fetch(event.request.url, {cache: "no-store", credentials: "same-origin"})
+        : fetch(event.request, {cache: "no-store"}),
+    );
     return;
   }
 
