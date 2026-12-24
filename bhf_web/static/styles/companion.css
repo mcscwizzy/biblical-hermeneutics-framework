@@ -2744,7 +2744,7 @@ body.companion-sheet-full {
   body[data-app-section] .study-panel,
   body[data-app-section="bible"] .study-panel {
     position: fixed;
-    z-index: 10001;
+    z-index: 10003;
     top: auto;
     right: 0;
     bottom: calc(var(--app-dock-height) + env(safe-area-inset-bottom));

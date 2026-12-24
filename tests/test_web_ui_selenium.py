@@ -37,7 +37,6 @@ try:
     from selenium.common.exceptions import WebDriverException
     from selenium.webdriver.common.by import By
     from selenium.webdriver.common.keys import Keys
-    from selenium.webdriver.firefox.options import Options as FirefoxOptions
     from selenium.webdriver.support import expected_conditions as EC
     from selenium.webdriver.support.ui import Select, WebDriverWait
 
@@ -46,10 +45,56 @@ except ImportError:  # pragma: no cover - optional local dependency
     webdriver = None
     WebDriverException = None
     By = None
-    FirefoxOptions = None
     EC = None
     WebDriverWait = None
     HAS_SELENIUM = False
+
+
+BROWSER_NAME = os.environ.get("BHF_BROWSER", "firefox").strip().lower() or "firefox"
+_CHROME_BINARIES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
+
+
+def _browser_available() -> bool:
+    if BROWSER_NAME == "firefox":
+        return shutil.which("firefox") is not None
+    if BROWSER_NAME == "chrome":
+        return any(shutil.which(name) for name in _CHROME_BINARIES)
+    return False
+
+
+def _browser_skip_reason() -> str:
+    label = {"chrome": "Chrome/Chromium", "firefox": "Firefox"}.get(BROWSER_NAME, BROWSER_NAME)
+    return f"{label}, selenium, uvicorn, and the web app dependencies are required for browser smoke tests."
+
+
+def _start_browser():
+    if BROWSER_NAME == "chrome":
+        from selenium.webdriver.chrome.options import Options as ChromeOptions
+        from selenium.webdriver.chrome.service import Service as ChromeService
+
+        options = ChromeOptions()
+        options.add_argument("--headless=new")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
+        options.add_argument("--disable-gpu")
+        options.add_argument("--window-size=390,844")
+        driver_path = shutil.which("chromedriver")
+        service = ChromeService(executable_path=driver_path) if driver_path else None
+        if service is not None:
+            return webdriver.Chrome(service=service, options=options)
+        return webdriver.Chrome(options=options)
+    if BROWSER_NAME != "firefox":
+        raise ValueError(f"Unsupported BHF_BROWSER value: {BROWSER_NAME!r}")
+    from selenium.webdriver.firefox.options import Options as FirefoxOptions
+    from selenium.webdriver.firefox.service import Service as FirefoxService
+
+    options = FirefoxOptions()
+    options.add_argument("-headless")
+    driver_path = shutil.which("geckodriver")
+    service = FirefoxService(executable_path=driver_path) if driver_path else None
+    if service is not None:
+        return webdriver.Firefox(service=service, options=options)
+    return webdriver.Firefox(options=options)
 
 
 def _free_port() -> int:
@@ -74,9 +119,26 @@ def _wait_for_url(url: str, timeout: float = 20.0) -> None:
     raise AssertionError(f"Timed out waiting for {url}") from last_error
 
 
+def _wait_for_clickable_target(driver, selector: str, timeout: float = 30.0) -> None:
+    wait = WebDriverWait(driver, timeout)
+    wait.until(lambda browser: browser.execute_script(
+        """
+        const element = document.querySelector(arguments[0]);
+        if (!element || !element.isConnected) return false;
+        const panel = document.querySelector('[data-study-companion]');
+        if (panel?.getAnimations?.().some(animation => animation.playState === 'running')) return false;
+        element.scrollIntoView({block: 'center', inline: 'nearest'});
+        const rect = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return Boolean(hit && (hit === element || element.contains(hit)));
+        """,
+        selector,
+    ))
+
+
 @unittest.skipUnless(
-    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and shutil.which("firefox"),
-    "Firefox, selenium, uvicorn, and the web app dependencies are required for browser smoke tests.",
+    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and _browser_available(),
+    _browser_skip_reason(),
 )
 class WebUiSeleniumTests(unittest.TestCase):
     @classmethod
@@ -143,12 +205,10 @@ class WebUiSeleniumTests(unittest.TestCase):
             cls._tmpdir.cleanup()
 
     def setUp(self):
-        options = FirefoxOptions()
-        options.add_argument("-headless")
         try:
-            self.driver = webdriver.Firefox(options=options)
+            self.driver = _start_browser()
         except Exception as exc:  # pragma: no cover - depends on local browser setup
-            raise unittest.SkipTest(f"Firefox WebDriver could not start: {exc}") from exc
+            raise unittest.SkipTest(f"{BROWSER_NAME.title()} WebDriver could not start: {exc}") from exc
         self.driver.set_page_load_timeout(30)
         self.driver.set_window_size(390, 844)
 
@@ -168,8 +228,18 @@ class WebUiSeleniumTests(unittest.TestCase):
                     "document.querySelector('#chapter-reader h3')?.textContent?.trim());"
                 )
             )
+            self.wait_for_reader_ready()
             if wait_for_companion:
                 self.wait_for_companion_context()
+
+    def wait_for_reader_ready(self, wait=None):
+        waiter = wait or WebDriverWait(self.driver, 30)
+        waiter.until(lambda driver: driver.execute_script(
+            "const book=document.querySelector('[data-reader-book]'); "
+            "const chapter=document.querySelector('[data-reader-chapter]'); "
+            "return document.documentElement.dataset.readerReady === 'true' "
+            "&& Boolean(book && chapter) && !book.disabled && !chapter.disabled;"
+        ))
 
     def wait_for_companion_context(self):
         WebDriverWait(self.driver, 90).until(
@@ -482,13 +552,15 @@ class WebUiSeleniumTests(unittest.TestCase):
         # Maps is opened from the Explore resource list. The workspace tab
         # bar is hidden in that app section.
         self.open_mobile_workspace("explore", wait_for_companion=False)
-        maps_entry = WebDriverWait(self.driver, 20).until(
+        WebDriverWait(self.driver, 20).until(
             EC.visibility_of_element_located((By.CSS_SELECTOR, 'button[data-companion-resource="maps"]'))
         )
-        maps_entry.click()
+        _wait_for_clickable_target(self.driver, 'button[data-companion-resource="maps"]')
+        self.driver.find_element(By.CSS_SELECTOR, 'button[data-companion-resource="maps"]').click()
         WebDriverWait(self.driver, 20).until(
             EC.visibility_of_element_located((By.ID, "map-panel"))
         )
+        _wait_for_clickable_target(self.driver, "[data-map-navigator-open]")
         self.driver.find_element(By.CSS_SELECTOR, "[data-map-navigator-open]").click()
         WebDriverWait(self.driver, 20).until(
             EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-map-search-query]"))
@@ -533,6 +605,7 @@ class WebUiSeleniumTests(unittest.TestCase):
             lambda driver: len(driver.find_elements(By.CSS_SELECTOR, "#reader-search-results-body .search-result-card")) > 0
         )
 
+        _wait_for_clickable_target(self.driver, "#reader-search-results-body [data-search-action='open-chapter']")
         self.driver.find_element(By.CSS_SELECTOR, "#reader-search-results-body [data-search-action='open-chapter']").click()
         WebDriverWait(self.driver, 20).until(
             lambda driver: "John 1" in driver.find_element(By.CSS_SELECTOR, "#chapter-reader h3").text
@@ -551,8 +624,8 @@ class WebUiSeleniumTests(unittest.TestCase):
 
 
 @unittest.skipUnless(
-    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and shutil.which("firefox"),
-    "Firefox, selenium, uvicorn, and the web app dependencies are required for browser smoke tests.",
+    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and _browser_available(),
+    _browser_skip_reason(),
 )
 class NarrativeExplorerWebUiTests(unittest.TestCase):
     @classmethod
@@ -598,21 +671,24 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             cls._tmpdir.cleanup()
 
     def setUp(self):
-        from selenium.webdriver.firefox.service import Service
-
-        options = FirefoxOptions()
-        options.add_argument("-headless")
         try:
-            driver_path = shutil.which("geckodriver")
-            service = Service(executable_path=driver_path) if driver_path else None
-            self.driver = webdriver.Firefox(service=service, options=options)
+            self.driver = _start_browser()
         except Exception as exc:  # pragma: no cover - depends on local browser setup
-            raise unittest.SkipTest(f"Firefox WebDriver could not start: {exc}") from exc
+            raise unittest.SkipTest(f"{BROWSER_NAME.title()} WebDriver could not start: {exc}") from exc
         self.driver.set_page_load_timeout(90)
         self.driver.set_script_timeout(90)
 
     def tearDown(self):
         self.driver.quit()
+
+    def wait_for_reader_ready(self, wait=None):
+        waiter = wait or WebDriverWait(self.driver, 30)
+        waiter.until(lambda driver: driver.execute_script(
+            "const book=document.querySelector('[data-reader-book]'); "
+            "const chapter=document.querySelector('[data-reader-chapter]'); "
+            "return document.documentElement.dataset.readerReady === 'true' "
+            "&& Boolean(book && chapter) && !book.disabled && !chapter.disabled;"
+        ))
 
     def test_ne8a_compare_translations_remain_reachable(self):
         from selenium.webdriver.common.by import By
@@ -660,6 +736,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "return window.BHFStudySelection?.getState?.().book === 'John';"
         ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Psalms")
         wait.until(lambda driver: driver.execute_script(
             "return window.BHFStudySelection?.getState?.().book === 'Psalms';"
@@ -788,6 +865,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "return window.BHFStudySelection?.getState?.().book === 'John';"
         ))
+        self.wait_for_reader_ready(wait)
 
         def select_passage(book, chapter, verses=()):
             Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value(book)
@@ -819,6 +897,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
                 "const state=window.BHFStudySelection?.getState?.(); "
                 "return Boolean(state?.book && state?.chapter && document.querySelector('#chapter-reader h3')?.textContent?.trim());"
             ))
+            self.wait_for_reader_ready(wait)
 
         def open_explorer(reference):
             entry = self.driver.find_element(By.CSS_SELECTOR, "[data-testid='companion-narrative-explorer']")
@@ -987,6 +1066,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "&& book?.value === 'John' && chapter?.value === '1' "
             "&& document.querySelector('#chapter-reader h3')?.textContent?.trim() === 'John 1';"
         ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script(
             "const state=window.BHFStudySelection?.getState?.(); "
@@ -1211,6 +1291,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         self.driver.get(self._base_url + "/")
         wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "[data-testid='reader-passage']")))
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'John';"))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-chapter]")).select_by_value("1")
@@ -1371,6 +1452,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "const s=window.BHFStudySelection?.getState?.(); return s?.book === 'John' && s.chapter === 1;",
         ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-chapter]")).select_by_value("12")
@@ -1437,21 +1519,21 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, ".companion-places-locations-reference").text.startswith("Genesis 13"))
         self.assertNotIn("Genesis 12", self.driver.find_element(By.CSS_SELECTOR, ".companion-places-locations").text)
 
-        self.driver.execute_script("""
-          const frame = document.createElement('iframe');
-          frame.id = 'ui06-mobile-viewport';
-          frame.title = '390 pixel mobile Study Companion test viewport';
-          frame.style.cssText = 'position:fixed;z-index:2147483647;inset:0 auto auto 0;width:390px;height:844px;border:0;background:#fff';
-          frame.src = window.location.href;
-          document.body.append(frame);
-        """)
-        mobile_frame = wait.until(EC.presence_of_element_located((By.ID, "ui06-mobile-viewport")))
-        wait.until(lambda driver: driver.execute_script("return document.querySelector('#ui06-mobile-viewport')?.contentDocument?.readyState === 'complete';"))
-        self.driver.switch_to.frame(mobile_frame)
-        wait.until(lambda driver: driver.execute_script("return window.innerWidth === 390;"))
+        # Use a real compact browser viewport instead of an embedded iframe.
+        # The application CSP keeps frame-ancestors 'none' and X-Frame-Options DENY.
+        self.driver.set_window_size(390, 844)
+        wait.until(lambda driver: driver.execute_script(
+            "return window.matchMedia('(max-width: 900px)').matches && window.innerWidth <= 500;"
+        ))
+        self.driver.get(self._base_url + "/")
         wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '[data-testid="reader-passage"]')))
+        wait.until(lambda driver: driver.execute_script(
+            "const s=window.BHFStudySelection?.getState?.(); return Boolean(s?.book && s.chapter);",
+        ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
+        self.driver.execute_script("window.scrollTo(0, 0);")
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-chapter]")).select_by_value("12")
         wait.until(lambda driver: driver.execute_script(
             "const s=window.BHFStudySelection?.getState?.(); return s?.book === 'Genesis' && s.chapter === 12;",
@@ -1471,23 +1553,24 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "const r=window.BHFStudyCompanion?.getContextRecord?.(); "
             "return r?.status === 'ready' && r.key === window.BHFCompanionContext.requestKey(s);",
         ))
-        wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '.companion-peek:not([hidden])'))).click()
+        _wait_for_clickable_target(self.driver, '.companion-peek:not([hidden])')
+        self.driver.find_element(By.CSS_SELECTOR, '.companion-peek:not([hidden])').click()
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, "[data-study-companion]").get_attribute("data-companion-state") == "study")
         self.driver.execute_script(
             "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
         )
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
         wait.until(lambda driver: driver.find_element(By.CSS_SELECTOR, ".companion-places-locations-reference").text == "Genesis 12:5-9")
+        wait.until(lambda driver: driver.execute_script(
+            "return !document.querySelector('[data-study-companion]')?.getAnimations?.().some(a => a.playState === 'running');"
+        ))
         self.assertLessEqual(
             self.driver.execute_script("return document.documentElement.scrollWidth"),
             self.driver.execute_script("return window.innerWidth"),
         )
-        self.driver.switch_to.default_content()
-        mobile_frame = self.driver.find_element(By.ID, "ui06-mobile-viewport")
-        mobile_frame.screenshot("/tmp/bhf-ui06-after-geography-mobile-390.png")
-        self.driver.switch_to.frame(mobile_frame)
-        back = self.driver.find_element(By.CSS_SELECTOR, "[data-companion-back]")
-        back.click()
+        self.driver.save_screenshot("/tmp/bhf-ui06-after-geography-mobile-390.png")
+        _wait_for_clickable_target(self.driver, "[data-companion-back]")
+        self.driver.find_element(By.CSS_SELECTOR, "[data-companion-back]").click()
         wait.until(lambda driver: driver.execute_script("return window.BHFStudyCompanion?.getState?.().resource === null;"))
         wait.until(lambda driver: driver.execute_script(
             "return Boolean(document.activeElement?.matches?.('[data-companion-reference]'));"
@@ -1496,6 +1579,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "window.BHFStudyCompanion.openResource('places_locations', {label: 'Biblical Geography'});"
         )
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".companion-places-locations")))
+        wait.until(lambda driver: driver.execute_script(
+            "return !document.querySelector('[data-study-companion]')?.getAnimations?.().some(a => a.playState === 'running');"
+        ))
         self.driver.switch_to.active_element.send_keys(Keys.ESCAPE)
         wait.until(lambda driver: driver.execute_script("return window.BHFStudyCompanion?.getState?.().resource === null;"))
         wait.until(lambda driver: driver.execute_script(

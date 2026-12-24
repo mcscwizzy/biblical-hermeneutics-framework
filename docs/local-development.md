@@ -5,7 +5,7 @@ container build to create the CKL, lexical, and Tyndale runtime databases.
 
 ## Prerequisites and setup
 
-- Git and Python 3.9 or newer.
+- Git and Python 3.11 or newer.
 - A browser for the web application.
 - Node.js only when running the JavaScript frontend tests.
 

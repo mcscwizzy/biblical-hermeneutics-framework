@@ -223,6 +223,8 @@ def canonical_editor_base_url() -> str:
     original_test_mode = web_settings.TEST_MODE
     original_ckl_root = os.environ.get("BHF_CKL_ROOT")
     original_ckl_database_path = os.environ.get("BHF_CKL_DATABASE_PATH")
+    original_environment = os.environ.get("BHF_ENVIRONMENT")
+    original_maintainer_tools = os.environ.get("BHF_LOCAL_MAINTAINER_TOOLS")
     temp_dir = tempfile.TemporaryDirectory()
     temp_root = Path(temp_dir.name)
     db_path = temp_root / "study.sqlite"
@@ -250,6 +252,8 @@ def canonical_editor_base_url() -> str:
     web_settings.TEST_MODE = True
     os.environ["BHF_CKL_ROOT"] = str(canonical_root)
     os.environ.pop("BHF_CKL_DATABASE_PATH", None)
+    os.environ["BHF_ENVIRONMENT"] = "local"
+    os.environ["BHF_LOCAL_MAINTAINER_TOOLS"] = "1"
     initialized_database(db_path)
 
     import bhf_agent.ckl as ckl_module
@@ -290,6 +294,14 @@ def canonical_editor_base_url() -> str:
             os.environ.pop("BHF_CKL_DATABASE_PATH", None)
         else:
             os.environ["BHF_CKL_DATABASE_PATH"] = original_ckl_database_path
+        if original_environment is None:
+            os.environ.pop("BHF_ENVIRONMENT", None)
+        else:
+            os.environ["BHF_ENVIRONMENT"] = original_environment
+        if original_maintainer_tools is None:
+            os.environ.pop("BHF_LOCAL_MAINTAINER_TOOLS", None)
+        else:
+            os.environ["BHF_LOCAL_MAINTAINER_TOOLS"] = original_maintainer_tools
         web_settings.STUDY_DB_PATH = original_db_path
         web_settings.WEB_CONFIG_PATH = original_web_config
         web_settings.TEST_MODE = original_test_mode

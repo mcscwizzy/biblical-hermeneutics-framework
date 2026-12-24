@@ -973,13 +973,11 @@ def test_app_ckl_provider_closes_and_reopens_with_application_lifecycle():
     provider = app.state.ckl_provider
 
     async def exercise_lifecycles() -> None:
-        await app.router.startup()
-        assert provider.snapshot()["closed"] is False
-        await app.router.shutdown()
+        async with app.router.lifespan_context(app):
+            assert provider.snapshot()["closed"] is False
         assert provider.snapshot()["closed"] is True
-        await app.router.startup()
-        assert provider.snapshot()["closed"] is False
-        await app.router.shutdown()
+        async with app.router.lifespan_context(app):
+            assert provider.snapshot()["closed"] is False
         assert provider.snapshot()["closed"] is True
 
     asyncio.run(exercise_lifecycles())

@@ -33,6 +33,9 @@ def test_naked_bible_catalog_acceptance(driver, wait, base_url, width, height, m
     ))
     page.click('[data-companion-explore-catalogue] [data-companion-deeper] button[data-companion-resource="browse_research"]')
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
+    wait.until(lambda _driver: _driver.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"
+    ).get_attribute("aria-busy") == "false")
     catalogue_link = wait.until(EC.element_to_be_clickable((
         By.XPATH,
         "//*[contains(@class, 'unified-research-collections')]//button[normalize-space()='Naked Bible episode catalogue']",

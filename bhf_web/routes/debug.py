@@ -6,13 +6,14 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from .. import settings
+from ..security import diagnostic_endpoint_enabled
 from ..services.ckl_inspector import build_search_inspector_payload
 from ..services.web_helpers import request_payload
 
 
 def register_debug_routes(app: FastAPI) -> None:
     def debug_enabled() -> bool:
-        return settings._env_bool("BHF_DEBUG", False)
+        return settings._env_bool("BHF_DEBUG", False) and diagnostic_endpoint_enabled()
 
     @app.get(
         "/api/debug/runtime-storage",

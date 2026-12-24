@@ -19,6 +19,8 @@ from framework.canonical_library.authoring import write_json_file
 from framework.canonical_library.normalization import normalize_id
 from framework.canonical_library.schema import CanonicalValidationError, validate_object
 
+from ..security import maintainer_tools_enabled
+
 
 @lru_cache(maxsize=1)
 def _canonical_library():
@@ -184,7 +186,9 @@ def register_canonical_editor_routes(
         object_id: str | None = None,
         saved: str | None = None,
         error: str | None = None,
-    ) -> HTMLResponse:
+    ) -> Response:
+        if not maintainer_tools_enabled():
+            return JSONResponse({"error": "not_found"}, status_code=404)
         library = await get_library()
         draft_objects = _editor_candidates(library)
         selected = _select_editor_object(library, draft_objects, object_id)
@@ -219,6 +223,8 @@ def register_canonical_editor_routes(
 
     @app.post("/canonical/editor/{object_id}", response_class=HTMLResponse)
     async def save_canonical_editor_object(request: Request, object_id: str) -> Response:
+        if not maintainer_tools_enabled():
+            return JSONResponse({"error": "not_found"}, status_code=404)
         library = await get_library()
         source_path = library.source_path_for(object_id)
         if source_path is None:
@@ -236,7 +242,7 @@ def register_canonical_editor_routes(
                 status_code=404,
             )
 
-        form = await request.form()
+        form = await request.form(max_fields=100, max_part_size=1_048_576)
         raw_json = str(form.get("record_json") or "").strip()
         try:
             payload = json.loads(raw_json)

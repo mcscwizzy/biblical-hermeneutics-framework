@@ -13,23 +13,9 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="{{ static_asset('/icons/icon.svg') }}?v=20261219brand1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ static_asset('/icons/apple-touch-icon.png') }}?v=20261219brand1">
-  <script>
-    (() => {
-      try {
-        const key = "bhf-theme";
-        const saved = localStorage.getItem(key);
-        const preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        const theme = saved === "dark" || saved === "light" ? saved : preferred;
-        document.documentElement.dataset.theme = theme;
-      } catch (_error) {
-        document.documentElement.dataset.theme = "light";
-      }
-    })();
-  </script>
-  <script>
-    window.BHFTestMode = {{ test_mode|tojson }};
-    window.BHFRuntimeConfig = {{ runtime_config|tojson }};
-  </script>
+  <script src="{{ static_asset('/theme-init.js') }}?v=phase6d1"></script>
+  <script id="BHFRuntimeConfig" type="application/json">{{ {"config": runtime_config, "testMode": test_mode}|tojson }}</script>
+  <script src="{{ static_asset('/runtime-config.js') }}?v=phase6d1"></script>
   <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=phase5d6">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
@@ -45,7 +31,7 @@
   <script src="{{ static_asset('/reader-selection.js') }}?v=20261219passagenav1" defer></script>
   <script src="{{ static_asset('/reader-gesture.js') }}?v=20261219passagenav1" defer></script>
   <script src="{{ static_asset('/reader-navigation.js') }}?v=20261219passagenav1" defer></script>
-  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261221nav1" defer></script>
+  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261223sec1" defer></script>
   <script src="{{ static_asset('/study-recommendations.js') }}?v=20261007a" defer></script>
   <script src="{{ static_asset('/companion-context.js') }}?v=20261218discoveryfix1" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20261219research2" defer></script>

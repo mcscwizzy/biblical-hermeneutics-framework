@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from .cold_start_diagnostics import (
@@ -21,6 +23,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.cors import CORSMiddleware
 
 from bhf_agent.bible import (
     BibleError,
@@ -69,6 +72,14 @@ from .routes.retired_commentary import router as retired_commentary_router
 from .routes.study import register_study_routes
 from .offline import build_offline_manifest, build_offline_pack
 from .runtime import load_cors_origins, load_runtime_config
+from .security import (
+    OriginValidationMiddleware,
+    RequestSizeLimitMiddleware,
+    SecurityHeadersMiddleware,
+    build_content_security_policy,
+    diagnostic_endpoint_enabled,
+    origin_of_url,
+)
 from .services.companion_context import CompanionContextService
 from .services.ckl_provider import VerifiedCKLProvider
 from .services.narrative_explorer import NarrativeExplorerService
@@ -160,15 +171,29 @@ def create_app() -> FastAPI:
         )
     diagnostics_on = diagnostics_enabled()
     app_class = DiagnosticFastAPI if diagnostics_on else FastAPI
-    web_app = app_class(title="BHF Bible Reader")
+    ckl_provider = VerifiedCKLProvider()
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        ckl_provider.start()
+        try:
+            yield
+        finally:
+            ckl_provider.close()
+
+    docs_enabled = str(os.environ.get("BHF_ENABLE_API_DOCS", "")).strip() == "1"
+    web_app = app_class(
+        title="BHF Bible Reader",
+        lifespan=lifespan,
+        docs_url="/docs" if docs_enabled else None,
+        redoc_url="/redoc" if docs_enabled else None,
+        openapi_url="/openapi.json" if docs_enabled else None,
+    )
     if diagnostics_on:
         web_app.router.route_class = DiagnosticAPIRoute
     registration_started = time.perf_counter()
     web_app.state.runtime_config = runtime_config
-    ckl_provider = VerifiedCKLProvider()
     web_app.state.ckl_provider = ckl_provider
-    web_app.add_event_handler("startup", ckl_provider.start)
-    web_app.add_event_handler("shutdown", ckl_provider.close)
     cors_origins = load_cors_origins()
     if cors_origins:
         web_app.add_middleware(
@@ -184,19 +209,26 @@ def create_app() -> FastAPI:
             expose_headers=["Retry-After", "X-BHF-Offline"],
             allow_credentials=False,
         )
+    web_app.add_middleware(RequestSizeLimitMiddleware)
+    connect_origins: list[str] = []
+    if runtime_config["backendMode"] == "remote":
+        api_origin = origin_of_url(runtime_config["apiBaseUrl"])
+        if api_origin:
+            connect_origins.append(api_origin)
+    web_app.add_middleware(
+        OriginValidationMiddleware,
+        allowed_origins=cors_origins,
+    )
+    web_app.add_middleware(
+        SecurityHeadersMiddleware,
+        csp=build_content_security_policy(connect_origins),
+    )
     web_app.add_middleware(ForwardedProtoMiddleware)
     web_app.mount(
         "/static",
         StaticFiles(directory=str(PACKAGE_DIR / "static")),
         name="static",
     )
-    frontend_dir = PACKAGE_DIR.parent / "frontend"
-    if frontend_dir.exists():
-        web_app.mount(
-            "/frontend",
-            StaticFiles(directory=str(frontend_dir)),
-            name="frontend",
-        )
 
     def shared_context(extra: dict[str, object] | None = None) -> dict[str, object]:
         context: dict[str, object] = {
@@ -272,8 +304,10 @@ def create_app() -> FastAPI:
             return JSONResponse({"error": str(exc)}, status_code=404)
 
     @web_app.get("/api/lexicon/diagnostics", response_class=JSONResponse)
-    async def lexicon_diagnostics() -> dict[str, object]:
-        return WordStudyService().diagnostics()
+    async def lexicon_diagnostics() -> JSONResponse:
+        if not diagnostic_endpoint_enabled():
+            return JSONResponse({"error": "not_found"}, status_code=404)
+        return JSONResponse(WordStudyService().diagnostics())
 
     @web_app.get("/favicon.ico", include_in_schema=False)
     async def favicon() -> Response:
@@ -511,7 +545,12 @@ def create_app() -> FastAPI:
 
     @web_app.post("/api/translations/import/notice", response_class=JSONResponse)
     async def translation_import_notice(request: Request) -> JSONResponse:
-        payload = await request.json()
+        try:
+            payload = await request.json()
+        except ValueError:
+            return JSONResponse({"error": "request body must be valid JSON"}, status_code=400)
+        if not isinstance(payload, dict):
+            return JSONResponse({"error": "request body must be a JSON object"}, status_code=400)
         try:
             result = import_translation(
                 str(payload.get("translation_id") or ""),
@@ -529,7 +568,12 @@ def create_app() -> FastAPI:
 
     @web_app.put("/api/settings/reader", response_class=JSONResponse)
     async def update_reader_settings(request: Request) -> JSONResponse:
-        payload = await request.json()
+        try:
+            payload = await request.json()
+        except ValueError:
+            return JSONResponse({"error": "request body must be valid JSON"}, status_code=400)
+        if not isinstance(payload, dict):
+            return JSONResponse({"error": "request body must be a JSON object"}, status_code=400)
         try:
             normalized = set_default_reader_translation(str(payload.get("default_translation") or ""))
         except ValueError as exc:

@@ -18,8 +18,16 @@ node_modules/
 .bhf-data/
 local.config.json
 .env
+.env.*
+!.env.example
 *.local
 *.log
+*.sqlite
+*.sqlite-*
+*.sqlite.tmp
+*.db
+*.bak
+*.backup
 output.txt
 tmp-prompt.md
 dist/

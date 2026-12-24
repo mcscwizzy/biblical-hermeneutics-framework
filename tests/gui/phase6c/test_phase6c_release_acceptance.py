@@ -30,8 +30,8 @@ def _wait_target_clickable(driver, wait, selector: str) -> None:
         """
         const element = document.querySelector(arguments[0]);
         if (!element || !element.isConnected) return false;
-        const panel = element.closest('.companion-overview') || document.body;
-        if (panel.getAnimations?.().some(animation => animation.playState === 'running')) return false;
+        const panel = document.querySelector('[data-study-companion]');
+        if (panel?.getAnimations?.().some(animation => animation.playState === 'running')) return false;
         element.scrollIntoView({block: 'center', inline: 'nearest'});
         const rect = element.getBoundingClientRect();
         const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -130,6 +130,7 @@ def _open_discovery_detail(driver, wait, entry_selector: str, expected_title: st
 
 
 def _return_to_overview(driver, wait, reference: str) -> None:
+    _wait_target_clickable(driver, wait, "[data-companion-back]")
     back = driver.find_element(By.CSS_SELECTOR, "[data-companion-back]")
     assert back.is_displayed()
     back.click()

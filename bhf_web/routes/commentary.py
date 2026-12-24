@@ -10,13 +10,20 @@ from fastapi.responses import JSONResponse
 
 from framework.commentary.service import CommentaryService
 
+from ..security import diagnostic_endpoint_enabled
+
 
 def register_commentary_routes(app: FastAPI, *, database_path: str | Path) -> None:
     service = CommentaryService(database_path=database_path)
 
     @app.get("/api/commentary/diagnostics", response_class=JSONResponse)
     async def commentary_diagnostics() -> JSONResponse:
-        return JSONResponse(service.diagnostics())
+        if not diagnostic_endpoint_enabled():
+            return JSONResponse({"error": "not_found"}, status_code=404)
+        diagnostics = service.diagnostics()
+        if isinstance(diagnostics, dict):
+            diagnostics.pop("detail", None)
+        return JSONResponse(diagnostics)
 
     @app.get("/api/commentary/{book}/{chapter}", response_class=JSONResponse)
     async def commentary_chapter(
@@ -45,7 +52,8 @@ def register_commentary_routes(app: FastAPI, *, database_path: str | Path) -> No
                     "entries": [entry.to_dict() for entry in entries],
                 }
             )
-        except (ValueError, sqlite3.DatabaseError) as exc:
+        except (ValueError, sqlite3.DatabaseError):
             return JSONResponse(
-                {"available": False, "reason": "commentary_database_error", "detail": str(exc), "entries": []}
+                {"available": False, "reason": "commentary_database_error", "entries": []},
+                status_code=500,
             )

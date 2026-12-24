@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Iterable
 from xml.sax.saxutils import escape
+
+
+SAFE_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")
 
 
 def _coordinate(value: Any, minimum: float, maximum: float) -> float | None:
@@ -111,8 +115,11 @@ def journey_kml(journey: dict[str, Any]) -> str:
 
 
 def load_journey(path: str | Path, journey_id: str) -> dict[str, Any] | None:
-    journey_path = Path(path) / f"{journey_id}.json"
-    if not journey_path.is_file():
+    if not SAFE_ID_PATTERN.fullmatch(str(journey_id or "")):
+        return None
+    root = Path(path).resolve()
+    journey_path = (root / f"{journey_id}.json").resolve()
+    if journey_path.parent != root or not journey_path.is_file():
         return None
     try:
         journey = json.loads(journey_path.read_text(encoding="utf-8"))

@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import re
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
@@ -21,6 +22,7 @@ from bhf_agent.study_db import (
 from bhf_agent.archaeology_service import ArchaeologyService
 
 from ..cold_start_diagnostics import diagnostic_stage, record_diagnostic_duration
+from ..security import is_production_runtime
 from ..map_service import (
     get_map_catalog,
     get_archaeology_markers,
@@ -46,6 +48,18 @@ from ..services.web_helpers import (
 )
 
 
+SAFE_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+
+def _safe_filename(value: str, default: str = "export.kml") -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", str(value or "")).strip("._")
+    return cleaned[:128] or default
+
+
+def _safe_identifier(value: str) -> bool:
+    return bool(SAFE_ID_PATTERN.fullmatch(str(value or "")))
+
+
 def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object | None = None) -> None:
     journey_data_path = Path(__file__).resolve().parents[1] / "static" / "data" / "journeys"
     with diagnostic_stage("archaeology_service_initialization"):
@@ -55,7 +69,7 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
         return Response(
             content=content,
             media_type="application/vnd.google-earth.kml+xml",
-            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            headers={"Content-Disposition": f'attachment; filename="{_safe_filename(filename)}"'},
         )
 
     @app.get("/api/maps/catalog", response_class=JSONResponse)
@@ -104,7 +118,7 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
         q: str,
         kind: str | None = None,
         period: str | None = None,
-        limit: int = 25,
+        limit: int = Query(default=25, ge=1, le=200),
     ) -> JSONResponse:
         try:
             worker_submitted_at = time.perf_counter()
@@ -183,6 +197,8 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
 
     @app.get("/api/maps/places/{place_id}.kml")
     async def maps_place_kml(place_id: str) -> Response:
+        if not _safe_identifier(place_id):
+            return Response(content="Place not found", status_code=404, media_type="text/plain")
         marker = next(
             (item for item in get_biblical_place_markers(path=study_db_path) if item.get("id") == place_id),
             None,
@@ -195,6 +211,8 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
 
     @app.get("/api/maps/routes/{route_id}.kml")
     async def maps_route_kml(route_id: str) -> Response:
+        if not _safe_identifier(route_id):
+            return Response(content="Route not found", status_code=404, media_type="text/plain")
         route = next((item for item in get_map_routes(path=study_db_path) if item.get("id") == route_id), None)
         if not route:
             return Response(content="Route not found", status_code=404, media_type="text/plain")
@@ -202,7 +220,7 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
 
     @app.get("/api/maps/journeys/{journey_id}.kml")
     async def maps_journey_kml(journey_id: str) -> Response:
-        journey = load_journey(journey_data_path, journey_id)
+        journey = load_journey(journey_data_path, journey_id) if _safe_identifier(journey_id) else None
         if not journey:
             return Response(content="Journey not found", status_code=404, media_type="text/plain")
         return kml_response(journey_kml(journey), f"{journey_id}.kml")
@@ -253,7 +271,7 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
         verse_start: int | None = None,
         verse_end: int | None = None,
         passage_text: str | None = None,
-        limit: int = 8,
+        limit: int = Query(default=8, ge=1, le=50),
     ) -> JSONResponse:
         try:
             result = archaeology.for_passage(
@@ -291,7 +309,7 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
         biblical_book: str | None = None,
         confidence: str | None = None,
         relationship: str | None = None,
-        limit: int = 100,
+        limit: int = Query(default=100, ge=1, le=500),
         include_media: bool = True,
     ) -> JSONResponse:
         results = archaeology.browse(
@@ -316,7 +334,7 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
         biblical_book: str | None = None,
         confidence: str | None = None,
         relationship: str | None = None,
-        limit: int = 100,
+        limit: int = Query(default=100, ge=1, le=500),
     ) -> JSONResponse:
         results = archaeology.search(
             q, period=period, item_type=item_type, site=site,
@@ -380,8 +398,19 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
                 break
         return JSONResponse({"markers": markers})
 
+    def map_records_device_only(label: str) -> JSONResponse:
+        return JSONResponse(
+            {
+                "error": f"{label} are stored only on this device.",
+                "device_only": True,
+            },
+            status_code=410,
+        )
+
     @app.get("/api/map-studies", response_class=JSONResponse)
     async def map_studies(book: str | None = None, chapter: int | None = None) -> JSONResponse:
+        if is_production_runtime():
+            return map_records_device_only("Saved map studies")
         try:
             return JSONResponse({"saved_map_studies": list_saved_map_studies(book, chapter, path=study_db_path)})
         except StudyDataError as exc:
@@ -389,6 +418,8 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
 
     @app.get("/api/map-studies/{study_id}", response_class=JSONResponse)
     async def map_study(study_id: str) -> JSONResponse:
+        if is_production_runtime():
+            return map_records_device_only("Saved map studies")
         try:
             return JSONResponse(get_saved_map_study(study_id, path=study_db_path))
         except StudyDataError as exc:
@@ -396,6 +427,8 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
 
     @app.post("/api/map-studies", response_class=JSONResponse)
     async def post_map_study(request: Request) -> JSONResponse:
+        if is_production_runtime():
+            return map_records_device_only("Saved map studies")
         try:
             payload = await request_payload(request)
             saved = create_saved_map_study(map_study_payload_from_request(payload), path=study_db_path)
@@ -406,6 +439,8 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
 
     @app.delete("/api/map-studies/{study_id}", response_class=JSONResponse)
     async def remove_map_study(study_id: str) -> JSONResponse:
+        if is_production_runtime():
+            return map_records_device_only("Saved map studies")
         try:
             delete_saved_map_study(study_id, path=study_db_path)
             return JSONResponse({"deleted": True})
@@ -414,6 +449,8 @@ def register_map_routes(app: FastAPI, *, study_db_path: str, job_store: object |
 
     @app.post("/api/map-notes", response_class=JSONResponse)
     async def post_map_note(request: Request) -> JSONResponse:
+        if is_production_runtime():
+            return map_records_device_only("Map notes")
         try:
             payload = await request_payload(request)
             note = map_note_payload_from_request(payload)

@@ -7,12 +7,18 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _vercel_python(command: str) -> subprocess.CompletedProcess[str]:
+def _vercel_python(
+    command: str,
+    *,
+    extra_env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
     environment = os.environ.copy()
     for name in tuple(environment):
         if name.startswith("BHF_"):
             environment.pop(name)
     environment["VERCEL"] = "1"
+    if extra_env:
+        environment.update(extra_env)
     return subprocess.run(
         [sys.executable, "-c", command],
         cwd=ROOT,
@@ -101,7 +107,8 @@ def test_vercel_lexicon_route_materializes_packaged_database():
         "    assert diagnostics['lexical_entry_count'] >= 14000\n"
         "    assert diagnostics['verse_word_count'] >= 440000\n"
         "    assert {check['status'] for check in diagnostics['sample_checks']} == {'pass'}\n"
-        "asyncio.run(check_lexicon())"
+        "asyncio.run(check_lexicon())",
+        extra_env={"BHF_ALLOW_PRODUCTION_DIAGNOSTICS": "1"},
     )
 
     assert result.returncode == 0, result.stderr

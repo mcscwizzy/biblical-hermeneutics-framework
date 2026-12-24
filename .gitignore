@@ -18,7 +18,13 @@ env/
 *.sqlite.tmp
 *.sqlite-wal
 *.sqlite-shm
+*.sqlite-journal
+*.sqlite-*
+*.bak
+*.backup
 .env
+.env.*
+!.env.example
 local.config.json
 output.txt
 dist/

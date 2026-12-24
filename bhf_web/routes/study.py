@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,9 @@ from ..services.web_helpers import (
     record_action,
     request_payload,
 )
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 def register_study_routes(
@@ -74,7 +78,8 @@ def register_study_routes(
         except (ValueError, StudyDataError) as exc:
             return JSONResponse({"error": str(exc)}, status_code=400)
         except Exception as exc:  # noqa: BLE001 - invalid books surface as a compact client error
-            return JSONResponse({"error": str(exc)}, status_code=400)
+            LOGGER.warning("Companion context failed (%s)", type(exc).__name__)
+            return JSONResponse({"error": "Could not load the companion context."}, status_code=400)
 
     @app.get("/api/study/companion-locations", response_class=JSONResponse)
     async def get_companion_locations(
@@ -101,7 +106,8 @@ def register_study_routes(
         except (ValueError, StudyDataError) as exc:
             return JSONResponse({"error": str(exc)}, status_code=400)
         except Exception as exc:  # noqa: BLE001 - API failures remain compact JSON
-            return JSONResponse({"error": str(exc)}, status_code=400)
+            LOGGER.warning("Companion locations failed (%s)", type(exc).__name__)
+            return JSONResponse({"error": "Could not load companion locations."}, status_code=400)
 
     @app.post("/api/study/actions", response_class=JSONResponse)
     async def post_study_action(request: Request) -> JSONResponse:
@@ -134,8 +140,9 @@ def register_study_routes(
         except (StudyDataError, ValueError) as exc:
             return JSONResponse({"error": str(exc)}, status_code=400)
         except Exception as exc:  # noqa: BLE001 - API failures must remain JSON
+            LOGGER.error("Study action failed (%s)", type(exc).__name__)
             return JSONResponse(
-                {"error": "Could not load the study action.", "detail": str(exc)},
+                {"error": "Could not load the study action."},
                 status_code=500,
             )
 

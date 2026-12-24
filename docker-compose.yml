@@ -32,6 +32,8 @@ services:
       BHF_CLOUDKIT_ENVIRONMENT: "${BHF_CLOUDKIT_ENVIRONMENT:-production}"
     volumes:
       - ./.bhf:/app/.bhf-data
+    security_opt:
+      - no-new-privileges:true
     extra_hosts:
       - "host.docker.internal:host-gateway"
     healthcheck:
