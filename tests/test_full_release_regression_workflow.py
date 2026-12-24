@@ -51,6 +51,7 @@ def test_full_release_regression_jobs_run_concurrently_for_release_prs() -> None
         "python-regression",
         "frontend-regression",
         "browser-integration",
+        "webkit-integration",
         "dependency-audits",
         "research-integrity",
         "production-docker-acceptance",
@@ -158,10 +159,18 @@ def test_full_release_regression_jobs_upload_reports_and_keep_browsers_sequentia
     assert "container-diagnostics.log" in docker_run
     assert "scripts/summarize_junit.py" in docker_run
 
+    webkit_run = "\n".join(
+        step.get("run", "") for step in jobs["webkit-integration"]["steps"]
+    )
+    assert "playwright install --with-deps webkit" in webkit_run
+    assert "tests/webkit" in webkit_run
+    assert "junitxml=artifacts/webkit/junit.xml" in webkit_run
+
     assert jobs["regression-summary"]["needs"] == [
         "python-regression",
         "frontend-regression",
         "browser-integration",
+        "webkit-integration",
         "dependency-audits",
         "research-integrity",
         "production-docker-acceptance",
