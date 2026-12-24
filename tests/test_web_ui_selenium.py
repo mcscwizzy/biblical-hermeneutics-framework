@@ -228,8 +228,18 @@ class WebUiSeleniumTests(unittest.TestCase):
                     "document.querySelector('#chapter-reader h3')?.textContent?.trim());"
                 )
             )
+            self.wait_for_reader_ready()
             if wait_for_companion:
                 self.wait_for_companion_context()
+
+    def wait_for_reader_ready(self, wait=None):
+        waiter = wait or WebDriverWait(self.driver, 30)
+        waiter.until(lambda driver: driver.execute_script(
+            "const book=document.querySelector('[data-reader-book]'); "
+            "const chapter=document.querySelector('[data-reader-chapter]'); "
+            "return document.documentElement.dataset.readerReady === 'true' "
+            "&& Boolean(book && chapter) && !book.disabled && !chapter.disabled;"
+        ))
 
     def wait_for_companion_context(self):
         WebDriverWait(self.driver, 90).until(
@@ -671,6 +681,15 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
     def tearDown(self):
         self.driver.quit()
 
+    def wait_for_reader_ready(self, wait=None):
+        waiter = wait or WebDriverWait(self.driver, 30)
+        waiter.until(lambda driver: driver.execute_script(
+            "const book=document.querySelector('[data-reader-book]'); "
+            "const chapter=document.querySelector('[data-reader-chapter]'); "
+            "return document.documentElement.dataset.readerReady === 'true' "
+            "&& Boolean(book && chapter) && !book.disabled && !chapter.disabled;"
+        ))
+
     def test_ne8a_compare_translations_remain_reachable(self):
         from selenium.webdriver.common.by import By
         from selenium.webdriver.support import expected_conditions as EC
@@ -717,6 +736,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "return window.BHFStudySelection?.getState?.().book === 'John';"
         ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Psalms")
         wait.until(lambda driver: driver.execute_script(
             "return window.BHFStudySelection?.getState?.().book === 'Psalms';"
@@ -845,6 +865,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "return window.BHFStudySelection?.getState?.().book === 'John';"
         ))
+        self.wait_for_reader_ready(wait)
 
         def select_passage(book, chapter, verses=()):
             Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value(book)
@@ -876,6 +897,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
                 "const state=window.BHFStudySelection?.getState?.(); "
                 "return Boolean(state?.book && state?.chapter && document.querySelector('#chapter-reader h3')?.textContent?.trim());"
             ))
+            self.wait_for_reader_ready(wait)
 
         def open_explorer(reference):
             entry = self.driver.find_element(By.CSS_SELECTOR, "[data-testid='companion-narrative-explorer']")
@@ -1044,6 +1066,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             "&& book?.value === 'John' && chapter?.value === '1' "
             "&& document.querySelector('#chapter-reader h3')?.textContent?.trim() === 'John 1';"
         ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script(
             "const state=window.BHFStudySelection?.getState?.(); "
@@ -1268,6 +1291,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         self.driver.get(self._base_url + "/")
         wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "[data-testid='reader-passage']")))
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'John';"))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-chapter]")).select_by_value("1")
@@ -1428,6 +1452,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "const s=window.BHFStudySelection?.getState?.(); return s?.book === 'John' && s.chapter === 1;",
         ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-chapter]")).select_by_value("12")
@@ -1505,6 +1530,7 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         wait.until(lambda driver: driver.execute_script(
             "const s=window.BHFStudySelection?.getState?.(); return Boolean(s?.book && s.chapter);",
         ))
+        self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
         self.driver.execute_script("window.scrollTo(0, 0);")
