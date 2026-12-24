@@ -104,6 +104,13 @@ PLAISIO, BHF, and CKL.
 
 ## For maintainers
 
+- [Security policy](../SECURITY.md) — private vulnerability reporting and safe
+  testing scope.
+- [Production security architecture](security/production-security-architecture.md)
+  — runtime gates, security headers, request limits, PWA caching, packaging,
+  and CI boundaries.
+- [Phase 6D security findings](security/phase6d-security-findings.md) —
+  prioritized audit findings, fixes, verification, and owner actions.
 - [Contributing guide](../CONTRIBUTING.md) — feedback workflow, module rules,
   documentation rules, and release checks.
 - [Governance & Neutrality Charter](../GOVERNANCE.md) and

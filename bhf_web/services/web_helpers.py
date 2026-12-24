@@ -136,11 +136,14 @@ def failed_stage(entry: Any) -> str | None:
 async def request_payload(request: Request) -> dict[str, Any]:
     content_type = request.headers.get("content-type", "")
     if "application/json" in content_type:
-        payload = await request.json()
+        try:
+            payload = await request.json()
+        except ValueError as exc:
+            raise StudyDataError("JSON body must be valid JSON") from exc
         if isinstance(payload, dict):
             return payload
         raise StudyDataError("JSON body must be an object")
-    form = await request.form()
+    form = await request.form(max_fields=500, max_part_size=1_048_576)
     return dict(form)
 
 

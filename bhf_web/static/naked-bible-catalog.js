@@ -5,6 +5,7 @@
   const count = document.querySelector("#count");
   let episodes = [];
   const text = (tag, value) => { const node = document.createElement(tag); node.textContent = value || ""; return node; };
+  const safeExternalUrl = (value) => (/^https?:\/\//i.test(String(value || "")) ? String(value) : "");
   const statusLabel = (status) => {
     if (status === "reviewed_research_available") return "Reviewed research available";
     if (status === "public_beta_research_available") return "Public beta research available · AI-assisted and not formally reviewed scholarship";
@@ -25,8 +26,10 @@
         [...new Set([...(episode.contributors || []), ...(episode.speakers || [])])].join(", ")].filter(Boolean);
       row.append(text("p", details.join(" · ") || "Publication and contributor details not yet verified"));
       const links = document.createElement("p");
-      if (episode.episode_url) { const a = text("a", "Official episode"); a.href = episode.episode_url; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(a); }
-      if (episode.transcript_url) { const a = text("a", "Official transcript"); a.href = episode.transcript_url; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(" · ", a); }
+      const episodeUrl = safeExternalUrl(episode.episode_url);
+      if (episodeUrl) { const a = text("a", "Official episode"); a.href = episodeUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(a); }
+      const transcriptUrl = safeExternalUrl(episode.transcript_url);
+      if (transcriptUrl) { const a = text("a", "Official transcript"); a.href = transcriptUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(" · ", a); }
       row.append(links);
       row.append(text("p", statusLabel(episode.catalogue_status)));
       return row;
@@ -43,4 +46,13 @@
   }).catch(() => { count.textContent = "The episode catalogue could not be loaded."; });
   search.addEventListener("input", render);
   contributor.addEventListener("change", render);
+  const returnLink = document.getElementById("return-scripture");
+  if (returnLink) {
+    returnLink.addEventListener("click", (event) => {
+      if (history.length > 1) {
+        event.preventDefault();
+        history.back();
+      }
+    });
+  }
 })();

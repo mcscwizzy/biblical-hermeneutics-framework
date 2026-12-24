@@ -63,7 +63,7 @@ def test_retired_generated_commentary_and_coverage_paths_return_gone(monkeypatch
 def test_tyndale_commentary_api_remains_registered():
     app = create_app()
 
-    paths = {route.path for route in app.routes}
+    paths = {getattr(route, "path", None) for route in app.routes}
 
     assert "/api/commentary/diagnostics" in paths
     assert "/api/commentary/{book}/{chapter}" in paths

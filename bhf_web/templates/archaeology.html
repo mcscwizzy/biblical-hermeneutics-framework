@@ -4,18 +4,10 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="{{ static_asset('/icons/icon.svg') }}?v=20261219brand1" type="image/svg+xml">
   <title>Browse All Archaeology · PLAISIO</title>
-  <script>
-    (() => {
-      try {
-        const saved = localStorage.getItem("bhf-theme");
-        document.documentElement.dataset.theme = saved === "dark" || saved === "light"
-          ? saved
-          : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      } catch (_error) { document.documentElement.dataset.theme = "light"; }
-    })();
-  </script>
+  <script src="{{ static_asset('/theme-init.js') }}?v=phase6d1"></script>
   <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=phase5d6">
-  <script>window.BHFRuntimeConfig = {{ runtime_config|tojson }};</script>
+  <script id="BHFRuntimeConfig" type="application/json">{{ {"config": runtime_config, "testMode": false}|tojson }}</script>
+  <script src="{{ static_asset('/runtime-config.js') }}?v=phase6d1"></script>
   <script src="{{ static_asset('/api/backend-routing.js') }}?v=20260821a" defer></script>
   <script src="{{ static_asset('/api/http.js') }}?v=20260821a" defer></script>
   <script src="{{ static_asset('/archaeology.js') }}?v=20261217audit1" defer></script>

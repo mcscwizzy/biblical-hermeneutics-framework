@@ -1331,7 +1331,7 @@ class WebAppTests(unittest.TestCase):
 
         self.assertEqual(response["status"], 200)
         self.assertIn('href="/static/style.css?v=phase5d6"', response["body"])
-        self.assertIn('src="/static/htmx-lite.js?v=20261221nav1"', response["body"])
+        self.assertIn('src="/static/htmx-lite.js?v=20261223sec1"', response["body"])
         self.assertIn('src="/static/htmx-study-panels.js?v=20261219personalstudy1"', response["body"])
         self.assertIn('src="/static/reader-gesture.js?v=20261219passagenav1"', response["body"])
         self.assertIn('src="/static/reader-navigation.js?v=20261219passagenav1"', response["body"])
@@ -1407,7 +1407,7 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('/static/styles/companion.css?v=phase5d6', service_worker["body"])
         self.assertIn('/static/research-trail-reader.js?v=phase5d6', service_worker["body"])
         self.assertIn('/static/htmx-study-panels.js?v=20261219personalstudy1', service_worker["body"])
-        self.assertIn('/static/htmx-lite.js?v=20261221nav1', service_worker["body"])
+        self.assertIn('/static/htmx-lite.js?v=20261223sec1', service_worker["body"])
         self.assertIn('/static/companion-context.js', service_worker["body"])
         self.assertIn('/static/companion-context-controller.js', service_worker["body"])
         self.assertIn('/static/saved-passage-state.js', service_worker["body"])
@@ -1466,7 +1466,7 @@ class WebAppTests(unittest.TestCase):
         for path, version in sorted(versioned):
             self.assertIn(f'"/static{path}?v={version}"', service_worker)
 
-        self.assertIn('const CACHE_VERSION = "v74"', service_worker)
+        self.assertIn('const CACHE_VERSION = "v75"', service_worker)
         for obsolete in (
             "phase5d5",
             "/static/style.css?v=20261221nav1",
@@ -1681,6 +1681,11 @@ class WebAppTests(unittest.TestCase):
         self.assertTrue(all(media_can_bundle(item) for item in data["media"]))
         self.assertIn("/api/maps/archaeology", [entry["url"] for entry in data["responses"]])
 
+    @patch.dict(
+        os.environ,
+        {"BHF_LOCAL_MAINTAINER_TOOLS": "1", "BHF_ENVIRONMENT": "local"},
+        clear=False,
+    )
     def test_get_curation_page_returns_200(self):
         with self._temp_curation_db() as db_path:
             initialized_database(db_path)
@@ -1693,6 +1698,11 @@ class WebAppTests(unittest.TestCase):
         self.assertIn("Places", response["body"])
         self.assertIn("Confidence Labels", response["body"])
 
+    @patch.dict(
+        os.environ,
+        {"BHF_LOCAL_MAINTAINER_TOOLS": "1", "BHF_ENVIRONMENT": "local"},
+        clear=False,
+    )
     def test_curation_record_crud_and_bundle_import(self):
         with self._temp_curation_db() as db_path:
             initialized_database(db_path)
@@ -2019,6 +2029,11 @@ class WebAppTests(unittest.TestCase):
         with self._temp_canonical_root() as canonical_root:
             self.assertFalse((canonical_root / "data" / "ckl.sqlite").exists())
 
+    @patch.dict(
+        os.environ,
+        {"BHF_LOCAL_MAINTAINER_TOOLS": "1", "BHF_ENVIRONMENT": "local"},
+        clear=False,
+    )
     def test_canonical_editor_routes_allow_editing_placeholder_objects(self):
         with self._temp_canonical_root() as canonical_root, patch.dict(
             os.environ,
@@ -3959,12 +3974,14 @@ async def _asgi_request(target_app, method, path, data=None, json_data=None, hea
     messages = []
     request_sent = False
 
+    disconnect_event = asyncio.Event()
+
     async def receive():
         nonlocal request_sent
         if not request_sent:
             request_sent = True
             return {"type": "http.request", "body": body, "more_body": False}
-        await asyncio.sleep(0)
+        await disconnect_event.wait()
         return {"type": "http.disconnect"}
 
     async def send(message):

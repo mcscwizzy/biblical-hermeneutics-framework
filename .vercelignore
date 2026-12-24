@@ -9,12 +9,19 @@
 freebuff-chat-*.md
 .bhf/
 .env*
+!.env.example
 local.config.json
 .venv/
 build/
 dist/
 .pytest_cache/
 **/__pycache__/**
+/*.sqlite
+/*.sqlite-*
+/*.sqlite.tmp
+**/*.bak
+**/*.backup
+.git/**
 
 # Development-only source and documentation.
 tests/**

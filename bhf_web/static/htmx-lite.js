@@ -5146,7 +5146,7 @@ function renderArchaeologyResult(result) {
         const primaryMedia = bundledMedia || media.find((candidate) => candidate && candidate.image_url);
         const attribution = primaryMedia && primaryMedia.attribution_text;
         const imageHtml = bundledMedia
-          ? `<figure class="archaeology-media"><img loading="lazy" src="${escapeHtml(bundledMedia.image_url || bundledMedia.local_asset_path)}" alt="${escapeHtml(bundledMedia.title || item.title || "Archaeology evidence")}" onerror="this.hidden=true;this.parentElement.classList.add('archaeology-media--failed')"><figcaption>${escapeHtml(bundledMedia.caption || "")}</figcaption><p class="archaeology-media-failure" aria-live="polite">Image unavailable. Source details remain below.</p></figure>`
+          ? `<figure class="archaeology-media"><img loading="lazy" data-archaeology-media-image src="${escapeHtml(bundledMedia.image_url || bundledMedia.local_asset_path)}" alt="${escapeHtml(bundledMedia.title || item.title || "Archaeology evidence")}"><figcaption>${escapeHtml(bundledMedia.caption || "")}</figcaption><p class="archaeology-media-failure" aria-live="polite">Image unavailable. Source details remain below.</p></figure>`
           : `<div class="archaeology-media archaeology-media--empty" role="img" aria-label="Archaeology record; image unavailable for redistribution"><strong>Archaeology record</strong><span>Image unavailable for redistribution</span></div>`;
         const references = Array.isArray(item.scripture_references)
           ? item.scripture_references.filter(Boolean)
@@ -5574,6 +5574,17 @@ function renderDeterministicSection(section) {
 function wireDeterministicStudyControls(answerPanel, result, studyAction) {
   wireWordStudyChoiceControls(answerPanel, studyAction);
   wireWordStudyBackControl(answerPanel);
+  answerPanel.querySelectorAll("[data-archaeology-media-image]").forEach((image) => {
+    const markFailed = () => {
+      image.hidden = true;
+      image.parentElement?.classList.add("archaeology-media--failed");
+    };
+    if (image.complete && !image.naturalWidth) {
+      markFailed();
+      return;
+    }
+    image.addEventListener("error", markFailed, {once: true});
+  });
   answerPanel.querySelectorAll("[data-archaeology-map]").forEach((button) => {
     button.addEventListener("click", () => {
       openMapPanel({

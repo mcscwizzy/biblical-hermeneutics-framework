@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v74";
+const CACHE_VERSION = "v75";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -37,7 +37,9 @@ const STATIC_ASSETS = [
   "/static/reader-selection.js?v=20261219passagenav1",
   "/static/reader-gesture.js?v=20261219passagenav1",
   "/static/reader-navigation.js?v=20261219passagenav1",
-  "/static/htmx-lite.js?v=20261221nav1",
+  "/static/theme-init.js?v=phase6d1",
+  "/static/runtime-config.js?v=phase6d1",
+  "/static/htmx-lite.js?v=20261223sec1",
   "/static/study-recommendations.js?v=20261007a",
   "/static/companion-context.js?v=20261218discoveryfix1",
   "/static/companion-context-controller.js?v=20261219research2",
@@ -57,7 +59,7 @@ const STATIC_ASSETS = [
   "/static/commentary.js?v=20261030a",
   "/static/pwa.js?v=20260806a",
   "/static/maps/MapPanel.js?v=20260813b",
-  "/static/naked-bible-catalog.js?v=20261223nb1",
+  "/static/naked-bible-catalog.js?v=20261223nb2",
   "/static/icons/icon.svg?v=20261219brand1",
   "/static/icons/icon-192.png?v=20261219brand1",
   "/static/icons/icon-512.png?v=20261219brand1",
@@ -66,6 +68,8 @@ const STATIC_ASSETS = [
 
   // Unversioned app assets for offline packs, direct requests, and fallbacks.
   "/static/style.css",
+  "/static/theme-init.js",
+  "/static/runtime-config.js",
   "/static/styles/theme.css",
   "/static/styles/layout.css",
   "/static/styles/maps.css",
@@ -213,13 +217,23 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Editorial preview data and its local-only page must never enter offline caches.
+  // Maintainer tools, diagnostics, and private research paths are also excluded.
   if (requestUrl.pathname === "/research/naked-bible/editorial-preview"
     || requestUrl.pathname.startsWith("/api/research/naked-bible/editorial-preview/")
     || requestUrl.pathname.startsWith("/api/research/naked-bible/observations/")
     || requestUrl.pathname.startsWith("/api/research/naked-bible/collections/")
     || requestUrl.pathname === "/api/research/trails"
     || requestUrl.pathname.startsWith("/api/research/trails/")
-    || requestUrl.pathname === "/api/research/library") {
+    || requestUrl.pathname === "/api/research/library"
+    || requestUrl.pathname === "/curation"
+    || requestUrl.pathname === "/canonical/editor"
+    || requestUrl.pathname.startsWith("/canonical/editor/")
+    || requestUrl.pathname.startsWith("/api/curation")
+    || requestUrl.pathname.startsWith("/api/debug/")
+    || requestUrl.pathname === "/api/lexicon/diagnostics"
+    || requestUrl.pathname === "/api/commentary/diagnostics"
+    || requestUrl.pathname.startsWith("/api/map-studies")
+    || requestUrl.pathname.startsWith("/api/map-notes")) {
     event.respondWith(fetch(event.request, {cache: "no-store"}));
     return;
   }
@@ -261,7 +275,7 @@ self.addEventListener("fetch", (event) => {
 async function networkFirstNavigation(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (responseAllowsCache(response)) {
       const cache = await caches.open(SHELL_CACHE);
       cache.put(request, response.clone());
     }
@@ -278,7 +292,7 @@ async function networkFirstNavigation(request) {
 async function networkFirstAsset(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (responseAllowsCache(response)) {
       const cache = await caches.open(STATIC_CACHE);
       cache.put(request, response.clone());
     }
@@ -295,7 +309,7 @@ async function networkFirstAsset(request) {
 async function networkFirstApi(request, trackCacheWrite = () => {}) {
   try {
     const response = await fetch(request);
-    if (response.status === 200) {
+    if (response.status === 200 && responseAllowsCache(response)) {
       const url = new URL(request.url);
       const isMapResponse = url.pathname.startsWith("/api/maps/");
       const isMapsOfflinePack = url.pathname === "/api/offline/packs/maps";
@@ -332,6 +346,9 @@ async function networkFirstApi(request, trackCacheWrite = () => {}) {
 }
 
 async function cacheApiResponse(cache, request, response) {
+  if (!responseAllowsCache(response)) {
+    return;
+  }
   const url = new URL(request.url);
   const isMapResponse = url.pathname.startsWith("/api/maps/");
   const isMapsOfflinePack = url.pathname === "/api/offline/packs/maps";
@@ -425,6 +442,14 @@ function isRefreshRequest(request) {
   return request.headers.get("X-BHF-Refresh") === "true";
 }
 
+function responseAllowsCache(response) {
+  if (!response || !response.ok) {
+    return false;
+  }
+  const cacheControl = (response.headers.get("Cache-Control") || "").toLowerCase();
+  return !cacheControl.includes("no-store") && !cacheControl.includes("private");
+}
+
 function isAuthCallbackUrl(url) {
   return url.pathname === "/oauth/callback"
     || url.searchParams.has("code")
@@ -457,7 +482,6 @@ function isCacheableApiRequest(url) {
     "/api/study/companion-locations",
     "/api/canonical/objects/",
     "/api/maps/",
-    "/api/map-studies",
     "/api/sources",
     "/api/commentary/",
   ].some((path) => url.pathname === path || url.pathname.startsWith(path));

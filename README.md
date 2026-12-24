@@ -200,7 +200,9 @@ concerns, and research inaccuracies through
 [GitHub Issues](https://github.com/mcscwizzy/plaisio/issues).
 Use the issue templates so each report includes the page, passage, or record,
 what happened, and any supporting source. Framework module corrections require
-a source. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
+a source. Do not report suspected security vulnerabilities in a public issue;
+follow the [security policy](SECURITY.md) instead. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and the
 [code of conduct](CODE_OF_CONDUCT.md).
 
 Documentation is organized by audience in the [documentation index](docs/README.md):
