@@ -37,7 +37,6 @@ try:
     from selenium.common.exceptions import WebDriverException
     from selenium.webdriver.common.by import By
     from selenium.webdriver.common.keys import Keys
-    from selenium.webdriver.firefox.options import Options as FirefoxOptions
     from selenium.webdriver.support import expected_conditions as EC
     from selenium.webdriver.support.ui import Select, WebDriverWait
 
@@ -46,10 +45,56 @@ except ImportError:  # pragma: no cover - optional local dependency
     webdriver = None
     WebDriverException = None
     By = None
-    FirefoxOptions = None
     EC = None
     WebDriverWait = None
     HAS_SELENIUM = False
+
+
+BROWSER_NAME = os.environ.get("BHF_BROWSER", "firefox").strip().lower() or "firefox"
+_CHROME_BINARIES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
+
+
+def _browser_available() -> bool:
+    if BROWSER_NAME == "firefox":
+        return shutil.which("firefox") is not None
+    if BROWSER_NAME == "chrome":
+        return any(shutil.which(name) for name in _CHROME_BINARIES)
+    return False
+
+
+def _browser_skip_reason() -> str:
+    label = {"chrome": "Chrome/Chromium", "firefox": "Firefox"}.get(BROWSER_NAME, BROWSER_NAME)
+    return f"{label}, selenium, uvicorn, and the web app dependencies are required for browser smoke tests."
+
+
+def _start_browser():
+    if BROWSER_NAME == "chrome":
+        from selenium.webdriver.chrome.options import Options as ChromeOptions
+        from selenium.webdriver.chrome.service import Service as ChromeService
+
+        options = ChromeOptions()
+        options.add_argument("--headless=new")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
+        options.add_argument("--disable-gpu")
+        options.add_argument("--window-size=390,844")
+        driver_path = shutil.which("chromedriver")
+        service = ChromeService(executable_path=driver_path) if driver_path else None
+        if service is not None:
+            return webdriver.Chrome(service=service, options=options)
+        return webdriver.Chrome(options=options)
+    if BROWSER_NAME != "firefox":
+        raise ValueError(f"Unsupported BHF_BROWSER value: {BROWSER_NAME!r}")
+    from selenium.webdriver.firefox.options import Options as FirefoxOptions
+    from selenium.webdriver.firefox.service import Service as FirefoxService
+
+    options = FirefoxOptions()
+    options.add_argument("-headless")
+    driver_path = shutil.which("geckodriver")
+    service = FirefoxService(executable_path=driver_path) if driver_path else None
+    if service is not None:
+        return webdriver.Firefox(service=service, options=options)
+    return webdriver.Firefox(options=options)
 
 
 def _free_port() -> int:
@@ -75,8 +120,8 @@ def _wait_for_url(url: str, timeout: float = 20.0) -> None:
 
 
 @unittest.skipUnless(
-    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and shutil.which("firefox"),
-    "Firefox, selenium, uvicorn, and the web app dependencies are required for browser smoke tests.",
+    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and _browser_available(),
+    _browser_skip_reason(),
 )
 class WebUiSeleniumTests(unittest.TestCase):
     @classmethod
@@ -143,12 +188,10 @@ class WebUiSeleniumTests(unittest.TestCase):
             cls._tmpdir.cleanup()
 
     def setUp(self):
-        options = FirefoxOptions()
-        options.add_argument("-headless")
         try:
-            self.driver = webdriver.Firefox(options=options)
+            self.driver = _start_browser()
         except Exception as exc:  # pragma: no cover - depends on local browser setup
-            raise unittest.SkipTest(f"Firefox WebDriver could not start: {exc}") from exc
+            raise unittest.SkipTest(f"{BROWSER_NAME.title()} WebDriver could not start: {exc}") from exc
         self.driver.set_page_load_timeout(30)
         self.driver.set_window_size(390, 844)
 
@@ -551,8 +594,8 @@ class WebUiSeleniumTests(unittest.TestCase):
 
 
 @unittest.skipUnless(
-    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and shutil.which("firefox"),
-    "Firefox, selenium, uvicorn, and the web app dependencies are required for browser smoke tests.",
+    HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and _browser_available(),
+    _browser_skip_reason(),
 )
 class NarrativeExplorerWebUiTests(unittest.TestCase):
     @classmethod
@@ -598,16 +641,10 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
             cls._tmpdir.cleanup()
 
     def setUp(self):
-        from selenium.webdriver.firefox.service import Service
-
-        options = FirefoxOptions()
-        options.add_argument("-headless")
         try:
-            driver_path = shutil.which("geckodriver")
-            service = Service(executable_path=driver_path) if driver_path else None
-            self.driver = webdriver.Firefox(service=service, options=options)
+            self.driver = _start_browser()
         except Exception as exc:  # pragma: no cover - depends on local browser setup
-            raise unittest.SkipTest(f"Firefox WebDriver could not start: {exc}") from exc
+            raise unittest.SkipTest(f"{BROWSER_NAME.title()} WebDriver could not start: {exc}") from exc
         self.driver.set_page_load_timeout(90)
         self.driver.set_script_timeout(90)
 

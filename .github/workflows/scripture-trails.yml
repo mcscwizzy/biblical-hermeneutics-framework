@@ -24,6 +24,7 @@ on:
       - "LICENSE-CONTENT"
       - ".github/workflows/scripture-trails.yml"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

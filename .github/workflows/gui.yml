@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main, fix/ed5-mobile-acceptance]
+  workflow_call:
 
 permissions:
   contents: read
