@@ -15,6 +15,37 @@ from .viewport import set_viewport
 pytestmark = [pytest.mark.gui]
 
 
+def _wait_target_clickable(driver, wait, by, value: str) -> None:
+    def ready(browser):
+        element = browser.find_element(by, value)
+        return browser.execute_script(
+            """
+            const element = arguments[0];
+            if (!element || !element.isConnected) return false;
+            const panel = element.closest('[data-study-companion]') || document.body;
+            if (panel.getAnimations?.().some(animation => animation.playState === 'running')) return false;
+            element.scrollIntoView({block: 'center', inline: 'nearest'});
+            const rect = element.getBoundingClientRect();
+            const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            return Boolean(hit && (hit === element || element.contains(hit)));
+            """,
+            element,
+        )
+
+    wait.until(ready)
+    driver.find_element(by, value).click()
+
+
+def _wait_library_ready(driver, wait, expected_title: str):
+    wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"
+    ).get_attribute("aria-busy") == "false")
+    wait.until(lambda browser: browser.find_element(
+        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-header h3"
+    ).text == expected_title)
+    return driver.find_element(By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")
+
+
 def test_feature_disabled_overview_keeps_compact_context_and_source_fallback(driver, wait, base_url):
     research_wait = WebDriverWait(driver, 90)
     set_viewport(driver, 390, 844, True)
@@ -65,10 +96,7 @@ def test_feature_disabled_overview_keeps_compact_context_and_source_fallback(dri
     assert metrics["overview"] <= metrics["width"]
 
     page.click('[data-companion-resource="browse_research"]')
-    library = wait.until(EC.visibility_of_element_located((
-        By.CSS_SELECTOR,
-        "[data-companion-resource-host] .unified-research-library",
-    )))
+    library = _wait_library_ready(driver, wait, "Research linked to John 1:1")
     assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research linked to John 1:1"
     assert library.find_element(By.CSS_SELECTOR, ".unified-research-return").text == "Return to John 1:1"
     assert not library.find_elements(By.CSS_SELECTOR, ".unified-research-collections")
@@ -86,10 +114,7 @@ def test_feature_disabled_overview_keeps_compact_context_and_source_fallback(dri
         "&& window.BHFStudyCompanion.getState().resource === null;"
     ))
     page.click('[data-companion-explore-catalogue] [data-companion-deeper] button[data-companion-resource="browse_research"]')
-    library = research_wait.until(EC.visibility_of_element_located((
-        By.CSS_SELECTOR,
-        "[data-companion-resource-host] .unified-research-library",
-    )))
+    library = _wait_library_ready(driver, research_wait, "Research library")
     assert library.find_element(By.CSS_SELECTOR, ".unified-research-header h3").text == "Research library"
     collection_labels = [
         button.text
@@ -106,30 +131,34 @@ def test_feature_disabled_overview_keeps_compact_context_and_source_fallback(dri
     ):
         assert label in collection_labels, collection_labels
     set_viewport(driver, 1440, 1000, False)
-    library.find_element(
-        By.XPATH, ".//button[normalize-space()='Archaeology collection']"
-    ).click()
+    _wait_target_clickable(
+        driver, research_wait, By.XPATH, "//button[normalize-space()='Archaeology collection']"
+    )
     research_wait.until(lambda _driver: _driver.find_element(
         By.CSS_SELECTOR, "[data-companion-resource-host] h3"
     ).text == "Archaeology & Ancient History")
     research_wait.until(lambda _driver: "Archaeology for this Passage" in _driver.find_element(
         By.CSS_SELECTOR, ".companion-archaeology-navigation"
     ).text)
-    driver.find_element(
-        By.XPATH, "//button[normalize-space()='Archaeology for this Passage']"
-    ).click()
+    _wait_target_clickable(
+        driver, research_wait, By.XPATH, "//button[normalize-space()='Archaeology for this Passage']"
+    )
     research_wait.until(lambda _driver: "No archaeology is linked to John 1:1" in _driver.find_element(
         By.CSS_SELECTOR, "[data-companion-resource-host]"
     ).text)
-    driver.find_element(
+    _wait_target_clickable(
+        driver,
+        research_wait,
         By.CSS_SELECTOR,
         ".companion-archaeology-navigation button[aria-current='true'] + button",
-    ).click()
+    )
     research_wait.until(lambda _driver: "Archaeology & Ancient History" in _driver.find_element(
         By.CSS_SELECTOR, "[data-companion-resource-host]"
     ).text)
     set_viewport(driver, 390, 844, True)
-    driver.find_element(By.XPATH, "//button[normalize-space()='Archaeology for this Passage']").click()
+    _wait_target_clickable(
+        driver, research_wait, By.XPATH, "//button[normalize-space()='Archaeology for this Passage']"
+    )
     research_wait.until(lambda _driver: "No archaeology is linked to John 1:1" in _driver.find_element(
         By.CSS_SELECTOR, "[data-companion-resource-host]"
     ).text)
