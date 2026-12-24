@@ -135,7 +135,7 @@ def test_no_match_and_local_preview_collections_keep_their_scope(base_url):
         f"{base_url}/api/research/library",
         params={
             "scope": "passage", "book": "Obadiah", "chapter": 1,
-            "reference": "Obadiah 1:10", "source": "naked_bible_podcast",
+            "reference": "Obadiah 1:8", "source": "naked_bible_podcast",
         },
         timeout=90,
     )
@@ -151,7 +151,14 @@ def test_no_match_and_local_preview_collections_keep_their_scope(base_url):
         assert response.status_code == 200
         payload = response.json()
         assert payload["results"]
-        assert all(record.get("draft_only") is True for record in payload["results"])
+        assert all(record.get("collection") == collection for record in payload["results"])
+        assert all(
+            record.get("draft_only") is True
+            or (record.get("community_review") is True and record.get("review_status") == "draft")
+            for record in payload["results"]
+        )
+        bible_source = next(source for source in payload["sources"] if source["id"] == "naked_bible_podcast")
+        assert bible_source["draft_only"] is True
         assert payload["query"]["draft_only"] is True
 
         public = requests.get(
