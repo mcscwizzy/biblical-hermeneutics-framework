@@ -85,9 +85,14 @@ def test_full_release_regression_jobs_upload_reports_and_keep_browsers_sequentia
     workflow = _load(WORKFLOW)
     jobs = workflow["jobs"]
 
-    python_run = "\n".join(
-        step.get("run", "") for step in jobs["python-regression"]["steps"]
+    python_steps = jobs["python-regression"]["steps"]
+    python_checkout = next(
+        step for step in python_steps
+        if str(step.get("uses", "")).startswith("actions/checkout@")
     )
+    assert python_checkout["with"]["fetch-depth"] == 0
+    assert any("mkdir -p artifacts/python .bhf" in step.get("run", "") for step in python_steps)
+    python_run = "\n".join(step.get("run", "") for step in python_steps)
     assert "-n 2 --dist loadfile" in python_run
     assert "--ignore=tests/gui" in python_run
     assert "--ignore=tests/test_web_ui_selenium.py" in python_run
@@ -102,9 +107,13 @@ def test_full_release_regression_jobs_upload_reports_and_keep_browsers_sequentia
     ]
     assert python_uploads and python_uploads[0]["with"]["path"] == "artifacts/python"
 
-    frontend_run = "\n".join(
-        step.get("run", "") for step in jobs["frontend-regression"]["steps"]
+    frontend_steps = jobs["frontend-regression"]["steps"]
+    frontend_node = next(
+        step for step in frontend_steps
+        if str(step.get("uses", "")).startswith("actions/setup-node@")
     )
+    assert frontend_node["with"]["node-version"] == "24"
+    frontend_run = "\n".join(step.get("run", "") for step in frontend_steps)
     assert "--experimental-test-coverage" in frontend_run
     assert "--test-reporter=junit" in frontend_run
     assert "--test-reporter=lcov" in frontend_run
@@ -138,6 +147,7 @@ def test_full_release_regression_jobs_upload_reports_and_keep_browsers_sequentia
     )
     assert "scripts/check_research_integrity.py" in research_run
     assert "scripts/summarize_junit.py" in research_run
+    assert "scripts/validate_naked_bible_artifacts.py" in (ROOT / "scripts" / "check_research_integrity.py").read_text(encoding="utf-8")
 
     docker_run = "\n".join(
         step.get("run", "") for step in jobs["production-docker-acceptance"]["steps"]

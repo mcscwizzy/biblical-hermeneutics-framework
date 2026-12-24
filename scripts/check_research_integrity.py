@@ -22,6 +22,7 @@ class Check:
     command: tuple[str, ...]
     stdout_name: str
     timeout_seconds: int
+    skip_reason: str = ""
 
 
 def build_checks(db_path: Path) -> list[Check]:
@@ -77,12 +78,30 @@ def build_checks(db_path: Path) -> list[Check]:
             300,
         ),
         Check(
+            "naked-bible-beta-artifact-validate",
+            (sys.executable, "scripts/validate_naked_bible_artifacts.py"),
+            "naked-bible-beta-artifact-validation.json",
+            120,
+        ),
+        Check(
             "naked-bible-beta-verify",
             (sys.executable, "tools/naked_bible_public_beta.py", "verify"),
             "naked-bible-beta-verify.json",
             300,
+            _deterministic_verify_skip_reason(),
         ),
     ]
+
+
+def _deterministic_verify_skip_reason() -> str:
+    transcript_dir = ROOT / "plaisio-source-cache" / "text"
+    if transcript_dir.is_dir():
+        return ""
+    return (
+        "Deterministic transcript-derived rebuild requires local "
+        "plaisio-source-cache/text, which is not committed; committed beta "
+        "artifacts were validated by naked-bible-beta-artifact-validate."
+    )
 
 
 def _tail(path: Path, *, empty: str = "") -> str:
@@ -103,6 +122,26 @@ def run_checks(checks: list[Check], artifacts: Path) -> list[dict[str, object]]:
     for check in checks:
         stdout_path = artifacts / check.stdout_name
         stderr_path = artifacts / f"{check.name}.stderr.log"
+        if check.skip_reason:
+            results.append(
+                {
+                    "name": check.name,
+                    "command": " ".join(check.command),
+                    "duration_seconds": 0.0,
+                    "returncode": 0,
+                    "failure": "",
+                    "skipped": True,
+                    "skip_reason": check.skip_reason,
+                    "stdout": "",
+                    "stderr": "",
+                }
+            )
+            print(
+                f"RESEARCH_INTEGRITY {check.name} skipped 0.00s "
+                f"({check.skip_reason})",
+                flush=True,
+            )
+            continue
         started = time.perf_counter()
         failure = ""
         returncode = -1
@@ -138,6 +177,7 @@ def run_checks(checks: list[Check], artifacts: Path) -> list[dict[str, object]]:
                 "duration_seconds": round(duration, 3),
                 "returncode": returncode,
                 "failure": failure,
+                "skipped": False,
                 "stdout": stdout_path.name,
                 "stderr": stderr_path.name,
             }
@@ -154,6 +194,7 @@ def run_checks(checks: list[Check], artifacts: Path) -> list[dict[str, object]]:
 
 def write_junit(results: list[dict[str, object]], path: Path) -> None:
     failures = sum(1 for result in results if result["failure"])
+    skipped = sum(1 for result in results if result.get("skipped"))
     total_duration = sum(float(result["duration_seconds"]) for result in results)
     testsuites = ET.Element("testsuites")
     suite = ET.SubElement(
@@ -164,7 +205,7 @@ def write_junit(results: list[dict[str, object]], path: Path) -> None:
             "tests": str(len(results)),
             "failures": str(failures),
             "errors": "0",
-            "skipped": "0",
+            "skipped": str(skipped),
             "time": f"{total_duration:.6f}",
         },
     )
@@ -178,6 +219,13 @@ def write_junit(results: list[dict[str, object]], path: Path) -> None:
                 "time": f"{float(result['duration_seconds']):.6f}",
             },
         )
+        if result.get("skipped"):
+            ET.SubElement(
+                testcase,
+                "skipped",
+                {"message": str(result.get("skip_reason") or "skipped")},
+            )
+            continue
         failure = str(result["failure"])
         if failure:
             node = ET.SubElement(
@@ -209,9 +257,10 @@ def main(argv: list[str] | None = None) -> int:
     results = run_checks(build_checks(args.database), artifacts)
     write_junit(results, junit_path)
     failures = sum(1 for result in results if result["failure"])
+    skipped = sum(1 for result in results if result.get("skipped"))
     print(
         f"RESEARCH_INTEGRITY_SUMMARY tests={len(results)} "
-        f"failures={failures} junit={junit_path}",
+        f"failures={failures} skipped={skipped} junit={junit_path}",
         flush=True,
     )
     return 1 if failures else 0
