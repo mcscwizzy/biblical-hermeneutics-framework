@@ -388,6 +388,12 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         self.driver.get(self._base_url + "/" + (f"?{query}" if query else ""))
         self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '[data-testid="reader-passage"]')))
         self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#chapter-reader h3")))
+        self.wait.until(lambda browser: browser.execute_script(
+            "const book=document.querySelector('[data-reader-book]'); "
+            "const chapter=document.querySelector('[data-reader-chapter]'); "
+            "return document.documentElement.dataset.readerReady === 'true' "
+            "&& Boolean(book && chapter) && !book.disabled && !chapter.disabled;"
+        ))
 
     def select_value(self, selector: str, value: str) -> None:
         def attempt(browser):
@@ -397,7 +403,7 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
                     return True
                 Select(control).select_by_value(value)
                 return True
-            except StaleElementReferenceException:
+            except (StaleElementReferenceException, NotImplementedError):
                 return False
 
         self.wait.until(attempt)
