@@ -152,7 +152,14 @@ def test_mobile_maps_explorer_opens_visible_map_workspace(driver, wait, base_url
     driver.find_element(By.CSS_SELECTOR, '#chapter-reader .reader-pane.is-active [data-verse="1"] .verse-text').click()
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
     wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "peek")
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
+    # The peek sheet slides up over the dock during its transition. Wait for
+    # the sheet to settle before clicking the dock so the click cannot land on
+    # the moving sheet instead of Explore.
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.querySelector('[data-study-companion]').getAnimations()"
+        ".every((animation) => animation.playState !== 'running');"
+    ))
+    page.click('[data-testid="app-dock-explore"]')
     wait.until(lambda _driver: _driver.execute_script(
         "return window.BHFStudyCompanion.getState().mode === 'explore';"
     ))
