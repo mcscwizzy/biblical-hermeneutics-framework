@@ -142,9 +142,89 @@
     };
   }
 
+  const DEFAULT_SCROLL_THRESHOLD_PX = 8;
+  const DEFAULT_TOP_THRESHOLD_PX = 16;
+
+  function detectScrollDirection(previous, current, threshold = DEFAULT_SCROLL_THRESHOLD_PX) {
+    const previousTop = Number(previous);
+    const currentTop = Number(current);
+    const thresholdPx = Number.isFinite(Number(threshold)) && Number(threshold) >= 0
+      ? Number(threshold)
+      : DEFAULT_SCROLL_THRESHOLD_PX;
+    if (!Number.isFinite(previousTop) || !Number.isFinite(currentTop)) {
+      return "none";
+    }
+    const delta = currentTop - previousTop;
+    if (delta >= thresholdPx && thresholdPx > 0) {
+      return "down";
+    }
+    if (delta <= -thresholdPx && thresholdPx > 0) {
+      return "up";
+    }
+    return "none";
+  }
+
+  function createScrollToolbarController(options = {}) {
+    const thresholdPx = Number.isFinite(Number(options.thresholdPx))
+      ? Math.max(0, Number(options.thresholdPx))
+      : DEFAULT_SCROLL_THRESHOLD_PX;
+    const topThresholdPx = Number.isFinite(Number(options.topThresholdPx))
+      ? Math.max(0, Number(options.topThresholdPx))
+      : DEFAULT_TOP_THRESHOLD_PX;
+    let anchor = 0;
+    let hidden = false;
+
+    function update(scrollTop, state = {}) {
+      const current = Math.max(0, Number(scrollTop) || 0);
+      if (current <= topThresholdPx) {
+        anchor = current;
+        hidden = false;
+        return hidden;
+      }
+      if (state.locked) {
+        anchor = current;
+        hidden = false;
+        return hidden;
+      }
+      const direction = detectScrollDirection(anchor, current, thresholdPx);
+      if (direction === "down") {
+        hidden = true;
+        anchor = current;
+      } else if (direction === "up") {
+        hidden = false;
+        anchor = current;
+      }
+      return hidden;
+    }
+
+    function reset() {
+      anchor = 0;
+      hidden = false;
+    }
+
+    function isHidden() {
+      return hidden;
+    }
+
+    function getAnchor() {
+      return anchor;
+    }
+
+    return {
+      update,
+      reset,
+      isHidden,
+      getAnchor,
+    };
+  }
+
   return {
     DEFAULT_MOVE_TOLERANCE_PX,
     DEFAULT_LONG_PRESS_MS,
+    DEFAULT_SCROLL_THRESHOLD_PX,
+    DEFAULT_TOP_THRESHOLD_PX,
+    detectScrollDirection,
+    createScrollToolbarController,
     createGestureTracker,
   };
 });

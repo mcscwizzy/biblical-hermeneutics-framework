@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v77";
+const CACHE_VERSION = "v78";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -18,7 +18,7 @@ const SHELL_ASSETS = [
 const STATIC_ASSETS = [
   // Versioned shell assets. Keep these aligned with templates/index.html,
   // templates/offline.html, the CSS @import list, and the web manifest.
-  "/static/style.css?v=20261224phase6f1",
+  "/static/style.css?v=20261225reader1",
   "/static/styles/theme.css?v=20261219brand1",
   "/static/styles/layout.css?v=20261219brand1",
   "/static/styles/workspace.css?v=20261219brand1",
@@ -26,7 +26,7 @@ const STATIC_ASSETS = [
   "/static/styles/utilities.css?v=20261221nav1",
   "/static/styles/companion.css?v=20261224phase6f1",
   "/static/styles/discoveries.css?v=20261219brand1",
-  "/static/styles/reader.css?v=20261219brand1",
+  "/static/styles/reader.css?v=20261225reader1",
   "/static/offline/db.js?v=20261219brand1",
   "/static/study-vault.js?v=20261219brand1",
   "/static/api/backend-routing.js?v=20260822a",
@@ -35,11 +35,12 @@ const STATIC_ASSETS = [
   "/static/htmx-study-panels.js?v=20261219personalstudy1",
   "/static/htmx-search.js?v=20261224safari1",
   "/static/reader-selection.js?v=20261219passagenav1",
-  "/static/reader-gesture.js?v=20261219passagenav1",
+  "/static/reader-gesture.js?v=20261225reader1",
+  "/static/reader-appearance.js?v=20261225reader1",
   "/static/reader-navigation.js?v=20261219passagenav1",
   "/static/theme-init.js?v=phase6d1",
   "/static/runtime-config.js?v=phase6d1",
-  "/static/htmx-lite.js?v=20261223sec1",
+  "/static/htmx-lite.js?v=20261225reader1",
   "/static/study-recommendations.js?v=20261007a",
   "/static/companion-context.js?v=20261218discoveryfix1",
   "/static/companion-context-controller.js?v=20261219research2",
@@ -88,6 +89,7 @@ const STATIC_ASSETS = [
   "/static/htmx-status.js",
   "/static/reader-selection.js",
   "/static/reader-gesture.js",
+  "/static/reader-appearance.js",
   "/static/reader-navigation.js",
   "/static/study-recommendations.js",
   "/static/companion-context.js",

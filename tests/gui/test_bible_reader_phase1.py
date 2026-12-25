@@ -609,9 +609,9 @@ def test_reader_stylesheet_loads_in_normal_navigation_and_offline_reload(driver,
 
     online = stylesheet_state(driver)
     assert online["readerMeasure"] == "68ch", online
-    assert any("v=20261219brand1" in name for name in online["readerCssResources"]), online
+    assert any("v=20261225reader1" in name for name in online["readerCssResources"]), online
     assert online["fontSize"] >= 16 and online["lineHeight"] / online["fontSize"] >= 1.7, online
-    assert any("v=20261223sec1" in name for name in online["readerScripts"]), online
+    assert any("v=20261225reader1" in name for name in online["readerScripts"]), online
 
     result = driver.execute_async_script(
         """
@@ -653,8 +653,8 @@ def test_reader_stylesheet_loads_in_normal_navigation_and_offline_reload(driver,
         offline = stylesheet_state(driver)
         assert offline["readerMeasure"] == "68ch", offline
         assert offline["readerCssResources"], offline
-        assert any("v=20261219brand1" in name for name in offline["readerCssResources"]), offline
-        assert any("v=20261223sec1" in name for name in offline["readerScripts"]), offline
+        assert any("v=20261225reader1" in name for name in offline["readerCssResources"]), offline
+        assert any("v=20261225reader1" in name for name in offline["readerScripts"]), offline
         assert offline["fontSize"] >= 16 and offline["lineHeight"] / offline["fontSize"] >= 1.7, offline
         screenshot_path = artifacts_dir / "bible-reader-phase1-offline.png"
         driver.save_screenshot(str(screenshot_path))

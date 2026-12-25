@@ -111,6 +111,10 @@ let pendingReaderLocation = null;
 let pendingReaderTabsPersistence = null;
 let wordStudyNavigationStack = [];
 let lastArchaeologyStudyAction = null;
+let readerMobileScrollController = null;
+let readerMobileChromeInitialized = false;
+let readerMobileChromePointerActive = false;
+let readerAppearanceDialogReturnFocus = null;
 const BHF_HTTP = window.BHFApi || {};
 const readerGestureTracker = window.BHFReaderGesture?.createGestureTracker
   ? window.BHFReaderGesture.createGestureTracker()
@@ -124,6 +128,8 @@ document.addEventListener("DOMContentLoaded", function () {
   initializeWorkspaceTabs();
   initializeAppNavigation();
   initializeReaderControlsSheet();
+  initializeReaderMobileChrome();
+  initializeReaderAppearance();
   initializeReader();
   initializeWorkspaceBridge();
 });
@@ -940,8 +946,8 @@ async function initializeReader() {
   const bookSelect = document.querySelector("[data-reader-book]");
   const chapterSelect = document.querySelector("[data-reader-chapter]");
   const translationSelect = document.querySelector("[data-reader-translation]");
-  const translationImportButton = document.querySelector(
-    "[data-reader-translation-import]",
+  const translationImportButtons = Array.from(
+    document.querySelectorAll("[data-reader-translation-import]"),
   );
   const reader = document.querySelector("#chapter-reader");
   if (!bookSelect || !chapterSelect || !reader) {
@@ -1133,8 +1139,14 @@ async function initializeReader() {
       }
     });
   }
-  if (translationImportButton) {
+  for (const translationImportButton of translationImportButtons) {
     translationImportButton.addEventListener("click", async () => {
+      const insideSettingsSheet = Boolean(
+        translationImportButton.closest("[data-reader-controls-sheet]"),
+      );
+      if (insideSettingsSheet) {
+        closeReaderControlsSheet();
+      }
       await openTranslationImportDialog();
     });
   }
@@ -2339,6 +2351,9 @@ function applyReaderMode(enabled, options = {}) {
   if (nextEnabled) {
     closeWorkspaceDrawer();
     closeReaderControlsSheet();
+    resetReaderMobileChrome();
+  } else {
+    updateReaderMobileChrome();
   }
   const toggles = document.querySelectorAll("[data-reader-mode-toggle]");
   for (const toggle of toggles) {
@@ -2504,7 +2519,10 @@ function initializeReaderControlsSheet() {
       trigger.classList.remove("is-active");
       trigger.setAttribute("aria-pressed", "false");
     });
-    if (readerControlsTrigger?.isConnected) {
+    const appearanceOpen = Boolean(
+      document.querySelector("[data-reader-appearance-dialog]")?.open,
+    );
+    if (readerControlsTrigger?.isConnected && !appearanceOpen) {
       readerControlsTrigger.focus();
     }
     readerControlsTrigger = null;
@@ -2554,6 +2572,539 @@ function closeReaderControlsSheet() {
     }
     readerControlsTrigger = null;
   }
+}
+
+function isReaderMobileViewport() {
+  if (typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(max-width: 680px)").matches;
+}
+
+function getReaderMobileScrollTop() {
+  return window.scrollY ?? document.documentElement.scrollTop ?? document.body.scrollTop ?? 0;
+}
+
+function readerSearchPanelOpen() {
+  return Boolean(
+    document.querySelector("[data-reader-search-panel]")?.classList.contains("is-open"),
+  );
+}
+
+function readerLibraryPanelOpen() {
+  return Boolean(
+    document.querySelector("[data-reader-tabs-panel]")?.classList.contains("is-open"),
+  );
+}
+
+function readerMobileChromeLocked() {
+  if (readerMobileChromePointerActive) {
+    return true;
+  }
+  if (readerSearchPanelOpen() || readerLibraryPanelOpen()) {
+    return true;
+  }
+  const searchResults = document.querySelector("#reader-search-results");
+  if (searchResults && !searchResults.hidden) {
+    return true;
+  }
+  if (document.querySelector("[data-reader-appearance-dialog]")?.open) {
+    return true;
+  }
+  if (document.querySelector("[data-reader-controls-sheet]")?.open) {
+    return true;
+  }
+  if (document.body.classList.contains("translation-selector-open")) {
+    return true;
+  }
+  const activeElement = document.activeElement;
+  if (
+    activeElement?.closest?.(
+      ".reader-page > .header, .reader-toolbar, [data-reader-search-panel], [data-reader-tabs-panel], [data-reader-appearance-dialog], [data-reader-controls-sheet], [data-translation-selector]",
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function updateReaderMobileChrome() {
+  if (document.body.classList.contains("reader-mode") || !isReaderMobileViewport()) {
+    document.body.classList.remove("reader-mobile-chrome-hidden");
+    readerMobileScrollController?.reset();
+    return;
+  }
+  if (!readerMobileScrollController) {
+    readerMobileScrollController = window.BHFReaderGesture?.createScrollToolbarController?.() || {
+      update: () => false,
+      reset: () => {},
+      isHidden: () => false,
+    };
+  }
+  const locked = readerMobileChromeLocked();
+  const hidden = readerMobileScrollController.update(getReaderMobileScrollTop(), {locked});
+  document.body.classList.toggle(
+    "reader-mobile-chrome-hidden",
+    Boolean(hidden) && !locked,
+  );
+}
+
+function resetReaderMobileChrome() {
+  readerMobileChromePointerActive = false;
+  closeReaderSearchPanel();
+  closeReaderLibraryPanel();
+  document.body.classList.remove("reader-mobile-chrome-hidden");
+  readerMobileScrollController?.reset();
+}
+
+function closeReaderSearchPanel() {
+  const panel = document.querySelector("[data-reader-search-panel]");
+  const toggle = document.querySelector("[data-reader-search-toggle]");
+  panel?.classList.remove("is-open");
+  toggle?.setAttribute("aria-expanded", "false");
+  toggle?.classList.remove("is-active");
+  updateReaderMobileChrome();
+}
+
+function openReaderSearchPanel() {
+  closeReaderLibraryPanel();
+  const panel = document.querySelector("[data-reader-search-panel]");
+  const toggle = document.querySelector("[data-reader-search-toggle]");
+  if (!panel) {
+    return;
+  }
+  panel.classList.add("is-open");
+  toggle?.setAttribute("aria-expanded", "true");
+  toggle?.classList.add("is-active");
+  panel.querySelector("input")?.focus({preventScroll: true});
+  updateReaderMobileChrome();
+}
+
+function closeReaderLibraryPanel() {
+  const panel = document.querySelector("[data-reader-tabs-panel]");
+  const toggle = document.querySelector("[data-reader-tabs-toggle]");
+  panel?.classList.remove("is-open");
+  toggle?.setAttribute("aria-expanded", "false");
+  toggle?.classList.remove("is-active");
+  updateReaderMobileChrome();
+}
+
+function openReaderLibraryPanel() {
+  closeReaderSearchPanel();
+  const panel = document.querySelector("[data-reader-tabs-panel]");
+  const toggle = document.querySelector("[data-reader-tabs-toggle]");
+  if (!panel) {
+    return;
+  }
+  panel.classList.add("is-open");
+  toggle?.setAttribute("aria-expanded", "true");
+  toggle?.classList.add("is-active");
+  panel.querySelector("[data-reader-tabs-close]")?.focus({preventScroll: true});
+  updateReaderMobileChrome();
+}
+
+function initializeReaderMobileChrome() {
+  if (readerMobileChromeInitialized) {
+    return;
+  }
+  readerMobileChromeInitialized = true;
+  const searchToggle = document.querySelector("[data-reader-search-toggle]");
+  const searchPanel = document.querySelector("[data-reader-search-panel]");
+  const tabsToggle = document.querySelector("[data-reader-tabs-toggle]");
+  const libraryPanel = document.querySelector("[data-reader-tabs-panel]");
+
+  searchToggle?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!isReaderMobileViewport()) {
+      searchPanel?.querySelector("input")?.focus();
+      return;
+    }
+    if (readerSearchPanelOpen()) {
+      closeReaderSearchPanel();
+    } else {
+      openReaderSearchPanel();
+    }
+  });
+
+  tabsToggle?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!isReaderMobileViewport()) {
+      return;
+    }
+    if (readerLibraryPanelOpen()) {
+      closeReaderLibraryPanel();
+    } else {
+      openReaderLibraryPanel();
+    }
+  });
+
+  libraryPanel?.addEventListener("click", (event) => {
+    if (event.target.closest("[data-reader-tabs-close]")) {
+      event.preventDefault();
+      closeReaderLibraryPanel();
+      return;
+    }
+    if (
+      event.target.closest(
+        "[data-reader-tab-select], [data-reader-tab-close], [data-reader-new-tab], .reader-recent-item",
+      )
+    ) {
+      window.setTimeout(() => {
+        if (isReaderMobileViewport()) {
+          closeReaderLibraryPanel();
+        }
+      }, 0);
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!isReaderMobileViewport()) {
+      return;
+    }
+    const target = event.target;
+    if (
+      readerSearchPanelOpen()
+      && !target.closest?.("[data-reader-search-panel], [data-reader-search-toggle]")
+    ) {
+      closeReaderSearchPanel();
+    }
+    if (
+      readerLibraryPanelOpen()
+      && !target.closest?.("[data-reader-tabs-panel], [data-reader-tabs-toggle]")
+    ) {
+      closeReaderLibraryPanel();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") {
+      return;
+    }
+    if (document.querySelector("[data-reader-appearance-dialog]")?.open) {
+      return;
+    }
+    if (readerLibraryPanelOpen()) {
+      event.preventDefault();
+      closeReaderLibraryPanel();
+      tabsToggle?.focus?.({preventScroll: true});
+      return;
+    }
+    if (readerSearchPanelOpen()) {
+      event.preventDefault();
+      closeReaderSearchPanel();
+      searchToggle?.focus?.({preventScroll: true});
+    }
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (
+      event.target.closest?.(
+        ".reader-page > .header, .reader-toolbar, [data-reader-search-panel], [data-reader-tabs-panel], [data-reader-appearance-dialog]",
+      )
+    ) {
+      updateReaderMobileChrome();
+    }
+  });
+  document.addEventListener("focusout", () => {
+    window.setTimeout(updateReaderMobileChrome, 0);
+  });
+
+  const isChromeTarget = (target) => Boolean(
+    target?.closest?.(
+      ".reader-page > .header, .reader-toolbar, [data-reader-search-panel], [data-reader-tabs-panel]",
+    ),
+  );
+  document.addEventListener("pointerdown", (event) => {
+    if (isChromeTarget(event.target)) {
+      readerMobileChromePointerActive = true;
+      updateReaderMobileChrome();
+    }
+  }, {capture: true, passive: true});
+  const releaseChromePointer = () => {
+    if (!readerMobileChromePointerActive) {
+      return;
+    }
+    readerMobileChromePointerActive = false;
+    updateReaderMobileChrome();
+  };
+  window.addEventListener("pointerup", releaseChromePointer, {passive: true});
+  window.addEventListener("pointercancel", releaseChromePointer, {passive: true});
+
+  window.addEventListener("scroll", updateReaderMobileChrome, {passive: true});
+  window.addEventListener("resize", () => {
+    if (!isReaderMobileViewport()) {
+      closeReaderSearchPanel();
+      closeReaderLibraryPanel();
+    }
+    updateReaderMobileChrome();
+  });
+  updateReaderMobileChrome();
+}
+
+function captureVisibleReaderAppearanceAnchor() {
+  const reader = activeReaderPane() || document.querySelector("#chapter-reader");
+  const viewport = readerReadingViewport(reader);
+  if (!reader || !viewport) {
+    return null;
+  }
+  let closest = null;
+  let closestDistance = Number.POSITIVE_INFINITY;
+  for (const verse of reader.querySelectorAll("[data-verse]")) {
+    const rect = verse.getBoundingClientRect();
+    if (rect.bottom <= viewport.top || rect.top >= viewport.bottom || rect.height <= 0) {
+      continue;
+    }
+    const verseNumber = Number(verse.dataset.verse || 0);
+    if (!verseNumber) {
+      continue;
+    }
+    const ratio = Math.min(0.95, Math.max(0.05, (viewport.line - rect.top) / rect.height));
+    if (rect.top <= viewport.line && viewport.line <= rect.bottom) {
+      return {verse: verseNumber, ratio};
+    }
+    const distance = Math.min(
+      Math.abs(rect.top - viewport.line),
+      Math.abs(rect.bottom - viewport.line),
+    );
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closest = {verse: verseNumber, ratio};
+    }
+  }
+  return closest;
+}
+
+function restoreReaderAppearanceAnchor(anchor) {
+  if (!anchor?.verse) {
+    return;
+  }
+  const reader = activeReaderPane() || document.querySelector("#chapter-reader");
+  const verse = reader?.querySelector(`[data-verse="${String(anchor.verse)}"]`);
+  const viewport = readerReadingViewport(reader);
+  if (!reader || !verse || !viewport) {
+    return;
+  }
+  const rect = verse.getBoundingClientRect();
+  const targetTop = viewport.line - rect.height * anchor.ratio;
+  const delta = rect.top - targetTop;
+  if (Math.abs(delta) < 0.5) {
+    return;
+  }
+  if (viewport.internallyScrolling) {
+    reader.scrollTop += delta;
+  } else if (typeof window.scrollBy === "function") {
+    window.scrollBy(0, delta);
+  }
+}
+
+function currentReaderAppearancePreferences() {
+  const api = window.BHFReaderAppearance;
+  if (api?.readPreferences) {
+    return api.readPreferences(window.localStorage);
+  }
+  return {font: "classic-serif", fontSize: 18, lineHeight: 1.8};
+}
+
+function syncReaderAppearanceControls(preferences) {
+  const api = window.BHFReaderAppearance;
+  const normalized = api?.normalizePreferences
+    ? api.normalizePreferences(preferences)
+    : preferences;
+  for (const input of document.querySelectorAll("[data-reader-appearance-font]")) {
+    input.checked = input.value === normalized.font;
+  }
+  const fontSizeInput = document.querySelector("[data-reader-appearance-font-size]");
+  if (fontSizeInput) {
+    fontSizeInput.value = String(normalized.fontSize);
+  }
+  const lineHeightInput = document.querySelector("[data-reader-appearance-line-height]");
+  if (lineHeightInput) {
+    lineHeightInput.value = String(normalized.lineHeight);
+  }
+  const fontSizeOutput = document.querySelector("[data-reader-appearance-font-size-value]");
+  if (fontSizeOutput) {
+    fontSizeOutput.textContent = `${normalized.fontSize} px`;
+  }
+  const lineHeightOutput = document.querySelector("[data-reader-appearance-line-height-value]");
+  if (lineHeightOutput) {
+    lineHeightOutput.textContent = String(Number(Number(normalized.lineHeight).toFixed(2)));
+  }
+  const summary = api?.preferenceSummary
+    ? api.preferenceSummary(normalized)
+    : `${normalized.font} · ${normalized.fontSize} px · ${normalized.lineHeight}`;
+  for (const status of document.querySelectorAll("[data-reader-appearance-status]")) {
+    status.textContent = summary;
+  }
+}
+
+function applyReaderAppearanceWithPosition(preferences) {
+  const api = window.BHFReaderAppearance;
+  if (!api?.applyPreferences) {
+    return preferences;
+  }
+  const anchor = captureVisibleReaderAppearanceAnchor();
+  const normalized = api.applyPreferences(preferences, document.documentElement);
+  restoreReaderAppearanceAnchor(anchor);
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => restoreReaderAppearanceAnchor(anchor));
+  }
+  syncReaderAppearanceControls(normalized);
+  return normalized;
+}
+
+function updateReaderAppearanceFromControls() {
+  const api = window.BHFReaderAppearance;
+  if (!api?.savePreferences) {
+    return;
+  }
+  const selectedFont = document.querySelector("[data-reader-appearance-font]:checked");
+  const fontSizeInput = document.querySelector("[data-reader-appearance-font-size]");
+  const lineHeightInput = document.querySelector("[data-reader-appearance-line-height]");
+  const preferences = {
+    font: selectedFont?.value || "classic-serif",
+    fontSize: Number(fontSizeInput?.value ?? 18),
+    lineHeight: Number(lineHeightInput?.value ?? 1.8),
+  };
+  const normalized = api.savePreferences(preferences, window.localStorage);
+  applyReaderAppearanceWithPosition(normalized);
+}
+
+function resetReaderAppearancePreferences() {
+  const api = window.BHFReaderAppearance;
+  if (!api?.resetPreferences) {
+    return;
+  }
+  const anchor = captureVisibleReaderAppearanceAnchor();
+  const defaults = api.resetPreferences(window.localStorage, document.documentElement);
+  restoreReaderAppearanceAnchor(anchor);
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => restoreReaderAppearanceAnchor(anchor));
+  }
+  syncReaderAppearanceControls(defaults);
+}
+
+function finishReaderAppearanceDialogClose() {
+  document.body.classList.remove("reader-appearance-open");
+  for (const toggle of document.querySelectorAll("[data-reader-appearance-toggle]")) {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.classList.remove("is-active");
+  }
+  const opener = readerAppearanceDialogReturnFocus;
+  const usableOpener = opener?.isConnected
+    && !opener.closest?.("[data-reader-controls-sheet]:not([open])")
+    ? opener
+    : null;
+  const fallback = Array.from(
+    document.querySelectorAll("[data-reader-appearance-toggle], [data-reader-controls-trigger]"),
+  ).find((candidate) => candidate?.isConnected && candidate.getClientRects().length > 0);
+  readerAppearanceDialogReturnFocus = null;
+  (usableOpener || fallback)?.focus?.({preventScroll: true});
+  updateReaderMobileChrome();
+}
+
+function openReaderAppearanceDialog(opener) {
+  const dialog = document.querySelector("[data-reader-appearance-dialog]");
+  if (!dialog) {
+    return;
+  }
+  if (opener?.closest?.("[data-reader-controls-sheet]")) {
+    closeReaderControlsSheet();
+  }
+  readerAppearanceDialogReturnFocus = opener || document.activeElement;
+  syncReaderAppearanceControls(currentReaderAppearancePreferences());
+  if (dialog.open) {
+    return;
+  }
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+    document.body.classList.add("reader-appearance-open");
+  }
+  for (const toggle of document.querySelectorAll("[data-reader-appearance-toggle]")) {
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.classList.add("is-active");
+  }
+  const selectedFont = dialog.querySelector("[data-reader-appearance-font]:checked");
+  (selectedFont || dialog.querySelector("[data-reader-appearance-close]"))?.focus?.();
+  updateReaderMobileChrome();
+}
+
+function closeReaderAppearanceDialog() {
+  const dialog = document.querySelector("[data-reader-appearance-dialog]");
+  if (!dialog) {
+    return;
+  }
+  const isOpen = Boolean(dialog.open || dialog.hasAttribute("open"));
+  if (!isOpen) {
+    return;
+  }
+  if (typeof dialog.close === "function" && dialog.open) {
+    dialog.close();
+  } else {
+    dialog.removeAttribute("open");
+    finishReaderAppearanceDialogClose();
+  }
+}
+
+function initializeReaderAppearance() {
+  const dialog = document.querySelector("[data-reader-appearance-dialog]");
+  if (!dialog || dialog.dataset.readerAppearanceReady === "true") {
+    return;
+  }
+  dialog.dataset.readerAppearanceReady = "true";
+  const initial = currentReaderAppearancePreferences();
+  window.BHFReaderAppearance?.applyPreferences?.(initial, document.documentElement);
+  syncReaderAppearanceControls(initial);
+  for (const toggle of document.querySelectorAll("[data-reader-appearance-toggle]")) {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.addEventListener("click", (event) => {
+      event.preventDefault();
+      openReaderAppearanceDialog(toggle);
+    });
+  }
+  for (const opener of document.querySelectorAll("[data-reader-appearance-open]")) {
+    opener.addEventListener("click", (event) => {
+      event.preventDefault();
+      openReaderAppearanceDialog(opener);
+    });
+  }
+  for (const input of document.querySelectorAll("[data-reader-appearance-font]")) {
+    input.addEventListener("change", () => {
+      if (input.checked) {
+        updateReaderAppearanceFromControls();
+      }
+    });
+  }
+  document.querySelector("[data-reader-appearance-font-size]")?.addEventListener(
+    "input",
+    updateReaderAppearanceFromControls,
+  );
+  document.querySelector("[data-reader-appearance-line-height]")?.addEventListener(
+    "input",
+    updateReaderAppearanceFromControls,
+  );
+  document.querySelector("[data-reader-appearance-reset]")?.addEventListener(
+    "click",
+    resetReaderAppearancePreferences,
+  );
+  for (const close of dialog.querySelectorAll(
+    "[data-reader-appearance-close], [data-reader-appearance-done]",
+  )) {
+    close.addEventListener("click", closeReaderAppearanceDialog);
+  }
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeReaderAppearanceDialog();
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      closeReaderAppearanceDialog();
+    }
+  });
+  dialog.addEventListener("close", finishReaderAppearanceDialogClose);
 }
 
 function workspaceTabsForSection(sectionId) {
