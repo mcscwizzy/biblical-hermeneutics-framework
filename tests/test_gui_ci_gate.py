@@ -17,6 +17,9 @@ RETIRED_SELENIUM_CASES = {
     "tests/gui/ne11d1/test_ui07_reader_first.py": (
         "test_enabled_narrative_hub_keeps_context_summaries_and_reader_state"
     ),
+    "tests/gui/ne11d1/test_ed1c_additional_records.py": (
+        "test_kephale_record_is_discoverable_through_canonical_research_navigation"
+    ),
 }
 PLAYWRIGHT_REPLACEMENTS = {
     "tests/playwright/test_phase5d4_unified_navigation.py": (
@@ -30,6 +33,9 @@ PLAYWRIGHT_REPLACEMENTS = {
     ),
     "tests/playwright/test_ui07_reader_first.py": (
         "test_enabled_narrative_hub_keeps_context_summaries_and_reader_state"
+    ),
+    "tests/playwright/test_ed1c_additional_records.py": (
+        "test_kephale_record_is_discoverable_through_canonical_research_navigation"
     ),
 }
 

@@ -21,6 +21,7 @@ Reviewed failed GitHub Actions runs for PRs #119, #122, and #123, the
 | `tests/gui/test_study_companion.py::test_mobile_maps_explorer_opens_visible_map_workspace` | Full Release Regression run 51815018124 | Test synchronization defect: peek sheet transition covered the Explore dock button | Explicit animation-idle wait plus Playwright actionability; application behavior was correct |
 | `tests/gui/ne11d1/test_ne11d3_journeys.py::test_narrative_explorer_discovery_and_focused_category_history` | Full Release Regression run 51730592146 | Test synchronization defect: asynchronous overview content shifted the Dig Deeper card before the click | Explicit overview-settled state wait before clicking Dig Deeper; PR #119 also fixed a defensive stale router view |
 | `tests/gui/ne11d1/test_ui07_reader_first.py::test_enabled_narrative_hub_keeps_context_summaries_and_reader_state` | Full Release Regression run 51730592146 | Test synchronization defect: mobile breakpoint transition had not reached `full` and finished animating | Explicit history, state, and animation waits; Playwright actionability checks |
+| `tests/gui/ne11d1/test_ed1c_additional_records.py::test_kephale_record_is_discoverable_through_canonical_research_navigation` (mobile parameterization) | GUI workflow run 51860332566 on PR #124 | Test synchronization defect: stale element reference at line 106 because the canonical browser re-rendered the result card after the detail request replaced the retained Selenium element | Locator-based Playwright assertions re-resolve the result card after each render; both desktop and mobile parameterizations migrated |
 
 Other audited failures (not in this migration scope):
 
@@ -36,6 +37,7 @@ Other audited failures (not in this migration scope):
 | `tests/gui/test_study_companion.py::test_mobile_maps_explorer_opens_visible_map_workspace` | `tests/playwright/test_study_companion.py::test_mobile_maps_explorer_opens_visible_map_workspace` | Preserves 390×844 viewport, verse selection/peek state, animation-idle dock wait, Explore mode/study state, Research Library load and `aria-busy=false`, Biblical Geography collection navigation to the maps workspace, `data-companion-state=full`, and closed-state assertion. |
 | `tests/gui/ne11d1/test_ne11d3_journeys.py::test_narrative_explorer_discovery_and_focused_category_history` | `tests/playwright/test_ne11d3_journeys.py::test_narrative_explorer_discovery_and_focused_category_history` | Preserves 1440×1400 and 390×844 viewports, Genesis 1 selection, companion context/trails/editorial-preview settle wait, six category cards, absence of overview items and "Current passage" text, header `aria-label`, Follow a Connection text, focused category history forward navigation, return-to-passage reference, overflow check, and all three screenshots (`ui03-discovery-desktop.png`, `ui03-connections-desktop.png`, `ui03-discovery-mobile.png`). |
 | `tests/gui/ne11d1/test_ui07_reader_first.py::test_enabled_narrative_hub_keeps_context_summaries_and_reader_state` | `tests/playwright/test_ui07_reader_first.py::test_enabled_narrative_hub_keeps_context_summaries_and_reader_state` | Preserves the full Jonah 1:17 companion journey, mocked companion-context assertions, five context topic buttons, historical lead metadata, qualification/caution text exclusions, projection/context request counts, selection history back/forward checks, all six categories, follow-connection route to Matthew 12:40 and return, canonical search, mobile 390×844 full-sheet state and animation wait, contrast ratios ≥ 4.5, overflow checks, and the optional `BHF_UI07_CAPTURE_SCREENSHOTS=1` screenshot captures (`after-overview-desktop.png`, `after-understand-passage-desktop.png`, `after-overview-mobile-390.png`, `after-understand-passage-mobile-390.png`). |
+| `tests/gui/ne11d1/test_ed1c_additional_records.py::test_kephale_record_is_discoverable_through_canonical_research_navigation` (desktop `1440×1200` and mobile `390×844` parameterizations) | `tests/playwright/test_ed1c_additional_records.py::test_kephale_record_is_discoverable_through_canonical_research_navigation` | Preserves both parameterizations, 1 Corinthians 11:3 selection, peek-to-study expansion, Narrative Explorer open with fetch diagnostics, absence of `button[data-narrative-focus-id="item:ckl:1-corinthians#claim:1cor-kephale"]` in the overview, back-to-overview navigation, Canonical Knowledge search for “Kephale”, `1-corinthians` result and detail open, CKL API assertions for `1cor-kephale` (type, claim text, anchor, certainty, dispute status, source IDs `bdag`/`thiselton-1cor`), source-card title parity, viewport/overflow/detail bounds checks, the `ED1C_READER_ACCEPTANCE_<label>` report line, and all four screenshots (`ed1c-kephale-desktop-overview.png`, `ed1c-kephale-desktop-canonical-detail.png`, `ed1c-kephale-mobile-overview.png`, `ed1c-kephale-mobile-canonical-detail.png`). Result cards are addressed with locators instead of retained element references, so the post-detail re-render cannot cause a stale element failure. |
 
 ## Remaining Selenium coverage
 
@@ -45,6 +47,7 @@ The remaining tests in the source modules stay in Selenium:
 - The rest of `tests/gui/test_study_companion.py`.
 - The rest of `tests/gui/ne11d1/test_ne11d3_journeys.py`.
 - `tests/gui/ne11d1/test_ui07_reader_first.py` had no other tests and was removed after its single case was retired; no other test module imported it.
+- `tests/gui/ne11d1/test_ed1c_additional_records.py` had no other tests and was removed after its single case (both parameterizations) was retired; no other test module imported it.
 
 ## Verification
 
@@ -65,6 +68,23 @@ Playwright/WebKit suites ran locally on branch `test/playwright-gui-migration`
 | Workflow contract tests (`tests/test_gui_ci_gate.py`, `tests/test_release_management_workflows.py`, `tests/test_full_release_regression_workflow.py`) | **16 passed** in 0.40 s |
 | Failure diagnostics check (intentional failing scratch test; removed after check) | Screenshot, browser trace ZIP, and diagnostics log with console/network sections written to `BHF_GUI_ARTIFACTS_DIR` |
 
+### Follow-up verification: ED-1C Kephale research navigation
+
+The ED-1C case was migrated after PR #124 failed in GUI workflow run
+51860332566 on the mobile parameterization. Both parameterizations pass in the
+Playwright suite:
+
+| Check | Result |
+| --- | --- |
+| ED-1C Playwright test, five consecutive runs (`tests/playwright/test_ed1c_additional_records.py`) | **2 passed** in each run: 11.87 s, 10.43 s, 10.11 s, 10.48 s, 10.69 s |
+| Screenshot captures across the five runs | All four screenshots written in every run: `ed1c-kephale-desktop-overview.png`, `ed1c-kephale-desktop-canonical-detail.png`, `ed1c-kephale-mobile-overview.png`, `ed1c-kephale-mobile-canonical-detail.png` |
+| Full Playwright Chromium suite (`python -m pytest -q tests/playwright`) | **6 passed** in 37.95 s |
+| Workflow contract tests (`tests/test_gui_ci_gate.py`, `tests/test_release_management_workflows.py`) | **12 passed** in 0.32 s |
+
+The migration changed no workflow, branch protection, release gate, or CKL
+research data. `tests/gui/ne11d1/test_ed1c_additional_records.py` had no other
+tests and was removed; no other module imported it.
+
 ### Before-and-after execution times
 
 | Measurement | Before | After |
@@ -80,11 +100,13 @@ on the first run in the PR #122 worktree.
 
 ### Migrated test count and assertion parity
 
-- **Retired Selenium cases:** 4.
-- **Playwright replacements:** 4, one-for-one, with the full assertion and
+- **Retired Selenium cases:** 5 test functions (the ED-1C case keeps both its
+  desktop and mobile parameterizations in the Playwright replacement).
+- **Playwright replacements:** 5, one-for-one, with the full assertion and
   journey parity listed in the table above.
-- **Playwright Chromium tests added:** 4 (one per migrated case; no extra
-  duplicate Selenium coverage remains).
+- **Playwright Chromium tests added:** 5 test functions (6 collected cases
+  including the desktop and mobile ED-1C parameterizations; no extra duplicate
+  Selenium coverage remains).
 - **New workflow coverage:** mandatory `gui` job installs Playwright Chromium,
   runs `tests/playwright`, writes
   `tests/gui/artifacts/playwright/junit.xml`, and uploads failure artifacts
@@ -115,9 +137,10 @@ on the first run in the PR #122 worktree.
 
 ### Retirement decision
 
-The four Selenium cases are retired because each replacement preserves its
+The five Selenium cases are retired because each replacement preserves its
 assertions, journeys, viewports, and screenshots; each passed five consecutive
-CI-equivalent runs; the representative journey passed against both `preview`
-and PR #122; WebKit acceptance and workflow contract tests passed; and the
-remaining Selenium GUI suite passed locally. Merge and deployment remain for
-owner review and approval.
+CI-equivalent runs (the ED-1C desktop and mobile cases passed five consecutive
+local runs of 10.1–11.9 s each); the representative journey passed against both
+`preview` and PR #122; WebKit acceptance and workflow contract tests passed;
+and the remaining Selenium GUI suite passed locally. Merge and deployment
+remain for owner review and approval.
