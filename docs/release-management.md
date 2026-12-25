@@ -60,10 +60,8 @@ directly for `master` PRs, and preview workflows do not run for `master` PRs.
 `Production release gate` is the fail-closed required status check for
 `master`. It always runs and checks the result of every mandatory release job.
 It passes only when every job result is exactly `success`. A failure,
-cancellation, skip, missing result, or malformed result data fails the gate.
-
-The gate does not deploy production. Production deployment stays manual and
-owner-controlled.
+cancellation, skip, missing result, or malformed result data fails the gate.The gate itself does not deploy production. It permits an approved merge into
+protected `master`; Vercel then deploys the merged commit automatically.
 
 ## Branch protection
 
@@ -86,8 +84,10 @@ enter the normal promotion path.
 ## Vercel deployments
 
 Vercel keeps automatic preview deployments for branches, including `preview`.
-`vercel.json` keeps automatic deployment for `master` disabled. Production
-deployments are manual and owner-controlled; no CI workflow deploys production.
+`vercel.json` enables automatic production deployment for `master`. The
+protected `master` branch must pass the Production release gate before merge.
+Vercel builds and deploys the merged commit through its Git integration.
+No GitHub Actions workflow deploys production or requires Vercel credentials.
 
 ## Verification
 
