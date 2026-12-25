@@ -166,7 +166,7 @@ def test_webkit_dig_deeper_shows_john_10_34_naked_bible_research(
             assert "Public Beta" in discovery_text
             assert "AI-Assisted" in discovery_text
             assert "Not Formally Reviewed" in discovery_text
-            assert "Transcript reuse permission is not verified" in discovery_text
+            assert "Transcript reuse permission is not verified" not in discovery_text
             assert "Some Research Sources Are Unavailable" not in discovery_text
 
             _assert_no_security_or_script_errors(errors)
@@ -191,7 +191,9 @@ def test_webkit_research_library_discovers_naked_bible_records_for_john_10_34(
             assert any(EPISODE_109 in text for text in record_texts)
             assert any(EPISODE_349 in text for text in record_texts)
             assert sum("Naked Bible" in text for text in record_texts) >= 2
-            assert any("not formally reviewed scholarship" in text for text in record_texts)
+            assert any("AI-assisted public beta · not formally reviewed scholarship" in text for text in record_texts)
+            assert all("Transcript reuse permission is not verified" not in text for text in record_texts)
+            assert all("Public beta research: AI-assisted observation drafted" not in text for text in record_texts)
 
             viewport = page.viewport_size
             library_box = page.locator(".unified-research-library").bounding_box()
@@ -371,8 +373,8 @@ def test_webkit_existing_pwa_upgrade_preserves_api_cache_and_personal_data(
             page.wait_for_function(
                 """async () => {
                   const keys = await caches.keys();
-                  return keys.includes('bhf-shell-v76')
-                    && keys.includes('bhf-static-v76')
+                  return keys.includes('bhf-shell-v77')
+                    && keys.includes('bhf-static-v77')
                     && !keys.includes('bhf-shell-v75')
                     && !keys.includes('bhf-static-v75');
                 }""",
@@ -385,9 +387,9 @@ def test_webkit_existing_pwa_upgrade_preserves_api_cache_and_personal_data(
                   const preservedApi = await apiCache.match(
                     new Request(new URL('/api/translations/installed', location.origin))
                   );
-                  const staticCache = await caches.open('bhf-static-v76');
+                  const staticCache = await caches.open('bhf-static-v77');
                   const refreshedScript = await staticCache.match(
-                    new Request(new URL('/static/study-companion.js?v=20261224safari1', location.origin))
+                    new Request(new URL('/static/study-companion.js?v=20261224phase6f1', location.origin))
                   );
                   const notes = await window.BHFOfflineDB.allNotes();
                   return {

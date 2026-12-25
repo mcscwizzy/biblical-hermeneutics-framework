@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v76";
+const CACHE_VERSION = "v77";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -18,13 +18,13 @@ const SHELL_ASSETS = [
 const STATIC_ASSETS = [
   // Versioned shell assets. Keep these aligned with templates/index.html,
   // templates/offline.html, the CSS @import list, and the web manifest.
-  "/static/style.css?v=20261224safari1",
+  "/static/style.css?v=20261224phase6f1",
   "/static/styles/theme.css?v=20261219brand1",
   "/static/styles/layout.css?v=20261219brand1",
   "/static/styles/workspace.css?v=20261219brand1",
   "/static/styles/maps.css?v=20260813b",
   "/static/styles/utilities.css?v=20261221nav1",
-  "/static/styles/companion.css?v=20261224safari1",
+  "/static/styles/companion.css?v=20261224phase6f1",
   "/static/styles/discoveries.css?v=20261219brand1",
   "/static/styles/reader.css?v=20261219brand1",
   "/static/offline/db.js?v=20261219brand1",
@@ -49,13 +49,13 @@ const STATIC_ASSETS = [
   "/static/companion-sheet.js?v=20260811c",
   "/static/narrative-presentation-policy.js?v=20261116ed7b",
   "/static/narrative-explorer.js?v=20261224safari1",
-  "/static/unified-research-library.js?v=20261224safari1",
+  "/static/unified-research-library.js?v=20261224phase6f1",
   "/static/research-trail-reader.js?v=20261224safari1",
   "/static/resource-router.js?v=20261224safari1",
-  "/static/companion-discoveries.js?v=20261224safari1",
+  "/static/companion-discoveries.js?v=20261224phase6f1",
   "/static/companion-locations.js?v=20261026a",
   "/static/companion-places-locations.js?v=20261221nav1",
-  "/static/study-companion.js?v=20261224safari1",
+  "/static/study-companion.js?v=20261224phase6f1",
   "/static/commentary.js?v=20261030a",
   "/static/pwa.js?v=20260806a",
   "/static/maps/MapPanel.js?v=20260813b",

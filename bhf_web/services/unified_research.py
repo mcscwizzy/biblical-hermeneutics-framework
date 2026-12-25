@@ -357,8 +357,8 @@ class UnifiedResearchService:
         elif collection in COLLECTIONS:
             records = [record for record in records if record.get("collection") == collection]
 
-        query_spans = standard_reference_spans(search_text) if search_text else ()
-        reference_spans = standard_reference_spans(reference_text) if reference_text else ()
+        query_spans = _filter_reference_spans(search_text) if search_text else ()
+        reference_spans = _filter_reference_spans(reference_text) if reference_text else ()
         base_matches = []
         for record in records:
             record_spans = (
@@ -908,11 +908,31 @@ def _normalize_sources(values: Any) -> list[dict[str, Any]]:
     return result
 
 
+def _filter_reference_spans(reference: str) -> tuple[Any, ...]:
+    """Parse a reference filter, including comma-separated verse selections."""
+    text = str(reference or "").strip()
+    if not text:
+        return ()
+    spans = standard_reference_spans(text)
+    if spans:
+        return spans
+    match = re.match(r"^(.+?)\s+(\d+)\s*:\s*(.+)$", text)
+    if not match:
+        return ()
+    book_chapter = f"{match.group(1)} {match.group(2)}"
+    combined: list[Any] = []
+    for part in re.split(r"[,;]", match.group(3)):
+        candidate = part.strip()
+        if candidate:
+            combined.extend(standard_reference_spans(f"{book_chapter}:{candidate}"))
+    return tuple(combined)
+
+
 def _record_reference_spans(record: Mapping[str, Any]) -> tuple[Any, ...]:
     spans: list[Any] = []
     for anchor in record.get("references", []):
         ref = anchor.get("reference") if isinstance(anchor, Mapping) else anchor
-        spans.extend(standard_reference_spans(str(ref or "")))
+        spans.extend(_filter_reference_spans(str(ref or "")))
     return tuple(spans)
 
 
@@ -958,7 +978,7 @@ def _matches_reference_filter(
         return True
     if reference_spans is None:
         try:
-            reference_spans = standard_reference_spans(reference)
+            reference_spans = _filter_reference_spans(reference)
         except (TypeError, ValueError):
             return False
     if not reference_spans:

@@ -176,8 +176,8 @@ def test_community_beta_dig_deeper_labels_and_existing_public_beta_access(
     review_text = driver.find_element(By.CSS_SELECTOR, review_entry).text.lower()
     assert "community review · ai-assisted · not formally reviewed" in review_text
     assert "disputed association · not formally reviewed" in review_text
-    assert "previously withheld from the public beta" in review_text
-    assert "transcript reuse permission is not verified" in review_text
+    assert "previously withheld from the public beta" not in review_text
+    assert "transcript reuse permission is not verified" not in review_text
 
     review_detail = _open_discovery_detail(
         driver, wait, review_entry, "Naked Bible 004: Baptism: Contradictions in Creeds Part 3",
@@ -270,8 +270,8 @@ def test_research_library_review_filter_and_community_beta_trails(
     metas = [item.find_element(By.CSS_SELECTOR, ".unified-research-meta").text for item in records]
     assert all("AI-assisted community review · not formally reviewed scholarship" in meta for meta in metas)
     assert all("AI-assisted public beta" not in meta for meta in metas)
-    notices = [item.find_element(By.CSS_SELECTOR, ".unified-research-draft").text for item in records]
-    assert all("Community review research · AI-assisted · not formally reviewed scholarship" in notice for notice in notices)
+    assert all(not item.find_elements(By.CSS_SELECTOR, ".unified-research-draft") for item in records)
+    assert all("Transcript reuse permission is not verified" not in item.text for item in records)
     references = records[0].find_element(By.CSS_SELECTOR, ".unified-research-references").text
     assert "Proposed or interpretive association · not formally reviewed" in references
 
