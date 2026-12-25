@@ -141,10 +141,10 @@ def test_dependabot_targets_preview() -> None:
         assert entry.get("target-branch") == "preview"
 
 
-def test_vercel_keeps_automatic_previews_and_manual_production() -> None:
+def test_vercel_keeps_automatic_preview_and_production_deployments() -> None:
     vercel = _load(ROOT / "vercel.json")
     deployment_enabled = vercel["git"]["deploymentEnabled"]
-    assert deployment_enabled["master"] is False
+    assert deployment_enabled["master"] is True
     assert deployment_enabled["preview"] is True
 
     for workflow_path in sorted(WORKFLOWS.glob("*.yml")):
@@ -169,4 +169,5 @@ def test_release_process_is_documented_with_exact_check_names() -> None:
     assert "WebKit Safari and PWA research tests" in release_doc
     assert "Dependabot" in release_doc
     assert "Vercel" in release_doc
-    assert "manual" in release_doc
+    assert "automatic production deployment" in release_doc
+    assert "protected `master`" in release_doc

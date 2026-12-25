@@ -52,8 +52,8 @@ tools, and private study features.
   master PRs run the full regression once with reusable workflow calls, and no
   check runs twice on the same event.
 - Keep Dependabot targeted at `preview`. Keep Vercel preview deployments
-  automatic and production deployments manual and owner-controlled; do not
-  enable automatic production deployment.
+  automatic and production deployments automatic after an approved merge into
+  protected `master`. Never bypass the release gate or deploy production from CI.
 - Branch protection required check names are `validate`, `gui`, and
   `WebKit Safari and PWA research tests` for `preview`, and `Production release
   gate` for `master`. See [release management](docs/release-management.md).
