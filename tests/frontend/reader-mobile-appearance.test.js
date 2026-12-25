@@ -293,20 +293,85 @@ test("passage navigation and translation switching remain intact alongside compa
 
 test("updated reader assets and offline cache keys stay aligned", () => {
   const shellStyleVersion = template.match(/static_asset\('\/style\.css'\) \}\}\?v=([^"']+)/)?.[1];
-  assert.equal(shellStyleVersion, "20261225reader1");
-  assert.match(template, /static_asset\('\/reader-appearance\.js'\) \}\}\?v=20261225reader1/);
+  assert.equal(shellStyleVersion, "20261225reader2");
+  assert.match(template, /static_asset\('\/reader-appearance\.js'\) \}\}\?v=20261225reader2/);
   assert.match(template, /static_asset\('\/reader-gesture\.js'\) \}\}\?v=20261225reader1/);
-  assert.match(template, /static_asset\('\/htmx-lite\.js'\) \}\}\?v=20261225reader1/);
-  assert.match(styleCss, /styles\/reader\.css\?v=20261225reader1/);
-  assert.match(workerSource, /const CACHE_VERSION = "v78"/);
+  assert.match(template, /static_asset\('\/htmx-lite\.js'\) \}\}\?v=20261225reader2/);
+  assert.match(styleCss, /styles\/reader\.css\?v=20261225reader2/);
+  assert.match(workerSource, /const CACHE_VERSION = "v79"/);
   for (const asset of [
-    "/static/style.css?v=20261225reader1",
-    "/static/styles/reader.css?v=20261225reader1",
+    "/static/style.css?v=20261225reader2",
+    "/static/styles/reader.css?v=20261225reader2",
     "/static/reader-gesture.js?v=20261225reader1",
-    "/static/reader-appearance.js?v=20261225reader1",
+    "/static/reader-appearance.js?v=20261225reader2",
     "/static/reader-appearance.js",
-    "/static/htmx-lite.js?v=20261225reader1",
+    "/static/htmx-lite.js?v=20261225reader2",
   ]) {
     assert.equal(workerSource.includes(`"${asset}"`), true, `service worker missing ${asset}`);
   }
+});
+
+test("appearance preferences stay in memory when persistent storage is unavailable", () => {
+  const defaults = {font: "classic-serif", fontSize: 18, lineHeight: 1.8};
+  const blocked = {
+    getItem() { throw new Error("blocked"); },
+    setItem() { throw new Error("blocked"); },
+    removeItem() { throw new Error("blocked"); },
+  };
+  const saved = appearance.savePreferences(
+    {font: "system", fontSize: 22, lineHeight: 2},
+    blocked,
+  );
+  assert.deepEqual(saved, {font: "system", fontSize: 22, lineHeight: 2});
+  assert.deepEqual(appearance.readPreferences(blocked), saved);
+  assert.deepEqual(appearance.readPreferences(), saved);
+
+  const noop = {
+    getItem() { return null; },
+    setItem() {},
+    removeItem() {},
+  };
+  const updated = appearance.savePreferences(
+    {font: "modern-sans", fontSize: 19, lineHeight: 1.7},
+    noop,
+  );
+  assert.deepEqual(appearance.readPreferences(noop), updated);
+
+  const applied = appearance.applyPreferences(
+    appearance.readPreferences(blocked),
+    createRootElement(),
+  );
+  assert.deepEqual(applied, updated);
+  const reset = appearance.resetPreferences(blocked, createRootElement());
+  assert.deepEqual(reset, defaults);
+  assert.deepEqual(appearance.readPreferences(blocked), defaults);
+  assert.equal(appearanceSource.includes("root.localStorage"), false);
+  assert.match(appearanceSource, /resolveStorage/);
+  assert.match(appearanceSource, /memoryPreferences/);
+});
+
+test("mobile refinements keep multi-pane headings, translation management, direct-reference collapse, guarded locks, and focus restore", () => {
+  assert.match(readerCss, /\.chapter-reader:not\(\.has-multiple-reader-panes\) \.reader-chapter-header\s*\{[^}]*display:\s*none/);
+  assert.match(readerCss, /\.chapter-reader:not\(\.has-multiple-reader-panes\) \.reader-translation-badge\s*\{[^}]*display:\s*none/);
+  assert.match(readerCss, /\.chapter-reader\.has-multiple-reader-panes \.reader-chapter-header\s*\{[^}]*display:\s*flex/);
+  assert.match(readerCss, /\.chapter-reader\.has-multiple-reader-panes \.reader-translation-badge\s*\{[^}]*display:\s*inline-flex/);
+  assert.equal(template.includes('data-reader-translation-manage'), true);
+  assert.equal(template.includes('data-testid="reader-translation-manage-toggle"'), true);
+  assert.equal(template.includes('data-testid="library-manage-translations"'), true);
+  assert.match(htmxSource, /querySelectorAll\("\[data-reader-translation-manage\]"\)/);
+  assert.match(htmxSource, /await openTranslationSelector\(translationManageButton\)/);
+  assert.match(htmxSource, /return api\.readPreferences\(\);/);
+  assert.match(htmxSource, /api\.savePreferences\(preferences\);/);
+  assert.match(htmxSource, /api\.resetPreferences\(undefined, document\.documentElement\)/);
+  const searchSource = fs.readFileSync(path.join(rootDir, "bhf_web/static/htmx-search.js"), "utf8");
+  assert.match(searchSource, /new CustomEvent\("bhf:reader-direct-reference-navigated"/);
+  assert.match(htmxSource, /addEventListener\("bhf:reader-direct-reference-navigated"/);
+  assert.match(htmxSource, /closeReaderSearchPanel\(\{restoreFocus: true\}\)/);
+  assert.match(htmxSource, /addEventListener\("touchstart"/);
+  assert.match(htmxSource, /addEventListener\("touchend"/);
+  assert.match(htmxSource, /addEventListener\("pointerup"/);
+  assert.match(htmxSource, /readerMobileKeyboardModality/);
+  assert.match(htmxSource, /readerSearchPanelReturnFocus/);
+  assert.match(htmxSource, /readerLibraryPanelReturnFocus/);
+  assert.match(searchSource, /new CustomEvent\("bhf:reader-direct-reference-navigated"/);
 });

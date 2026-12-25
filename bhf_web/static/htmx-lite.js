@@ -114,7 +114,12 @@ let lastArchaeologyStudyAction = null;
 let readerMobileScrollController = null;
 let readerMobileChromeInitialized = false;
 let readerMobileChromePointerActive = false;
+let readerMobileChromePointerReleaseTimer = null;
+let readerMobileKeyboardModality = true;
+let readerSearchPanelReturnFocus = null;
+let readerLibraryPanelReturnFocus = null;
 let readerAppearanceDialogReturnFocus = null;
+let translationSelectorReturnFocus = null;
 const BHF_HTTP = window.BHFApi || {};
 const readerGestureTracker = window.BHFReaderGesture?.createGestureTracker
   ? window.BHFReaderGesture.createGestureTracker()
@@ -1148,6 +1153,21 @@ async function initializeReader() {
         closeReaderControlsSheet();
       }
       await openTranslationImportDialog();
+    });
+  }
+  const translationManageButtons = Array.from(
+    document.querySelectorAll("[data-reader-translation-manage]"),
+  );
+  for (const translationManageButton of translationManageButtons) {
+    translationManageButton.addEventListener("click", async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (translationManageButton.closest("[data-reader-controls-sheet]")) {
+        closeReaderControlsSheet();
+      }
+      closeReaderSearchPanel();
+      closeReaderLibraryPanel();
+      await openTranslationSelector(translationManageButton);
     });
   }
   const readerTabList = document.querySelector("[data-reader-tab-list]");
@@ -2522,7 +2542,10 @@ function initializeReaderControlsSheet() {
     const appearanceOpen = Boolean(
       document.querySelector("[data-reader-appearance-dialog]")?.open,
     );
-    if (readerControlsTrigger?.isConnected && !appearanceOpen) {
+    const translationSelectorOpen = document.body.classList.contains(
+      "translation-selector-open",
+    );
+    if (readerControlsTrigger?.isConnected && !appearanceOpen && !translationSelectorOpen) {
       readerControlsTrigger.focus();
     }
     readerControlsTrigger = null;
@@ -2617,13 +2640,26 @@ function readerMobileChromeLocked() {
   if (document.body.classList.contains("translation-selector-open")) {
     return true;
   }
+  // Keyboard and programmatic focus keep the toolbar available. A completed
+  // touch or pointer interaction releases this lock on its own.
   const activeElement = document.activeElement;
   if (
-    activeElement?.closest?.(
+    readerMobileKeyboardModality
+    && activeElement?.closest?.(
       ".reader-page > .header, .reader-toolbar, [data-reader-search-panel], [data-reader-tabs-panel], [data-reader-appearance-dialog], [data-reader-controls-sheet], [data-translation-selector]",
     )
   ) {
     return true;
+  }
+  return false;
+}
+
+function focusReaderMobileReturnTarget(primary, fallback) {
+  for (const candidate of [primary, fallback]) {
+    if (candidate?.isConnected && candidate.getClientRects?.().length) {
+      candidate.focus?.({preventScroll: true});
+      return true;
+    }
   }
   return false;
 }
@@ -2651,28 +2687,39 @@ function updateReaderMobileChrome() {
 
 function resetReaderMobileChrome() {
   readerMobileChromePointerActive = false;
+  if (readerMobileChromePointerReleaseTimer) {
+    window.clearTimeout(readerMobileChromePointerReleaseTimer);
+    readerMobileChromePointerReleaseTimer = null;
+  }
   closeReaderSearchPanel();
   closeReaderLibraryPanel();
   document.body.classList.remove("reader-mobile-chrome-hidden");
   readerMobileScrollController?.reset();
 }
 
-function closeReaderSearchPanel() {
+function closeReaderSearchPanel(options = {}) {
   const panel = document.querySelector("[data-reader-search-panel]");
   const toggle = document.querySelector("[data-reader-search-toggle]");
+  const wasOpen = Boolean(panel?.classList.contains("is-open"));
+  const returnTarget = readerSearchPanelReturnFocus || toggle;
   panel?.classList.remove("is-open");
   toggle?.setAttribute("aria-expanded", "false");
   toggle?.classList.remove("is-active");
+  readerSearchPanelReturnFocus = null;
+  if (wasOpen && options.restoreFocus) {
+    focusReaderMobileReturnTarget(returnTarget, toggle);
+  }
   updateReaderMobileChrome();
 }
 
-function openReaderSearchPanel() {
+function openReaderSearchPanel(opener) {
   closeReaderLibraryPanel();
   const panel = document.querySelector("[data-reader-search-panel]");
   const toggle = document.querySelector("[data-reader-search-toggle]");
   if (!panel) {
     return;
   }
+  readerSearchPanelReturnFocus = opener || toggle || document.activeElement;
   panel.classList.add("is-open");
   toggle?.setAttribute("aria-expanded", "true");
   toggle?.classList.add("is-active");
@@ -2680,22 +2727,29 @@ function openReaderSearchPanel() {
   updateReaderMobileChrome();
 }
 
-function closeReaderLibraryPanel() {
+function closeReaderLibraryPanel(options = {}) {
   const panel = document.querySelector("[data-reader-tabs-panel]");
   const toggle = document.querySelector("[data-reader-tabs-toggle]");
+  const wasOpen = Boolean(panel?.classList.contains("is-open"));
+  const returnTarget = readerLibraryPanelReturnFocus || toggle;
   panel?.classList.remove("is-open");
   toggle?.setAttribute("aria-expanded", "false");
   toggle?.classList.remove("is-active");
+  readerLibraryPanelReturnFocus = null;
+  if (wasOpen && options.restoreFocus) {
+    focusReaderMobileReturnTarget(returnTarget, toggle);
+  }
   updateReaderMobileChrome();
 }
 
-function openReaderLibraryPanel() {
+function openReaderLibraryPanel(opener) {
   closeReaderSearchPanel();
   const panel = document.querySelector("[data-reader-tabs-panel]");
   const toggle = document.querySelector("[data-reader-tabs-toggle]");
   if (!panel) {
     return;
   }
+  readerLibraryPanelReturnFocus = opener || toggle || document.activeElement;
   panel.classList.add("is-open");
   toggle?.setAttribute("aria-expanded", "true");
   toggle?.classList.add("is-active");
@@ -2721,9 +2775,9 @@ function initializeReaderMobileChrome() {
       return;
     }
     if (readerSearchPanelOpen()) {
-      closeReaderSearchPanel();
+      closeReaderSearchPanel({restoreFocus: true});
     } else {
-      openReaderSearchPanel();
+      openReaderSearchPanel(searchToggle);
     }
   });
 
@@ -2734,16 +2788,16 @@ function initializeReaderMobileChrome() {
       return;
     }
     if (readerLibraryPanelOpen()) {
-      closeReaderLibraryPanel();
+      closeReaderLibraryPanel({restoreFocus: true});
     } else {
-      openReaderLibraryPanel();
+      openReaderLibraryPanel(tabsToggle);
     }
   });
 
   libraryPanel?.addEventListener("click", (event) => {
     if (event.target.closest("[data-reader-tabs-close]")) {
       event.preventDefault();
-      closeReaderLibraryPanel();
+      closeReaderLibraryPanel({restoreFocus: true});
       return;
     }
     if (
@@ -2753,7 +2807,7 @@ function initializeReaderMobileChrome() {
     ) {
       window.setTimeout(() => {
         if (isReaderMobileViewport()) {
-          closeReaderLibraryPanel();
+          closeReaderLibraryPanel({restoreFocus: true});
         }
       }, 0);
     }
@@ -2787,14 +2841,18 @@ function initializeReaderMobileChrome() {
     }
     if (readerLibraryPanelOpen()) {
       event.preventDefault();
-      closeReaderLibraryPanel();
-      tabsToggle?.focus?.({preventScroll: true});
+      closeReaderLibraryPanel({restoreFocus: true});
       return;
     }
     if (readerSearchPanelOpen()) {
       event.preventDefault();
-      closeReaderSearchPanel();
-      searchToggle?.focus?.({preventScroll: true});
+      closeReaderSearchPanel({restoreFocus: true});
+    }
+  });
+
+  document.addEventListener("bhf:reader-direct-reference-navigated", () => {
+    if (isReaderMobileViewport() && readerSearchPanelOpen()) {
+      closeReaderSearchPanel({restoreFocus: true});
     }
   });
 
@@ -2816,21 +2874,62 @@ function initializeReaderMobileChrome() {
       ".reader-page > .header, .reader-toolbar, [data-reader-search-panel], [data-reader-tabs-panel]",
     ),
   );
-  document.addEventListener("pointerdown", (event) => {
-    if (isChromeTarget(event.target)) {
-      readerMobileChromePointerActive = true;
-      updateReaderMobileChrome();
+  const clearChromePointerTimer = () => {
+    if (readerMobileChromePointerReleaseTimer) {
+      window.clearTimeout(readerMobileChromePointerReleaseTimer);
+      readerMobileChromePointerReleaseTimer = null;
     }
-  }, {capture: true, passive: true});
+  };
   const releaseChromePointer = () => {
+    clearChromePointerTimer();
     if (!readerMobileChromePointerActive) {
       return;
     }
     readerMobileChromePointerActive = false;
     updateReaderMobileChrome();
   };
+  const beginChromePointer = (target) => {
+    readerMobileKeyboardModality = false;
+    if (!isChromeTarget(target)) {
+      return;
+    }
+    clearChromePointerTimer();
+    readerMobileChromePointerActive = true;
+    // Do not let a missing pointerup or touchend leave the toolbar locked.
+    readerMobileChromePointerReleaseTimer = window.setTimeout(releaseChromePointer, 3000);
+    updateReaderMobileChrome();
+  };
+  document.addEventListener("pointerdown", (event) => {
+    beginChromePointer(event.target);
+  }, {capture: true, passive: true});
+  document.addEventListener("touchstart", (event) => {
+    beginChromePointer(event.target);
+  }, {capture: true, passive: true});
+  document.addEventListener("keydown", () => {
+    if (!readerMobileKeyboardModality) {
+      readerMobileKeyboardModality = true;
+      updateReaderMobileChrome();
+    }
+  }, {capture: true});
   window.addEventListener("pointerup", releaseChromePointer, {passive: true});
   window.addEventListener("pointercancel", releaseChromePointer, {passive: true});
+  window.addEventListener("touchend", releaseChromePointer, {passive: true});
+  window.addEventListener("touchcancel", releaseChromePointer, {passive: true});
+  window.addEventListener("click", releaseChromePointer, {passive: true});
+  window.addEventListener("blur", releaseChromePointer, {passive: true});
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      readerMobileKeyboardModality = false;
+      releaseChromePointer();
+    }
+  });
+
+  searchPanel?.addEventListener("keydown", () => {
+    readerMobileKeyboardModality = true;
+  });
+  libraryPanel?.addEventListener("keydown", () => {
+    readerMobileKeyboardModality = true;
+  });
 
   window.addEventListener("scroll", updateReaderMobileChrome, {passive: true});
   window.addEventListener("resize", () => {
@@ -2902,7 +3001,7 @@ function restoreReaderAppearanceAnchor(anchor) {
 function currentReaderAppearancePreferences() {
   const api = window.BHFReaderAppearance;
   if (api?.readPreferences) {
-    return api.readPreferences(window.localStorage);
+    return api.readPreferences();
   }
   return {font: "classic-serif", fontSize: 18, lineHeight: 1.8};
 }
@@ -2967,7 +3066,7 @@ function updateReaderAppearanceFromControls() {
     fontSize: Number(fontSizeInput?.value ?? 18),
     lineHeight: Number(lineHeightInput?.value ?? 1.8),
   };
-  const normalized = api.savePreferences(preferences, window.localStorage);
+  const normalized = api.savePreferences(preferences);
   applyReaderAppearanceWithPosition(normalized);
 }
 
@@ -2977,7 +3076,7 @@ function resetReaderAppearancePreferences() {
     return;
   }
   const anchor = captureVisibleReaderAppearanceAnchor();
-  const defaults = api.resetPreferences(window.localStorage, document.documentElement);
+  const defaults = api.resetPreferences(undefined, document.documentElement);
   restoreReaderAppearanceAnchor(anchor);
   if (typeof window.requestAnimationFrame === "function") {
     window.requestAnimationFrame(() => restoreReaderAppearanceAnchor(anchor));
@@ -3970,6 +4069,9 @@ async function handleTranslationSelectorClick(event) {
 
 async function openTranslationSelector(trigger) {
   const dialog = ensureTranslationSelectorDialog();
+  if (dialog.hidden) {
+    translationSelectorReturnFocus = trigger || document.activeElement;
+  }
   dialog.hidden = false;
   document.body.classList.add("translation-selector-open");
   dialog.setAttribute("aria-busy", "true");
@@ -4035,6 +4137,12 @@ function closeTranslationSelector() {
     dialog.hidden = true;
   }
   document.body.classList.remove("translation-selector-open");
+  const opener = translationSelectorReturnFocus;
+  translationSelectorReturnFocus = null;
+  if (opener?.isConnected && opener.getClientRects?.().length) {
+    opener.focus?.({preventScroll: true});
+  }
+  updateReaderMobileChrome();
 }
 
 function renderTranslationSelector(state) {

@@ -5,6 +5,7 @@ import time
 
 import pytest
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 
 from .pages import BibleReaderPage, HomePage, WorkspacePage
@@ -618,3 +619,375 @@ def test_my_study_remembers_group_subtabs_on_mobile(driver, wait, base_url):
     wait.until(lambda _driver: _driver.execute_script("return document.body.dataset.appSection") == "bible")
     page.open_app_section("notes")
     page.assert_tab_visible("saved")
+
+def test_mobile_multi_pane_reader_shows_each_heading_and_translation_badge(driver, wait, base_url):
+    _set_mobile_viewport(driver)
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '#chapter-reader [data-verse="1"]')))
+    page = BibleReaderPage(driver, wait, base_url)
+    translation = page.current_translation_abbreviation()
+    assert _hidden_or_absent(driver, ".reader-chapter-header")
+    assert _hidden_or_absent(driver, ".reader-translation-badge")
+
+    tabs_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-tabs-toggle"]')
+    tabs_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-tabs-panel].is-open")))
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-new-tab"]').click()
+    wait.until(lambda _driver: _driver.execute_script(
+        """
+        const reader = document.querySelector('#chapter-reader');
+        return reader?.classList.contains('has-multiple-reader-panes')
+          && reader.querySelectorAll('[data-reader-pane]').length === 2
+          && Array.from(reader.querySelectorAll('[data-reader-pane] .reader-pane-loading')).length === 0;
+        """
+    ))
+
+    panes = driver.execute_script(
+        """
+        const paneInfo = (pane) => {
+          const header = pane.querySelector('.reader-chapter-header');
+          const badge = pane.querySelector('.reader-translation-badge');
+          return {
+            heading: pane.querySelector('h3')?.textContent?.trim() || '',
+            headerVisible: Boolean(header && header.getClientRects().length && getComputedStyle(header).display !== 'none'),
+            badgeVisible: Boolean(badge && badge.getClientRects().length && getComputedStyle(badge).display !== 'none'),
+            badge: badge?.textContent?.trim() || '',
+            badgeHeight: badge?.getBoundingClientRect().height || 0,
+            verses: pane.querySelectorAll('[data-verse]').length,
+          };
+        };
+        return {
+          panes: Array.from(document.querySelectorAll('#chapter-reader [data-reader-pane]')).map(paneInfo),
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+        };
+        """
+    )
+    assert len(panes["panes"]) == 2, panes
+    assert panes["scrollWidth"] <= panes["clientWidth"], panes
+    for pane in panes["panes"]:
+        assert pane["verses"] > 0, pane
+        assert pane["heading"] == "John 1", pane
+        assert pane["headerVisible"] is True, pane
+        assert pane["badgeVisible"] is True, pane
+        assert pane["badge"].upper() == translation, pane
+        assert pane["badgeHeight"] >= 44, pane
+
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-reader-tabs-panel]").is_displayed())
+    badges = driver.find_elements(By.CSS_SELECTOR, "#chapter-reader .reader-translation-badge")
+    assert len(badges) == 2
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", badges[-1])
+    time.sleep(0.1)
+    badges[-1].click()
+    dialog = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-translation-selector]")))
+    assert dialog.is_displayed()
+    dialog.find_element(By.CSS_SELECTOR, "[data-close-translation-selector]").click()
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-translation-selector]").is_displayed())
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.activeElement === document.querySelectorAll('#chapter-reader .reader-translation-badge')[1];"
+    ))
+
+    tabs_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-tabs-panel].is-open")))
+    close_buttons = driver.find_elements(By.CSS_SELECTOR, "[data-reader-tabs-panel] .reader-tab-close")
+    assert len(close_buttons) == 2
+    close_buttons[-1].click()
+    wait.until(lambda _driver: _driver.execute_script(
+        """
+        const reader = document.querySelector('#chapter-reader');
+        return !reader.classList.contains('has-multiple-reader-panes')
+          && reader.querySelectorAll('[data-reader-pane]').length === 1;
+        """
+    ))
+    wait.until(lambda _driver: _hidden_or_absent(_driver, ".reader-chapter-header"))
+    wait.until(lambda _driver: _hidden_or_absent(_driver, ".reader-translation-badge"))
+
+
+def test_mobile_translation_management_opens_existing_dialog_from_toolbar_and_settings(driver, wait, base_url):
+    _set_mobile_viewport(driver)
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '#chapter-reader [data-verse="1"]')))
+
+    toolbar_manage = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-translation-manage-toggle"]')
+    assert toolbar_manage.is_displayed()
+    assert toolbar_manage.get_attribute("aria-label") == "Manage translations"
+    assert toolbar_manage.get_attribute("aria-haspopup") == "dialog"
+    toolbar_manage.click()
+    dialog = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-translation-selector]")))
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.querySelectorAll('[data-translation-selector] .translation-selector-entry').length > 0;"
+    ))
+    actions = driver.execute_script(
+        """
+        const dialog = document.querySelector('[data-translation-selector]');
+        const count = (selector) => dialog.querySelectorAll(selector).length;
+        return {
+          title: dialog.querySelector('#translation-selector-title')?.textContent?.trim(),
+          entries: count('.translation-selector-entry'),
+          select: count('[data-translation-select]'),
+          makeDefault: count('[data-translation-make-default]'),
+          remove: count('[data-translation-remove]'),
+          download: count('[data-translation-download]'),
+          import: count('[data-translation-import]'),
+          bodyClass: document.body.classList.contains('translation-selector-open'),
+        };
+        """
+    )
+    assert actions["title"] == "Translations", actions
+    assert actions["entries"] >= 1, actions
+    assert actions["import"] >= 1, actions
+    assert actions["bodyClass"] is True, actions
+    assert (
+        actions["select"] + actions["makeDefault"] + actions["remove"] + actions["download"]
+    ) >= 1, actions
+
+    dialog.find_element(By.CSS_SELECTOR, "[data-translation-import]").click()
+    import_dialog = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-translation-import-dialog]")))
+    assert import_dialog.is_displayed()
+    import_dialog.find_element(By.CSS_SELECTOR, "[data-close-translation-import]").click()
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-translation-import-dialog]").is_displayed())
+
+    controls_trigger = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-controls-trigger"]')
+    controls_trigger.click()
+    sheet = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#reader-controls-sheet[open]")))
+    settings_manage = sheet.find_element(By.CSS_SELECTOR, '[data-testid="library-manage-translations"]')
+    assert "Manage translations" in settings_manage.text
+    settings_manage.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-translation-selector]")))
+    wait.until(lambda _driver: not _driver.find_element(By.ID, "reader-controls-sheet").is_displayed())
+    assert driver.find_element(By.CSS_SELECTOR, "[data-translation-selector]").is_displayed()
+    assert driver.execute_script("return document.body.classList.contains('translation-selector-open');")
+    driver.find_element(By.CSS_SELECTOR, "[data-close-translation-selector]").click()
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-translation-selector]").is_displayed())
+
+
+def test_mobile_search_panel_collapses_after_direct_reference_and_stays_for_errors_and_keyword_search(driver, wait, base_url):
+    _set_mobile_viewport(driver)
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '#chapter-reader [data-verse="1"]')))
+
+    search_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-search-toggle"]')
+    search_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-search-panel].is-open")))
+    input_el = driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-input"]')
+    input_el.send_keys("Genesis 2")
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-button"]').click()
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.querySelector('#chapter-reader .reader-pane.is-active h3')?.textContent?.trim() === 'Genesis 2';"
+    ))
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-reader-search-panel]").is_displayed())
+    assert search_toggle.get_attribute("aria-expanded") == "false"
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.activeElement?.dataset?.testid === 'reader-search-toggle';"
+    ))
+    assert driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-input"]').get_attribute("value") == ""
+
+    search_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-search-panel].is-open")))
+    input_el = driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-input"]')
+    input_el.send_keys("John 99")
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-button"]').click()
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.querySelector('#reader-search-summary')?.textContent?.includes('Passage reference not found');"
+    ))
+    assert driver.find_element(By.CSS_SELECTOR, "[data-reader-search-panel]").is_displayed()
+    assert search_toggle.get_attribute("aria-expanded") == "true"
+    assert driver.execute_script(
+        "return document.querySelector('#chapter-reader .reader-pane.is-active h3')?.textContent?.trim() === 'Genesis 2';"
+    )
+
+    input_el = driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-input"]')
+    input_el.clear()
+    input_el.send_keys("beginning")
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-button"]').click()
+    wait.until(lambda _driver: len(_driver.find_elements(By.CSS_SELECTOR, "#reader-search-results .search-result-card")) > 0)
+    assert driver.find_element(By.CSS_SELECTOR, "#reader-search-results").is_displayed()
+    assert driver.find_element(By.CSS_SELECTOR, "[data-reader-search-panel]").is_displayed()
+    assert search_toggle.get_attribute("aria-expanded") == "true"
+
+
+def test_mobile_completed_touch_releases_toolbar_lock_while_keyboard_and_dialog_locks_remain(driver, wait, base_url):
+    _set_mobile_viewport(driver)
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '#chapter-reader [data-verse="1"]')))
+
+    book = driver.find_element(By.CSS_SELECTOR, '[data-testid="book-select"]')
+    driver.execute_script(
+        """
+        const target = arguments[0];
+        target.focus();
+        target.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, cancelable: true, pointerType: 'touch'}));
+        target.dispatchEvent(new Event('touchstart', {bubbles: true}));
+        window.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, pointerType: 'touch'}));
+        window.dispatchEvent(new Event('touchend', {bubbles: true}));
+        """,
+        book,
+    )
+    assert driver.execute_script("return document.activeElement === arguments[0];", book)
+    driver.execute_script("window.scrollTo(0, 700);")
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    ))
+    assert driver.execute_script("return document.activeElement === arguments[0];", book)
+
+    driver.execute_script("window.scrollBy(0, -90);")
+    wait.until(lambda _driver: not _driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    ))
+
+    driver.execute_script(
+        """
+        document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', bubbles: true}));
+        arguments[0].focus();
+        """,
+        book,
+    )
+    driver.execute_script("window.scrollTo(0, 1000);")
+    time.sleep(0.25)
+    assert not driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    )
+    driver.execute_script("document.activeElement && document.activeElement.blur();")
+    driver.execute_script("window.scrollTo(0, 1150);")
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    ))
+
+    driver.execute_script("window.scrollTo(0, 0);")
+    wait.until(lambda _driver: not _driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    ))
+    appearance_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-toggle"]')
+    appearance_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#reader-appearance-dialog[open]")))
+    driver.execute_script("window.scrollTo(0, 1000);")
+    time.sleep(0.25)
+    assert not driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    )
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-done"]').click()
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "#reader-appearance-dialog").is_displayed())
+    driver.execute_script("window.scrollTo(0, 1300);")
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    ))
+
+
+def test_mobile_search_tabs_and_appearance_panels_restore_focus_on_close(driver, wait, base_url):
+    _set_mobile_viewport(driver)
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '#chapter-reader [data-verse="1"]')))
+
+    search_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-search-toggle"]')
+    search_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-search-panel].is-open")))
+    input_el = driver.find_element(By.CSS_SELECTOR, '[data-testid="bible-search-input"]')
+    input_el.send_keys(Keys.ESCAPE)
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-reader-search-panel]").is_displayed())
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.activeElement?.dataset?.testid === 'reader-search-toggle';"
+    ))
+    search_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-search-toggle"]')
+    search_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-search-panel].is-open")))
+    search_toggle.click()
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-reader-search-panel]").is_displayed())
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.activeElement?.dataset?.testid === 'reader-search-toggle';"
+    ))
+
+    tabs_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-tabs-toggle"]')
+    tabs_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-tabs-panel].is-open")))
+    driver.find_element(By.CSS_SELECTOR, "[data-reader-tabs-close]").send_keys(Keys.ESCAPE)
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-reader-tabs-panel]").is_displayed())
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.activeElement?.dataset?.testid === 'reader-tabs-toggle';"
+    ))
+    tabs_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-tabs-toggle"]')
+    tabs_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-tabs-panel].is-open")))
+    driver.find_element(By.CSS_SELECTOR, "[data-reader-tabs-close]").click()
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "[data-reader-tabs-panel]").is_displayed())
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.activeElement?.dataset?.testid === 'reader-tabs-toggle';"
+    ))
+
+    appearance_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-toggle"]')
+    appearance_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#reader-appearance-dialog[open]")))
+    driver.find_element(By.CSS_SELECTOR, "#reader-appearance-dialog").send_keys(Keys.ESCAPE)
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "#reader-appearance-dialog").is_displayed())
+    wait.until(lambda _driver: _driver.execute_script(
+        "return document.activeElement?.dataset?.testid === 'reader-appearance-toggle';"
+    ))
+
+
+def test_mobile_reading_appearance_retains_preferences_when_local_storage_is_blocked(driver, wait, base_url):
+    driver.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {
+        "source": """
+          Object.defineProperty(window, 'localStorage', {
+            configurable: true,
+            get() { throw new DOMException('Storage is blocked', 'SecurityError'); },
+          });
+        """,
+    })
+    _set_mobile_viewport(driver)
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '#chapter-reader [data-verse="1"]')))
+    assert driver.execute_script(
+        "try { void window.localStorage; return 'available'; } catch (error) { return error.name; }"
+    ) == "SecurityError"
+
+    appearance_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-toggle"]')
+    appearance_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#reader-appearance-dialog[open]")))
+    driver.execute_script(
+        """
+        const size = document.querySelector('[data-testid="reader-appearance-font-size"]');
+        size.value = '21';
+        size.dispatchEvent(new Event('input', {bubbles: true}));
+        const font = document.querySelector('[data-testid="reader-appearance-font-modern-sans"]');
+        font.checked = true;
+        font.dispatchEvent(new Event('change', {bubbles: true}));
+        """
+    )
+    wait.until(lambda _driver: _driver.execute_script(
+        """
+        const text = document.querySelector('#chapter-reader .reader-pane.is-active .chapter-text');
+        return parseFloat(getComputedStyle(text).fontSize) === 21
+          && getComputedStyle(text).fontFamily.includes('Avenir');
+        """
+    ))
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-done"]').click()
+    wait.until(lambda _driver: not _driver.find_element(By.CSS_SELECTOR, "#reader-appearance-dialog").is_displayed())
+
+    appearance_toggle = driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-toggle"]')
+    appearance_toggle.click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#reader-appearance-dialog[open]")))
+    retained = driver.execute_script(
+        """
+        return {
+          size: document.querySelector('[data-testid="reader-appearance-font-size"]').value,
+          modernSans: document.querySelector('[data-testid="reader-appearance-font-modern-sans"]').checked,
+          status: document.querySelector('[data-reader-appearance-status]')?.textContent || '',
+        };
+        """
+    )
+    assert retained["size"] == "21", retained
+    assert retained["modernSans"] is True, retained
+    assert "21 px" in retained["status"], retained
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-reset"]').click()
+    wait.until(lambda _driver: _driver.execute_script(
+        "return parseFloat(getComputedStyle(document.querySelector('#chapter-reader .reader-pane.is-active .chapter-text')).fontSize) === 18;"
+    ))
+    reset_state = driver.execute_script(
+        """
+        return {
+          size: document.querySelector('[data-testid="reader-appearance-font-size"]').value,
+          classic: document.querySelector('[data-testid="reader-appearance-font-classic-serif"]').checked,
+        };
+        """
+    )
+    assert reset_state == {"size": "18", "classic": True}, reset_state
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-done"]').click()

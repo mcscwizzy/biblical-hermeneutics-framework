@@ -582,7 +582,21 @@ html[data-theme="dark"] .passage-action-strip {
   min-width: 0;
 }
 
+.reader-controls > .reader-translation-control,
 .reader-controls > .reader-translation-field {
+  min-width: 0;
+}
+
+.reader-translation-control {
+  display: flex;
+  flex: 1 1 138px;
+  align-items: end;
+  gap: 6px;
+  min-width: 0;
+}
+
+.reader-translation-control .reader-translation-field {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -913,9 +927,23 @@ html[data-theme="dark"] .passage-action-strip {
     font-size: 0.9rem;
   }
 
-  .reader-translation-field {
+  .reader-translation-control {
     grid-column: 1;
     grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .reader-translation-field {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .reader-translation-control .reader-translation-field {
     width: 100%;
   }
 
@@ -1101,12 +1129,23 @@ html[data-theme="dark"] .passage-action-strip {
     min-height: 44px;
   }
 
-  .reader-chapter-header {
+  .chapter-reader:not(.has-multiple-reader-panes) .reader-chapter-header {
     display: none;
   }
 
-  .reader-translation-badge {
+  .chapter-reader:not(.has-multiple-reader-panes) .reader-translation-badge {
     display: none;
+  }
+
+  .chapter-reader.has-multiple-reader-panes .reader-chapter-header {
+    display: flex;
+    margin-bottom: 10px;
+  }
+
+  .chapter-reader.has-multiple-reader-panes .reader-translation-badge {
+    display: inline-flex;
+    min-height: 44px;
+    padding-inline: 12px;
   }
 
   .chapter-text {

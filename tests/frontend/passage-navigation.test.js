@@ -205,7 +205,7 @@ test("reader navigation wiring, recent row, testament groups, and cache version 
   assert.match(template, /data-prev-chapter/);
   assert.match(template, /data-next-chapter/);
   assert.match(template, /v=20261219passagenav1/);
-  assert.match(worker, /CACHE_VERSION = "v78"/);
+  assert.match(worker, /CACHE_VERSION = "v79"/);
   assert.match(worker, /\/static\/study-companion\.js\?v=20261224phase6f1/);
   assert.match(worker, /\/static\/styles\/utilities\.css\?v=20261221nav1/);
   assert.doesNotMatch(worker, /phase5d5/);

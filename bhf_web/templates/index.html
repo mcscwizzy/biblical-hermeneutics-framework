@@ -16,7 +16,7 @@
   <script src="{{ static_asset('/theme-init.js') }}?v=phase6d1"></script>
   <script id="BHFRuntimeConfig" type="application/json">{{ {"config": runtime_config, "testMode": test_mode}|tojson }}</script>
   <script src="{{ static_asset('/runtime-config.js') }}?v=phase6d1"></script>
-  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261225reader1">
+  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261225reader2">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
   {# static_asset('/style.css') }}?v=20260906a #}
@@ -27,12 +27,12 @@
   <script src="{{ static_asset('/api/http.js') }}?v=20260821a" defer></script>
   <script src="{{ static_asset('/htmx-status.js') }}?v=20260820a" defer></script>
   <script src="{{ static_asset('/htmx-study-panels.js') }}?v=20261219personalstudy1" defer></script>
-  <script src="{{ static_asset('/htmx-search.js') }}?v=20261224safari1" defer></script>
+  <script src="{{ static_asset('/htmx-search.js') }}?v=20261225reader2" defer></script>
   <script src="{{ static_asset('/reader-selection.js') }}?v=20261219passagenav1" defer></script>
   <script src="{{ static_asset('/reader-gesture.js') }}?v=20261225reader1" defer></script>
-  <script src="{{ static_asset('/reader-appearance.js') }}?v=20261225reader1" defer></script>
+  <script src="{{ static_asset('/reader-appearance.js') }}?v=20261225reader2" defer></script>
   <script src="{{ static_asset('/reader-navigation.js') }}?v=20261219passagenav1" defer></script>
-  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261225reader1" defer></script>
+  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261225reader2" defer></script>
   <script src="{{ static_asset('/study-recommendations.js') }}?v=20261007a" defer></script>
   <script src="{{ static_asset('/companion-context.js') }}?v=20261218discoveryfix1" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20261219research2" defer></script>
@@ -56,9 +56,9 @@
   {% if not test_mode %}
     <link rel="stylesheet" href="{{ static_asset('/vendor/leaflet/leaflet.css') }}">
     <script src="{{ static_asset('/vendor/leaflet/leaflet.js') }}" defer></script>
-    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20260813b"></script>
+    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20261225reader2"></script>
   {% else %}
-    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20260813b"></script>
+    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20261225reader2"></script>
   {% endif %}
 </head>
 <body>
@@ -108,12 +108,17 @@
                 </div>
                 <button type="button" class="secondary reader-chapter-step" data-next-chapter aria-label="Next chapter" title="Next chapter">▶</button>
               </div>
-              <label class="reader-translation-field">
-                <span>Version</span>
-                <select id="translation-select" data-reader-translation data-default-translation="{{ default_translation }}" data-testid="translation-select" aria-label="Bible translation">
-                  <option value="{{ default_translation }}">Loading translations...</option>
-                </select>
-              </label>
+              <div class="reader-translation-control">
+                <label class="reader-translation-field">
+                  <span>Version</span>
+                  <select id="translation-select" data-reader-translation data-default-translation="{{ default_translation }}" data-testid="translation-select" aria-label="Bible translation">
+                    <option value="{{ default_translation }}">Loading translations...</option>
+                  </select>
+                </label>
+                <button type="button" class="secondary reader-mobile-icon reader-toolbar-toggle" data-reader-translation-manage data-testid="reader-translation-manage-toggle" aria-haspopup="dialog" aria-label="Manage translations" title="Manage translations">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 7h9M4 12h9M4 17h9"/><circle cx="17.5" cy="7" r="2"/><circle cx="17.5" cy="17" r="2"/></svg>
+                </button>
+              </div>
               <button type="button" class="secondary" data-reader-translation-import data-testid="translation-import-button">Import Bible</button>
               <button type="button" class="secondary reader-mobile-icon reader-toolbar-toggle" data-reader-search-toggle data-testid="reader-search-toggle" aria-controls="reader-search-panel" aria-expanded="false" aria-label="Search Scripture" title="Search Scripture">
                 <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -943,6 +948,13 @@
             <h3 id="settings-library-title">Offline library</h3>
             <p>Choose which reference material stays available without a connection.</p>
           </div>
+        <button type="button" class="reader-setting-action" data-reader-translation-manage data-testid="library-manage-translations" aria-haspopup="dialog">
+          <span class="reader-setting-copy">
+            <span class="reader-setting-title">Manage translations <span class="settings-help" tabindex="0" role="img" aria-label="Help: Select, set the default for, install, or remove Bible translations." data-tooltip="Select, set the default for, install, or remove Bible translations.">?</span></span>
+            <span class="reader-setting-status">Manage installed and imported Bibles</span>
+          </span>
+          <span class="reader-setting-value">Manage</span>
+        </button>
         <button type="button" class="reader-setting-action" data-reader-translation-import data-testid="library-import-bible">
           <span class="reader-setting-copy">
             <span class="reader-setting-title">Import Bible <span class="settings-help" tabindex="0" role="img" aria-label="Help: Import an available Bible translation into this app for offline reading." data-tooltip="Import an available Bible translation into this app for offline reading.">?</span></span>

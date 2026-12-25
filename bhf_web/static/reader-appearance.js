@@ -8,7 +8,7 @@
     root.BHFReaderAppearance = Object.freeze(api);
   }
   if (root?.document?.documentElement) {
-    api.applyPreferences(api.readPreferences(root.localStorage), root.document.documentElement);
+    api.applyPreferences(api.readPreferences(), root.document.documentElement);
   }
 })(typeof window !== "undefined" ? window : globalThis, function (root) {
   "use strict";
@@ -42,9 +42,21 @@
     fontSize: 18,
     lineHeight: 1.8,
   });
+  let memoryPreferences = { ...DEFAULTS };
 
   function defaultPreferences() {
     return { ...DEFAULTS };
+  }
+
+  function resolveStorage(storage) {
+    if (storage !== undefined) {
+      return storage;
+    }
+    try {
+      return root?.localStorage ?? null;
+    } catch (_error) {
+      return null;
+    }
   }
 
   function isAlignedToStep(value, limit) {
@@ -95,42 +107,48 @@
     }
   }
 
-  function readPreferences(storage = root?.localStorage) {
-    if (!storage || typeof storage.getItem !== "function") {
-      return defaultPreferences();
+  function readPreferences(storage) {
+    const resolvedStorage = resolveStorage(storage);
+    if (!resolvedStorage || typeof resolvedStorage.getItem !== "function") {
+      return { ...memoryPreferences };
     }
     try {
-      const raw = storage.getItem(STORAGE_KEY);
+      const raw = resolvedStorage.getItem(STORAGE_KEY);
       if (raw === null || raw === undefined) {
-        return defaultPreferences();
+        return { ...memoryPreferences };
       }
-      return parsePreferences(raw);
+      memoryPreferences = parsePreferences(raw);
+      return { ...memoryPreferences };
     } catch (_error) {
-      return defaultPreferences();
+      return { ...memoryPreferences };
     }
   }
 
-  function savePreferences(preferences, storage = root?.localStorage) {
+  function savePreferences(preferences, storage) {
     const normalized = normalizePreferences(preferences);
-    if (storage && typeof storage.setItem === "function") {
+    memoryPreferences = normalized;
+    const resolvedStorage = resolveStorage(storage);
+    if (resolvedStorage && typeof resolvedStorage.setItem === "function") {
       try {
-        storage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+        resolvedStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
       } catch (_error) {
         // Storage can be unavailable in private or restricted contexts.
       }
     }
-    return normalized;
+    return { ...normalized };
   }
 
-  function clearPreferences(storage = root?.localStorage) {
-    if (storage && typeof storage.removeItem === "function") {
+  function clearPreferences(storage) {
+    memoryPreferences = defaultPreferences();
+    const resolvedStorage = resolveStorage(storage);
+    if (resolvedStorage && typeof resolvedStorage.removeItem === "function") {
       try {
-        storage.removeItem(STORAGE_KEY);
+        resolvedStorage.removeItem(STORAGE_KEY);
       } catch (_error) {
         // Ignore storage errors.
       }
     }
-    return defaultPreferences();
+    return { ...memoryPreferences };
   }
 
   function applyPreferences(preferences, target = root?.document?.documentElement) {
@@ -149,7 +167,7 @@
     return normalized;
   }
 
-  function resetPreferences(storage = root?.localStorage, target = root?.document?.documentElement) {
+  function resetPreferences(storage, target = root?.document?.documentElement) {
     const defaults = clearPreferences(storage);
     applyPreferences(defaults, target);
     return defaults;
