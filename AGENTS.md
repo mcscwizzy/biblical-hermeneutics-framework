@@ -30,9 +30,33 @@ tools, and private study features.
   leave the artifact in place and document the uncertainty.
 - Do not weaken the active `Validate` workflow, package checks, source
   integrity checks, CKL gates, or Narrative Explorer regression coverage.
+- Both `preview` and `master` are protected branches. All changes must go
+  through pull requests; do not push directly to either branch.
 - Avoid adding generated databases, local study data, temporary research
   output, or private records to Git. Use the repository ignore rules and check
   `git status` before committing.
+
+## Release management
+
+- Open feature, fix, documentation, and dependency pull requests against
+  `preview`. Preview PRs run standard validation, security, packaging, GUI, and
+  WebKit Safari/PWA checks once. Preserve all Safari/PWA regression coverage.
+- Every pull request targeting `master` must run the full release regression
+  with all mandatory jobs, including Python, frontend, Firefox/Chrome, WebKit,
+  dependency, research integrity, and production Docker checks. There are no
+  label, PR-number, or branch-name exceptions.
+- `Production release gate` is the fail-closed required status check for
+  `master`. It must run and verify every mandatory release job succeeded. Do
+  not weaken, skip, or bypass it.
+- Avoid duplicate CI execution: preview checks run only for `preview` PRs,
+  master PRs run the full regression once with reusable workflow calls, and no
+  check runs twice on the same event.
+- Keep Dependabot targeted at `preview`. Keep Vercel preview deployments
+  automatic and production deployments manual and owner-controlled; do not
+  enable automatic production deployment.
+- Branch protection required check names are `validate`, `gui`, and
+  `WebKit Safari and PWA research tests` for `preview`, and `Production release
+  gate` for `master`. See [release management](docs/release-management.md).
 
 ## Development and verification
 

@@ -94,7 +94,10 @@ docker compose -f docker-compose.yml -f docker-compose.selenium.yml down -v
 
 CKL integrity and Narrative Explorer checks are part of the active `Validate`
 workflow. Do not bypass failures by weakening source, fingerprint, or registry
-assertions. NE-9C and NE-10 registry files are read-only runtime inputs.
+assertions. NE-9C and NE-10 registry files are read-only runtime inputs. Branch
+protection, preview checks, mandatory full regression, and the fail-closed
+production release gate are described in
+[release management](release-management.md).
 
 ## Python package
 

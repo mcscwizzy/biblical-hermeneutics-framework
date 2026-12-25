@@ -203,7 +203,9 @@ what happened, and any supporting source. Framework module corrections require
 a source. Do not report suspected security vulnerabilities in a public issue;
 follow the [security policy](SECURITY.md) instead. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[code of conduct](CODE_OF_CONDUCT.md).
+[code of conduct](CODE_OF_CONDUCT.md). Branch protection, required pull request
+checks, and the production release gate are described in
+[release management](docs/release-management.md).
 
 Documentation is organized by audience in the [documentation index](docs/README.md):
 users, developers, research contributors, and maintainers. Historical
