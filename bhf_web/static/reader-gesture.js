@@ -197,8 +197,9 @@
       return hidden;
     }
 
-    function reset() {
-      anchor = 0;
+    function reset(scrollTop = 0) {
+      const current = Number(scrollTop);
+      anchor = Number.isFinite(current) && current > 0 ? current : 0;
       hidden = false;
     }
 

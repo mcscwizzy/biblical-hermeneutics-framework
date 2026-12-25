@@ -86,6 +86,16 @@ test("scroll toolbar controller hides on down, reveals on up or top, and stays v
   assert.equal(controller.update(20), true);
 });
 
+test("scroll toolbar controller reset can re-anchor to the current scroll position", () => {
+  const controller = gesture.createScrollToolbarController();
+  assert.equal(controller.update(240), true);
+  controller.reset(240);
+  assert.equal(controller.isHidden(), false);
+  assert.equal(controller.getAnchor(), 240);
+  assert.equal(controller.update(244), false);
+  assert.equal(controller.update(280), true);
+});
+
 test("reading appearance preferences validate, persist, apply CSS custom properties, and reset", () => {
   const storage = createStorage();
   const rootElement = createRootElement();

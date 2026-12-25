@@ -7,8 +7,10 @@ import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import Select
 
 from .pages import BibleReaderPage, HomePage, WorkspacePage
+from .viewport import set_viewport
 
 
 pytestmark = [pytest.mark.gui]
@@ -991,3 +993,28 @@ def test_mobile_reading_appearance_retains_preferences_when_local_storage_is_blo
     )
     assert reset_state == {"size": "18", "classic": True}, reset_state
     driver.find_element(By.CSS_SELECTOR, '[data-testid="reader-appearance-done"]').click()
+
+
+def test_desktop_to_mobile_viewport_switch_keeps_toolbar_visible_for_passage_selection(driver, wait, base_url):
+    set_viewport(driver, 1440, 1100, False)
+    HomePage(driver, wait, base_url).open().wait_loaded()
+    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '#chapter-reader [data-verse="1"]')))
+    driver.execute_script("window.scrollTo(0, 240);")
+    time.sleep(0.1)
+
+    set_viewport(driver, 390, 844, True)
+    wait.until(lambda _driver: not _driver.execute_script(
+        "return document.body.classList.contains('reader-mobile-chrome-hidden');"
+    ))
+    toolbar = driver.execute_script(
+        "return document.querySelector('.reader-toolbar').getBoundingClientRect();"
+    )
+    assert toolbar["top"] >= 0, toolbar
+    assert toolbar["bottom"] > 0, toolbar
+
+    Select(driver.find_element(By.CSS_SELECTOR, '[data-testid="book-select"]')).select_by_value("1 Kings")
+    Select(driver.find_element(By.CSS_SELECTOR, '[data-testid="chapter-input"]')).select_by_value("2")
+    wait.until(lambda browser: browser.execute_script(
+        "return window.BHFStudySelection?.getState?.().book === '1 Kings' "
+        "&& String(window.BHFStudySelection.getState().chapter) === '2';"
+    ))

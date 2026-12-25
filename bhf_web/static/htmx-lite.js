@@ -2676,6 +2676,9 @@ function updateReaderMobileChrome() {
       reset: () => {},
       isHidden: () => false,
     };
+    // Establish the first anchor from the current position so a layout-driven
+    // scroll offset is not mistaken for a downward scroll gesture.
+    readerMobileScrollController.reset(getReaderMobileScrollTop());
   }
   const locked = readerMobileChromeLocked();
   const hidden = readerMobileScrollController.update(getReaderMobileScrollTop(), {locked});
@@ -2694,7 +2697,7 @@ function resetReaderMobileChrome() {
   closeReaderSearchPanel();
   closeReaderLibraryPanel();
   document.body.classList.remove("reader-mobile-chrome-hidden");
-  readerMobileScrollController?.reset();
+  readerMobileScrollController?.reset(getReaderMobileScrollTop());
 }
 
 function closeReaderSearchPanel(options = {}) {
@@ -2937,6 +2940,10 @@ function initializeReaderMobileChrome() {
       closeReaderSearchPanel();
       closeReaderLibraryPanel();
     }
+    // A viewport change can reflow the page and shift the scroll offset without
+    // a user scroll. Re-anchor to the current position so the toolbar stays
+    // visible and clickable after the transition.
+    readerMobileScrollController?.reset(getReaderMobileScrollTop());
     updateReaderMobileChrome();
   });
   updateReaderMobileChrome();
