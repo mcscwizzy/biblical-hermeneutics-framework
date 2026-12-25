@@ -70,7 +70,9 @@ function fixture(options = {}) {
         ? "discoveryRelationshipFocus"
         : selector === "[data-discovery-general-record-heading]"
           ? "discoveryGeneralRecordHeading"
-          : "";
+          : selector === "[data-understand-passage]"
+            ? "understandPassage"
+            : "";
       return marker ? nodesWithin(currentView).find((node) => node.dataset?.[marker] !== undefined) || null : null;
     },
     get content() { return currentView; },
@@ -444,6 +446,34 @@ test("Understand the Passage shows one Companion summary at a time without reope
   assert.match(renderedText(value.host.content), /The original audience summary remains distinct\./);
   assert.doesNotMatch(renderedText(value.host.content), /The historical summary keeps its original wording\./);
   assert.equal(value.records.sessions.length, sessionCount);
+});
+
+
+test("reopening Understand the Passage restores its view when the host shows stale content", async () => {
+  const context = {
+    reference: "Jonah 1:17",
+    resources: {historical_context: {state: "available", available: true, count: 1}},
+    summaries: {narration: {by_context: {historical_context: {
+      has_content: true,
+      lead: {text: "Context belonging to Jonah 1:17."},
+      sections: [],
+    }}}},
+  };
+  const value = fixture({contextRecord: {key: "Jonah|1|17|17", status: "ready", context}});
+
+  await value.router.open("narrative_explorer");
+  value.records.rendered[0].onOpenUnderstandPassage();
+  const viewChangeCount = value.records.viewChanges.length;
+  assert.match(renderedText(value.host.content), /Understand the Passage/);
+
+  // The router still records the understand view while the host shows stale overview content.
+  value.host.replaceChildren({children: [], dataset: {}});
+  value.records.rendered[0].onOpenUnderstandPassage();
+
+  assert.match(renderedText(value.host.content), /Understand the Passage/);
+  assert.match(renderedText(value.host.content), /Current passage: Jonah 1:17/);
+  assert.match(renderedText(value.host.content), /Context belonging to Jonah 1:17\./);
+  assert.equal(value.records.viewChanges.length, viewChangeCount);
 });
 
 
