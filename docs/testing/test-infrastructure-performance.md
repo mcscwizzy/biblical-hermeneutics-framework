@@ -162,6 +162,20 @@ python -m pytest -q -n 2 --dist loadfile --ignore=tests/gui
 
 ### Browser acceptance tests
 
+The Playwright Chromium migration gate uses isolated app servers and browser
+contexts from `tests/playwright/`. Install Playwright Chromium once and run:
+
+```bash
+python -m pip install "playwright>=1.50,<2"
+python -m playwright install --with-deps chromium
+python -m pytest -q tests/playwright
+```
+
+See the [hybrid browser test strategy](browser-test-strategy.md) and the
+[Playwright migration register](playwright-migration-register.md). Existing
+stable Selenium coverage remains in `tests/gui/` and the WebKit suite remains in
+`tests/webkit/`.
+
 With a Selenium container reachable at `BHF_WEBDRIVER_URL` (and, for a remote
 container, `BHF_GUI_BROWSER_HOST` set to an address the browser can reach):
 
