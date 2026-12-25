@@ -13,8 +13,11 @@ function node() {
     dataset: {},
     hidden: false,
     inert: false,
-    classList: {add() {}, remove() {}, toggle() {}},
+    textContent: "",
+    classList: {add() {}, remove() {}, toggle() {}, replace() {}},
     addEventListener() {},
+    matches() { return false; },
+    focus() {},
     querySelector() { return null; },
     querySelectorAll() { return []; },
     setAttribute() {},
@@ -39,7 +42,15 @@ function loadCompanion(options = {}) {
   const discoveryGuidance = node();
   const discoveryActions = node();
   const discoveryRetry = node();
+  const discoveryHeading = node();
+  const exploreCatalogue = options.explore ? node() : null;
+  const recommended = node();
+  const deeper = node();
+  const backButton = node();
+  const referenceHeading = node();
+  const selectionText = node();
   discovery.querySelector = (selector) => ({
+    "h4": discoveryHeading,
     "ul": discoveryList,
     "[role='status']": discoveryStatus,
     "[data-companion-discovery-scope-note]": discoveryScopeNote,
@@ -52,6 +63,12 @@ function loadCompanion(options = {}) {
     ".study-companion": shell,
     "[data-companion-overview]": overview,
     "[data-companion-passage-discovery]": options.discovery ? discovery : null,
+    "[data-companion-explore-catalogue]": exploreCatalogue,
+    "[data-companion-recommended]": recommended,
+    "[data-companion-deeper]": deeper,
+    "[data-companion-back]": backButton,
+    "[data-companion-reference]": referenceHeading,
+    "[data-companion-selected-text]": selectionText,
   })[selector] || null;
   const document = {
     createElement: node,
@@ -63,6 +80,8 @@ function loadCompanion(options = {}) {
   const historyCalls = [];
   const discoveryRenders = [];
   const projectionCalls = [];
+  const contextSelectionCalls = [];
+  const contextScheduleCalls = [];
   let selectionListener = null;
   let contextOptions = null;
   let resourceRouterOptions = null;
@@ -137,7 +156,12 @@ function loadCompanion(options = {}) {
       create(options) {
         contextOptions = options;
         return {
-          setSelection() { return {changed: true}; },
+          setSelection(next, callOptions) {
+            contextSelectionCalls.push({selection: next, options: callOptions});
+            return {changed: true};
+          },
+          matchesSelection() { return false; },
+          schedule() { contextScheduleCalls.push(true); },
           getRecord() { return {context: null}; },
           invalidate() { return true; },
         };
@@ -176,6 +200,15 @@ function loadCompanion(options = {}) {
     historyCalls,
     discoveryRenders,
     projectionCalls,
+    discovery,
+    discoveryHeading,
+    exploreCatalogue,
+    recommended,
+    deeper,
+    referenceHeading,
+    selectionText,
+    contextSelectionCalls,
+    contextScheduleCalls,
     resourceRouterOptions,
     applyHistory: (snapshot) => historyApply?.(snapshot),
     setNarrativeView(value) { narrativeView = value; },
@@ -1147,7 +1180,7 @@ test("nonconsecutive selections show the continuous research range and filter un
   const companion = loadCompanion({discovery: true, selection});
   companion.select(selection);
   companion.contextOptions.onLoading();
-  assert.match(companion.discoveryScopeNote.textContent, /view covers Isaiah 6:1-3.*selected verses are 1, 3/);
+  assert.equal(companion.discoveryScopeNote.textContent, "Showing research linked to selected verses 1, 3 in Isaiah 6.");
 });
 
 
@@ -1293,4 +1326,105 @@ test("reviewed relationships rank deterministically while preserving distinct co
     "canonical:literary-specific", "archaeology:selected", "canonical:literary",
   ]);
   assert.equal(ranked.length, 3);
+});
+
+
+function recursiveText(value) {
+  if (!value) return "";
+  const own = typeof value.textContent === "string" ? value.textContent : "";
+  const children = (value.children || []).map(recursiveText).join(" ");
+  return `${own} ${children}`.trim();
+}
+
+
+test("Explore keeps passage research visible and refreshes it when the selection changes", () => {
+  const chapterSelection = {book: "John", chapter: 10, reference: "John 10"};
+  const fixture = loadCompanion({discovery: true, explore: true});
+  fixture.select(chapterSelection);
+  fixture.companion.showOverview({mode: "explore", focus: false, history: false});
+  assert.equal(fixture.exploreCatalogue.hidden, false);
+  assert.equal(fixture.discovery.hidden, false);
+  assert.equal(fixture.discoveryHeading.textContent, "Research for the current passage");
+  assert.equal(fixture.discoveryScopeNote.textContent, "Showing chapter-wide research for John 10. Select a verse to narrow results.");
+  assert.equal(fixture.contextSelectionCalls.at(-1).options.load, true);
+  assert.equal(fixture.contextScheduleCalls.length, 1);
+  assert.match(recursiveText(fixture.deeper), /Research Library/);
+
+  fixture.contextOptions.onReady({reference: "John 10", passage_discovery: {status: "complete", records: [{
+    id: "naked-bible:nbp109",
+    domain: "naked_bible",
+    record_kind: "research_observation",
+    title: "Psalm 82 and John 10",
+    summary: "A chapter-wide observation.",
+    evidence_category: "textual_observation",
+    content_status: "public_beta",
+    publication_status: "public_beta",
+    review_status: "draft",
+    review_label: "Community review · AI-assisted · not formally reviewed",
+    beta_disclosure: "Community beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship. Transcript reuse permission is not verified.",
+    applicable_passage_anchors: [{reference: "John 10:34", relationship: "primary_passage", relationship_scope: "verse_specific"}],
+    navigation: {kind: "naked_bible_observation", target_id: "nbp109"},
+  }]}});
+  assert.equal(fixture.discoveryList.children.length, 1);
+  const chapterCardText = recursiveText(fixture.discoveryList.children[0]);
+  assert.match(chapterCardText, /Public beta · AI-assisted · not formally reviewed/);
+  assert.match(chapterCardText, /Verse-specific relationship/);
+  assert.doesNotMatch(chapterCardText, /Limit:/);
+
+  const verseSelection = {
+    book: "John", chapter: 10, startVerse: 34, endVerse: 34,
+    selectedVerses: [34], reference: "John 10:34",
+  };
+  fixture.select(verseSelection);
+  assert.equal(fixture.companion.getState().mode, "explore");
+  assert.equal(fixture.contextSelectionCalls.at(-1).options.load, true);
+  assert.equal(fixture.discovery.hidden, false);
+  assert.equal(fixture.exploreCatalogue.hidden, false);
+  assert.equal(fixture.discoveryScopeNote.textContent, "Prioritizing research linked to John 10:34.");
+  assert.equal(fixture.discoveryList.children.length, 0);
+  fixture.contextOptions.onLoading();
+  assert.match(fixture.discoveryStatus.textContent, /Looking for research linked to this passage/);
+  assert.equal(fixture.discoveryList.children.length, 0);
+});
+
+
+test("summary cards drop generic beta boilerplate from Limit but keep genuine qualifications", () => {
+  const selection = {book: "John", chapter: 10, startVerse: 34, endVerse: 34, selectedVerses: [34], reference: "John 10:34"};
+  const fixture = loadCompanion({discovery: true, selection});
+  fixture.select(selection);
+  const shared = {
+    domain: "naked_bible",
+    record_kind: "research_observation",
+    evidence_category: "textual_observation",
+    content_status: "public_beta",
+    publication_status: "public_beta",
+    review_status: "draft",
+    review_label: "Public beta · AI-assisted · not formally reviewed",
+    beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship. Transcript reuse permission is not verified.",
+    applicable_passage_anchors: [{reference: "John 10:34", relationship: "primary_passage", relationship_scope: "verse_specific"}],
+  };
+  fixture.contextOptions.onReady({passage_discovery: {status: "complete", records: [
+    {
+      ...shared,
+      id: "naked-bible:generic-only",
+      title: "Generic only",
+      summary: "This observation keeps its source qualification elsewhere.",
+      navigation: {kind: "naked_bible_observation", target_id: "generic-only"},
+    },
+    {
+      ...shared,
+      id: "naked-bible:genuine",
+      title: "Genuine qualification",
+      summary: "This observation has a substantive caution.",
+      caution: "The link to John 10:34 is proposed and disputed.",
+      navigation: {kind: "naked_bible_observation", target_id: "genuine"},
+    },
+  ]}});
+  const byTitle = new Map(fixture.discoveryList.children.map((row) => [
+    row.children[0].children[0].children[0].textContent,
+    recursiveText(row.children[0]),
+  ]));
+  assert.doesNotMatch(byTitle.get("Generic only"), /Limit:/);
+  assert.doesNotMatch(byTitle.get("Generic only"), /Transcript reuse permission is not verified/);
+  assert.match(byTitle.get("Genuine qualification"), /Limit: The link to John 10:34 is proposed and disputed\./);
 });

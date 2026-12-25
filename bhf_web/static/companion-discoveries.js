@@ -590,9 +590,27 @@
     return ({
       verse_specific: "Verse-specific relationship",
       partial_chapter: "Partial-chapter relationship",
-      full_chapter: "Full-chapter relationship",
-      broader_range: "Wider chapter range",
+      full_chapter: "Chapter-wide relationship",
+      broader_range: "Broader contextual relationship",
     })[relationshipScope(anchor)] || "Recorded Scripture relationship";
+  }
+
+  function discoverySelectionScopeNote(selection) {
+    const book = String(selection?.book || "").trim();
+    const chapter = Number(selection?.chapter || 0);
+    if (!book || !chapter) return "";
+    const verses = normalizedSelectedVerses(selection);
+    if (!verses.length) {
+      return `Showing chapter-wide research for ${book} ${chapter}. Select a verse to narrow results.`;
+    }
+    const contiguous = verses.every((verse, index) => index === 0 || verse === verses[index - 1] + 1);
+    if (!contiguous) {
+      return `Showing research linked to selected verses ${verses.join(", ")} in ${book} ${chapter}.`;
+    }
+    if (verses.length === 1) {
+      return `Prioritizing research linked to ${book} ${chapter}:${verses[0]}.`;
+    }
+    return `Prioritizing research linked to ${book} ${chapter}:${verses[0]}-${verses[verses.length - 1]}.`;
   }
 
   function discoveryEvidenceLabel(item, anchor = null) {
@@ -636,12 +654,22 @@
   }
 
   function discoveryRelationshipQualifier(anchor) {
-    return ({
+    const relationship = String(anchor?.relationship || "");
+    const recorded = ({
       comparative: "Comparative context is not evidence for the passage.",
       comparative_context: "Comparative context is not evidence for the passage.",
       possible_association: "The identification is uncertain.",
       disputed_association: "The association is disputed.",
-    })[String(anchor?.relationship || "")] || "";
+    })[relationship];
+    if (recorded) return recorded;
+    const associationStatus = String(anchor?.association_status || "").trim().toLowerCase();
+    if (associationStatus === "disputed") {
+      return "This Scripture relationship is disputed and not confirmed in the transcript.";
+    }
+    if (associationStatus === "proposed") {
+      return "This Scripture relationship is proposed and not confirmed.";
+    }
+    return "";
   }
 
   function discoveryRelationshipLabel(anchor) {
@@ -692,11 +720,25 @@
     return "";
   }
 
+  function isGenericDisclosure(value) {
+    const normalized = String(value || "").toLowerCase();
+    if (!normalized.trim()) return false;
+    const markers = [
+      "transcript reuse permission is not verified",
+      "not formally reviewed scholarship",
+      "ai-assisted observation drafted from the episode",
+      "interpretive qualifications, competing interpretations, and official source links are retained",
+    ];
+    if (markers.filter((marker) => normalized.includes(marker)).length >= 2) return true;
+    if (normalized.includes("transcript reuse permission is not verified")) return true;
+    return /^(public beta|community review|community beta)\s*·\s*ai-assisted\s*·\s*not formally reviewed(?: scholarship)?\.?$/.test(normalized);
+  }
+
   function discoveryUncertaintyNotes(item, anchor, caution = "") {
     const notes = [];
     const add = (value) => {
       const text = String(value || "").trim();
-      if (!text) return;
+      if (!text || isGenericDisclosure(text)) return;
       const normalized = text.toLowerCase();
       if (notes.some((existing) => existing.toLowerCase() === normalized)) return;
       notes.push(text);
@@ -705,9 +747,7 @@
     add(caution);
     add(item?.curation?.uncertainty);
     add(discoveryDisputeNote(item));
-    add(item?.review_label);
     if (item?.placeholder) add("This record is a placeholder because its archived content cannot responsibly be exposed pending editorial review.");
-    add(item?.beta_disclosure);
     return notes.join(" ");
   }
 
@@ -742,6 +782,7 @@
     discoveryRelationshipLabel,
     discoveryRelationshipQualifier,
     discoveryScopeLabel,
+    discoverySelectionScopeNote,
     discoveryTitle,
     discoveryUncertaintyNotes,
     filterPassageDiscoveryRecords,

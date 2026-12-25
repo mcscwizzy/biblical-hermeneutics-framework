@@ -520,7 +520,12 @@
         kind: "understand_passage",
         topicId: initialContextTopic(context),
       };
-      if (sameNarrativeView(view, narrativeView)) return;
+      if (sameNarrativeView(view, narrativeView)) {
+        if (activeResourceId === "narrative_explorer" && !host.querySelector?.("[data-understand-passage]")) {
+          renderActiveNarrativeTrail();
+        }
+        return;
+      }
       narrativeFocusSuppressedPassageKey = "";
       narrativeReturnFocusId = "understand-passage";
       narrativeView = view;

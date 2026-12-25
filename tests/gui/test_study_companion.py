@@ -178,9 +178,12 @@ def test_mobile_maps_explorer_opens_visible_map_workspace(driver, wait, base_url
 
 def test_explore_opens_general_research_overview(driver, wait, base_url):
     driver.set_window_size(390, 844)
-    HomePage(driver, wait, base_url).open()
+    HomePage(driver, wait, base_url).open().wait_loaded()
     wait.until(lambda _driver: _driver.execute_script(
         "return typeof window.BHFStudyCompanion?.getState === 'function';"
+    ))
+    wait.until(lambda _driver: _driver.execute_script(
+        "return window.BHFStudyCompanion?.getContextRecord?.()?.status === 'ready';"
     ))
 
     driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
@@ -199,7 +202,7 @@ def test_explore_opens_general_research_overview(driver, wait, base_url):
     assert len(subjects) == 7
     assert all(subject.get_attribute("data-companion-research-subject") for subject in subjects)
     assert catalogue.find_element(
-        By.XPATH, ".//button[.//strong[normalize-space()='Search all research']]"
+        By.XPATH, ".//button[.//strong[normalize-space()='Research Library']]"
     ).is_displayed()
     assert catalogue.find_element(By.CSS_SELECTOR, 'a[href="/research/naked-bible"]').is_displayed()
     assert driver.execute_script("return document.body.dataset.appSection;") == "explore"
@@ -925,8 +928,7 @@ def test_discovery_keeps_nonconsecutive_scope_relationship_and_browser_history(d
         By.CSS_SELECTOR, ".companion-discovery-entry",
     ))
     scope_note = driver.find_element(By.CSS_SELECTOR, "[data-companion-discovery-scope-note]")
-    assert "This view covers Isaiah 6:1-3" in scope_note.text
-    assert "selected verses are 1, 3" in scope_note.text
+    assert scope_note.text == "Showing research linked to selected verses 1, 3 in Isaiah 6."
     entry.click()
 
     relationship = wait.until(lambda browser: browser.find_element(

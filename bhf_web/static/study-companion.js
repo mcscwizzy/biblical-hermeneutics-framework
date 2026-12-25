@@ -195,34 +195,38 @@
 
     contextController = window.BHFCompanionContextController?.create?.({
       onLoading: () => {
-        if (currentMode !== "passage") return;
-        renderPassageDiscovery({status: "loading"});
+        if (currentMode !== "passage" && currentMode !== "explore") return;
+        if (!currentResource) renderPassageDiscovery({status: "loading"});
         if (currentResource === "narrative_explorer"
           && resourceRouter?.getNarrativeView?.().kind === "understand_passage") {
           resourceRouter.refreshContextView?.({suppressFocus: true});
         }
       },
       onReady: (context) => {
-        if (currentMode !== "passage") return;
+        if (currentMode !== "passage" && currentMode !== "explore") return;
         if (isPassageContextResourceActive()) {
           void resourceRouter?.open?.(currentResource, {mode: currentMode});
         } else if (currentResource === "narrative_explorer"
           && resourceRouter?.getNarrativeView?.().kind === "understand_passage") {
           resourceRouter.refreshContextView?.({suppressFocus: true});
         } else if (!currentResource) {
-          renderRecommendations({resources: context?.resources || {}});
-          renderPassageDiscovery({status: "ready", context});
+          if (currentMode === "explore") {
+            renderPassageDiscovery({status: "ready", context});
+          } else {
+            renderRecommendations({resources: context?.resources || {}});
+            renderPassageDiscovery({status: "ready", context});
+          }
         }
       },
       onError: (message) => {
-        if (currentMode !== "passage") return;
+        if (currentMode !== "passage" && currentMode !== "explore") return;
         if (isPassageContextResourceActive()) {
           void resourceRouter?.open?.(currentResource, {mode: currentMode});
         } else if (currentResource === "narrative_explorer"
           && resourceRouter?.getNarrativeView?.().kind === "understand_passage") {
           resourceRouter.refreshContextView?.({suppressFocus: true, message});
         } else if (!currentResource) {
-          renderAvailabilityError(message);
+          if (currentMode === "passage") renderAvailabilityError(message);
           renderPassageDiscovery({status: "error"});
         }
       },
@@ -344,6 +348,13 @@
 
   function handleSelectionChange(nextSelection, change = {}) {
     cancelDiscoveryProjection();
+    cancelTrailDiscovery();
+    trailDiscoveryLoadedKey = "";
+    editorialPreviewRequestSequence += 1;
+    editorialPreviewController?.abort();
+    editorialPreviewController = null;
+    editorialPreviewPendingKey = "";
+    editorialPreviewLoadedKey = "";
     resourceRouter?.cancelPendingRouteHandoff?.();
     const previousSelection = selection;
     const managedNarrativeSelection = resourceRouter?.isManagedReaderSelection?.(nextSelection, {
@@ -351,10 +362,13 @@
     }) === true;
     selection = nextSelection;
     saveStateController?.setSelection(selection);
-    const contextChange = contextController?.setSelection?.(selection, {load: currentMode !== "explore"}) || {changed: false};
+    const contextChange = contextController?.setSelection?.(selection, {load: true}) || {changed: false};
     if (!managedNarrativeSelection && !restoringHistorySelection) resourceRouter?.handleReaderSelectionChange?.(selection);
     renderPassageActionContext();
-    if (currentMode === "explore") return;
+    if (currentMode === "explore") {
+      if (!currentResource) renderExploreOverview();
+      return;
+    }
     currentMode = "passage";
     if (exploreCatalogue) exploreCatalogue.hidden = true;
     if (currentResource) renderResourceHeader(currentResource);
@@ -385,6 +399,7 @@
   }
 
   function renderSelectionContext() {
+    panel?.classList.remove("is-explore-mode");
     renderPassageDiscovery(contextController?.getRecord?.());
     if (!selection) return;
     if (exploreCatalogue && currentMode !== "explore") exploreCatalogue.hidden = true;
@@ -402,8 +417,14 @@
     void renderTrailDiscovery();
     const section = panel.querySelector("[data-companion-passage-discovery]");
     if (!section) return;
-    section.hidden = currentMode !== "passage" || !selection?.book || !selection?.chapter;
+    section.hidden = !selection?.book || !selection?.chapter;
     if (section.hidden) return;
+    const discoveryHeading = section.querySelector("h4");
+    if (discoveryHeading) {
+      discoveryHeading.textContent = currentMode === "explore"
+        ? "Research for the current passage"
+        : "Research linked to this passage";
+    }
     const list = section.querySelector("ul");
     const status = section.querySelector("[role='status']");
     const scopeNote = section.querySelector("[data-companion-discovery-scope-note]");
@@ -416,10 +437,11 @@
     const records = Array.isArray(discovery?.records) ? discovery.records : [];
     const ranked = window.BHFCompanionDiscoveries?.rankPassageDiscoveries?.(records, selection, policy) || [];
     if (scopeNote) {
-      const note = window.BHFNarrativeExplorer?.selectionScopeNote?.(
-        selection,
-        record.context?.reference || discoveryResearchReference(selection),
-      ) || "";
+      const note = window.BHFCompanionDiscoveries?.discoverySelectionScopeNote?.(selection)
+        || window.BHFNarrativeExplorer?.selectionScopeNote?.(
+          selection,
+          record.context?.reference || discoveryResearchReference(selection),
+        ) || "";
       scopeNote.textContent = note;
       scopeNote.hidden = !note;
     }
@@ -577,7 +599,7 @@
   async function renderEditorialPreview() {
     const section = panel?.querySelector("[data-companion-editorial-preview]");
     if (!section) return;
-    section.hidden = currentMode !== "passage" || !selection?.book || !selection?.chapter;
+    section.hidden = !selection?.book || !selection?.chapter;
     if (section.hidden) {
       editorialPreviewRequestSequence += 1;
       editorialPreviewController?.abort();
@@ -649,7 +671,7 @@
   async function renderTrailDiscovery() {
     const section = panel?.querySelector("[data-companion-trail-discovery]");
     if (!section) return;
-    const visible = currentMode === "passage" && selection?.book && selection?.chapter;
+    const visible = Boolean(selection?.book && selection?.chapter);
     if (!visible) {
       cancelTrailDiscovery();
       trailDiscoveryLoadedKey = "";
@@ -851,6 +873,12 @@
   }
 
   function renderExploreOverview() {
+    panel?.classList.add("is-explore-mode");
+    if (selection?.book && selection?.chapter) {
+      const reference = selection.reference || `${selection.book} ${selection.chapter}`;
+      setText("[data-companion-reference]", `Explore · ${reference}`);
+      setText("[data-companion-selected-text]", `Research for ${reference} and research collections.`);
+    }
     renderPassageDiscovery();
     if (exploreCatalogue) exploreCatalogue.hidden = false;
     const subjects = [
@@ -867,7 +895,7 @@
     const editorialTrails = runtime.editorialPreviewEnabled === true;
     const publicTrails = runtime.publicResearchTrailsAvailable === true;
     const collections = [
-      {id: "browse_research", mode: "explore", label: "Search all research", description: "Search and filter records across available research sources.", icon: "⌕"},
+      {id: "browse_research", mode: "explore", label: "Research Library", description: "Search and filter records across available research sources.", icon: "⌕"},
       ...(editorialTrails || publicTrails ? [{
         id: "browse_research",
         mode: "explore",
@@ -1133,9 +1161,11 @@
     overview.hidden = false;
     panel.querySelector("[data-companion-back]").hidden = true;
     if (currentMode === "explore") {
-      setText("[data-companion-reference]", "Explore collections");
-      setText("[data-companion-selected-text]", "Browse research by subject and source.");
       renderExploreOverview();
+      if ((options.reload !== false || !contextController?.matchesSelection?.())
+        && selection?.book && selection?.chapter) {
+        contextController?.schedule?.();
+      }
     } else {
       renderSelectionContext();
       if (options.reload !== false || !contextController?.matchesSelection?.()) contextController?.schedule?.();
@@ -1801,7 +1831,7 @@
   }
 
   function handleContextInvalidated(event) {
-    const invalidated = contextController?.invalidate?.(event.detail?.key, {load: currentMode === "passage"});
+    const invalidated = contextController?.invalidate?.(event.detail?.key, {load: currentMode === "passage" || currentMode === "explore"});
     if (invalidated && isPassageContextResourceActive()) {
       void resourceRouter?.open?.(currentResource, {mode: currentMode});
     } else if (invalidated && currentResource === "narrative_explorer"

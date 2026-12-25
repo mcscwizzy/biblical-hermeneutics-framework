@@ -55,6 +55,30 @@ eligible public beta steps, while preserving the recorded step count and the
 number of withheld steps. Trail and observation details carry their own review
 and disclosure labels.
 
+## Passage-aware research discovery and disclosures
+
+**Research for the current passage** is available in both the Passage and
+Explore study views. With no verse selected, it lists chapter-wide research and
+prioritizes closer chapter relationships. When one or more verses are selected,
+it prioritizes verse-linked research and distinguishes verse-specific,
+chapter-wide, and broader contextual relationships. Contiguous and
+noncontiguous selections are supported. Selection changes cancel earlier
+requests and replace stale results for the previous passage.
+
+The **Explore research collections** area provides the Research Library, subject
+categories, the Naked Bible podcast catalogue, Research Trails, and other
+supported collections.
+
+Summary cards use concise labels (`Public beta`, `Community review`,
+`AI-assisted`, `Not formally reviewed`) and show `Limit` only for substantive
+record-specific qualifications, cautions, uncertainty, or disputed
+relationships. Complete disclosures, competing interpretations, evidence
+limits, transcript reuse statements, source attribution, verification status,
+and provenance remain in each full record. Research data, publication status,
+review decisions, and CKL provenance are unchanged by these presentation rules.
+
+See the [Phase 6F implementation and acceptance report](../archive/implementation-reports/navigation/phase6f-research-discovery-refinement.md).
+
 ## Neighboring study features
 
 Narrative Explorer shares the Bible reader with translations, Maps and

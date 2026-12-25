@@ -124,7 +124,7 @@ def test_public_beta_research_journey(
     normalized_entry = entry.text.lower()
     assert "public beta · ai-assisted · not formally reviewed" in normalized_entry
     assert "heiser argues that jesus quotes psalm 82" in normalized_entry
-    assert "transcript reuse permission is not verified" in normalized_entry
+    assert "transcript reuse permission is not verified" not in normalized_entry
     assert "psalm 82" in normalized_entry
 
     artifacts = Path(artifacts_dir) / "public-beta-journey"

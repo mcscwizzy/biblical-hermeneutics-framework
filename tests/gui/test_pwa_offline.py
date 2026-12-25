@@ -44,7 +44,8 @@ def test_pwa_reader_search_context_and_sync_status_work_offline(driver, wait, ba
         catalogue = wait.until(EC.visibility_of_element_located((
             By.CSS_SELECTOR, "[data-companion-explore-catalogue]",
         )))
-        assert "Research library" in catalogue.text
+        assert "Explore research collections" in catalogue.text
+        assert "Research Library" in catalogue.text
         subject_cards = [
             card for card in catalogue.find_elements(
                 By.CSS_SELECTOR, "[data-companion-recommended] [data-companion-resource]"
