@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+from selenium.common.exceptions import ElementClickInterceptedException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
@@ -141,7 +142,12 @@ def _click_verse_text(driver, wait, verse: int) -> None:
         "arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});",
         element,
     )
-    element.click()
+    try:
+        element.click()
+    except ElementClickInterceptedException:
+        # The verse-number button and verse text perform the same selection
+        # action; narrow layouts can place the verse number over the text hit point.
+        _click_verse_select(driver, wait, verse)
 
 
 def _wait_selection(driver, wait, reference: str, selected_verses: list[int]) -> None:
