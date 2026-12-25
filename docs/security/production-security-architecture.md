@@ -99,7 +99,7 @@ framework and covered by regression tests.
 - Research records, notes, search queries, and catalogue text are rendered with
   text nodes or HTML escaping. Existing frontend regression tests cover unsafe
   record text; the security suite adds catalogue and template checks.
-- The service worker (`CACHE_VERSION = "v75"`) bypasses caching entirely for
+- The service worker (`CACHE_VERSION = "v76"`) bypasses caching entirely for
   editorial preview, private research trails/library, maintainer tools,
   diagnostics/debug, map studies/notes, and auth callback URLs. It skips caching
   any response with `Cache-Control: no-store` or `private` and keeps existing

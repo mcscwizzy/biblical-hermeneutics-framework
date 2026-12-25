@@ -1748,7 +1748,7 @@
     const end = Number(range?.[2] || start);
     const includesGap = isSparse && verses.some((verse, index) => index > 0
       && verses[index - 1] < end && verse > start && verse > verses[index - 1] + 1);
-    const extendsBeyondSelection = range && (start < verses[0] || end > verses.at(-1));
+    const extendsBeyondSelection = range && (start < verses[0] || end > verses[verses.length - 1]);
     if (!includesGap && !extendsBeyondSelection) return "";
     return `The recorded Scripture link covers ${reference}; your selected verses are ${verses.join(", ")}.`;
   }
@@ -1762,7 +1762,7 @@
         .sort((left, right) => left - right)
       : [];
     const start = Number(selected.startVerse || verses[0] || 0);
-    const end = Number(selected.endVerse || verses.at(-1) || start);
+    const end = Number(selected.endVerse || verses[verses.length - 1] || start);
     if (!start) return `${book} ${chapter}`;
     return `${book} ${chapter}:${start}${end > start ? `-${end}` : ""}`;
   }

@@ -40,6 +40,9 @@ gui = [
   "selenium>=4.20,<5",
   "webdriver-manager>=4.0",
 ]
+webkit = [
+  "playwright>=1.50,<2",
+]
 # Optional direct Anthropic chat adapter for legacy agent flows. Normal PLAISIO
 # reader, research, and editorial-preview operation never imports or requires it.
 ai = [

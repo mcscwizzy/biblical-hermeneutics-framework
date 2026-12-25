@@ -1330,7 +1330,7 @@ class WebAppTests(unittest.TestCase):
         )
 
         self.assertEqual(response["status"], 200)
-        self.assertIn('href="/static/style.css?v=phase5d6"', response["body"])
+        self.assertIn('href="/static/style.css?v=20261224safari1"', response["body"])
         self.assertIn('src="/static/htmx-lite.js?v=20261223sec1"', response["body"])
         self.assertIn('src="/static/htmx-study-panels.js?v=20261219personalstudy1"', response["body"])
         self.assertIn('src="/static/reader-gesture.js?v=20261219passagenav1"', response["body"])
@@ -1342,12 +1342,12 @@ class WebAppTests(unittest.TestCase):
         self.assertIn("@import url(\"./styles/workspace.css?v=20261219brand1\");", Path("bhf_web/static/style.css").read_text(encoding="utf-8"))
         self.assertIn('src="/static/companion-context.js?v=20261218discoveryfix1"', response["body"])
         self.assertIn('src="/static/companion-context-controller.js?v=20261219research2"', response["body"])
-        self.assertIn('src="/static/companion-discoveries.js?v=20261219research2"', response["body"])
-        self.assertIn('src="/static/resource-router.js?v=phase5d6"', response["body"])
-        self.assertIn('src="/static/companion-history.js?v=phase5d6"', response["body"])
-        self.assertIn('src="/static/study-companion.js?v=phase5d6"', response["body"])
-        self.assertIn('src="/static/unified-research-library.js?v=phase5d6"', response["body"])
-        self.assertIn('src="/static/research-trail-reader.js?v=phase5d6"', response["body"])
+        self.assertIn('src="/static/companion-discoveries.js?v=20261224safari1"', response["body"])
+        self.assertIn('src="/static/resource-router.js?v=20261224safari1"', response["body"])
+        self.assertIn('src="/static/companion-history.js?v=20261224safari1"', response["body"])
+        self.assertIn('src="/static/study-companion.js?v=20261224safari1"', response["body"])
+        self.assertIn('src="/static/unified-research-library.js?v=20261224safari1"', response["body"])
+        self.assertIn('src="/static/research-trail-reader.js?v=20261224safari1"', response["body"])
         self.assertIn('href="/static/vendor/leaflet/leaflet.css"', response["body"])
         self.assertNotIn("http://bhf.thewalkerclan.synology.me/static/", response["body"])
 
@@ -1403,9 +1403,9 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('/static/reader-navigation.js', service_worker["body"])
         self.assertIn('/static/reader-navigation.js?v=20261219passagenav1', service_worker["body"])
         self.assertIn('/static/reader-selection.js', service_worker["body"])
-        self.assertIn('/static/style.css?v=phase5d6', service_worker["body"])
-        self.assertIn('/static/styles/companion.css?v=phase5d6', service_worker["body"])
-        self.assertIn('/static/research-trail-reader.js?v=phase5d6', service_worker["body"])
+        self.assertIn('/static/style.css?v=20261224safari1', service_worker["body"])
+        self.assertIn('/static/styles/companion.css?v=20261224safari1', service_worker["body"])
+        self.assertIn('/static/research-trail-reader.js?v=20261224safari1', service_worker["body"])
         self.assertIn('/static/htmx-study-panels.js?v=20261219personalstudy1', service_worker["body"])
         self.assertIn('/static/htmx-lite.js?v=20261223sec1', service_worker["body"])
         self.assertIn('/static/companion-context.js', service_worker["body"])
@@ -1466,7 +1466,7 @@ class WebAppTests(unittest.TestCase):
         for path, version in sorted(versioned):
             self.assertIn(f'"/static{path}?v={version}"', service_worker)
 
-        self.assertIn('const CACHE_VERSION = "v75"', service_worker)
+        self.assertIn('const CACHE_VERSION = "v76"', service_worker)
         for obsolete in (
             "phase5d5",
             "/static/style.css?v=20261221nav1",

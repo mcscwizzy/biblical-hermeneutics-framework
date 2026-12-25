@@ -112,6 +112,19 @@ test("service worker never caches private, maintainer, diagnostic, or editorial 
   }
 });
 
+test("service worker bypasses HTTP caching for private navigations without reusing a navigate Request", async () => {
+  const worker = createWorker();
+  worker.listeners.get("fetch")({
+    request: navigationRequest("https://reader.example/curation"),
+    respondWith: () => undefined,
+    waitUntil: () => undefined,
+  });
+  assert.equal(worker.networkRequests.length, 1);
+  assert.equal(worker.networkRequests[0].url, "https://reader.example/curation");
+  assert.equal(worker.networkRequests[0].options.cache, "no-store");
+  assert.equal(worker.networkRequests[0].options.credentials, "same-origin");
+});
+
 test("service worker refuses to cache responses marked no-store or private", async () => {
   const worker = createWorker({
     fetchResponse: async () => new Response("private payload", {
@@ -171,7 +184,7 @@ test("service worker precache contains the hardened shell modules and no private
   worker.listeners.get("install")({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
 
-  assert.equal(CURRENT_CACHE_VERSION, "v75");
+  assert.equal(CURRENT_CACHE_VERSION, "v76");
   assert.ok(CURRENT_SHELL_CACHE.length > 0);
   assert.ok(CURRENT_STATIC_CACHE.length > 0);
   assert.match(workerSource, /"\/static\/theme-init\.js"/);
@@ -183,6 +196,52 @@ test("service worker precache contains the hardened shell modules and no private
   const cacheableBody = workerSource.slice(cacheableStart, cacheableEnd);
   assert.doesNotMatch(cacheableBody, /\/api\/map-studies/);
   assert.doesNotMatch(cacheableBody, /\/api\/map-notes/);
+});
+
+test("research shell assets use refreshed cache keys so stale Safari and PWA caches cannot keep old research UI", () => {
+  for (const asset of [
+    "/static/style.css?v=20261224safari1",
+    "/static/styles/companion.css?v=20261224safari1",
+    "/static/htmx-search.js?v=20261224safari1",
+    "/static/companion-history.js?v=20261224safari1",
+    "/static/narrative-explorer.js?v=20261224safari1",
+    "/static/unified-research-library.js?v=20261224safari1",
+    "/static/research-trail-reader.js?v=20261224safari1",
+    "/static/resource-router.js?v=20261224safari1",
+    "/static/companion-discoveries.js?v=20261224safari1",
+    "/static/study-companion.js?v=20261224safari1",
+  ]) {
+    assert.equal(workerSource.includes(`"${asset}"`), true, `service worker is missing ${asset}`);
+  }
+  for (const stale of [
+    "/static/styles/companion.css?v=phase5d6",
+    "/static/resource-router.js?v=phase5d6",
+    "/static/research-trail-reader.js?v=phase5d6",
+    "/static/study-companion.js?v=phase5d6",
+    "/static/unified-research-library.js?v=phase5d6",
+    "/static/companion-discoveries.js?v=20261219research2",
+  ]) {
+    assert.equal(workerSource.includes(stale), false, `service worker still precaches stale ${stale}`);
+  }
+  assert.equal(
+    read("bhf_web/static/style.css").includes("./styles/companion.css?v=20261224safari1"),
+    true,
+    "style.css is missing the refreshed companion stylesheet key",
+  );
+  for (const asset of [
+    "/style.css",
+    "/htmx-search.js",
+    "/companion-history.js",
+    "/narrative-explorer.js",
+    "/unified-research-library.js",
+    "/research-trail-reader.js",
+    "/resource-router.js",
+    "/companion-discoveries.js",
+    "/study-companion.js",
+  ]) {
+    const expected = `static_asset('${asset}') }}?v=20261224safari1`;
+    assert.equal(indexSource.includes(expected), true, `shell is missing ${asset} cache key`);
+  }
 });
 
 test("templates do not rely on inline executable scripts or inline event handlers", () => {

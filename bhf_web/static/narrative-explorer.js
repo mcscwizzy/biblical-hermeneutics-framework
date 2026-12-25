@@ -183,7 +183,7 @@
       ? [...new Set(value.selectedVerses.map(positiveInteger).filter(Boolean))].sort((a, b) => a - b)
       : [];
     const startVerse = selectedVerses[0] || positiveInteger(value?.startVerse ?? value?.verseStart) || null;
-    const endVerse = selectedVerses.at(-1) || positiveInteger(value?.endVerse ?? value?.verseEnd) || startVerse;
+    const endVerse = selectedVerses[selectedVerses.length - 1] || positiveInteger(value?.endVerse ?? value?.verseEnd) || startVerse;
     const reference = readerText(value?.reference) || formatSelectionReference(book, chapter, selectedVerses, startVerse, endVerse);
     return {
       book,
@@ -267,7 +267,8 @@
   }
 
   function activeTrailStep(trail) {
-    return trailNodes(trail).at(-1) || null;
+    const nodes = trailNodes(trail);
+    return nodes[nodes.length - 1] || null;
   }
 
   function trailCurrentSelection(trail) {
