@@ -27,8 +27,15 @@ The main workspace contains the Bible reader and a study panel.
 3. Use deterministic study tools to inspect evidence, save work, or continue
    exploring.
 
-The **Explore** section is for free research: browse the research collections
-independently of the verse or chapter currently open in the reader.
+The **Explore** section has two areas. **Research for the current passage**
+shows chapter-wide research when no verse is selected and prioritizes research
+linked to the selected verse or verses. **Explore research collections**
+provides the Research Library, subject categories, the Naked Bible podcast
+catalogue, Research Trails, and other collections. Selection changes update the
+passage area for the current book, chapter, and verses, so earlier research is
+not shown for a new passage. The same passage discovery is available in the
+Passage study view, so users do not need to understand the difference between
+Passage and Explore mode.
 
 ASV and KJV are bundled. The translation manager can install approved sources
 or import a lawfully obtained XML translation into the current browser for
@@ -56,7 +63,8 @@ On larger screens the reader and study workspace remain side by side. On phones
 and compact tablets the dock switches between full-screen reader and workspace
 views while preserving the current passage and selection.
 
-Explore includes maps and journey views. Some map tiles or outbound reference
+Explore includes passage research in both the Explore and Passage study views.
+It also includes maps and journey views. Some map tiles or outbound reference
 links can still need a network connection even when the map data pack is
 installed.
 
@@ -120,17 +128,26 @@ from the offline controls.
 Community beta research from the Naked Bible Podcast is bundled with the
 application and included in the deployment. The service worker does not use
 HTTP caching for research library, trail, or public observation detail routes,
-so those responses stay current when the device is online. Observations are
-labeled as AI-assisted public beta or community review research, never formally
-reviewed scholarship, and transcript reuse permission is not verified.
+so those responses stay current when the device is online.
+
+Research summary cards use concise labels: **Public beta**, **Community
+review**, **AI-assisted**, and **Not formally reviewed**. They do not repeat
+generic disclosure paragraphs. A summary card shows **Limit** only when the
+record has a substantive qualification, uncertainty, caution, or disputed
+relationship. Each full record still shows the complete disclosure, transcript
+reuse statement, source attribution, verification status, competing
+interpretations, evidence limits, and provenance.
 
 Each shell release refreshes cache keys for bundled research scripts and styles
 with the service worker cache version. Existing Safari and installed-PWA
 profiles therefore request the current research interface instead of reusing
 stale versions, while upgrades remove only old shell/static caches and preserve
-`bhf-api-v*` responses and IndexedDB personal study data. The Playwright WebKit
-suite (`tests/webkit/`) covers Dig Deeper research, the research library,
-detail navigation, and an existing PWA upgrade on an iPhone-sized viewport.
+`bhf-api-v*` responses and IndexedDB personal study data (notes, highlights,
+saved studies, imported translations, and offline packs). The current shell
+cache is `bhf-shell-v77` and `bhf-static-v77`. The Playwright WebKit suite
+(`tests/webkit/`) covers Dig Deeper research, the research library, detail
+navigation, an existing PWA upgrade on an iPhone-sized viewport, and the Phase
+6F Explore passage research flow.
 
 ## Manage offline storage
 

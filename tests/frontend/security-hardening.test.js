@@ -184,7 +184,7 @@ test("service worker precache contains the hardened shell modules and no private
   worker.listeners.get("install")({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
 
-  assert.equal(CURRENT_CACHE_VERSION, "v76");
+  assert.equal(CURRENT_CACHE_VERSION, "v77");
   assert.ok(CURRENT_SHELL_CACHE.length > 0);
   assert.ok(CURRENT_STATIC_CACHE.length > 0);
   assert.match(workerSource, /"\/static\/theme-init\.js"/);
@@ -200,16 +200,16 @@ test("service worker precache contains the hardened shell modules and no private
 
 test("research shell assets use refreshed cache keys so stale Safari and PWA caches cannot keep old research UI", () => {
   for (const asset of [
-    "/static/style.css?v=20261224safari1",
-    "/static/styles/companion.css?v=20261224safari1",
+    "/static/style.css?v=20261224phase6f1",
+    "/static/styles/companion.css?v=20261224phase6f1",
     "/static/htmx-search.js?v=20261224safari1",
     "/static/companion-history.js?v=20261224safari1",
     "/static/narrative-explorer.js?v=20261224safari1",
-    "/static/unified-research-library.js?v=20261224safari1",
+    "/static/unified-research-library.js?v=20261224phase6f1",
     "/static/research-trail-reader.js?v=20261224safari1",
     "/static/resource-router.js?v=20261224safari1",
-    "/static/companion-discoveries.js?v=20261224safari1",
-    "/static/study-companion.js?v=20261224safari1",
+    "/static/companion-discoveries.js?v=20261224phase6f1",
+    "/static/study-companion.js?v=20261224phase6f1",
   ]) {
     assert.equal(workerSource.includes(`"${asset}"`), true, `service worker is missing ${asset}`);
   }
@@ -224,22 +224,23 @@ test("research shell assets use refreshed cache keys so stale Safari and PWA cac
     assert.equal(workerSource.includes(stale), false, `service worker still precaches stale ${stale}`);
   }
   assert.equal(
-    read("bhf_web/static/style.css").includes("./styles/companion.css?v=20261224safari1"),
+    read("bhf_web/static/style.css").includes("./styles/companion.css?v=20261224phase6f1"),
     true,
     "style.css is missing the refreshed companion stylesheet key",
   );
-  for (const asset of [
-    "/style.css",
-    "/htmx-search.js",
-    "/companion-history.js",
-    "/narrative-explorer.js",
-    "/unified-research-library.js",
-    "/research-trail-reader.js",
-    "/resource-router.js",
-    "/companion-discoveries.js",
-    "/study-companion.js",
-  ]) {
-    const expected = `static_asset('${asset}') }}?v=20261224safari1`;
+  const shellVersions = {
+    "/style.css": "20261224phase6f1",
+    "/htmx-search.js": "20261224safari1",
+    "/companion-history.js": "20261224safari1",
+    "/narrative-explorer.js": "20261224safari1",
+    "/unified-research-library.js": "20261224phase6f1",
+    "/research-trail-reader.js": "20261224safari1",
+    "/resource-router.js": "20261224safari1",
+    "/companion-discoveries.js": "20261224phase6f1",
+    "/study-companion.js": "20261224phase6f1",
+  };
+  for (const [asset, version] of Object.entries(shellVersions)) {
+    const expected = `static_asset('${asset}') }}?v=${version}`;
     assert.equal(indexSource.includes(expected), true, `shell is missing ${asset} cache key`);
   }
 });

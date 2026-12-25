@@ -116,6 +116,35 @@ docker compose -f docker-compose.yml -f docker-compose.selenium.yml down -v
 Failed Selenium tests should retain screenshots and browser logs. New major UI
 controls should have stable `data-testid` hooks and regression coverage.
 
+## Phase 6F research discovery and readability coverage
+
+Phase 6F acceptance uses real UI navigation flows across the supported browser
+layers:
+
+- Backend data and ranking: `python -m pytest -q
+  tests/test_phase6f_research_discovery.py tests/test_unified_research.py`.
+  Covers chapter, verse, and noncontiguous selections, comma-separated
+  reference filters, complete detail disclosures, and research integrity
+  counts.
+- Frontend behavior: `node --test tests/frontend/*.test.js`, including
+  `tests/frontend/phase6f-research-discovery.test.js` and the Explore/Limit
+  cases in `tests/frontend/study-companion-context.test.js`.
+- Chrome desktop and mobile navigation:
+  `python -m pytest -q tests/gui/phase6f/test_phase6f_research_discovery.py`
+  (browser GUI tests run sequentially, not with xdist).
+- WebKit iPhone and desktop navigation, stale-response interception, and mobile
+  readability: `python -m pytest -q
+  tests/webkit/test_phase6f_research_discovery.py`.
+- Firefox and Chrome full-regression coverage:
+  `tests/test_web_ui_selenium.py` includes the Phase 6F Explore passage
+  research and complete-detail test, which runs in the `Firefox web UI
+  integration tests` and `Chrome web UI integration tests` full-regression
+  jobs.
+
+Use up to four parallel Python workers for non-GUI Python tests. Run browser
+and GUI suites sequentially. Do not add arbitrary timeout increases or skip
+coverage to make a browser check pass.
+
 ## Golden annotations
 
 [`golden/`](golden/) stores reference annotations used to calibrate human rubric

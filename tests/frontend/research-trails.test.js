@@ -502,9 +502,9 @@ test("public beta trail reader and library label beta status, disclosure, and pa
   });
   await flush();
   const libraryText = nodeText(libraryHost.children[0]);
-  assert.match(libraryText, /Public beta research trails: AI-assisted observations, not formally reviewed scholarship/);
+  assert.match(libraryText, /Community beta research trails · AI-assisted · not formally reviewed scholarship\./);
   assert.match(libraryText, /Public beta · AI-assisted · not formally reviewed scholarship/);
-  assert.match(libraryText, /Public beta research trail: only eligible AI-assisted public beta observations are shown\./);
+  assert.doesNotMatch(libraryText, /Public beta research trail: only eligible AI-assisted public beta observations are shown\./);
   assert.match(libraryText, /2 of 3 ordered steps available · 1 unavailable/);
   librarySession.dispose();
 });
@@ -541,7 +541,8 @@ test("unified research library labels public beta records with qualifications an
   const text = nodeText(host.children[0]);
   assert.match(text, /Independently written explanation\./);
   assert.match(text, /AI-assisted public beta · not formally reviewed scholarship/);
-  assert.match(text, /Public beta research · AI-assisted · not formally reviewed scholarship\. Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship\./);
+  assert.doesNotMatch(text, /Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship\./);
+  assert.doesNotMatch(text, /Transcript reuse permission is not verified/);
   assert.match(text, /Psalm 82:1 · primary passage · Confirmed in transcript \(automated check\) · not formally reviewed/);
   assert.match(text, /John 10:34 · interpretive association · Disputed association · not found in transcript · not formally reviewed/);
   assert.match(text, /Interpretive qualifications: A recorded qualification\./);

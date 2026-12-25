@@ -142,7 +142,7 @@
       } else if (state.scope === "trails") {
         const disclosure = document.createElement("p");
         disclosure.className = "unified-research-preview-disclosure";
-        disclosure.textContent = "Community beta research: AI-assisted observations, not formally reviewed scholarship. Public beta research trails: AI-assisted observations, not formally reviewed scholarship. All recorded trail steps are shown with public beta or community review labels. Transcript reuse permission is not verified.";
+        disclosure.textContent = "Community beta research trails · AI-assisted · not formally reviewed scholarship.";
         root.append(disclosure);
       }
       const status = document.createElement("p");
@@ -328,11 +328,6 @@
         draft.className = "unified-research-draft";
         draft.textContent = "Local draft · not publication eligible";
         article.append(draft);
-      } else if (publicBeta) {
-        const beta = document.createElement("p");
-        beta.className = "unified-research-draft";
-        beta.textContent = trail.beta_disclosure || "Community beta research trail: all recorded steps are shown with review labels. AI-assisted research and not formally reviewed scholarship.";
-        article.append(beta);
       }
       const action = button("Open research trail", "unified-research-detail");
       action.addEventListener("click", () => options.onOpenTrail?.(trail, {preview: state.preview}));
@@ -484,13 +479,12 @@
         draft.className = "unified-research-draft";
         draft.textContent = "Local draft · not publication eligible";
         article.append(draft);
-      } else if (record.community_review || record.content_status === "community_review" || record.public_beta || record.content_status === "public_beta") {
-        const beta = document.createElement("p");
-        beta.className = "unified-research-draft";
-        const label = record.community_review || record.content_status === "community_review" ? "Community review research" : "Public beta research";
-        beta.textContent = `${label} · AI-assisted · not formally reviewed scholarship. ${record.beta_disclosure || "Transcript reuse permission is not verified."}`;
-        if (record.placeholder) article.append(Object.assign(document.createElement("p"), {className: "unified-research-draft", textContent: "Placeholder record: archived content cannot responsibly be exposed pending editorial review."}));
-        article.append(beta);
+      }
+      if (record.placeholder) {
+        article.append(Object.assign(document.createElement("p"), {
+          className: "unified-research-draft",
+          textContent: "Placeholder record: archived content cannot responsibly be exposed pending editorial review.",
+        }));
       }
       const sourceLink = (record.sources || []).find((source) => source?.url);
       if (sourceLink) {

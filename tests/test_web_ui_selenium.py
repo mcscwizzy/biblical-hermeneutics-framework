@@ -1593,5 +1593,249 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         )
 
 
+    def test_phase6f_explore_passage_research_updates_for_verse_and_opens_complete_detail(self):
+        from selenium.webdriver.common.by import By
+        from selenium.webdriver.support import expected_conditions as EC
+        from selenium.webdriver.support.ui import Select, WebDriverWait
+
+        wait = WebDriverWait(self.driver, 60)
+        self.driver.set_window_size(1440, 1000)
+        self.driver.get(self._base_url + "/")
+        wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "[data-testid='reader-passage']")))
+        self.wait_for_reader_ready(wait)
+        Select(self.driver.find_element(By.CSS_SELECTOR, '[data-testid="book-select"]')).select_by_value("John")
+        Select(self.driver.find_element(By.CSS_SELECTOR, '[data-testid="chapter-input"]')).select_by_value("10")
+        wait.until(lambda driver: driver.execute_script(
+            "const state = window.BHFStudySelection?.getState?.(); "
+            "return state?.book === 'John' && String(state.chapter) === '10' "
+            "&& !(state.selectedVerses || []).length;"
+        ))
+        _wait_for_clickable_target(self.driver, '[data-testid="app-dock-explore"]')
+        self.driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
+        wait.until(lambda driver: driver.execute_script(
+            "return window.BHFStudyCompanion?.getState?.().mode === 'explore';"
+        ))
+        wait.until(lambda driver: driver.execute_script(
+            """
+            const ids = Array.from(document.querySelectorAll(
+              '[data-companion-passage-discovery] .companion-discovery-entry[data-companion-resource="naked_bible"]'
+            )).map(entry => entry.dataset.companionDetailId).sort();
+            return JSON.stringify(ids) === JSON.stringify(arguments[0]);
+            """,
+            ["nbp109-draft-01", "nbp147-draft-01", "nbp341-draft-01"],
+        ))
+        scope_note = self.driver.find_element(
+            By.CSS_SELECTOR, '[data-companion-passage-discovery] [data-companion-discovery-scope-note]'
+        ).text.strip()
+        self.assertEqual(
+            scope_note,
+            "Showing chapter-wide research for John 10. Select a verse to narrow results.",
+        )
+        chapter_text = self.driver.find_element(
+            By.CSS_SELECTOR, "[data-companion-passage-discovery]"
+        ).text.lower()
+        self.assertIn("public beta · ai-assisted · not formally reviewed", chapter_text)
+        self.assertIn("limit: this scripture relationship is proposed and not confirmed.", chapter_text)
+        self.assertNotIn("transcript reuse permission is not verified", chapter_text)
+        self.assertNotIn("limit: public beta", chapter_text)
+        self.assertNotIn("limit: community review", chapter_text)
+        catalogue = self.driver.find_element(By.CSS_SELECTOR, "[data-companion-explore-catalogue]")
+        self.assertTrue(catalogue.is_displayed())
+        self.assertTrue(catalogue.is_displayed())
+        self.assertFalse(self.driver.find_element(By.CSS_SELECTOR, ".companion-passage-actions").is_displayed())
+        self.assertFalse(self.driver.find_element(By.CSS_SELECTOR, ".companion-study-notes").is_displayed())
+        self.assertFalse(self.driver.find_element(
+            By.CSS_SELECTOR, "[data-companion-dig-deeper] > .companion-section-heading"
+        ).is_displayed())
+        self.assertIn("Explore research collections", catalogue.text)
+        self.assertIn("Research Library", catalogue.text)
+
+        verse_selector = '#chapter-reader .reader-pane.is-active [data-verse="34"] [data-verse-select]'
+        _wait_for_clickable_target(self.driver, verse_selector)
+        self.driver.find_element(By.CSS_SELECTOR, verse_selector).click()
+        wait.until(lambda driver: driver.execute_script(
+            "return window.BHFStudySelection?.getState?.().reference === 'John 10:34' "
+            "&& window.BHFStudySelection.getState().selectedVerses.includes(34);"
+        ))
+        wait.until(lambda driver: driver.execute_script(
+            """
+            const ids = Array.from(document.querySelectorAll(
+              '[data-companion-passage-discovery] .companion-discovery-entry[data-companion-resource="naked_bible"]'
+            )).map(entry => entry.dataset.companionDetailId).sort();
+            return JSON.stringify(ids) === JSON.stringify(arguments[0]);
+            """,
+            ["nbp109-draft-01", "nbp349-draft-01"],
+        ))
+        scope_note = self.driver.find_element(
+            By.CSS_SELECTOR, '[data-companion-passage-discovery] [data-companion-discovery-scope-note]'
+        ).text.strip()
+        self.assertEqual(scope_note, "Prioritizing research linked to John 10:34.")
+        verse_text = self.driver.find_element(
+            By.CSS_SELECTOR, "[data-companion-passage-discovery]"
+        ).text.lower()
+        self.assertNotIn("limit:", verse_text)
+        self.assertNotIn("transcript reuse permission is not verified", verse_text)
+
+        view_all_selector = "[data-companion-view-all-research]"
+        _wait_for_clickable_target(self.driver, view_all_selector)
+        self.driver.find_element(By.CSS_SELECTOR, view_all_selector).click()
+        wait.until(EC.visibility_of_element_located((
+            By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library",
+        )))
+        wait.until(lambda driver: driver.execute_script(
+            "return document.querySelector('.unified-research-library')?.getAttribute('aria-busy') === 'false';"
+        ))
+        wait.until(lambda driver: driver.execute_script(
+            "return Array.from(document.querySelectorAll('.unified-research-record'))"
+            ".some(record => record.textContent.includes('Naked Bible 109'));"
+        ))
+        record = next(
+            item for item in self.driver.find_elements(By.CSS_SELECTOR, ".unified-research-record")
+            if "Naked Bible 109" in item.text
+        )
+        record_text = record.text.lower()
+        self.assertIn("ai-assisted public beta · not formally reviewed scholarship", record_text)
+        self.assertNotIn("transcript reuse permission is not verified", record_text)
+        self.assertFalse(record.find_elements(By.CSS_SELECTOR, ".unified-research-draft"))
+
+        detail_selector = ".unified-research-record .unified-research-detail"
+        _wait_for_clickable_target(self.driver, detail_selector)
+        record.find_element(By.CSS_SELECTOR, ".unified-research-detail").click()
+        wait.until(lambda driver: driver.execute_script(
+            "return document.querySelector('[data-companion-resource-host]')?.getAttribute('aria-busy') === 'false';"
+        ))
+        wait.until(lambda driver: driver.find_element(
+            By.CSS_SELECTOR, "[data-companion-resource-host] .companion-detail-body h3"
+        ).text == "Naked Bible 109: John 10, gods or Men?")
+        detail_text = self.driver.find_element(
+            By.CSS_SELECTOR, "[data-companion-resource-host]"
+        ).text
+        self.assertIn("Public beta disclosure", detail_text)
+        self.assertIn("Transcript reuse permission is not verified.", detail_text)
+        self.assertIn("Verification status", detail_text)
+        self.assertIn("Interpretive qualification", detail_text)
+        self.assertIn("Official transcript", detail_text)
+
+
+    def test_phase6f_mobile_explore_passage_research_is_readable_and_refreshes(self):
+        from selenium.webdriver.common.by import By
+        from selenium.webdriver.support import expected_conditions as EC
+        from selenium.webdriver.support.ui import Select, WebDriverWait
+
+        wait = WebDriverWait(self.driver, 60)
+        self.driver.set_window_size(390, 844)
+        self.driver.get(self._base_url + "/")
+        wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "[data-testid='reader-passage']")))
+        self.wait_for_reader_ready(wait)
+        Select(self.driver.find_element(By.CSS_SELECTOR, '[data-testid="book-select"]')).select_by_value("John")
+        Select(self.driver.find_element(By.CSS_SELECTOR, '[data-testid="chapter-input"]')).select_by_value("10")
+        wait.until(lambda driver: driver.execute_script(
+            "const state = window.BHFStudySelection?.getState?.(); "
+            "return state?.book === 'John' && String(state.chapter) === '10' "
+            "&& !(state.selectedVerses || []).length;"
+        ))
+        _wait_for_clickable_target(self.driver, '[data-testid="app-dock-explore"]')
+        self.driver.find_element(By.CSS_SELECTOR, '[data-testid="app-dock-explore"]').click()
+        wait.until(lambda driver: driver.execute_script(
+            "return window.BHFStudyCompanion?.getState?.().mode === 'explore';"
+        ))
+        wait.until(lambda driver: driver.execute_script(
+            """
+            const ids = Array.from(document.querySelectorAll(
+              '[data-companion-passage-discovery] .companion-discovery-entry[data-companion-resource="naked_bible"]'
+            )).map(entry => entry.dataset.companionDetailId).sort();
+            return JSON.stringify(ids) === JSON.stringify(arguments[0]);
+            """,
+            ["nbp109-draft-01", "nbp147-draft-01", "nbp341-draft-01"],
+        ))
+        assert self.driver.find_element(
+            By.CSS_SELECTOR, "[data-companion-passage-discovery] h4"
+        ).text == "Research for the current passage"
+        assert not self.driver.find_element(By.CSS_SELECTOR, ".companion-passage-actions").is_displayed()
+        assert not self.driver.find_element(By.CSS_SELECTOR, ".companion-study-notes").is_displayed()
+        layout = self.driver.execute_script(
+            """
+            const section = document.querySelector('[data-companion-passage-discovery]');
+            const entries = Array.from(section.querySelectorAll('.companion-discovery-entry'));
+            return {
+              viewportWidth: innerWidth,
+              scrollWidth: document.documentElement.scrollWidth,
+              section: section.getBoundingClientRect().toJSON(),
+              entryHeights: entries.map(entry => entry.getBoundingClientRect().height),
+              wrongOverflow: entries.some(entry => entry.scrollWidth > entry.clientWidth + 1),
+            };
+            """
+        )
+        self.assertLessEqual(layout["scrollWidth"], layout["viewportWidth"] + 1)
+        self.assertGreaterEqual(layout["section"]["left"], -1)
+        self.assertLessEqual(layout["section"]["right"], layout["viewportWidth"] + 1)
+        self.assertTrue(all(height >= 44 for height in layout["entryHeights"]))
+        self.assertFalse(layout["wrongOverflow"])
+
+        _wait_for_clickable_target(
+            self.driver,
+            '.companion-header-actions [data-companion-state-control="peek"]',
+        )
+        self.driver.find_element(
+            By.CSS_SELECTOR,
+            '.companion-header-actions [data-companion-state-control="peek"]',
+        ).click()
+        wait.until(lambda driver: driver.find_element(
+            By.CSS_SELECTOR, "[data-study-companion]"
+        ).get_attribute("data-companion-state") == "peek")
+        verse_selector = '#chapter-reader .reader-pane.is-active [data-verse="34"] [data-verse-select]'
+        verse = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, verse_selector)))
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});",
+            verse,
+        )
+        verse.click()
+        wait.until(lambda driver: driver.execute_script(
+            "const state = window.BHFStudySelection?.getState?.(); "
+            "return state?.reference === 'John 10:34' && state?.selectedVerses?.includes(34) "
+            "&& document.querySelector('[data-study-companion]')?.getAttribute('data-companion-state') === 'peek';"
+        ))
+        _wait_for_clickable_target(
+            self.driver,
+            '.companion-peek[data-companion-state-control="study"]',
+        )
+        self.driver.find_element(
+            By.CSS_SELECTOR,
+            '.companion-peek[data-companion-state-control="study"]',
+        ).click()
+        wait.until(lambda driver: driver.find_element(
+            By.CSS_SELECTOR, "[data-study-companion]"
+        ).get_attribute("data-companion-state") == "study")
+        wait.until(lambda driver: driver.execute_script(
+            """
+            return !document.querySelector('[data-study-companion]')
+              ?.getAnimations?.().some(animation => animation.playState === 'running');
+            """
+        ))
+        wait.until(lambda driver: driver.execute_script(
+            """
+            const ids = Array.from(document.querySelectorAll(
+              '[data-companion-passage-discovery] .companion-discovery-entry[data-companion-resource="naked_bible"]'
+            )).map(entry => entry.dataset.companionDetailId).sort();
+            return JSON.stringify(ids) === JSON.stringify(arguments[0]);
+            """,
+            ["nbp109-draft-01", "nbp349-draft-01"],
+        ))
+        wait.until(lambda driver: driver.find_element(
+            By.CSS_SELECTOR, '[data-companion-passage-discovery] [data-companion-discovery-scope-note]'
+        ).text.strip() == "Prioritizing research linked to John 10:34.")
+        verse_text = self.driver.find_element(
+            By.CSS_SELECTOR, "[data-companion-passage-discovery]"
+        ).text.lower()
+        self.assertNotIn("limit:", verse_text)
+        self.assertNotIn("transcript reuse permission is not verified", verse_text)
+        self.assertEqual(self.driver.execute_script(
+            "return window.BHFStudySelection.getState().reference;"
+        ), "John 10:34")
+        self.assertEqual(self.driver.execute_script(
+            "return window.BHFStudyCompanion.getState().mode;"
+        ), "explore")
+
+
 if __name__ == "__main__":
     unittest.main()

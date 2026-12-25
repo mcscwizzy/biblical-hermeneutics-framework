@@ -80,6 +80,9 @@ PLAISIO, BHF, and CKL.
   and the [public beta release report](narrative-explorer/naked-bible-transcript-audit/public-beta/public-beta-release-report.md)
   and [community beta coverage report](narrative-explorer/naked-bible-transcript-audit/community-beta/community-beta-coverage-report.md)
   and [Phase 6C release acceptance](narrative-explorer/naked-bible-transcript-audit/community-beta/community-beta-release-acceptance.md).
+- [Phase 6F research discovery and readability report](archive/implementation-reports/navigation/phase6f-research-discovery-refinement.md)
+  — passage-aware Explore research, simpler disclosures, mobile/PWA readability,
+  and acceptance evidence.
 - [Maps and archaeology](archaeology.md),
   [archaeology data quality audit](archaeology-data-quality-audit-2026-12-17.md),
   and [CKL parent scope integrity audit](ckl-parent-scope-integrity-audit.md).
