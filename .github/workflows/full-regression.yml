@@ -1,16 +1,15 @@
 name: Full Release Regression
 
-# Runs for PR #110 and for future major-release PRs that add the
-# "full-release-regression" label or use a release/* branch. It also supports
-# workflow_dispatch once available on master and can be called by another
-# workflow via workflow_call. The existing Validate and GUI tests workflows
-# already run automatically for pull requests, and Scripture Trails is
-# path-triggered; their reusable calls below are skipped on pull_request runs
-# to avoid duplicate execution, but run for manual and reusable release gates.
+# Mandatory for every pull request targeting master. Preview pull requests run
+# the standard Validate and GUI tests workflows directly; master pull requests
+# run this workflow once and reuse those checks here, so no check runs twice.
+# The GUI workflow runs with skip_webkit=true because the WebKit Safari/PWA job
+# below is the single full-regression WebKit run. The manual and reusable
+# entries support owner-controlled release verification.
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [master]
   workflow_dispatch:
     inputs:
@@ -33,11 +32,6 @@ permissions:
 jobs:
   python-regression:
     name: Full non-GUI Python regression
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.number == 110 ||
-      contains(github.event.pull_request.labels.*.name, 'full-release-regression') ||
-      startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -87,11 +81,6 @@ jobs:
 
   frontend-regression:
     name: Full frontend Node regression
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.number == 110 ||
-      contains(github.event.pull_request.labels.*.name, 'full-release-regression') ||
-      startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -134,11 +123,6 @@ jobs:
 
   browser-integration:
     name: Firefox and Chrome integration tests
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.number == 110 ||
-      contains(github.event.pull_request.labels.*.name, 'full-release-regression') ||
-      startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -253,11 +237,6 @@ jobs:
 
   webkit-integration:
     name: WebKit Safari and PWA research tests
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.number == 110 ||
-      contains(github.event.pull_request.labels.*.name, 'full-release-regression') ||
-      startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -301,11 +280,6 @@ jobs:
 
   dependency-audits:
     name: Dependency security audits
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.number == 110 ||
-      contains(github.event.pull_request.labels.*.name, 'full-release-regression') ||
-      startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -363,11 +337,6 @@ jobs:
 
   research-integrity:
     name: CKL and Naked Bible research integrity
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.number == 110 ||
-      contains(github.event.pull_request.labels.*.name, 'full-release-regression') ||
-      startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -400,11 +369,6 @@ jobs:
 
   production-docker-acceptance:
     name: Production Docker runtime and security acceptance
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.number == 110 ||
-      contains(github.event.pull_request.labels.*.name, 'full-release-regression') ||
-      startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -499,22 +463,21 @@ jobs:
 
   validate-workflow:
     name: Reuse Validate workflow
-    if: github.event_name != 'pull_request'
     uses: ./.github/workflows/validate.yml
 
   gui-workflow:
     name: Reuse GUI tests workflow
-    if: github.event_name != 'pull_request'
     uses: ./.github/workflows/gui.yml
+    with:
+      skip_webkit: true
 
   scripture-trails-workflow:
     name: Reuse Scripture Trails workflow
-    if: github.event_name != 'pull_request'
     uses: ./.github/workflows/scripture-trails.yml
 
   regression-summary:
     name: Release regression summary
-    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.number == 110 || contains(github.event.pull_request.labels.*.name, 'full-release-regression') || startsWith(github.head_ref, 'release/'))
+    if: always()
     needs:
       - python-regression
       - frontend-regression
@@ -548,3 +511,55 @@ jobs:
 
       - name: Write combined release regression summary
         run: python3 scripts/summarize_junit.py artifacts --title "Full release regression summary" --write-summary
+
+  production-release-gate:
+    name: Production release gate
+    if: always()
+    needs:
+      - python-regression
+      - frontend-regression
+      - browser-integration
+      - webkit-integration
+      - dependency-audits
+      - research-integrity
+      - production-docker-acceptance
+      - validate-workflow
+      - gui-workflow
+      - scripture-trails-workflow
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail closed unless every mandatory release job succeeded
+        env:
+          RELEASE_JOB_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          required = (
+              "python-regression",
+              "frontend-regression",
+              "browser-integration",
+              "webkit-integration",
+              "dependency-audits",
+              "research-integrity",
+              "production-docker-acceptance",
+              "validate-workflow",
+              "gui-workflow",
+              "scripture-trails-workflow",
+          )
+          results = json.loads(os.environ["RELEASE_JOB_RESULTS"])
+          failures = [
+              f"{name}={(results.get(name) or {}).get('result')}"
+              for name in required
+              if (results.get(name) or {}).get("result") != "success"
+          ]
+          if failures:
+              print(
+                  "::error::Production release gate failed closed: "
+                  + ", ".join(failures)
+              )
+              raise SystemExit(1)
+          print("Production release gate passed: all mandatory release jobs succeeded.")
+          PY

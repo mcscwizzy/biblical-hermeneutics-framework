@@ -66,13 +66,37 @@ workflow, see the [local build guide](docs/local-development.md).
    pip install -r tools/requirements.txt
    python tools/validate.py framework/
    ```
-6. **Open a pull request** using the PR template.
+6. **Open a pull request** targeting `preview` using the PR template. Do not
+   push directly to `preview` or `master`.
+
+## Branch and release process
+
+Both `preview` and `master` are protected branches. All changes go through pull
+requests.
+
+- **`preview`** is the integration branch. Open normal feature, fix,
+  documentation, and dependency PRs against `preview`. The standard `Validate`,
+  `GUI tests`, and `WebKit Safari and PWA research tests` checks run once and
+  are required before merge.
+- **`master`** is the production branch. Open a promotion PR from `preview` to
+  `master` when a release is ready. Every PR targeting `master` runs the full
+  release regression with all mandatory jobs and the fail-closed
+  `Production release gate` check. There are no label or branch exceptions.
+- Dependabot targets `preview`, so dependency updates use the standard preview
+  checks. Vercel preview deployments stay automatic; production deployments are
+  manual and owner-controlled.
+
+See [release management](docs/release-management.md) for the workflow details
+and exact required status check names. Do not merge, deploy, or bypass the
+production release gate.
 
 ## PR checklist
 
 Complete the items relevant to your change and state what you verified in the
 PR description:
 
+- [ ] Pull request targets `preview` (or `master` only for a reviewed release
+      promotion); required checks pass; changes do not bypass the release gate.
 - [ ] Scope is focused; documentation links and documented commands were
       validated when docs changed.
 - [ ] For BHF modules: `python tools/validate.py framework/` passes,

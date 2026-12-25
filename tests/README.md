@@ -54,6 +54,9 @@ record failure dispositions, owner decisions, and verification results.
   (`python -m pytest -q -n 2 --dist loadfile --ignore=tests/gui`), frontend tests,
   framework validation, CKL integrity/parity, research archive validation,
   packaging, installed-wheel smoke, and Docker/build checks where available.
+  Pull request checks, protected branches, and the fail-closed production
+  release gate are described in
+  [release management](../docs/release-management.md).
 
 ## Structural framework validation
 

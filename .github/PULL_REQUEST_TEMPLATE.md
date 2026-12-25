@@ -2,7 +2,7 @@
 
 ## What does this PR do?
 
-<!-- Brief description. Which area is affected: PLAISIO app, docs/repository, research/CKL, BHF framework module, or tooling? -->
+<!-- Brief description. Which area is affected: PLAISIO app, docs/repository, research/CKL, BHF framework module, or tooling? Target preview for normal changes; target master only for a reviewed release promotion. -->
 
 ## Type of change
 
@@ -20,6 +20,7 @@
 
 Complete the items relevant to your change and state what you verified.
 
+- [ ] Target branch is `preview` for normal changes, or `master` only for a release promotion with the full regression and `Production release gate` passing.
 - [ ] Scope is focused; docs links and documented commands were validated when docs changed.
 - [ ] For BHF modules: `python tools/validate.py framework/` passes locally.
 - [ ] For BHF modules: frontmatter is complete; `id` matches `<type>.<slug>` and the folder; required body sections are present and in order; `requires` / `recommends` and `[[id]]` cross-references resolve.
