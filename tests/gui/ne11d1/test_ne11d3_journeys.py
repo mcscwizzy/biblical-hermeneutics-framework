@@ -9,13 +9,52 @@ from tests.gui.ne11d1.test_real_ckl_handoff import (
 )
 
 
+def _companion_async_request_counts(driver):
+    return driver.execute_script(
+        """
+        const names = performance.getEntriesByType('resource').map(entry => entry.name);
+        const count = fragment => names.filter(name => name.includes(fragment)).length;
+        return {
+          trails: count('/api/research/trails'),
+          preview: count('/api/research/naked-bible/editorial-preview/passages'),
+        };
+        """
+    )
+
+
+def _wait_companion_overview_settled(driver, wait, reference, baseline):
+    """Wait for the asynchronous overview sections that sit above Dig Deeper."""
+
+    wait.until(lambda browser: browser.execute_script(
+        """
+        const panel = document.querySelector('[data-study-companion]');
+        const record = window.BHFStudyCompanion?.getContextRecord?.();
+        if (!panel || record?.status !== 'ready' || record.context?.reference !== arguments[0]) return false;
+        const text = panel.textContent || '';
+        if (text.includes('Looking for research linked') || text.includes('Loading local draft research')) return false;
+        const names = performance.getEntriesByType('resource').map(entry => entry.name);
+        const count = fragment => names.filter(name => name.includes(fragment)).length;
+        if (count('/api/research/trails') <= arguments[1].trails) return false;
+        if (window.BHFRuntimeConfig?.editorialPreviewEnabled === true
+          && count('/api/research/naked-bible/editorial-preview/passages') <= arguments[1].preview) {
+          return false;
+        }
+        return true;
+        """,
+        reference,
+        baseline,
+    ))
+
+
 def test_narrative_explorer_discovery_and_focused_category_history(driver, base_url, artifacts_dir):
     wait = WebDriverWait(driver, 90)
-    HomePage(driver, wait, base_url).open().wait_loaded()
+    page = HomePage(driver, wait, base_url).open().wait_loaded()
+    baseline = _companion_async_request_counts(driver)
     Select(driver.find_element(By.CSS_SELECTOR, '[data-testid="book-select"]')).select_by_value("Genesis")
     Select(driver.find_element(By.CSS_SELECTOR, '[data-testid="chapter-input"]')).select_by_value("1")
     wait.until(lambda b: b.execute_script("return window.BHFStudySelection?.getState?.().reference === 'Genesis 1'"))
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
+    _wait_companion_overview_settled(driver, wait, "Genesis 1", baseline)
+    page.click('[data-testid="companion-narrative-explorer"]')
 
     explorer = wait.until(lambda b: b.find_element(By.CSS_SELECTOR, ".narrative-explorer"))
     cards = explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card")

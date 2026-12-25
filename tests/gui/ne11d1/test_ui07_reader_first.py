@@ -135,7 +135,7 @@ def _minimum_text_contrast(driver, selector):
 def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, wait, ne11d1_base_url):
     wait = WebDriverWait(driver, 90)
     driver.set_window_size(1440, 1200)
-    HomePage(driver, wait, ne11d1_base_url).open().wait_loaded()
+    page = HomePage(driver, wait, ne11d1_base_url).open().wait_loaded()
     _select_jonah_1_17(driver, wait)
 
     panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
@@ -150,7 +150,7 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     assert driver.find_element(By.CSS_SELECTOR, '[data-companion-tyndale-card-slot]')
     _save_screenshot(driver, "after-overview-desktop.png")
 
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="companion-narrative-explorer"]').click()
+    page.click('[data-testid="companion-narrative-explorer"]')
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer")))
     assert {node.text for node in driver.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-title")} == {
         "Biblical Narrative",
@@ -170,7 +170,7 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
         "return performance.getEntriesByType('resource').filter(entry => entry.name.includes('/api/narrative-explorer/v1/passages/')).length;"
     )
     context_count = driver.execute_script("return window.__ui07ContextRequests;")
-    context_entry.click()
+    page.click(".narrative-explorer-understand-passage")
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-understand-passage]")))
     topic_buttons = driver.find_elements(By.CSS_SELECTOR, "[data-context-topic-id]")
     assert [button.get_attribute("data-context-topic-id") for button in topic_buttons] == [
@@ -268,14 +268,14 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text.find("Original audience wording remains attributed.") >= 0)
     assert "Historical setting preserved from the Companion." not in driver.find_element(By.CSS_SELECTOR, "[data-context-topic-panel]").text
 
-    driver.find_element(By.CSS_SELECTOR, ".companion-context-return").click()
+    page.click(".companion-context-return")
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
     wait.until(lambda browser: browser.execute_script(
         "return document.activeElement?.dataset?.narrativeFocusId === 'understand-passage';"
     ))
-    driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-understand-passage").click()
+    page.click(".narrative-explorer-understand-passage")
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-understand-passage]")))
-    driver.find_element(By.CSS_SELECTOR, ".companion-context-return").click()
+    page.click(".companion-context-return")
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
     for category in (
         "biblical_narrative",
@@ -285,27 +285,28 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
         "themes_biblical_connections",
         "people_events_relationships",
     ):
-        driver.find_element(By.CSS_SELECTOR, f"[data-section-id='{category}']").click()
+        page.click(f"[data-section-id='{category}']")
         wait.until(lambda browser: browser.execute_script(
             "return window.history.state?.bhfStudyCompanion?.narrativeView?.categoryId === arguments[0];", category
         ))
-        driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-back-topics").click()
+        page.click(".narrative-explorer-back-topics")
         wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
 
-    driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-follow-connection").click()
+    page.click(".narrative-explorer-follow-connection")
     route_button = wait.until(EC.visibility_of_element_located((
         By.CSS_SELECTOR,
         "button[data-narrative-focus-id^='related-passage:']",
     )))
     assert "Matthew 12:40" in route_button.text
-    route_button.click()
+    page.click("button[data-narrative-focus-id^='related-passage:']")
     wait.until(lambda browser: browser.execute_script(
         "return window.BHFStudySelection.getState().reference === 'Matthew 12:40';"
     ))
     trail = driver.execute_script("return window.history.state?.bhfStudyCompanion?.trail || null;")
     assert trail and trail["activeIndex"] > 0
     assert {node.get("reference") for node in trail["nodes"]} >= {"Jonah 1:17", "Matthew 12:40"}
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-return-origin"))).click()
+    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-return-origin")))
+    page.click(".narrative-explorer-return-origin")
     wait.until(lambda browser: browser.execute_script(
         "return window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
     ))
@@ -318,18 +319,26 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     search_input = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="canonical-search-input"]')))
     assert "Canonical Knowledge Library" in driver.find_element(By.CSS_SELECTOR, "#canonical-browser-heading").text
     search_input.send_keys("Jonah")
-    HomePage(driver, wait, ne11d1_base_url).click('[data-testid="canonical-search-button"]')
+    page.click('[data-testid="canonical-search-button"]')
     wait.until(lambda browser: int(browser.find_element(By.CSS_SELECTOR, "[data-canonical-browser-count]").text) > 0)
     assert "Jonah" in driver.find_element(By.CSS_SELECTOR, "[data-canonical-browser-results]").text
 
     driver.back()
     wait.until(lambda browser: browser.execute_script(
         "return window.BHFStudyCompanion.getState().resource === 'narrative_explorer' "
-        "&& window.BHFStudySelection.getState().reference === 'Jonah 1:17';"
+        "&& window.BHFStudySelection.getState().reference === 'Jonah 1:17' "
+        "&& window.history.state?.bhfStudyCompanion?.narrativeView?.kind === 'overview';"
     ))
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".narrative-explorer-follow-connection")))
     driver.set_window_size(390, 844)
-    wait.until(lambda browser: browser.execute_script("return window.innerWidth === 390;"))
+    wait.until(lambda browser: browser.execute_script(
+        "const panel = document.querySelector('[data-study-companion]');"
+        "return window.innerWidth === 390 && panel?.dataset.companionState === 'full';"
+    ))
+    wait.until(lambda browser: browser.execute_script(
+        "const panel = document.querySelector('[data-study-companion]');"
+        "return Boolean(panel) && !(panel.getAnimations?.() || []).some(animation => animation.playState === 'running');"
+    ))
     _save_screenshot(driver, "after-overview-mobile-390.png")
     overview_contrast = _minimum_text_contrast(
         driver,
@@ -344,8 +353,11 @@ def test_enabled_narrative_hub_keeps_context_summaries_and_reader_state(driver, 
     )
     assert overflow["document"] <= overflow["width"]
     assert overflow["host"] <= overflow["width"]
-    driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-understand-passage").click()
+    page.click(".narrative-explorer-understand-passage")
     wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-understand-passage]")))
+    assert driver.execute_script(
+        "return window.history.state?.bhfStudyCompanion?.narrativeView?.kind;"
+    ) == "understand_passage"
     driver.execute_script("document.querySelector('[data-companion-resource-host]').scrollTop = 0;")
     _save_screenshot(driver, "after-understand-passage-mobile-390.png")
     context_contrast = _minimum_text_contrast(
