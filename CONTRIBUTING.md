@@ -84,10 +84,10 @@ requests.
   `Production release gate` check. There are no label or branch exceptions.
 - Dependabot targets `preview`, so dependency updates use the standard preview
   checks. Vercel preview deployments stay automatic; production deployments are
-  manual and owner-controlled.
+  automatic only after an approved merge into protected `master`.
 
 See [release management](docs/release-management.md) for the workflow details
-and exact required status check names. Do not merge, deploy, or bypass the
+and exact required status check names. Do not merge or deploy without passing the
 production release gate.
 
 ## PR checklist
