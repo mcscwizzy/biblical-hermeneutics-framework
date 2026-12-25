@@ -120,6 +120,9 @@ PLAISIO, BHF, and CKL.
   Commentary retirement, NE-9C, NE-10, and immutable release tags.
 - [Phase 6B repository and documentation audit](maintenance/phase6b-repository-documentation-audit.md)
   — what was updated, archived, removed, and retained in this modernization pass.
+- [Release management](release-management.md) — protected preview and master
+  branches, pull request checks, mandatory full regression, fail-closed
+  production release gate, Dependabot targeting, and Vercel deployment policy.
 - [Repository rename audit](maintenance/plaisio-repository-rename-audit.md)
   — post-rename integration checks, updated references, and retained references
   for `mcscwizzy/plaisio`.

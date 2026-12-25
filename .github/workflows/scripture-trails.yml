@@ -1,18 +1,8 @@
 name: Scripture Trails
 
 on:
-  push:
-    paths:
-      - "framework/**"
-      - "plugins/scripture-trails/**"
-      - "tools/build_scripture_trails.py"
-      - "tools/bhf_lib.py"
-      - "tools/validate.py"
-      - "tools/requirements.txt"
-      - "tests/test_scripture_trails_build.py"
-      - "LICENSE-CONTENT"
-      - ".github/workflows/scripture-trails.yml"
   pull_request:
+    branches: [preview]
     paths:
       - "framework/**"
       - "plugins/scripture-trails/**"

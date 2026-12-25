@@ -20,11 +20,19 @@ def test_full_release_regression_triggers_and_reusable_calls() -> None:
     triggers = _triggers(workflow)
 
     assert triggers["pull_request"]["branches"] == ["master"]
+    assert "opened" in triggers["pull_request"]["types"]
     assert "synchronize" in triggers["pull_request"]["types"]
-    assert "labeled" in triggers["pull_request"]["types"]
+    assert "reopened" in triggers["pull_request"]["types"]
+    assert "labeled" not in triggers["pull_request"]["types"]
+    assert "push" not in triggers
     assert "workflow_dispatch" in triggers
     assert "workflow_call" in triggers
     assert workflow["permissions"] == {"contents": "read"}
+
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "full-release-regression" not in text
+    assert "github.event.pull_request.number == 110" not in text
+    assert "startsWith(github.head_ref, 'release/')" not in text
 
     for path in (
         ROOT / ".github" / "workflows" / "validate.yml",
@@ -39,12 +47,13 @@ def test_full_release_regression_triggers_and_reusable_calls() -> None:
         for job in workflow["jobs"].values()
         if str(job.get("uses", "")).startswith("./.github/workflows/")
     }
-    assert reusable["./.github/workflows/validate.yml"]["if"] == "github.event_name != 'pull_request'"
-    assert reusable["./.github/workflows/gui.yml"]["if"] == "github.event_name != 'pull_request'"
-    assert reusable["./.github/workflows/scripture-trails.yml"]["if"] == "github.event_name != 'pull_request'"
+    assert reusable["./.github/workflows/validate.yml"].get("if") is None
+    assert reusable["./.github/workflows/gui.yml"].get("if") is None
+    assert reusable["./.github/workflows/gui.yml"]["with"] == {"skip_webkit": True}
+    assert reusable["./.github/workflows/scripture-trails.yml"].get("if") is None
 
 
-def test_full_release_regression_jobs_run_concurrently_for_release_prs() -> None:
+def test_full_release_regression_jobs_run_concurrently_for_master_prs() -> None:
     workflow = _load(WORKFLOW)
     jobs = workflow["jobs"]
     job_names = {
@@ -58,17 +67,11 @@ def test_full_release_regression_jobs_run_concurrently_for_release_prs() -> None
     }
     assert job_names <= set(jobs)
 
-    eligibility = (
-        "github.event.pull_request.number == 110"
-    )
     for name in sorted(job_names):
         job = jobs[name]
         assert job["runs-on"] == "ubuntu-latest"
         assert not job.get("needs"), f"{name} must run concurrently"
-        condition = job["if"]
-        assert eligibility in condition
-        assert "full-release-regression" in condition
-        assert "release/" in condition
+        assert job.get("if") is None, f"{name} must run for every master PR"
 
     for job in jobs.values():
         for step in job.get("steps") or []:
@@ -178,3 +181,34 @@ def test_full_release_regression_jobs_upload_reports_and_keep_browsers_sequentia
         "gui-workflow",
         "scripture-trails-workflow",
     ]
+
+
+def test_production_release_gate_is_fail_closed() -> None:
+    workflow = _load(WORKFLOW)
+    gate = workflow["jobs"]["production-release-gate"]
+    required_jobs = {
+        "python-regression",
+        "frontend-regression",
+        "browser-integration",
+        "webkit-integration",
+        "dependency-audits",
+        "research-integrity",
+        "production-docker-acceptance",
+        "validate-workflow",
+        "gui-workflow",
+        "scripture-trails-workflow",
+    }
+
+    assert gate["name"] == "Production release gate"
+    assert gate["if"] == "always()"
+    assert set(gate["needs"]) == required_jobs
+    assert len(gate["needs"]) == len(required_jobs)
+    for job in gate["steps"]:
+        assert job.get("continue-on-error") is not True
+
+    gate_run = "\n".join(step.get("run", "") for step in gate["steps"])
+    assert '!= "success"' in gate_run
+    assert "raise SystemExit(1)" in gate_run
+    assert "RELEASE_JOB_RESULTS" in gate["steps"][0].get("env", {})
+    for name in required_jobs:
+        assert name in gate_run

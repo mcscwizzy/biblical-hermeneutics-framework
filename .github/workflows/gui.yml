@@ -2,9 +2,14 @@ name: GUI tests
 
 on:
   pull_request:
-  push:
-    branches: [main, fix/ed5-mobile-acceptance]
+    branches: [preview]
   workflow_call:
+    inputs:
+      skip_webkit:
+        description: "Skip the WebKit job when the caller already runs it"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -104,6 +109,7 @@ jobs:
 
   webkit-research:
     name: WebKit Safari and PWA research tests
+    if: ${{ !inputs.skip_webkit }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

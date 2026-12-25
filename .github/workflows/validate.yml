@@ -1,9 +1,8 @@
 name: Validate
 
 on:
-  push:
-    branches: [master]
   pull_request:
+    branches: [preview]
   workflow_call:
 
 permissions:
@@ -41,6 +40,13 @@ jobs:
           tests/test_vercel_packaging.py
           tests/canonical_library/test_manifest.py::CanonicalInventoryTests::test_manifest_counts_match_inventory
           tests/canonical_library/test_release.py
+
+      - name: Run release management workflow contract tests
+        run: >-
+          python -m pytest -q
+          tests/test_full_release_regression_workflow.py
+          tests/test_release_management_workflows.py
+          tests/test_gui_ci_gate.py
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
