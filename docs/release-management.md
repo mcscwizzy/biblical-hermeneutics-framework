@@ -60,7 +60,9 @@ directly for `master` PRs, and preview workflows do not run for `master` PRs.
 `Production release gate` is the fail-closed required status check for
 `master`. It always runs and checks the result of every mandatory release job.
 It passes only when every job result is exactly `success`. A failure,
-cancellation, skip, missing result, or malformed result data fails the gate.The gate itself does not deploy production. It permits an approved merge into
+cancellation, skip, missing result, or malformed result data fails the gate.
+
+The gate itself does not deploy production. It permits an approved merge into
 protected `master`; Vercel then deploys the merged commit automatically.
 
 ## Branch protection
