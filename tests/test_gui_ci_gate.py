@@ -3,6 +3,8 @@ from pathlib import Path
 
 import yaml
 
+from tests.support.artifacts import artifact_stem
+
 
 RETIRED_SELENIUM_CASES = {
     "tests/gui/ne11d1/test_phase5d4_unified_navigation.py": (
@@ -150,3 +152,23 @@ def test_playwright_migration_register_maps_retired_and_replacement_cases():
         assert f"{selenium_path}::{retired_function}" in register
     for playwright_path, replacement_function in PLAYWRIGHT_REPLACEMENTS.items():
         assert f"{playwright_path}::{replacement_function}" in register
+
+
+def test_browser_artifact_stems_avoid_unsafe_filename_characters():
+    stem = artifact_stem(
+        "tests/gui/ne11d1/test_ne11d4_feature_gate.py::"
+        "test_negative_passage_projection_request_counts["
+        "Psalms-119-176-Psalms 119:176-176-7]"
+    )
+    assert stem == (
+        "tests_gui_ne11d1_test_ne11d4_feature_gate.py__"
+        "test_negative_passage_projection_request_counts["
+        "Psalms-119-176-Psalms 119_176-176-7]"
+    )
+    for character in '<>:"/\\|?*\r\n':
+        assert character not in stem
+    assert artifact_stem("tests/gui/test_example.py::test_ok") == "tests_gui_test_example.py__test_ok"
+    for conftest in ("tests/gui/conftest.py", "tests/playwright/conftest.py"):
+        source = Path(conftest).read_text(encoding="utf-8")
+        assert "artifact_stem(request.node.nodeid)" in source
+        assert 'request.node.nodeid.replace("/"' not in source

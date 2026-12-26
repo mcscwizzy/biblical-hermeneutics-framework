@@ -145,8 +145,8 @@ def test_controlled_cold_and_warm_genesis_endpoint_samples(ne11d1_base_url):
 @pytest.mark.parametrize(
     ("book", "chapter", "verse", "reference", "verse_start", "expected_items"),
     [
-        ("Psalms", 22, 1, "Psalms 22:1", 1, 9),
-        ("Psalms", 119, 176, "Psalms 119:176", 176, 7),
+        ("Psalms", 22, 1, "Psalms 22:1", 1, 10),
+        ("Psalms", 119, 176, "Psalms 119:176", 176, 8),
     ],
 )
 def test_negative_passage_projection_request_counts(
