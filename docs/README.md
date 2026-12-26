@@ -50,6 +50,8 @@ PLAISIO, BHF, and CKL.
 - [Contextual presentation](contextual-presentation.md) and
   [deterministic narration](deterministic_narration.md).
 - [Testing guide](../tests/README.md),
+  [hybrid browser test strategy](testing/browser-test-strategy.md),
+  [Playwright migration register](testing/playwright-migration-register.md),
   [test infrastructure performance](testing/test-infrastructure-performance.md),
   [test failure register](testing/test-failure-register.md), and
   [test modernization report](testing/test-modernization-report.md).

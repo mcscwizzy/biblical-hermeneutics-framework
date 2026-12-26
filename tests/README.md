@@ -48,8 +48,9 @@ record failure dispositions, owner decisions, and verification results.
   tests/test_archaeology_resolver.py tests/test_notes.py`.
 - **Browser acceptance:** run ordered gates sequentially, then the full suite:
   `python -m pytest -q -s tests/gui/ne11d1/test_connectivity_smoke.py`,
-  `python -m pytest -q -s tests/gui/ne11d1/test_ed5_mobile_acceptance.py`, and
-  `python -m pytest -q tests/gui -m "not slow"`. Do not use xdist for GUI tests.
+  `python -m pytest -q -s tests/gui/ne11d1/test_ed5_mobile_acceptance.py`,
+  `python -m pytest -q tests/gui -m "not slow"`, and
+  `python -m pytest -q tests/playwright`. Do not use xdist for GUI tests.
 - **Release verification:** full non-GUI Python regression with controlled xdist
   (`python -m pytest -q -n 2 --dist loadfile --ignore=tests/gui`), frontend tests,
   framework validation, CKL integrity/parity, research archive validation,
@@ -115,6 +116,35 @@ docker compose -f docker-compose.yml -f docker-compose.selenium.yml down -v
 
 Failed Selenium tests should retain screenshots and browser logs. New major UI
 controls should have stable `data-testid` hooks and regression coverage.
+
+### Hybrid browser test strategy
+
+PLAISIO keeps three complementary browser layers:
+
+- **Playwright Chromium (`tests/playwright/`)** is preferred for new interactive
+  browser tests and for Selenium cases with documented timing instability such
+  as animation timing, asynchronous rendering, viewport transitions, click
+  interception, or DOM layout shifts. The shared infrastructure uses isolated
+  browser contexts, semantic locators, actionability checks, auto-retrying
+  assertions, explicit application-state waits, and failure screenshots,
+  traces, console errors, and network diagnostics. Install and run it with:
+
+  ```bash
+  python -m pip install "playwright>=1.50,<2"
+  python -m playwright install --with-deps chromium
+  python -m pytest -q tests/playwright
+  ```
+
+- **Selenium Chrome (`tests/gui/`)** remains supported for existing stable
+  regression coverage and the ordered Docker Compose GUI gates.
+- **Playwright WebKit (`tests/webkit/`)** remains the mandatory Safari and
+  installed-PWA acceptance layer.
+
+Migrate additional Selenium tests only when documented timing instability
+warrants it. Retire the Selenium case only after its Playwright replacement
+demonstrates equivalent coverage and passes in the mandatory `gui` workflow
+job. See the [hybrid browser test strategy](../docs/testing/browser-test-strategy.md)
+and the [Playwright migration register](../docs/testing/playwright-migration-register.md).
 
 ## Phase 6F research discovery and readability coverage
 
