@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v79";
+const CACHE_VERSION = "v80";
 const SHELL_CACHE = `bhf-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `bhf-static-${CACHE_VERSION}`;
 // Shell-only release. Keep the existing offline API and pack responses.
@@ -48,11 +48,11 @@ const STATIC_ASSETS = [
   "/static/companion-history.js?v=20261224safari1",
   "/static/companion-viewport.js?v=20260811c",
   "/static/companion-sheet.js?v=20260811c",
-  "/static/narrative-presentation-policy.js?v=20261116ed7b",
-  "/static/narrative-explorer.js?v=20261224safari1",
+  "/static/narrative-presentation-policy.js?v=20261225researchcat1",
+  "/static/narrative-explorer.js?v=20261225researchcat1",
   "/static/unified-research-library.js?v=20261224phase6f1",
   "/static/research-trail-reader.js?v=20261224safari1",
-  "/static/resource-router.js?v=20261224safari1",
+  "/static/resource-router.js?v=20261225researchcat1",
   "/static/companion-discoveries.js?v=20261224phase6f1",
   "/static/companion-locations.js?v=20261026a",
   "/static/companion-places-locations.js?v=20261221nav1",

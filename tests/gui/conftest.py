@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 import requests
 
+from tests.support.artifacts import artifact_stem
 from tests.support.study_db import initialized_database
 from tests.support.ckl import prepared_ckl_index
 from bhf_agent import translation_settings
@@ -430,7 +431,7 @@ def driver(request: pytest.FixtureRequest, artifacts_dir: Path, browser_remote_u
 
     failed = bool(getattr(request.node, "rep_call", None) and request.node.rep_call.failed)
     if failed:
-        stem = request.node.nodeid.replace("/", "_").replace("::", "__")
+        stem = artifact_stem(request.node.nodeid)
         screenshot_path = artifacts_dir / f"{stem}.png"
         try:
             browser.save_screenshot(str(screenshot_path))

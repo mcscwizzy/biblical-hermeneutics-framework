@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.support.artifacts import artifact_stem
 from tests.playwright.support import (
     isolated_app_server,
     write_editorial_preview_fixture,
@@ -129,7 +130,7 @@ def page(request, chromium_browser, artifacts_dir: Path):
             getattr(request.node, "rep_call", None)
             and request.node.rep_call.failed
         )
-        stem = request.node.nodeid.replace("/", "_").replace("::", "__")
+        stem = artifact_stem(request.node.nodeid)
         trace_path = artifacts_dir / f"{stem}-trace.zip"
         screenshot_path = artifacts_dir / f"{stem}.png"
         diagnostics_path = artifacts_dir / f"{stem}-diagnostics.log"
