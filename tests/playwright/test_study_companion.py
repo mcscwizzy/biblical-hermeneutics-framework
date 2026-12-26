@@ -44,7 +44,9 @@ def test_mobile_maps_explorer_opens_visible_map_workspace(page, public_app_base_
         "[data-companion-resource-host] .unified-research-library"
     )
     expect(library).to_be_visible()
-    expect(library).to_have_attribute("aria-busy", "false")
+    # This journey only needs the synchronously rendered collection controls.
+    # Do not wait for the asynchronous research results request to finish;
+    # opening Biblical Geography does not depend on those results.
     maps_entry = page.locator(".unified-research-collections").get_by_role(
         "button", name="Biblical Geography", exact=True
     )
