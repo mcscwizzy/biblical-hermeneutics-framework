@@ -47,6 +47,13 @@ version (also in [`VERSION`](VERSION)); each module additionally carries its own
 
 ### Changed
 
+- **Mobile reader refinement** — added a compact two-row mobile reader toolbar,
+  scroll-aware header and toolbar hiding with interaction locks, and local
+  reading-appearance controls with persistence. Refreshed the reader shell
+  assets to `20261225reader2` (`reader-gesture.js` to `20261225reader1`), moved
+  the service-worker shell cache to `v79`, and kept bounded
+  `bhf.map-service:v2:` local storage with legacy cache cleanup and
+  blocked-storage tolerance.
 - Completed the repository rename integration audit for `mcscwizzy/plaisio`:
   updated active repository URLs in documentation, citation metadata, issue
   templates, plugin metadata, feedback links, and tests; preserved historical

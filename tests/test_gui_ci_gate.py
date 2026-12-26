@@ -1,6 +1,52 @@
+import ast
 from pathlib import Path
 
 import yaml
+
+
+RETIRED_SELENIUM_CASES = {
+    "tests/gui/ne11d1/test_phase5d4_unified_navigation.py": (
+        "test_phase5d4_representative_navigation_screens"
+    ),
+    "tests/gui/test_study_companion.py": (
+        "test_mobile_maps_explorer_opens_visible_map_workspace"
+    ),
+    "tests/gui/ne11d1/test_ne11d3_journeys.py": (
+        "test_narrative_explorer_discovery_and_focused_category_history"
+    ),
+    "tests/gui/ne11d1/test_ui07_reader_first.py": (
+        "test_enabled_narrative_hub_keeps_context_summaries_and_reader_state"
+    ),
+    "tests/gui/ne11d1/test_ed1c_additional_records.py": (
+        "test_kephale_record_is_discoverable_through_canonical_research_navigation"
+    ),
+}
+PLAYWRIGHT_REPLACEMENTS = {
+    "tests/playwright/test_phase5d4_unified_navigation.py": (
+        "test_phase5d4_representative_navigation_screens"
+    ),
+    "tests/playwright/test_study_companion.py": (
+        "test_mobile_maps_explorer_opens_visible_map_workspace"
+    ),
+    "tests/playwright/test_ne11d3_journeys.py": (
+        "test_narrative_explorer_discovery_and_focused_category_history"
+    ),
+    "tests/playwright/test_ui07_reader_first.py": (
+        "test_enabled_narrative_hub_keeps_context_summaries_and_reader_state"
+    ),
+    "tests/playwright/test_ed1c_additional_records.py": (
+        "test_kephale_record_is_discoverable_through_canonical_research_navigation"
+    ),
+}
+
+
+def _top_level_functions(path: Path) -> set[str]:
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return {
+        node.name
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
 
 
 def test_gui_gate_orders_smoke_and_mobile_acceptance_before_regression():
@@ -34,3 +80,73 @@ def test_gui_workflow_probes_selenium_after_healthy_start_and_is_time_bounded():
     assert "--wait" in steps[start]["run"]
     assert 'host, port = "bhf-web", 8080' in steps[probe]["run"]
     assert '("/api/health", "/offline")' in steps[probe]["run"]
+
+
+def test_gui_workflow_runs_playwright_chromium_migration_gate():
+    workflow = yaml.safe_load(Path(".github/workflows/gui.yml").read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["gui"]["steps"]
+    start = next(
+        index for index, step in enumerate(steps)
+        if step.get("name") == "Start app and Selenium services"
+    )
+    ordered_gates = next(
+        index for index, step in enumerate(steps)
+        if step.get("name") == "Run ordered GUI gates"
+    )
+    install_dependencies = next(
+        index for index, step in enumerate(steps)
+        if step.get("name") == "Install Playwright Chromium test dependencies"
+    )
+    install_browser = next(
+        index for index, step in enumerate(steps)
+        if step.get("name") == "Install Playwright Chromium"
+    )
+    playwright_run = next(
+        index for index, step in enumerate(steps)
+        if step.get("name") == "Run Playwright Chromium migration tests"
+    )
+    upload = next(
+        index for index, step in enumerate(steps)
+        if step.get("name") == "Upload browser evidence and failure diagnostics"
+    )
+
+    assert (
+        install_dependencies
+        < install_browser
+        < playwright_run
+        < start
+        < ordered_gates
+        < upload
+    )
+    install = "\n".join(steps[index].get("run", "") for index in (install_dependencies, install_browser))
+    assert "playwright>=1.50,<2" in install
+    assert "python -m playwright install --with-deps chromium" in install
+    run = steps[playwright_run]["run"]
+    assert "python -m pytest -q tests/playwright" in run
+    assert "--junitxml=tests/gui/artifacts/playwright/junit.xml" in run
+    assert "-k " not in run and "--ignore" not in run
+    assert steps[playwright_run]["env"]["BHF_GUI_ARTIFACTS_DIR"] == "tests/gui/artifacts/playwright"
+    for index in (install_dependencies, install_browser, playwright_run):
+        assert steps[index].get("if") is None
+        assert steps[index].get("continue-on-error") is not True
+    assert steps[upload]["with"]["path"] == "tests/gui/artifacts"
+    assert workflow["jobs"]["webkit-research"]["name"] == "WebKit Safari and PWA research tests"
+
+
+def test_migrated_playwright_cases_replace_retired_selenium_cases():
+    for selenium_path, retired_function in RETIRED_SELENIUM_CASES.items():
+        path = Path(selenium_path)
+        if path.exists():
+            assert retired_function not in _top_level_functions(path), selenium_path
+    for playwright_path, replacement_function in PLAYWRIGHT_REPLACEMENTS.items():
+        path = Path(playwright_path)
+        assert path.is_file(), playwright_path
+        assert replacement_function in _top_level_functions(path), playwright_path
+
+
+def test_playwright_migration_register_maps_retired_and_replacement_cases():
+    register = Path("docs/testing/playwright-migration-register.md").read_text(encoding="utf-8")
+    for selenium_path, retired_function in RETIRED_SELENIUM_CASES.items():
+        assert f"{selenium_path}::{retired_function}" in register
+    for playwright_path, replacement_function in PLAYWRIGHT_REPLACEMENTS.items():
+        assert f"{playwright_path}::{replacement_function}" in register

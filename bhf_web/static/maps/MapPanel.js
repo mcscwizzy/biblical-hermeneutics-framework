@@ -5,7 +5,7 @@ import {
   loadRelatedPassagesForPlace,
   loadRoutesForPassage,
   searchMapCatalog,
-} from "./mapService.js?v=20261016-ne6r1";
+} from "./mapService.js?v=20261225reader2";
 import {
   renderMapOrientationCard,
   renderSelectedMarker as renderSelectedMarkerHtml,
@@ -971,7 +971,7 @@ function buildHistoricalLayerCautionNote(layer) {
 }
 
 async function loadHistoricalLayers(context = {}) {
-  const module = await import("./mapService.js?v=20261016-ne6r1");
+  const module = await import("./mapService.js?v=20261225reader2");
   return module.loadHistoricalLayers(context);
 }
 

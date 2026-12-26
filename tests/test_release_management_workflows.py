@@ -63,6 +63,12 @@ def test_preview_checks_cover_validation_security_packaging_gui_and_webkit() -> 
     assert "python -m pytest -q tests/webkit" in webkit_run
     assert "webkit-research.xml" in webkit_run
 
+    gui_run = "\n".join(
+        step.get("run", "") for step in gui_workflow["jobs"]["gui"]["steps"]
+    )
+    assert "python -m playwright install --with-deps chromium" in gui_run
+    assert "python -m pytest -q tests/playwright" in gui_run
+
     gui_inputs = _triggers(gui_workflow)["workflow_call"]["inputs"]
     assert gui_inputs["skip_webkit"]["default"] is False
 

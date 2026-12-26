@@ -145,44 +145,6 @@ def test_mobile_companion_sheet_stays_above_fixed_app_dock(driver, wait, base_ur
     wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "closed")
 
 
-def test_mobile_maps_explorer_opens_visible_map_workspace(driver, wait, base_url):
-    driver.set_window_size(390, 844)
-    page = HomePage(driver, wait, base_url).open().wait_loaded()
-
-    driver.find_element(By.CSS_SELECTOR, '#chapter-reader .reader-pane.is-active [data-verse="1"] .verse-text').click()
-    panel = driver.find_element(By.CSS_SELECTOR, "[data-study-companion]")
-    wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "peek")
-    # The peek sheet slides up over the dock during its transition. Wait for
-    # the sheet to settle before clicking the dock so the click cannot land on
-    # the moving sheet instead of Explore.
-    wait.until(lambda _driver: _driver.execute_script(
-        "return document.querySelector('[data-study-companion]').getAnimations()"
-        ".every((animation) => animation.playState !== 'running');"
-    ))
-    page.click('[data-testid="app-dock-explore"]')
-    wait.until(lambda _driver: _driver.execute_script(
-        "return window.BHFStudyCompanion.getState().mode === 'explore';"
-    ))
-    wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "study")
-
-    page.click('[data-companion-deeper] button[data-companion-resource="browse_research"]')
-    wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library")))
-    wait.until(lambda _driver: _driver.find_element(
-        By.CSS_SELECTOR, "[data-companion-resource-host] .unified-research-library"
-    ).get_attribute("aria-busy") == "false")
-    maps_entry = wait.until(EC.element_to_be_clickable((
-        By.XPATH,
-        "//*[contains(@class, 'unified-research-collections')]//button[normalize-space()='Biblical Geography']",
-    )))
-    maps_entry.click()
-    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, '[data-workspace-tab="maps"]').get_attribute("aria-selected") == "true")
-    wait.until(lambda _driver: _driver.find_element(By.CSS_SELECTOR, "#map-panel").is_displayed())
-    assert panel.get_attribute("data-companion-state") == "full"
-
-    page.click('[data-companion-state-control="closed"]')
-    wait.until(lambda _driver: panel.get_attribute("data-companion-state") == "closed")
-
-
 def test_explore_opens_general_research_overview(driver, wait, base_url):
     driver.set_window_size(390, 844)
     HomePage(driver, wait, base_url).open().wait_loaded()
