@@ -153,3 +153,33 @@ test("persistent Maps storage stays within the entry-count and byte caps", async
   assert.ok(localStorage.length <= 16);
   assert.ok(storedBytes <= 2 * 1024 * 1024);
 });
+
+test("map-service tolerates blocked localStorage access during initial load and requests", async (t) => {
+  const priorWindow = globalThis.window;
+  const priorFetch = globalThis.fetch;
+  const hadOwnLocalStorage = Object.prototype.hasOwnProperty.call(globalThis, "localStorage");
+  const priorStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  globalThis.window = {};
+  globalThis.fetch = async () => jsonResponse({markers: [{id: "zion"}], matched_place_ids: ["zion"]});
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    get() {
+      throw new Error("blocked");
+    },
+  });
+  t.after(() => {
+    globalThis.window = priorWindow;
+    globalThis.fetch = priorFetch;
+    if (hadOwnLocalStorage && priorStorageDescriptor) {
+      Object.defineProperty(globalThis, "localStorage", priorStorageDescriptor);
+    } else {
+      delete globalThis.localStorage;
+    }
+  });
+  const modulePath = pathToFileURL(path.join(__dirname, "../../bhf_web/static/maps/mapService.js"));
+  modulePath.searchParams.set("test", `${Date.now()}-${Math.random()}`);
+  const service = await import(modulePath.href);
+  const result = await service.loadPlacesForPassage({book: "John", chapter: 2, includeRelatedPassages: false});
+  assert.equal(result.markers[0].id, "zion");
+  assert.doesNotThrow(() => service.invalidateMapCache());
+});

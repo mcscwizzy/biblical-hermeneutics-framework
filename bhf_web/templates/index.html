@@ -16,7 +16,7 @@
   <script src="{{ static_asset('/theme-init.js') }}?v=phase6d1"></script>
   <script id="BHFRuntimeConfig" type="application/json">{{ {"config": runtime_config, "testMode": test_mode}|tojson }}</script>
   <script src="{{ static_asset('/runtime-config.js') }}?v=phase6d1"></script>
-  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261224phase6f1">
+  <link rel="stylesheet" href="{{ static_asset('/style.css') }}?v=20261225reader2">
   <!-- Legacy cache-key references retained for clients that inspect the shell during upgrades. -->
   <!-- href="/static/style.css?v=20260906a" src="/static/htmx-lite.js?v=20260906a" -->
   {# static_asset('/style.css') }}?v=20260906a #}
@@ -27,11 +27,12 @@
   <script src="{{ static_asset('/api/http.js') }}?v=20260821a" defer></script>
   <script src="{{ static_asset('/htmx-status.js') }}?v=20260820a" defer></script>
   <script src="{{ static_asset('/htmx-study-panels.js') }}?v=20261219personalstudy1" defer></script>
-  <script src="{{ static_asset('/htmx-search.js') }}?v=20261224safari1" defer></script>
+  <script src="{{ static_asset('/htmx-search.js') }}?v=20261225reader2" defer></script>
   <script src="{{ static_asset('/reader-selection.js') }}?v=20261219passagenav1" defer></script>
-  <script src="{{ static_asset('/reader-gesture.js') }}?v=20261219passagenav1" defer></script>
+  <script src="{{ static_asset('/reader-gesture.js') }}?v=20261225reader1" defer></script>
+  <script src="{{ static_asset('/reader-appearance.js') }}?v=20261225reader2" defer></script>
   <script src="{{ static_asset('/reader-navigation.js') }}?v=20261219passagenav1" defer></script>
-  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261223sec1" defer></script>
+  <script src="{{ static_asset('/htmx-lite.js') }}?v=20261225reader2" defer></script>
   <script src="{{ static_asset('/study-recommendations.js') }}?v=20261007a" defer></script>
   <script src="{{ static_asset('/companion-context.js') }}?v=20261218discoveryfix1" defer></script>
   <script src="{{ static_asset('/companion-context-controller.js') }}?v=20261219research2" defer></script>
@@ -55,9 +56,9 @@
   {% if not test_mode %}
     <link rel="stylesheet" href="{{ static_asset('/vendor/leaflet/leaflet.css') }}">
     <script src="{{ static_asset('/vendor/leaflet/leaflet.js') }}" defer></script>
-    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20260813b"></script>
+    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20261225reader2"></script>
   {% else %}
-    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20260813b"></script>
+    <script type="module" src="{{ static_asset('/maps/MapPanel.js') }}?v=20261225reader2"></script>
   {% endif %}
 </head>
 <body>
@@ -78,74 +79,96 @@
 
     <section class="reader-layout">
       <section class="reader-column" aria-labelledby="reader-heading">
-        <div class="reader-toolbar">
+        <div class="reader-toolbar" data-reader-toolbar>
           <div class="reader-toolbar-main">
             <h2 id="reader-heading">Scripture</h2>
             <div class="reader-controls">
-              <label>
-                <span>Book</span>
-                <select id="book-select" data-reader-book data-testid="book-select">
-                  <optgroup label="Old Testament">
-                    {% for book in books[:39] %}
-                      <option value="{{ book.name }}" data-chapters="{{ book.chapters }}" {% if book.name == "John" %}selected{% endif %}>{{ book.name }}</option>
-                    {% endfor %}
-                  </optgroup>
-                  <optgroup label="New Testament">
-                    {% for book in books[39:] %}
-                      <option value="{{ book.name }}" data-chapters="{{ book.chapters }}" {% if book.name == "John" %}selected{% endif %}>{{ book.name }}</option>
-                    {% endfor %}
-                  </optgroup>
-                </select>
-              </label>
-              <div class="reader-chapter-nav">
+              <div class="reader-passage-selector" data-reader-passage-selector aria-label="Passage selection">
                 <button type="button" class="secondary reader-chapter-step" data-prev-chapter aria-label="Previous chapter" title="Previous chapter">◀</button>
-                <label>
-                  <span>Chapter</span>
-                  <select id="chapter-select" data-reader-chapter data-testid="chapter-input"></select>
-                </label>
+                <div class="reader-passage-fields">
+                  <label class="reader-book-field">
+                    <span>Book</span>
+                    <select id="book-select" data-reader-book data-testid="book-select" aria-label="Book">
+                      <optgroup label="Old Testament">
+                        {% for book in books[:39] %}
+                          <option value="{{ book.name }}" data-chapters="{{ book.chapters }}" {% if book.name == "John" %}selected{% endif %}>{{ book.name }}</option>
+                        {% endfor %}
+                      </optgroup>
+                      <optgroup label="New Testament">
+                        {% for book in books[39:] %}
+                          <option value="{{ book.name }}" data-chapters="{{ book.chapters }}" {% if book.name == "John" %}selected{% endif %}>{{ book.name }}</option>
+                        {% endfor %}
+                      </optgroup>
+                    </select>
+                  </label>
+                  <label class="reader-chapter-field">
+                    <span>Chapter</span>
+                    <select id="chapter-select" data-reader-chapter data-testid="chapter-input" aria-label="Chapter"></select>
+                  </label>
+                </div>
                 <button type="button" class="secondary reader-chapter-step" data-next-chapter aria-label="Next chapter" title="Next chapter">▶</button>
               </div>
-              <label>
-                <span>Version</span>
-                <select id="translation-select" data-reader-translation data-default-translation="{{ default_translation }}" data-testid="translation-select">
-                  <option value="{{ default_translation }}">Loading translations...</option>
-                </select>
-              </label>
+              <div class="reader-translation-control">
+                <label class="reader-translation-field">
+                  <span>Version</span>
+                  <select id="translation-select" data-reader-translation data-default-translation="{{ default_translation }}" data-testid="translation-select" aria-label="Bible translation">
+                    <option value="{{ default_translation }}">Loading translations...</option>
+                  </select>
+                </label>
+                <button type="button" class="secondary reader-mobile-icon reader-toolbar-toggle" data-reader-translation-manage data-testid="reader-translation-manage-toggle" aria-haspopup="dialog" aria-label="Manage translations" title="Manage translations">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 7h9M4 12h9M4 17h9"/><circle cx="17.5" cy="7" r="2"/><circle cx="17.5" cy="17" r="2"/></svg>
+                </button>
+              </div>
               <button type="button" class="secondary" data-reader-translation-import data-testid="translation-import-button">Import Bible</button>
+              <button type="button" class="secondary reader-mobile-icon reader-toolbar-toggle" data-reader-search-toggle data-testid="reader-search-toggle" aria-controls="reader-search-panel" aria-expanded="false" aria-label="Search Scripture" title="Search Scripture">
+                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              </button>
+              <button type="button" class="secondary reader-mobile-icon reader-toolbar-toggle reader-appearance-toggle" data-reader-appearance-toggle data-testid="reader-appearance-toggle" aria-controls="reader-appearance-dialog" aria-label="Reading appearance" title="Reading appearance">Aa</button>
+              <button type="button" class="secondary reader-mobile-icon reader-toolbar-toggle" data-reader-tabs-toggle data-testid="reader-tabs-toggle" aria-controls="reader-library-panel" aria-expanded="false" aria-label="Reading tabs and recent passages" title="Reading tabs and recent passages">
+                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="6" width="17" height="5" rx="1.5"/><rect x="3.5" y="13" width="17" height="5" rx="1.5"/></svg>
+              </button>
             </div>
           </div>
-          <form class="reader-search" data-bible-search>
-            <label class="reader-search-field">
-              <span>Search Scripture or go to passage</span>
-              <input type="search" name="query" placeholder="Search Scripture or enter John 3:16" autocomplete="off" data-testid="bible-search-input">
-            </label>
-            <div class="reader-search-actions">
-              <button type="submit" data-testid="bible-search-button">Search</button>
-              <button type="button" class="secondary" data-search-clear data-testid="bible-search-clear" hidden>Clear</button>
-            </div>
-          </form>
+          <div class="reader-search-panel" id="reader-search-panel" data-reader-search-panel>
+            <form class="reader-search" data-bible-search>
+              <label class="reader-search-field">
+                <span>Search Scripture or go to passage</span>
+                <input type="search" name="query" placeholder="Search Scripture or enter John 3:16" autocomplete="off" data-testid="bible-search-input">
+              </label>
+              <div class="reader-search-actions">
+                <button type="submit" data-testid="bible-search-button">Search</button>
+                <button type="button" class="secondary" data-search-clear data-testid="bible-search-clear" hidden>Clear</button>
+              </div>
+            </form>
+          </div>
         </div>
 
-        <div class="reader-tabs" data-reader-tabs>
-          <div
-            class="reader-tab-list"
-            data-reader-tab-list
-            role="tablist"
-            aria-label="Open Bible passages"
-          ></div>
-          <button
-            type="button"
-            class="reader-new-tab secondary"
-            data-reader-new-tab
-            data-testid="reader-new-tab"
-            aria-label="Open a new reading tab"
-            title="Open a new reading tab"
-          >+</button>
-        </div>
+        <div class="reader-library-panel" id="reader-library-panel" data-reader-tabs-panel>
+          <div class="reader-library-panel-header reader-mobile-only">
+            <span class="reader-library-panel-title">Tabs &amp; recent</span>
+            <button type="button" class="secondary reader-library-panel-close" data-reader-tabs-close aria-label="Close reading tabs">×</button>
+          </div>
+          <div class="reader-tabs" data-reader-tabs>
+            <div
+              class="reader-tab-list"
+              data-reader-tab-list
+              role="tablist"
+              aria-label="Open Bible passages"
+            ></div>
+            <button
+              type="button"
+              class="reader-new-tab secondary"
+              data-reader-new-tab
+              data-testid="reader-new-tab"
+              aria-label="Open a new reading tab"
+              title="Open a new reading tab"
+            >+</button>
+          </div>
 
-        <div class="reader-recent" data-recent-passages aria-label="Recent passages" hidden>
-          <span class="reader-recent-label">Recent</span>
-          <div class="reader-recent-list" data-recent-passages-list></div>
+          <div class="reader-recent" data-recent-passages aria-label="Recent passages" hidden>
+            <span class="reader-recent-label">Recent</span>
+            <div class="reader-recent-list" data-recent-passages-list></div>
+          </div>
         </div>
 
         <section id="reader-search-results" class="reader-search-results" hidden aria-live="polite">
@@ -784,6 +807,13 @@
             <h3 id="settings-appearance-title">Appearance & reading</h3>
             <p>Set the theme and reading layout.</p>
           </div>
+          <button type="button" class="reader-setting-action" data-reader-appearance-open data-testid="mobile-reader-appearance" aria-haspopup="dialog" aria-controls="reader-appearance-dialog" aria-describedby="help-reading-appearance">
+          <span class="reader-setting-copy">
+            <span class="reader-setting-title">Reading appearance <span id="help-reading-appearance" class="settings-help" tabindex="0" role="img" aria-label="Help: Change the Scripture font, text size, and line spacing. These settings affect Scripture only." data-tooltip="Change the Scripture font, text size, and line spacing. These settings affect Scripture only.">?</span></span>
+            <span class="reader-setting-status" data-reader-appearance-status>Classic Serif · 18 px · 1.8 spacing</span>
+          </span>
+          <span class="reader-setting-value">Adjust</span>
+        </button>
           <button type="button" class="reader-setting-action" data-theme-toggle data-testid="mobile-theme-toggle" aria-pressed="false" aria-describedby="help-theme-toggle">
           <span class="reader-setting-copy">
             <span class="reader-setting-title">Appearance <span id="help-theme-toggle" class="settings-help" tabindex="0" role="img" aria-label="Help: Switch between light and dark color themes. This does not change your saved studies." data-tooltip="Switch between light and dark color themes. This does not change your saved studies.">?</span></span>
@@ -918,6 +948,20 @@
             <h3 id="settings-library-title">Offline library</h3>
             <p>Choose which reference material stays available without a connection.</p>
           </div>
+        <button type="button" class="reader-setting-action" data-reader-translation-manage data-testid="library-manage-translations" aria-haspopup="dialog">
+          <span class="reader-setting-copy">
+            <span class="reader-setting-title">Manage translations <span class="settings-help" tabindex="0" role="img" aria-label="Help: Select, set the default for, install, or remove Bible translations." data-tooltip="Select, set the default for, install, or remove Bible translations.">?</span></span>
+            <span class="reader-setting-status">Manage installed and imported Bibles</span>
+          </span>
+          <span class="reader-setting-value">Manage</span>
+        </button>
+        <button type="button" class="reader-setting-action" data-reader-translation-import data-testid="library-import-bible">
+          <span class="reader-setting-copy">
+            <span class="reader-setting-title">Import Bible <span class="settings-help" tabindex="0" role="img" aria-label="Help: Import an available Bible translation into this app for offline reading." data-tooltip="Import an available Bible translation into this app for offline reading.">?</span></span>
+            <span class="reader-setting-status" data-reader-translation-import-status>Add another translation</span>
+          </span>
+          <span class="reader-setting-value">Import</span>
+        </button>
         <button type="button" class="reader-setting-action" data-offline-pack="study" data-testid="offline-pack-study">
           <span class="reader-setting-copy">
             <span class="reader-setting-title">Study pack <span class="settings-help" tabindex="0" role="img" aria-label="Help: Download study reference content for offline use on this device." data-tooltip="Download study reference content for offline use on this device.">?</span></span>
@@ -962,6 +1006,56 @@
           </div>
         </section>
       </div>
+    </div>
+  </dialog>
+  <dialog id="reader-appearance-dialog" class="reader-appearance-dialog" data-reader-appearance-dialog aria-labelledby="reader-appearance-title">
+    <div class="reader-appearance-panel">
+      <header class="reader-appearance-header">
+        <div>
+          <p class="eyebrow">Scripture only</p>
+          <h2 id="reader-appearance-title">Reading appearance</h2>
+        </div>
+        <button type="button" class="secondary reader-appearance-close" data-reader-appearance-close aria-label="Close reading appearance">×</button>
+      </header>
+      <div class="reader-appearance-body">
+        <fieldset class="reader-appearance-group">
+          <legend>Font</legend>
+          <div class="reader-appearance-fonts">
+            <label class="reader-appearance-font-option">
+              <input type="radio" name="reader-font" value="classic-serif" data-reader-appearance-font data-testid="reader-appearance-font-classic-serif">
+              <span class="reader-appearance-font-sample reader-appearance-font-sample--classic">Aa <span>Classic Serif</span></span>
+            </label>
+            <label class="reader-appearance-font-option">
+              <input type="radio" name="reader-font" value="traditional-serif" data-reader-appearance-font data-testid="reader-appearance-font-traditional-serif">
+              <span class="reader-appearance-font-sample reader-appearance-font-sample--traditional">Aa <span>Traditional Serif</span></span>
+            </label>
+            <label class="reader-appearance-font-option">
+              <input type="radio" name="reader-font" value="modern-sans" data-reader-appearance-font data-testid="reader-appearance-font-modern-sans">
+              <span class="reader-appearance-font-sample reader-appearance-font-sample--modern">Aa <span>Modern Sans Serif</span></span>
+            </label>
+            <label class="reader-appearance-font-option">
+              <input type="radio" name="reader-font" value="system" data-reader-appearance-font data-testid="reader-appearance-font-system">
+              <span class="reader-appearance-font-sample reader-appearance-font-sample--system">Aa <span>System</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="reader-appearance-slider">
+          <span class="reader-appearance-slider-label">Scripture font size <output data-reader-appearance-font-size-value>18 px</output></span>
+          <input type="range" min="15" max="24" step="1" value="18" data-reader-appearance-font-size data-testid="reader-appearance-font-size">
+        </label>
+        <label class="reader-appearance-slider">
+          <span class="reader-appearance-slider-label">Line spacing <output data-reader-appearance-line-height-value>1.8</output></span>
+          <input type="range" min="1.4" max="2.2" step="0.05" value="1.8" data-reader-appearance-line-height data-testid="reader-appearance-line-height">
+        </label>
+        <div class="reader-appearance-preview" aria-label="Live preview">
+          <span class="reader-appearance-preview-label">Live preview</span>
+          <p class="reader-appearance-preview-text" data-reader-appearance-preview>In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep.</p>
+        </div>
+      </div>
+      <footer class="reader-appearance-footer">
+        <button type="button" class="secondary" data-reader-appearance-reset data-testid="reader-appearance-reset">Reset defaults</button>
+        <button type="button" data-reader-appearance-done data-testid="reader-appearance-done">Done</button>
+      </footer>
     </div>
   </dialog>
   <dialog class="study-vault-passphrase-dialog" data-study-vault-passphrase-dialog aria-labelledby="study-vault-passphrase-title">

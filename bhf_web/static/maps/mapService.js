@@ -6,17 +6,26 @@ const MAX_LOCAL_ENTRIES = 16;
 const memoryCache = new Map();
 const inFlightRequests = new Map();
 
+function getLocalStorage() {
+  try {
+    return typeof localStorage === "undefined" ? null : localStorage;
+  } catch {
+    return null;
+  }
+}
+
 function clearLegacyMapCache() {
-  if (typeof localStorage === "undefined") return;
+  const storage = getLocalStorage();
+  if (!storage) return;
   try {
     const legacyKeys = [];
-    for (let index = 0; index < localStorage.length; index += 1) {
-      const key = localStorage.key(index);
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
       if (key?.startsWith(LEGACY_CACHE_PREFIX) && !key.startsWith(CACHE_PREFIX)) {
         legacyKeys.push(key);
       }
     }
-    for (const key of legacyKeys) localStorage.removeItem(key);
+    for (const key of legacyKeys) storage.removeItem(key);
   } catch {
     // Ignore storage access failures; versioned URLs and the Service Worker still isolate current data.
   }
@@ -32,11 +41,12 @@ function readCachedValue(url) {
   if (memoryCache.has(url)) {
     return memoryCache.get(url);
   }
-  if (typeof localStorage === "undefined") {
+  const storage = getLocalStorage();
+  if (!storage) {
     return null;
   }
   try {
-    const raw = localStorage.getItem(cacheKeyFor(url));
+    const raw = storage.getItem(cacheKeyFor(url));
     if (!raw) {
       return null;
     }
@@ -52,32 +62,38 @@ function readCachedValue(url) {
 }
 
 function localCacheEntries() {
-  if (typeof localStorage === "undefined") {
+  const storage = getLocalStorage();
+  if (!storage) {
     return [];
   }
   const entries = [];
-  for (let index = 0; index < localStorage.length; index += 1) {
-    const key = localStorage.key(index);
-    if (!key || !key.startsWith(CACHE_PREFIX)) continue;
-    try {
-      const raw = localStorage.getItem(key);
-      const parsed = raw ? JSON.parse(raw) : null;
-      entries.push({
-        key,
-        bytes: raw ? raw.length * 2 : 0,
-        cachedAt: String(parsed?.cachedAt || ""),
-      });
-    } catch {
-      entries.push({key, bytes: 0, cachedAt: ""});
+  try {
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (!key || !key.startsWith(CACHE_PREFIX)) continue;
+      try {
+        const raw = storage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : null;
+        entries.push({
+          key,
+          bytes: raw ? raw.length * 2 : 0,
+          cachedAt: String(parsed?.cachedAt || ""),
+        });
+      } catch {
+        entries.push({key, bytes: 0, cachedAt: ""});
+      }
     }
+  } catch {
+    return [];
   }
   return entries.sort((left, right) => left.cachedAt.localeCompare(right.cachedAt));
 }
 
 function writeCachedValue(url, value, responseBytes) {
   memoryCache.set(url, value);
+  const storage = getLocalStorage();
   if (
-    typeof localStorage === "undefined"
+    !storage
     || !Number.isFinite(responseBytes)
     || responseBytes < 0
     || responseBytes > MAX_LOCAL_ENTRY_BYTES
@@ -95,19 +111,19 @@ function writeCachedValue(url, value, responseBytes) {
     let entryCount = entries.length;
     const previous = entries.find((entry) => entry.key === key);
     if (previous) {
-      localStorage.removeItem(key);
+      storage.removeItem(key);
       totalBytes -= previous.bytes;
       entryCount -= 1;
     }
     for (const entry of entries) {
       if (totalBytes + bytes <= MAX_LOCAL_TOTAL_BYTES && entryCount < MAX_LOCAL_ENTRIES) break;
       if (entry.key === key) continue;
-      localStorage.removeItem(entry.key);
+      storage.removeItem(entry.key);
       totalBytes -= entry.bytes;
       entryCount -= 1;
     }
     if (totalBytes + bytes > MAX_LOCAL_TOTAL_BYTES || entryCount >= MAX_LOCAL_ENTRIES) return;
-    localStorage.setItem(key, serialized);
+    storage.setItem(key, serialized);
   } catch {
     // Ignore storage quota and privacy-mode failures.
   }
@@ -120,19 +136,20 @@ export function invalidateMapCache(match = "") {
       memoryCache.delete(key);
     }
   }
-  if (typeof localStorage === "undefined") {
+  const storage = getLocalStorage();
+  if (!storage) {
     return;
   }
   try {
     const keys = [];
-    for (let index = 0; index < localStorage.length; index += 1) {
-      const key = localStorage.key(index);
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
       if (key && key.startsWith(CACHE_PREFIX) && (!matcher || key.includes(matcher))) {
         keys.push(key);
       }
     }
     for (const key of keys) {
-      localStorage.removeItem(key);
+      storage.removeItem(key);
     }
   } catch {
     // Ignore storage access failures.

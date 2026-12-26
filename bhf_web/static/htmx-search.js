@@ -29,6 +29,12 @@ async function submitBibleSearch(event) {
       }
       clearBibleSearchResults();
       syncBibleSearchClearState();
+      document.dispatchEvent(new CustomEvent("bhf:reader-direct-reference-navigated", {
+        detail: {
+          query,
+          reference: result.reference || result.parsed?.reference || query,
+        },
+      }));
     } else {
       showBibleSearchResults();
       updateBibleSearchSummary("Passage reference not found");

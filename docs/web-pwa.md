@@ -61,7 +61,13 @@ Scripture reader), **My Study** (Notes, New note, and saved studies), **Explore*
 **More** (workspace restore and settings).
 On larger screens the reader and study workspace remain side by side. On phones
 and compact tablets the dock switches between full-screen reader and workspace
-views while preserving the current passage and selection.
+views while preserving the current passage and selection. On phones the reader
+uses a compact two-row toolbar with passage, translation, search,
+reading-appearance, and tabs controls. Scrolling down hides the sticky header
+and toolbar; scrolling up, returning to the top, opening a control, or
+interacting with the toolbar reveals them. A viewport change keeps the toolbar
+visible until the next scroll gesture. Reading appearance preferences stay in
+the current browser.
 
 Explore includes passage research in both the Explore and Passage study views.
 It also includes maps and journey views. Some map tiles or outbound reference
@@ -123,7 +129,10 @@ supports installable data packs.
 
 The `study` and `maps` packs are installed by default after a successful online
 load. The larger `sources` pack is optional and must be installed explicitly
-from the offline controls.
+from the offline controls. The Maps service also keeps a small browser-local
+cache (16 entries and 2 MiB maximum) under `bhf.map-service:v2:` keys. On load
+it removes legacy unbounded `bhf.map-service:` entries and keeps working when
+browser storage is blocked or unavailable.
 
 Community beta research from the Naked Bible Podcast is bundled with the
 application and included in the deployment. The service worker does not use
@@ -144,7 +153,10 @@ profiles therefore request the current research interface instead of reusing
 stale versions, while upgrades remove only old shell/static caches and preserve
 `bhf-api-v*` responses and IndexedDB personal study data (notes, highlights,
 saved studies, imported translations, and offline packs). The current shell
-cache is `bhf-shell-v77` and `bhf-static-v77`. The Playwright WebKit suite
+cache is `bhf-shell-v79` and `bhf-static-v79`. Refreshed reader assets use
+`20261225reader2` cache keys for `style.css`, `reader.css`, `htmx-search.js`,
+`htmx-lite.js`, `reader-appearance.js`, `MapPanel.js`, and `mapService.js`, with
+`reader-gesture.js` at `20261225reader1`. The Playwright WebKit suite
 (`tests/webkit/`) covers Dig Deeper research, the research library, detail
 navigation, an existing PWA upgrade on an iPhone-sized viewport, and the Phase
 6F Explore passage research flow.
