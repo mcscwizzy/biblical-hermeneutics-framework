@@ -63,6 +63,13 @@ tools, and private study features.
 - Create a focused branch for repository changes and keep commits logically
   grouped.
 - Run `python tools/validate.py framework/` for framework module changes.
+- Follow the hybrid browser test strategy: prefer Playwright Chromium under
+  `tests/playwright/` for new interactive browser tests and for Selenium cases
+  with documented timing instability; keep existing stable Selenium tests under
+  `tests/gui/` and mandatory Playwright WebKit coverage under `tests/webkit/`.
+  Run `python -m pytest -q tests/playwright` for Playwright browser changes and
+  keep `docs/testing/playwright-migration-register.md` aligned whenever a
+  Selenium case is retired. See [browser test strategy](docs/testing/browser-test-strategy.md).
 - Run targeted Python and frontend tests for changed behavior. For CKL,
   Narrative Explorer, packaging, or routing changes, run the corresponding
   integrity and route tests as well.

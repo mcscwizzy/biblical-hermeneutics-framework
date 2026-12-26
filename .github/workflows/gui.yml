@@ -37,6 +37,27 @@ jobs:
           sudo install -d --owner=1000 --group=1000 --mode=0755 .bhf
           stat -c 'GUI data mount owner=%u:%g mode=%a' .bhf
 
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright Chromium test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/requirements.txt
+          python -m pip install "playwright>=1.50,<2"
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run Playwright Chromium migration tests
+        env:
+          BHF_GUI_ARTIFACTS_DIR: tests/gui/artifacts/playwright
+        run: |
+          mkdir -p tests/gui/artifacts/playwright
+          python -m pytest -q tests/playwright \
+            --junitxml=tests/gui/artifacts/playwright/junit.xml
+
       - name: Start app and Selenium services
         run: docker compose -f docker-compose.yml -f docker-compose.selenium.yml up --build --detach --wait --wait-timeout 180 bhf-web selenium-chrome
 
