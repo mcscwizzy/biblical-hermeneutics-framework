@@ -1016,6 +1016,10 @@
         await openArchaeologyDetail(targetId);
         return true;
       }
+      if (destination.kind === "naked_bible_observation") {
+        await openNakedBibleDetail(targetId);
+        return true;
+      }
       const physicalKinds = new Set([
         "physical_place", "physical_region", "political_territory", "route", "archaeological_site",
       ]);

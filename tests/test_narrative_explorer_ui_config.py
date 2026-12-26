@@ -66,8 +66,8 @@ def test_enabled_flag_exposes_only_the_passage_companion_entry(monkeypatch):
     assert 'data-companion-resource="narrative_explorer"' in response.text
     assert 'data-companion-resource-label="Biblical Narrative"' in response.text
     assert re.search(r'data-companion-explore-catalogue[^>]*\bhidden\b', response.text)
-    assert "/narrative-presentation-policy.js?v=20261116ed7b" in response.text
-    assert "/narrative-explorer.js?v=20261224safari1" in response.text
+    assert "/narrative-presentation-policy.js?v=20261225researchcat1" in response.text
+    assert "/narrative-explorer.js?v=20261225researchcat1" in response.text
     assert "/companion-discoveries.js?v=20261224phase6f1" in response.text
     assert "/companion-context-controller.js?v=20261219research2" in response.text
     assert "/study-companion.js?v=20261224phase6f1" in response.text

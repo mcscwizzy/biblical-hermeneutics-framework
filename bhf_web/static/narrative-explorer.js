@@ -49,6 +49,7 @@
     canonical_knowledge_library: "Evidence library",
     passage_maps: "Maps",
     archaeology_passage_resolver: "Archaeology sources",
+    naked_bible_podcast: "Naked Bible Podcast",
   };
   const PHYSICAL_GEOGRAPHY = new Set([
     "physical_place", "physical_region", "political_territory", "route", "archaeological_site",
@@ -1691,6 +1692,19 @@
       ? `${evidenceLabel} · ${cosmicRole}`
       : evidenceLabel;
     if (visibleKind && visibleKind !== "Evidence type not recorded") appendTextElement(document, card, "p", visibleKind, "narrative-explorer-item-kind");
+    const reviewLabel = recordedReviewLabel(item);
+    if (reviewLabel) appendTextElement(document, card, "p", reviewLabel, "narrative-explorer-item-kind narrative-explorer-item-review");
+    const qualifications = recordedQualifications(item);
+    if (qualifications.length) {
+      appendTextElement(document, card, "p", `Qualification: ${conciseSourceText(qualifications[0], 220)}`, "narrative-explorer-item-qualification");
+    }
+    const primaryAnchor = primaryApplicableAnchor(item);
+    if (primaryAnchor && anchorScopeLabel(primaryAnchor)) {
+      const anchorStatus = readerText(primaryAnchor.association_status).toLowerCase() === "proposed"
+        ? " · Proposed association"
+        : "";
+      appendTextElement(document, card, "p", `Scripture relationship: ${readerText(primaryAnchor.reference)} · ${anchorScopeLabel(primaryAnchor)}${anchorStatus}`, "narrative-explorer-preview-basis");
+    }
 
     const authoredSentence = previewDescription(item, title);
     if (authoredSentence) appendTextElement(document, card, "p", authoredSentence, "narrative-explorer-item-copy");
@@ -1946,7 +1960,13 @@
       const reference = readerText(anchor.reference);
       if (reference) {
         anchoredReferences.add(reference);
-        lines.push(`Passage relationship: ${reference}${anchor.relationship ? ` · ${readerText(anchor.relationship)}` : ""}`);
+        const anchorMetadata = [
+          anchorScopeLabel(anchor),
+          readerText(anchor.association_status),
+          readerText(anchor.review_label),
+          readerText(anchor.grounding_status),
+        ].filter(Boolean).join(" · ");
+        lines.push(`Passage relationship: ${reference}${anchor.relationship ? ` · ${readerText(anchor.relationship)}` : ""}${anchorMetadata ? ` (${anchorMetadata})` : ""}`);
       }
     });
     (Array.isArray(item.related_passages) ? item.related_passages : []).slice(0, 8).forEach((reference) => {
@@ -2056,6 +2076,7 @@
     if (!navigation || !targetId) return null;
     if (navigation.kind === "canonical_object") return {label: "Open research record"};
     if (navigation.kind === "archaeology_item") return {label: "Open archaeology record"};
+    if (navigation.kind === "naked_bible_observation") return {label: "Open Naked Bible observation"};
     if (
       navigation.selection_required === true
       && ["map_place", "map_route", "map_record", "map_manuscript"].includes(navigation.kind)
@@ -2200,8 +2221,32 @@
       appendCurationSummary(document, view, followedRelationship.curation, {trail, options, relationship: followedRelationship});
     }
 
-    const category = evidenceCategoryLabel(item);
+    const category = readerText(item?.domain).toLowerCase() === "naked_bible"
+      ? readerEvidenceLabel(item)
+      : evidenceCategoryLabel(item);
     if (category && category !== "Evidence type not recorded") appendTextElement(document, view, "p", category, "narrative-explorer-evidence-distinction");
+    const reviewLabel = recordedReviewLabel(item);
+    if (reviewLabel) appendTextElement(document, view, "p", reviewLabel, "narrative-explorer-caution");
+    const qualifications = recordedQualifications(item);
+    qualifications.forEach((qualification) => {
+      appendTextElement(document, view, "p", `Qualification: ${qualification}`, "narrative-explorer-caution");
+    });
+    const betaDisclosure = recordedBetaDisclosure(item);
+    if (betaDisclosure) appendTextElement(document, view, "p", `Disclosure: ${betaDisclosure}`, "narrative-explorer-caution");
+    const detailAnchors = Array.isArray(item?.applicable_passage_anchors) && item.applicable_passage_anchors.length
+      ? item.applicable_passage_anchors
+      : (Array.isArray(item?.passage_anchors) ? item.passage_anchors : []);
+    const anchorSummaries = detailAnchors.slice(0, 4).map((anchor) => [
+      readerText(anchor.reference),
+      readerText(anchor.relationship),
+      anchorScopeLabel(anchor),
+      readerText(anchor.association_status),
+      readerText(anchor.review_label),
+      readerText(anchor.grounding_status),
+    ].filter(Boolean).join(" · ")).filter(Boolean);
+    if (anchorSummaries.length) {
+      appendTextElement(document, view, "p", `Scripture relationship: ${anchorSummaries.join("; ")}`, "narrative-explorer-preview-basis");
+    }
     if (readerText(item?.claim_text)) appendTextElement(document, view, "p", readerText(item.claim_text), "narrative-explorer-item-copy");
     if (readerText(item?.description) && readerText(item.description) !== readerText(item.claim_text)) {
       appendTextElement(document, view, "p", readerText(item.description), "narrative-explorer-item-description");
@@ -2359,8 +2404,62 @@
     const domain = readerText(item?.domain).toLowerCase();
     if (domain === "maps") return item?.record_kind === "route" ? "Map route record" : "Map place record";
     if (domain === "archaeology") return "Archaeology record";
+    if (domain === "naked_bible") return nakedBibleEvidenceLabel(item);
     if (domain && domain !== "ckl") return "Related source record";
     return evidenceCategoryLabel(item);
+  }
+
+  function nakedBibleEvidenceLabel(item) {
+    const category = readerText(item?.evidence_category).toLowerCase().replace(/[\s-]+/g, "_");
+    return ({
+      secondary_source_interpretation: "Scholarly interpretation",
+      theological_interpretation: "Theological interpretation",
+      language_observation: "Language and text observation",
+      historical_context: "Historical or cultural context",
+      literary_observation: "Literary observation",
+      textual_observation: "Textual observation",
+      secondary_source_report_of_evidence: "Reported source evidence",
+    })[category] || (category ? category.replace(/_/g, " ") : "AI-assisted research observation");
+  }
+
+  function recordedReviewLabel(item) {
+    const metadata = item?.source_metadata && typeof item.source_metadata === "object" ? item.source_metadata : {};
+    return readerText(metadata.review_label) || readerText(item?.review_label);
+  }
+
+  function recordedQualifications(item) {
+    const metadata = item?.source_metadata && typeof item.source_metadata === "object" ? item.source_metadata : {};
+    const candidates = [
+      metadata.interpretive_qualifications,
+      item?.rationale?.interpretive_qualifications,
+      item?.interpretive_qualifications,
+    ];
+    const list = candidates.find((value) => Array.isArray(value) && value.length);
+    return Array.isArray(list) ? list.map(readerText).filter(Boolean) : [];
+  }
+
+  function recordedBetaDisclosure(item) {
+    const metadata = item?.source_metadata && typeof item.source_metadata === "object" ? item.source_metadata : {};
+    return readerText(metadata.beta_disclosure) || readerText(item?.rationale?.beta_disclosure) || readerText(item?.beta_disclosure);
+  }
+
+  function primaryApplicableAnchor(item) {
+    return (Array.isArray(item?.applicable_passage_anchors) ? item.applicable_passage_anchors : [])
+      .find((anchor) => readerText(anchor?.reference)) || null;
+  }
+
+  function anchorScopeLabel(anchor) {
+    const relationshipScope = readerText(anchor?.relationship_scope).toLowerCase().replace(/-/g, "_");
+    const scope = readerText(anchor?.scope).toLowerCase().replace(/-/g, "_");
+    const labels = {
+      verse_specific: "Verse-specific relationship",
+      verse: "Verse-specific relationship",
+      partial_chapter: "Partial-chapter relationship",
+      full_chapter: "Chapter-wide relationship",
+      chapter: "Chapter-wide relationship",
+      broader_range: "Broader contextual relationship",
+    };
+    return labels[relationshipScope] || labels[scope] || "";
   }
 
   function isDisputed(item) {
