@@ -36,7 +36,7 @@ SCHEMA_VERSION = "1.0"
 SECTION_ASSIGNMENT_POLICY_VERSION = "nea2-1"
 CONNECTION_MAPPING_POLICY_VERSION = "nea2-1"
 
-Domain = Literal["ckl", "maps", "archaeology"]
+Domain = Literal["ckl", "maps", "archaeology", "naked_bible"]
 QueryStatus = Literal["complete", "partial", "failed", "not_run"]
 CoverageState = Literal["available", "partial", "not_represented", "unknown"]
 CosmicGeographyRole = Literal[
@@ -52,9 +52,13 @@ _SOURCE_DOMAIN = {
     "ckl": "canonical_knowledge_library",
     "maps": "passage_maps",
     "archaeology": "archaeology_passage_resolver",
+    "naked_bible": "naked_bible_podcast",
 }
 _CANONICAL_LOCAL_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _DOMAIN_ORDER: tuple[Domain, ...] = ("ckl", "maps", "archaeology")
+_OPTIONAL_DOMAIN_ORDER: tuple[Domain, ...] = ("naked_bible",)
+_REQUIRED_COVERAGE_DOMAINS = frozenset(_DOMAIN_ORDER)
+_SUPPORTED_COVERAGE_DOMAINS = frozenset((*_DOMAIN_ORDER, *_OPTIONAL_DOMAIN_ORDER))
 _SECTION_DOMAINS: tuple[tuple[str, tuple[Domain, ...]], ...] = (
     ("biblical_narrative", ("ckl",)),
     ("archaeology_ancient_history", ("ckl", "archaeology")),
@@ -63,6 +67,7 @@ _SECTION_DOMAINS: tuple[tuple[str, tuple[Domain, ...]], ...] = (
     ("themes_biblical_connections", ("ckl",)),
     ("people_events_relationships", ("ckl",)),
 )
+_SECTION_IDS = frozenset(section_id for section_id, _domains in _SECTION_DOMAINS)
 
 
 @dataclass(frozen=True)
@@ -351,6 +356,7 @@ def project_narrative_explorer(
     canonical_lookup: DomainLookup,
     map_lookup: DomainLookup | None = None,
     archaeology_lookup: DomainLookup | None = None,
+    naked_bible_lookup: DomainLookup | None = None,
     source_resolver: Callable[[str], Any] | None = None,
     passage_bridge_records: Sequence[Mapping[str, Any]] | None = None,
 ) -> NarrativeExplorerProjection:
@@ -362,6 +368,10 @@ def project_narrative_explorer(
         "maps": _optional_lookup(map_lookup, "maps"),
         "archaeology": _optional_lookup(archaeology_lookup, "archaeology"),
     }
+    active_domains: tuple[Domain, ...] = _DOMAIN_ORDER
+    if naked_bible_lookup is not None:
+        lookups["naked_bible"] = _require_lookup(naked_bible_lookup, "naked_bible")
+        active_domains = (*_DOMAIN_ORDER, "naked_bible")
 
     canonical_items, raw_connections = _project_ckl_lookup(passage, lookups["ckl"])
     map_items, map_connections = _project_external_lookup(passage, lookups["maps"])
@@ -369,18 +379,27 @@ def project_narrative_explorer(
         passage,
         lookups["archaeology"],
     )
+    naked_bible_items: list[ProjectedItem] = []
+    naked_bible_connections: list[ProjectionConnection] = []
+    if "naked_bible" in lookups:
+        naked_bible_items, naked_bible_connections = _project_external_lookup(
+            passage,
+            lookups["naked_bible"],
+        )
     item_groups: dict[Domain, list[ProjectedItem]] = {
         "ckl": canonical_items,
         "maps": map_items,
         "archaeology": archaeology_items,
     }
+    if "naked_bible" in lookups:
+        item_groups["naked_bible"] = naked_bible_items
     all_items = tuple(sorted(
-        (item for domain in _DOMAIN_ORDER for item in item_groups[domain]),
+        (item for domain in active_domains for item in item_groups[domain]),
         key=lambda item: item.id,
     ))
     coverage = tuple(
         _domain_coverage(domain, lookups[domain], len(item_groups[domain]))
-        for domain in _DOMAIN_ORDER
+        for domain in active_domains
     )
     coverage_by_domain = {entry.domain: entry for entry in coverage}
     section_items: dict[str, list[str]] = {section_id: [] for section_id, _domains in _SECTION_DOMAINS}
@@ -388,29 +407,36 @@ def project_narrative_explorer(
         for section_id in item.section_ids:
             if section_id in section_items:
                 section_items[section_id].append(item.id)
+    optional_section_domains: tuple[Domain, ...] = (
+        ("naked_bible",) if "naked_bible" in lookups else ()
+    )
     sections = tuple(
         ProjectionSection(
             id=section_id,
             state=_section_state(
                 section_items[section_id],
-                (coverage_by_domain[domain] for domain in domains),
+                (coverage_by_domain[domain] for domain in (*domains, *optional_section_domains)),
             ),
             item_ids=tuple(sorted(section_items[section_id])),
-            source_domains=tuple(_SOURCE_DOMAIN[domain] for domain in domains),
+            source_domains=tuple(
+                _SOURCE_DOMAIN[domain] for domain in (*domains, *optional_section_domains)
+            ),
             description=_section_description(
                 section_id,
                 _section_state(
                     section_items[section_id],
-                    (coverage_by_domain[domain] for domain in domains),
+                    (coverage_by_domain[domain] for domain in (*domains, *optional_section_domains)),
                 ),
-                domains,
+                (*domains, *optional_section_domains),
             ),
         )
         for section_id, domains in _SECTION_DOMAINS
     )
     connections = tuple(
         curate_connection(connection, passage.reference)
-        for connection in _reciprocal_edges(raw_connections + map_connections + archaeology_connections)
+        for connection in _reciprocal_edges(
+            raw_connections + map_connections + archaeology_connections + naked_bible_connections
+        )
     )
     source_objects: dict[str, Any] = {}
     for candidate in lookups["ckl"].records:
@@ -532,7 +558,7 @@ def validate_projection(value: Mapping[str, Any]) -> None:
             entry.get("description"), str
         ):
             raise ValueError("projection coverage source description has an invalid shape")
-    if coverage_domains != set(_DOMAIN_ORDER):
+    if not _REQUIRED_COVERAGE_DOMAINS <= coverage_domains <= _SUPPORTED_COVERAGE_DOMAINS:
         raise ValueError("projection coverage must represent each queried source domain")
     for item in items:
         if not isinstance(item, Mapping):
@@ -978,7 +1004,7 @@ def _project_external_lookup(
             continue
 
         stable_id = f"{lookup.domain}:{original_id}"
-        source_ids, source_index = _external_source_index(record)
+        source_ids, source_index = _external_source_index(record, lookup.domain)
         source_data = _external_source_metadata(record, lookup.domain)
         geography_kind = _geography_kind(record, lookup.domain)
         stored_coordinates = _stored_coordinates(record)
@@ -1113,6 +1139,7 @@ def _unwrap_external_records(domain: Domain, records: Sequence[Any]) -> tuple[An
     collection_keys = {
         "maps": ("markers", "places", "routes", "layers", "items"),
         "archaeology": ("archaeological_items", "markers", "items"),
+        "naked_bible": ("observations", "items"),
     }[domain]
     if len(records) == 1:
         wrapper = mapping(records[0])
@@ -1125,11 +1152,18 @@ def _unwrap_external_records(domain: Domain, records: Sequence[Any]) -> tuple[An
 
 
 def _external_anchor_entries(record: Mapping[str, Any], domain: Domain) -> list[Mapping[str, Any]]:
-    keys = (
-        ("scripture_links", "related_references", "scripture_references", "passage_anchors")
-        if domain == "maps"
-        else ("scripture_links", "scripture_references", "passage_anchors")
-    )
+    if domain == "maps":
+        keys = ("scripture_links", "related_references", "scripture_references", "passage_anchors")
+    elif domain == "naked_bible":
+        keys = (
+            "applicable_passage_anchors",
+            "scripture_relationships",
+            "scripture_links",
+            "scripture_references",
+            "passage_anchors",
+        )
+    else:
+        keys = ("scripture_links", "scripture_references", "passage_anchors")
     result: list[Mapping[str, Any]] = []
     seen: set[tuple[str, str]] = set()
     for key in keys:
@@ -1165,7 +1199,16 @@ def _external_anchor_entries(record: Mapping[str, Any], domain: Domain) -> list[
                     notes = data.get("notes") or data.get("relationship_notes")
                     if notes not in (None, ""):
                         anchor["notes"] = deepcopy(notes)
-                    for metadata_key in ("weight", "relevance_rationale", "confidence"):
+                    for metadata_key in (
+                        "weight",
+                        "relevance_rationale",
+                        "confidence",
+                        "scope",
+                        "relationship_scope",
+                        "association_status",
+                        "review_label",
+                        "grounding_status",
+                    ):
                         if data.get(metadata_key) not in (None, ""):
                             anchor[metadata_key] = deepcopy(data[metadata_key])
                 seen.add(signature)
@@ -1194,12 +1237,16 @@ def _external_reference_text(anchor: Mapping[str, Any]) -> str:
 
 
 def _external_object_type(record: Mapping[str, Any], domain: Domain) -> str:
+    if domain == "naked_bible":
+        return _text(record.get("object_type") or record.get("record_kind") or "research_observation")
     if domain == "maps":
         return _text(record.get("object_type") or record.get("marker_kind") or record.get("type") or record.get("layer_type"))
     return _text(record.get("object_type") or record.get("item_type") or record.get("type") or "archaeology")
 
 
 def _external_record_kind(record: Mapping[str, Any], domain: Domain) -> str:
+    if domain == "naked_bible":
+        return "research_observation"
     if domain == "archaeology":
         return "archaeology_item"
     marker_kind = _text(record.get("marker_kind") or record.get("type")).casefold().replace("-", "_")
@@ -1400,11 +1447,16 @@ def _coordinate_pair_is_valid(value: Sequence[Any]) -> bool:
 
 def _external_source_index(
     record: Mapping[str, Any],
+    domain: Domain | None = None,
 ) -> tuple[tuple[str, ...], dict[str, Mapping[str, Any]]]:
     sources: dict[str, Mapping[str, Any]] = {}
-    for raw_source in _sequence(record.get("sources")):
+    record_id = _text(record.get("id"))
+    for index, raw_source in enumerate(_sequence(record.get("sources"))):
         source = mapping(raw_source)
         source_id = _text(source.get("id"))
+        if not source_id and domain == "naked_bible" and record_id:
+            source_id = f"{record_id}:source:{index}"
+            source = {**source, "id": source_id}
         if source_id:
             sources[source_id] = source
     raw_primary_source = record.get("source")
@@ -1420,6 +1472,8 @@ def _external_source_index(
         source_id = _text(value)
         if source_id and source_id not in source_ids:
             source_ids.append(source_id)
+    if not source_ids and domain == "naked_bible":
+        source_ids = list(sources)
     top_level_source_id = _text(record.get("source_id"))
     if top_level_source_id:
         fallback = dict(sources.get(top_level_source_id, {}))
@@ -1515,6 +1569,20 @@ def _external_source_metadata(record: Mapping[str, Any], domain: Domain) -> dict
         "identification_status",
         "place_identification_confidence",
         "identification_confidence",
+        "research_domain",
+        "speaker",
+        "episode",
+        "verification_status",
+        "review_label",
+        "beta_disclosure",
+        "publication_status",
+        "community_review",
+        "interpretive_qualifications",
+        "competing_interpretations",
+        "comparative_literature",
+        "placeholder",
+        "source_locator",
+        "official_source_url",
     )
     result: dict[str, Any] = {"record_kind": _external_record_kind(record, domain)}
     for key in keys:
@@ -1537,6 +1605,10 @@ def _external_rationale(record: Mapping[str, Any]) -> dict[str, Any]:
         "dating_basis",
         "physical_description",
         "confidence_rationale",
+        "interpretive_qualifications",
+        "competing_interpretations",
+        "comparative_literature",
+        "beta_disclosure",
     )
     return {
         key: deepcopy(record[key])
@@ -1546,6 +1618,14 @@ def _external_rationale(record: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _external_sections(domain: Domain, record: Mapping[str, Any], geography_kind: str) -> tuple[str, ...]:
+    if domain == "naked_bible":
+        recorded = record.get("narrative_section_ids")
+        if not isinstance(recorded, (list, tuple, set)):
+            return ()
+        sections = tuple(dict.fromkeys(
+            _text(section_id) for section_id in recorded if _text(section_id) in _SECTION_IDS
+        ))
+        return sections
     if domain == "archaeology":
         return ("archaeology_ancient_history",)
     if geography_kind == "sacred_space":
@@ -1561,7 +1641,9 @@ def _external_sections(domain: Domain, record: Mapping[str, Any], geography_kind
 def _external_navigation(domain: Domain, record: Mapping[str, Any], item_id: str) -> NavigationDestination:
     quoted_id = quote(item_id, safe="-._~")
     selection_required = False
-    if domain == "archaeology":
+    if domain == "naked_bible":
+        kind, href = "naked_bible_observation", f"/api/research/naked-bible/observations/{quoted_id}"
+    elif domain == "archaeology":
         kind, href = "archaeology_item", f"/api/archaeology/items/{quoted_id}"
     else:
         record_kind = _external_record_kind(record, domain)
@@ -1604,7 +1686,11 @@ def _eligible_anchor_entries(
         return []
     probe = dict(parent)
     probe["scripture_references"] = [deepcopy(dict(anchor)) for anchor in anchors]
-    if not is_canonical_object_passage_eligible(passage_ref, probe):
+    # Naked Bible records arrive already filtered by public_passage_observations,
+    # which requires an authored Scripture relationship overlapping the request.
+    # Their book-level broad-context relationships stay eligible with their
+    # recorded broader scope and proposed/book-mention labels preserved.
+    if source_kind != "naked_bible_record" and not is_canonical_object_passage_eligible(passage_ref, probe):
         return []
     matching = passage_matching_scripture_anchors(passage_ref, probe)
     eligible: list[Mapping[str, Any]] = []
