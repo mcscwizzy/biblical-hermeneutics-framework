@@ -387,7 +387,10 @@ class NE6FirefoxIntegrationTests(unittest.TestCase):
         self.driver.set_window_size(width, height)
         self.driver.get(self._base_url + "/" + (f"?{query}" if query else ""))
         self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '[data-testid="reader-passage"]')))
-        self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#chapter-reader h3")))
+        self.wait.until(lambda browser: browser.execute_script(
+            "const heading=document.querySelector('#chapter-reader .reader-pane.is-active h3, #chapter-reader h3'); "
+            "return Boolean(heading && heading.textContent.trim());"
+        ))
         self.wait.until(lambda browser: browser.execute_script(
             "const book=document.querySelector('[data-reader-book]'); "
             "const chapter=document.querySelector('[data-reader-chapter]'); "

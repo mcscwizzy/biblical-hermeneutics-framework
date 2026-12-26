@@ -136,6 +136,30 @@ def _wait_for_clickable_target(driver, selector: str, timeout: float = 30.0) -> 
     ))
 
 
+def _wait_for_visible_reader_control(driver, selector: str, timeout: float = 20.0) -> None:
+    wait = WebDriverWait(driver, timeout)
+    wait.until(lambda browser: browser.execute_script(
+        """
+        const element = document.querySelector(arguments[0]);
+        if (!element || !element.isConnected) return false;
+        if (document.body.classList.contains('reader-mobile-chrome-hidden')) return false;
+        const toolbar = document.querySelector('[data-reader-toolbar]');
+        if (toolbar?.getAnimations?.().some(animation => animation.playState === 'running')) return false;
+        const rect = element.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return false;
+        if (rect.top < 0 || rect.bottom > window.innerHeight) return false;
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return Boolean(hit && (hit === element || element.contains(hit)));
+        """,
+        selector,
+    ))
+
+
+def _reveal_reader_toolbar(driver) -> None:
+    driver.execute_script("window.scrollTo(0, 0);")
+    _wait_for_visible_reader_control(driver, "[data-reader-toolbar]")
+
+
 @unittest.skipUnless(
     HAS_SELENIUM and HAS_WEB_DEPS and HAS_UVICORN and _browser_available(),
     _browser_skip_reason(),
@@ -592,6 +616,11 @@ class WebUiSeleniumTests(unittest.TestCase):
         WebDriverWait(self.driver, 20).until(
             lambda driver: driver.execute_script("return document.body.dataset.appSection") == "bible"
         )
+        search_toggle = self.driver.find_element(By.CSS_SELECTOR, "[data-reader-search-toggle]")
+        search_toggle.click()
+        WebDriverWait(self.driver, 20).until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-reader-search-panel].is-open"))
+        )
         query_input = self.driver.find_element(By.CSS_SELECTOR, "[data-bible-search] input[name='query']")
         query_input.clear()
         # The browser smoke environment may serve the generated offline text
@@ -608,17 +637,31 @@ class WebUiSeleniumTests(unittest.TestCase):
         _wait_for_clickable_target(self.driver, "#reader-search-results-body [data-search-action='open-chapter']")
         self.driver.find_element(By.CSS_SELECTOR, "#reader-search-results-body [data-search-action='open-chapter']").click()
         WebDriverWait(self.driver, 20).until(
-            lambda driver: "John 1" in driver.find_element(By.CSS_SELECTOR, "#chapter-reader h3").text
+            lambda driver: driver.execute_script(
+                "const heading=document.querySelector('#chapter-reader .reader-pane.is-active h3, #chapter-reader h3'); "
+                "return heading?.textContent?.trim() === 'John 1' "
+                "&& window.BHFStudySelection?.getState?.().book === 'John' "
+                "&& Number(window.BHFStudySelection.getState().chapter) === 1;"
+            )
         )
         search_panel = self.driver.find_element(By.ID, "reader-search-results")
         self.assertFalse(search_panel.is_displayed())
 
+        _reveal_reader_toolbar(self.driver)
+        _wait_for_visible_reader_control(self.driver, "[data-next-chapter]")
         next_button = self.driver.find_element(By.CSS_SELECTOR, "[data-next-chapter]")
+        self.assertTrue(next_button.is_displayed())
         self.assertFalse(next_button.get_attribute("disabled"))
+        _wait_for_visible_reader_control(self.driver, "[data-testid='chapter-input']")
         chapter_select = self.driver.find_element(By.CSS_SELECTOR, "[data-testid='chapter-input']")
         Select(chapter_select).select_by_value("2")
         WebDriverWait(self.driver, 20).until(
-            lambda driver: "John 2" in driver.find_element(By.CSS_SELECTOR, "#chapter-reader h3").text
+            lambda driver: driver.execute_script(
+                "const heading=document.querySelector('#chapter-reader .reader-pane.is-active h3, #chapter-reader h3'); "
+                "return heading?.textContent?.trim() === 'John 2' "
+                "&& window.BHFStudySelection?.getState?.().book === 'John' "
+                "&& Number(window.BHFStudySelection.getState().chapter) === 2;"
+            )
         )
         self.assertFalse(self.driver.find_element(By.ID, "reader-search-results").is_displayed())
 
@@ -879,10 +922,9 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
                 chapter,
             ))
             for verse in verses:
-                self.driver.find_element(
-                    By.CSS_SELECTOR,
-                    f'#chapter-reader [data-verse="{verse}"] [data-verse-select]',
-                ).click()
+                verse_selector = f'#chapter-reader [data-verse="{verse}"] [data-verse-select]'
+                _wait_for_clickable_target(self.driver, verse_selector)
+                self.driver.find_element(By.CSS_SELECTOR, verse_selector).click()
             if verses:
                 expected = ",".join(map(str, verses))
                 wait.until(lambda driver: driver.execute_script(
@@ -1533,7 +1575,8 @@ class NarrativeExplorerWebUiTests(unittest.TestCase):
         self.wait_for_reader_ready(wait)
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-book]")).select_by_value("Genesis")
         wait.until(lambda driver: driver.execute_script("return window.BHFStudySelection?.getState?.().book === 'Genesis';"))
-        self.driver.execute_script("window.scrollTo(0, 0);")
+        _reveal_reader_toolbar(self.driver)
+        _wait_for_visible_reader_control(self.driver, "[data-reader-chapter]")
         Select(self.driver.find_element(By.CSS_SELECTOR, "[data-reader-chapter]")).select_by_value("12")
         wait.until(lambda driver: driver.execute_script(
             "const s=window.BHFStudySelection?.getState?.(); return s?.book === 'Genesis' && s.chapter === 12;",
