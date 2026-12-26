@@ -85,6 +85,24 @@ The migration changed no workflow, branch protection, release gate, or CKL
 research data. `tests/gui/ne11d1/test_ed1c_additional_records.py` had no other
 tests and was removed; no other module imported it.
 
+### Follow-up verification: GUI workflow dependency order
+
+GUI workflow run 51867548317 passed all 258 Selenium tests, then failed in
+`Install Playwright Chromium test dependencies` on the host runner. The
+`gui-tests` container runs as root on the bind-mounted repository and installed
+`requirements-gui.txt` (`-e .[dev,gui]`). That created
+`biblical_hermeneutics_framework.egg-info` as `root:root` with mode `755`
+(files mode `644`). The host runner could not update the directory timestamp,
+so `pip install -r tools/requirements.txt` failed with
+`Cannot update time stamp of directory 'biblical_hermeneutics_framework.egg-info'`.
+
+The Playwright Chromium dependency installation, browser installation, and
+migration tests now run before `Start app and Selenium services`, so the host
+editable installation completes before the root container touches the bind
+mount. The workflow contract test asserts that order. No permission changes
+were made, and the mandatory `gui` check, failure artifacts, WebKit job, and
+release gate are preserved.
+
 ### Before-and-after execution times
 
 | Measurement | Before | After |
@@ -107,12 +125,12 @@ on the first run in the PR #122 worktree.
 - **Playwright Chromium tests added:** 5 test functions (6 collected cases
   including the desktop and mobile ED-1C parameterizations; no extra duplicate
   Selenium coverage remains).
-- **New workflow coverage:** mandatory `gui` job installs Playwright Chromium,
-  runs `tests/playwright`, writes
-  `tests/gui/artifacts/playwright/junit.xml`, and uploads failure artifacts
-  through the existing `tests/gui/artifacts` upload path. Required check names,
-  WebKit job, remaining Selenium coverage, and the fail-closed Production
-  release gate are unchanged.
+- **New workflow coverage:** mandatory `gui` job installs Playwright Chromium
+  and runs `tests/playwright` before the Selenium Docker stack starts. It
+  writes `tests/gui/artifacts/playwright/junit.xml` and uploads failure
+  artifacts through the existing `tests/gui/artifacts` upload path. Required
+  check names, WebKit job, remaining Selenium coverage, and the fail-closed
+  Production release gate are unchanged.
 
 ### Remaining known unstable tests and limits
 

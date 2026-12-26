@@ -85,6 +85,10 @@ def test_gui_workflow_probes_selenium_after_healthy_start_and_is_time_bounded():
 def test_gui_workflow_runs_playwright_chromium_migration_gate():
     workflow = yaml.safe_load(Path(".github/workflows/gui.yml").read_text(encoding="utf-8"))
     steps = workflow["jobs"]["gui"]["steps"]
+    start = next(
+        index for index, step in enumerate(steps)
+        if step.get("name") == "Start app and Selenium services"
+    )
     ordered_gates = next(
         index for index, step in enumerate(steps)
         if step.get("name") == "Run ordered GUI gates"
@@ -106,7 +110,14 @@ def test_gui_workflow_runs_playwright_chromium_migration_gate():
         if step.get("name") == "Upload browser evidence and failure diagnostics"
     )
 
-    assert ordered_gates < install_dependencies < install_browser < playwright_run < upload
+    assert (
+        install_dependencies
+        < install_browser
+        < playwright_run
+        < start
+        < ordered_gates
+        < upload
+    )
     install = "\n".join(steps[index].get("run", "") for index in (install_dependencies, install_browser))
     assert "playwright>=1.50,<2" in install
     assert "python -m playwright install --with-deps chromium" in install
