@@ -1344,7 +1344,7 @@ class WebAppTests(unittest.TestCase):
         self.assertIn('src="/static/companion-context.js?v=20261218discoveryfix1"', response["body"])
         self.assertIn('src="/static/companion-context-controller.js?v=20261219research2"', response["body"])
         self.assertIn('src="/static/companion-discoveries.js?v=20261224phase6f1"', response["body"])
-        self.assertIn('src="/static/resource-router.js?v=20261224safari1"', response["body"])
+        self.assertIn('src="/static/resource-router.js?v=20261225researchcat1"', response["body"])
         self.assertIn('src="/static/companion-history.js?v=20261224safari1"', response["body"])
         self.assertIn('src="/static/study-companion.js?v=20261224phase6f1"', response["body"])
         self.assertIn('src="/static/unified-research-library.js?v=20261224phase6f1"', response["body"])
@@ -1469,7 +1469,7 @@ class WebAppTests(unittest.TestCase):
         for path, version in sorted(versioned):
             self.assertIn(f'"/static{path}?v={version}"', service_worker)
 
-        self.assertIn('const CACHE_VERSION = "v79"', service_worker)
+        self.assertIn('const CACHE_VERSION = "v80"', service_worker)
         for obsolete in (
             "phase5d5",
             "/static/style.css?v=20261221nav1",

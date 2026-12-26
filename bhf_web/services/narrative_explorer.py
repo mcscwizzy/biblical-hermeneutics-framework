@@ -31,6 +31,8 @@ from framework.canonical_library.sqlite_repository import (
 from ..cold_start_diagnostics import diagnostic_stage
 from ..map_service import get_map_routes_for_passage, resolve_places_for_passage
 from .map_matching import PassageTextMatcher
+from .naked_bible import passage_observations as public_passage_observations
+from .research_subjects import naked_bible_subjects, narrative_section_ids
 
 
 LOGGER = logging.getLogger(__name__)
@@ -60,6 +62,7 @@ class NarrativeExplorerService:
         canonical_library_provider: Callable[[], Any] | None | object = _DEFAULT_PROVIDER,
         maps_lookup_provider: Callable[..., DomainLookup] | None = None,
         archaeology_lookup_provider: Callable[..., DomainLookup] | None = None,
+        naked_bible_lookup_provider: Callable[..., DomainLookup] | None = None,
     ) -> None:
         self.study_db_path = Path(study_db_path)
         self.canonical_library_provider = (
@@ -70,6 +73,7 @@ class NarrativeExplorerService:
         self._cache_canonical_library = canonical_library_provider is _DEFAULT_PROVIDER
         self.maps_lookup_provider = maps_lookup_provider
         self.archaeology_lookup_provider = archaeology_lookup_provider
+        self.naked_bible_lookup_provider = naked_bible_lookup_provider
         self._canonical_library: Any | None = None
 
     @staticmethod
@@ -162,6 +166,12 @@ class NarrativeExplorerService:
                 provider=self.archaeology_lookup_provider or self._lookup_archaeology,
                 arguments=lookup_arguments,
             )
+        with diagnostic_stage("narrative_naked_bible_lookup"):
+            naked_bible_lookup = self._lookup_domain(
+                domain="naked_bible",
+                provider=self.naked_bible_lookup_provider or self._lookup_naked_bible,
+                arguments={**lookup_arguments, "reference": reference},
+            )
 
         with diagnostic_stage("narrative_projection_building"):
             result = project_narrative_explorer(
@@ -169,6 +179,7 @@ class NarrativeExplorerService:
                 canonical_lookup=canonical_lookup,
                 map_lookup=map_lookup,
                 archaeology_lookup=archaeology_lookup,
+                naked_bible_lookup=naked_bible_lookup,
                 source_resolver=self._lookup_bridge_source,
             ).to_dict()
         with diagnostic_stage("narrative_projection_validation"):
@@ -235,6 +246,42 @@ class NarrativeExplorerService:
         except Exception as exc:  # noqa: BLE001 - public errors must not reveal provider details
             LOGGER.error("Narrative Explorer CKL retrieval failed (%s)", type(exc).__name__)
             raise CanonicalLookupUnavailable("canonical lookup is unavailable") from exc
+
+    def _lookup_naked_bible(
+        self,
+        *,
+        book: str,
+        chapter: int,
+        verse_start: int | None,
+        verse_end: int | None,
+        passage_text: str,
+        reference: str,
+    ) -> DomainLookup:
+        """Project public Naked Bible observations with their recorded anchors."""
+
+        records: list[dict[str, Any]] = []
+        for observation in public_passage_observations(reference, ()):
+            record = dict(observation)
+            evidence = record.get("evidence_category") or record.get("evidence_classification")
+            subjects = naked_bible_subjects(record, evidence)
+            sections = narrative_section_ids(subjects)
+            sources: list[dict[str, Any]] = []
+            for index, source in enumerate(record.get("sources") or []):
+                if not isinstance(source, Mapping):
+                    continue
+                source_copy = dict(source)
+                source_copy.setdefault("id", f"{record.get('id')}:source:{index}")
+                sources.append(source_copy)
+            record["sources"] = sources
+            record["source_ids"] = [source["id"] for source in sources]
+            record["subject_ids"] = subjects
+            record["narrative_section_ids"] = list(sections)
+            records.append(record)
+        return DomainLookup(
+            domain="naked_bible",
+            records=tuple(records),
+            query_status="complete",
+        )
 
     def _lookup_bridge_source(self, object_id: str) -> Any | None:
         """Resolve exact CKL support records through the already-open library."""

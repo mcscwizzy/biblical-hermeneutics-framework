@@ -35,29 +35,42 @@ def test_exodus_geography_and_cosmic_categories_keep_distinct_availability(drive
     )
     assert section_states["biblical_geography"]["state"] == "available", section_states
     assert section_states["biblical_geography"]["itemCount"] > 0, section_states
-    assert section_states["divine_council_cosmic_geography"]["state"] == "unknown", section_states
+    assert section_states["divine_council_cosmic_geography"]["state"] == "available", section_states
+    assert section_states["divine_council_cosmic_geography"]["itemCount"] > 0, section_states
 
     explorer.find_element(By.CSS_SELECTOR, '[data-section-id="biblical_geography"]').click()
-    geography = wait.until(lambda b:b.find_element(
+    geography_section = wait.until(lambda b: b.find_element(
         By.CSS_SELECTOR,
-        ".narrative-explorer-empty-topic[data-section-id='biblical_geography']",
+        '.narrative-explorer-section[data-section-id="biblical_geography"]',
     ))
-    assert "No findings met this topic's reader criteria." == geography.text
-    explorer = driver.find_element(By.CSS_SELECTOR, ".narrative-explorer")
-    assert not explorer.find_elements(By.CSS_SELECTOR, ".narrative-explorer-item-action")
+    geography_items = geography_section.find_elements(By.CSS_SELECTOR, "article.narrative-explorer-item")
+    assert any("Naked Bible 260: Exodus 3 Part 1" in item.text for item in geography_items)
+    geography_actions = [action.text for action in geography_section.find_elements(
+        By.CSS_SELECTOR, ".narrative-explorer-item-action"
+    )]
+    assert "Open Naked Bible observation" in geography_actions
+    assert not any("open map" in label.lower() for label in geography_actions)
+    assert not geography_section.find_elements(By.CSS_SELECTOR, ".narrative-explorer-empty-topic")
+    assert not any(token in geography_section.text.lower() for token in ("latitude", "longitude", "coordinates"))
 
     driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-back-topics").click()
     explorer = wait.until(lambda b:b.find_element(By.CSS_SELECTOR, ".narrative-explorer-topic-choices"))
     cosmic_card = explorer.find_element(By.CSS_SELECTOR, '[data-section-id="divine_council_cosmic_geography"]')
     cosmic_card.click()
-    cosmic = wait.until(lambda b:b.find_element(
+    cosmic_section = wait.until(lambda b: b.find_element(
         By.CSS_SELECTOR,
-        ".narrative-explorer-empty-topic[data-section-id='divine_council_cosmic_geography']",
+        '.narrative-explorer-section[data-section-id="divine_council_cosmic_geography"]',
     ))
-    assert "No findings are assigned to this topic in the completed source lookup; some linked records may not be classified for it." == cosmic.text
-    assert not driver.find_elements(By.CSS_SELECTOR, ".narrative-explorer-item-action")
-    assert "Open map" not in cosmic.text
-    assert not any(token in cosmic.text.lower() for token in ("latitude", "longitude", "coordinates"))
+    cosmic_items = cosmic_section.find_elements(By.CSS_SELECTOR, "article.narrative-explorer-item")
+    assert any("Naked Bible 293: Exodus 23:20-33" in item.text for item in cosmic_items)
+    cosmic_actions = [action.text for action in cosmic_section.find_elements(
+        By.CSS_SELECTOR, ".narrative-explorer-item-action"
+    )]
+    assert "Open Naked Bible observation" in cosmic_actions
+    assert not any("open map" in label.lower() for label in cosmic_actions)
+    assert not cosmic_section.find_elements(By.CSS_SELECTOR, ".narrative-explorer-empty-topic")
+    assert "Open map" not in cosmic_section.text
+    assert not any(token in cosmic_section.text.lower() for token in ("latitude", "longitude", "coordinates"))
 
     driver.find_element(By.CSS_SELECTOR, ".narrative-explorer-return-passage").click()
     wait.until(lambda b: b.find_elements(By.CSS_SELECTOR, ".narrative-explorer-category-card"))

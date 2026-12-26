@@ -3013,3 +3013,142 @@ test("topic cards need an observation and keep their sources collapsed", () => {
   assert.match(source.textContent, /Genesis 1/);
   assert.equal(source.attributes.open, undefined);
 });
+
+test("public Naked Bible beta observations render in their category with provenance, review label, and qualifications", () => {
+  const betaItem = {
+    id: "naked_bible:nbp109-draft-01",
+    domain: "naked_bible",
+    record_kind: "research_observation",
+    object_id: "nbp109-draft-01",
+    parent_object_id: "nbp109-draft-01",
+    claim_id: null,
+    evidence_id: null,
+    object_type: "research_observation",
+    title: "Naked Bible 109: John 10, gods or Men?",
+    claim_text: "The episode defends a divine-council reading of Psalm 82 and John 10.",
+    description: "An AI-assisted public beta research observation.",
+    evidence_category: "theological_interpretation",
+    claim_type: null,
+    assertion_type: null,
+    source_ids: ["nbp109-draft-01:source:0"],
+    sources: [{
+      id: "nbp109-draft-01:source:0",
+      details_available: true,
+      bibliographic_details: {
+        title: "Naked Bible Podcast episode 109",
+        author: "Dr. Michael S. Heiser",
+        locator: "Official transcript, pp. 4–8",
+        url: "https://nakedbiblepodcast.com/podcast/naked-bible-109-john-10-gods-or-men/",
+      },
+    }],
+    passage_anchors: [{
+      reference: "John 10:22-39",
+      relationship: "primary_passage",
+      scope: "verse",
+      relationship_scope: "partial_chapter",
+      association_status: "confirmed",
+      review_label: "Confirmed in transcript (automated check) · not formally reviewed",
+    }],
+    applicable_passage_anchors: [{
+      reference: "John 10:22-39",
+      relationship: "primary_passage",
+      scope: "verse",
+      relationship_scope: "partial_chapter",
+      association_status: "confirmed",
+      review_label: "Confirmed in transcript (automated check) · not formally reviewed",
+      grounding_status: "explicit_verse_in_transcript",
+    }],
+    related_passages: ["John 10:22-39"],
+    original_relationship_types: ["primary_passage"],
+    confidence: null,
+    certainty: null,
+    dispute_status: "unknown",
+    interpretation_state: "unknown",
+    review_status: "draft",
+    content_status: "public_beta",
+    publication_status: "public_beta",
+    human_review_required: true,
+    temporal_relation: null,
+    temporal_relations: [],
+    temporal_scope: null,
+    rationale: {
+      basis: "Linked to John 10 through a recorded Scripture relationship.",
+      beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship.",
+      interpretive_qualifications: ["Heiser's divine-council reading contests the mortal interpretation he describes as common in commentaries."],
+    },
+    source_metadata: {
+      record_kind: "research_observation",
+      review_label: "Public beta · AI-assisted · not formally reviewed scholarship",
+      publication_status: "public_beta",
+      beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship.",
+      interpretive_qualifications: ["Heiser's divine-council reading contests the mortal interpretation he describes as common in commentaries."],
+    },
+    geography_kind: "unknown",
+    place_identification_confidence: "unknown",
+    stored_coordinates: null,
+    coordinates_displayable: null,
+    coordinate_display_reason: null,
+    stored_geometry: null,
+    geometry_displayable: null,
+    geometry_display_reason: null,
+    section_ids: ["divine_council_cosmic_geography"],
+    navigation: {
+      id: "navigation:naked_bible:nbp109-draft-01",
+      kind: "naked_bible_observation",
+      target_id: "nbp109-draft-01",
+      href: "/api/research/naked-bible/observations/nbp109-draft-01",
+    },
+  };
+  const withoutSource = {
+    ...betaItem,
+    id: "naked_bible:withheld-placeholder",
+    sources: [],
+    source_ids: [],
+  };
+  const data = projection({
+    passage: {reference: "John 10", book: "John", chapter: 10, verse_start: null, verse_end: null, scope: "chapter"},
+    coverage: [
+      ...projection().coverage,
+      {domain: "naked_bible", source_domain: "naked_bible_podcast", state: "available", query_status: "complete", query_returned_count: 2, projected_item_count: 2, reason_code: null, missing_subdomains: [], description: "Public Naked Bible observations returned."},
+    ],
+    sections: [
+      {...section("divine_council_cosmic_geography", [betaItem.id, withoutSource.id], "available"), source_domains: ["canonical_knowledge_library", "passage_maps", "naked_bible_podcast"]},
+      section("biblical_narrative"),
+      section("archaeology_ancient_history"),
+      section("biblical_geography"),
+      section("themes_biblical_connections"),
+      section("people_events_relationships"),
+    ],
+    items: [betaItem, withoutSource],
+  });
+  const navigations = [];
+  const root = renderCategory(data, "divine_council_cosmic_geography", {
+    document: fakeDocument(),
+    onNavigate: (item, action) => navigations.push({item, action}),
+  });
+  const cards = descendants(root).filter((element) => element.className === "narrative-explorer-item");
+  assert.equal(cards.length, 1, "a public record without citable source details is withheld");
+  assert.match(cards[0].textContent, /Theological interpretation/);
+  assert.match(cards[0].textContent, /Public beta · AI-assisted · not formally reviewed scholarship/);
+  assert.match(cards[0].textContent, /Qualification: Heiser's divine-council reading/);
+  assert.match(cards[0].textContent, /Scripture relationship: John 10:22-39 · Partial-chapter relationship/);
+  assert.match(root.textContent, /Naked Bible Podcast/);
+  const action = descendants(cards[0]).find((element) => element.className.includes("narrative-explorer-item-action"));
+  assert.equal(action?.textContent, "Open Naked Bible observation");
+  action.click();
+  assert.equal(navigations.length, 1);
+  assert.equal(navigations[0].item.id, betaItem.id);
+
+  const detail = explorer.renderEvidenceDetail(betaItem, [], null, {
+    document: fakeDocument(),
+    onNavigate: () => { navigations.push({item: betaItem, action: "detail"}); },
+  });
+  assert.match(detail.textContent, /AI-assisted community beta research from the Naked Bible Podcast/);
+  assert.match(detail.textContent, /Public beta · AI-assisted · not formally reviewed scholarship/);
+  assert.match(detail.textContent, /Qualification: Heiser's divine-council reading/);
+  assert.match(detail.textContent, /Disclosure: Public beta research/);
+  assert.match(detail.textContent, /Scripture relationship: John 10:22-39 · primary_passage · Partial-chapter relationship · confirmed/);
+  assert.match(detail.textContent, /Naked Bible Podcast episode 109/);
+  assert.equal(presentationPolicy.tierFor(betaItem), "available_on_demand");
+  assert.equal(presentationPolicy.tierFor(withoutSource), "withheld_from_reader_promotion");
+});

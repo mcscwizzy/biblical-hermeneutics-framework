@@ -1193,6 +1193,50 @@ test("Naked Bible public beta detail shows beta status, disclosure, and preserve
 });
 
 
+test("Narrative Explorer Naked Bible category items open the public observation detail", async () => {
+  const item = {
+    id: "naked_bible:nbp109-draft-01",
+    domain: "naked_bible",
+    record_kind: "research_observation",
+    title: "Naked Bible 109: John 10, gods or Men?",
+    section_ids: ["divine_council_cosmic_geography"],
+    navigation: {
+      kind: "naked_bible_observation",
+      target_id: "nbp109-draft-01",
+      href: "/api/research/naked-bible/observations/nbp109-draft-01",
+    },
+  };
+  const calls = [];
+  const value = fixture({
+    projectionOverrides: {
+      passage: {reference: "John 10", book: "John", chapter: 10, verse_start: null, verse_end: null},
+      items: [item],
+      sections: [{id: "divine_council_cosmic_geography", state: "available", item_ids: [item.id], source_domains: ["naked_bible_podcast"], description: "Available."}],
+    },
+    api: {async requestJson(url) {
+      calls.push(url);
+      return {
+        id: "nbp109-draft-01", publication_status: "public_beta", content_status: "public_beta", review_status: "draft",
+        beta_disclosure: "Public beta research: AI-assisted observation drafted from the episode and not formally reviewed scholarship.",
+        original_explanation: "A qualified public beta explanation.", speaker: "Dr. Michael S. Heiser",
+        source_locator: "Official transcript, pp. 4–8",
+        official_source_url: "https://nakedbiblepodcast.com/podcast/naked-bible-109-john-10-gods-or-men/",
+        episode: {episode_number: 109, title: "Naked Bible 109"},
+        verification_status: {label: "Public beta · AI-assisted · not formally reviewed scholarship", open_tasks: []},
+        interpretive_qualifications: ["This reading contests another interpretation."],
+      };
+    }},
+  });
+  value.setSelection({book: "John", chapter: 10, startVerse: null, endVerse: null, reference: "John 10", selectedVerses: []});
+  assert.equal(await value.router.open("narrative_explorer"), true);
+  const renderOptions = value.records.rendered.at(-1);
+  assert.equal(typeof renderOptions.onNavigate, "function");
+  assert.equal(await renderOptions.onNavigate(item, {type: "open"}), true);
+  assert.deepEqual(calls, ["/api/research/naked-bible/observations/nbp109-draft-01"]);
+  assert.match(renderedText(value.host.content), /Public beta research/);
+  assert.match(renderedText(value.host.content), /A qualified public beta explanation/);
+});
+
 test("unified research details reuse source detail routes and focus geography records", async () => {
   let libraryOptions;
   const value = fixture({unifiedResearchLibrary: {

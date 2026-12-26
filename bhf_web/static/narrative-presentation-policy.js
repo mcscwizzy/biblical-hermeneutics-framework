@@ -56,6 +56,11 @@
     if (AUDITED_RECORDS[id]) return AUDITED_RECORDS[id].tier;
     if (String(item?.domain || "").toLowerCase() === "maps"
       || String(item?.domain || "").toLowerCase() === "archaeology") return "available_on_demand";
+    if (String(item?.domain || "").toLowerCase() === "naked_bible") {
+      return hasDirectPassageAnchor(item) && hasUsefulBibliography(item)
+        ? "available_on_demand"
+        : "withheld_from_reader_promotion";
+    }
     if (hasDirectPassageAnchor(item) && hasUsefulBibliography(item)) return "available_on_demand";
     return "withheld_from_reader_promotion";
   }
@@ -79,6 +84,7 @@
   function sourceNoteFor(item) {
     if (String(item?.domain || "").toLowerCase() === "maps") return "The location and its map source are described below.";
     if (String(item?.domain || "").toLowerCase() === "archaeology") return "This identifies a linked archaeology source; the source alone does not establish how it relates to the passage.";
+    if (String(item?.domain || "").toLowerCase() === "naked_bible") return "AI-assisted community beta research from the Naked Bible Podcast; not formally reviewed scholarship. The episode source is cited and recorded qualifications remain part of this record.";
     const audit = AUDITED_RECORDS[recordId(item)];
     if (!audit) return "The source is cited, but its support for this claim was not independently checked.";
     if (!audit.source_checked) return "The cited source could not be checked well enough to confirm this claim.";

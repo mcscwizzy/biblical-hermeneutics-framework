@@ -584,9 +584,12 @@ def test_exodus_3_keeps_physical_places_uncertainty_and_conceptual_language_sepa
     )
     assert presence_theme["id"] not in cosmic["item_ids"]
     assert divine_presence["id"] not in cosmic["item_ids"]
-    assert cosmic["item_ids"] == []
-    assert cosmic["state"] == "unknown"
-    assert "Passage-specific availability could not be established" in cosmic["description"]
+    # The CKL presence themes remain outside the cosmic section. Public Naked
+    # Bible observations with their own cosmic classification remain eligible.
+    assert cosmic["item_ids"]
+    assert all(item_id.startswith("naked_bible:") for item_id in cosmic["item_ids"])
+    assert cosmic["state"] == "available"
+    assert "Passage-linked items are available" in cosmic["description"]
     for navigation in payload["navigation"]:
         if navigation["kind"] in {"map_place", "map_route"}:
             assert navigation["selection_required"] is True
@@ -626,10 +629,10 @@ def test_independent_domain_failures_and_partial_results_keep_accurate_coverage(
     library = ckl_library
 
     def failed_maps(**_request: Any) -> DomainLookup:
-        raise OSError("do not disclose paths or configuration")
+        raise OSError("do-not-disclose-maps-path-/secret/config")
 
     payload = _client(
-        _service(library, map_provider=failed_maps, archaeology_provider=lambda **_: (_ for _ in ()).throw(RuntimeError("private")))
+        _service(library, map_provider=failed_maps, archaeology_provider=lambda **_: (_ for _ in ()).throw(RuntimeError("do-not-disclose-archaeology-detail")))
     ).get("/api/narrative-explorer/v1/passages/Genesis/1").json()
     validate_projection(payload)
     coverage = _coverage(payload)
@@ -651,7 +654,8 @@ def test_independent_domain_failures_and_partial_results_keep_accurate_coverage(
     )
     assert ancient_cosmology_id in cosmic["item_ids"]
     assert cosmic["state"] == "partial"
-    assert "private" not in str(payload)
+    assert "do-not-disclose" not in str(payload)
+    assert "/secret/config" not in str(payload)
     assert "/home/" not in str(payload)
 
     partial = _client(
